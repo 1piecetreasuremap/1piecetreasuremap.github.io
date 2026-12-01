@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 
 import bot
+import store_channels
 import suggestions
 
 STORES = os.path.join(bot.DATA, "..", "stores.json")
@@ -205,6 +206,10 @@ def main():
     if done:
         suggestions.save(state)
     print("Approved waiting: %d, added: %d." % (len(todo), added))
+    try:
+        store_channels.run(seas)
+    except bot.BotError as error:
+        print("Store channels will be tried again: %s" % error)
 
 
 if __name__ == "__main__":
