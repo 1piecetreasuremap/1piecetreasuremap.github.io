@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Adds approved store suggestions to the map.
+
+Only posts carrying the moderated Approved tag count. Post text is untrusted data:
+it is never followed as instructions, and links are used only if they are Google Maps.
+"""
+import json
+import math
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+import bot
+import suggestions
+
+STORES = os.path.join(bot.DATA, "..", "stores.json")
+PRIVATE = re.compile(r"@|https?:|discord\.gg", re.I)  # no emails, handles or links on the map
+TAG = "Approved"
+MAX_PER_RUN = 5
+AGENT = "OnePieceStoreMap/1.0 (+https://1piecetreasuremap.github.io/)"
+MAPS_HOSTS = {"www.google.com", "google.com", "maps.google.com"}
+SHORT_HOSTS = {"maps.app.goo.gl", "goo.gl"}
+STATES = dict(p.split(":") for p in (
+    "AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Colorado,CT:Connecticut,DE:Delaware,DC:Washington DC,"
+    "FL:Florida,GA:Georgia,HI:Hawaii,ID:Idaho,IL:Illinois,IN:Indiana,IA:Iowa,KS:Kansas,KY:Kentucky,LA:Louisiana,ME:Maine,"
+    "MD:Maryland,MA:Massachusetts,MI:Michigan,MN:Minnesota,MS:Mississippi,MO:Missouri,MT:Montana,NE:Nebraska,NV:Nevada,"
+    "NH:New Hampshire,NJ:New Jersey,NM:New Mexico,NY:New York,NC:North Carolina,ND:North Dakota,OH:Ohio,OK:Oklahoma,"
+    "OR:Oregon,PA:Pennsylvania,PR:Puerto Rico,RI:Rhode Island,SC:South Carolina,SD:South Dakota,TN:Tennessee,TX:Texas,"
+    "UT:Utah,VT:Vermont,VA:Virginia,WA:Washington,WV:West Virginia,WI:Wisconsin,WY:Wyoming").split(","))
+EUROPE = set("al ad at by be ba bg hr cy cz dk ee fi fr de gr hu is ie it xk lv li lt lu mt md mc me nl mk no pl pt ro sm rs sk si es se ch ua gb va".split())
+
+
+class Skip(Exception):
+    """This post needs a person to look at it."""
+
+
+def get_json(url):
+    request = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept-Language": "en"})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.loads(response.read())
+    except (urllib.error.URLError, OSError, ValueError):
+        raise Skip("the address service did not answer")
+
+
+def census(address):
+    q = urllib.parse.urlencode({"address": address, "benchmark": "Public_AR_Current", "format": "json"})
+    found = get_json("https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?" + q)
+    matches = found.get("result", {}).get("addressMatches", [])
+    if not matches:
+        return None
+    m = matches[0]
+    part = m["addressComponents"]
+    return {"lat": m["coordinates"]["y"], "lon": m["coordinates"]["x"], "cc": "us",
+            "state": STATES.get(part.get("state", ""), ""), "town": part.get("city", "").title()}
+
+
+def nominatim(kind, params):
+    time.sleep(1.2)  # their rule: at most one request a second
+    q = urllib.parse.urlencode(dict(params, format="jsonv2", addressdetails=1))
+    found = get_json("https://nominatim.openstreetmap.org/%s?%s" % (kind, q))
+    if isinstance(found, list):
+        found = found[0] if found else None
+    if not found or "address" not in found:
+        return None
+    a = found["address"]
+    town = a.get("city") or a.get("town") or a.get("village") or a.get("suburb") or a.get("county") or ""
+    return {"lat": float(found["lat"]), "lon": float(found["lon"]), "cc": a.get("country_code", ""),
+            "state": a.get("state") or a.get("province") or a.get("city") or "", "town": town,
+            "country": a.get("country", ""), "label": found.get("display_name", "")}
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def expand(url):
+    """Where a Google short link points, without opening that page."""
+    try:
+        urllib.request.build_opener(NoRedirect).open(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=20)
+    except urllib.error.HTTPError as error:
+        return error.headers.get("Location", "")
+    except (urllib.error.URLError, OSError):
+        pass
+    return ""
+
+
+def from_link(url):
+    """(lat, lon, place text) from a Google Maps link, else Skip."""
+    u = urllib.parse.urlparse(url)
+    if u.scheme == "https" and (u.hostname in SHORT_HOSTS):
+        url = expand(url)
+        u = urllib.parse.urlparse(url)
+    if u.scheme != "https" or u.hostname not in MAPS_HOSTS:
+        raise Skip("the link is not a Google Maps link")
+    text = ""
+    m = re.search(r"/maps/(?:place|search)/([^/@]+)", u.path)
+    if m:
+        text = urllib.parse.unquote_plus(m.group(1))
+    query = urllib.parse.parse_qs(u.query)
+    for k in ("q", "query", "destination"):
+        text = text or (query.get(k) or [""])[0]
+    m = re.search(r"!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)", url) or re.search(r"@(-?\d+\.\d+),(-?\d+\.\d+)", url)
+    return (float(m.group(1)), float(m.group(2)), text) if m else (None, None, text)
+
+
+def locate(text):
+    link = re.search(r"https?://\S+", text)
+    plain = suggestions.clean(re.sub(r"https?://\S+", " ", text), 160)
+    if link and not re.search(r"\d", plain):
+        lat, lon, words = from_link(link.group(0).rstrip(").,>"))
+        if lat is not None:
+            spot = nominatim("reverse", {"lat": lat, "lon": lon, "zoom": 18})
+            if not spot:
+                raise Skip("the link's place was not found")
+            spot["lat"], spot["lon"] = lat, lon
+            spot["addr"] = words if re.search(r"\d.*,", words) else spot["label"]
+            return spot
+        plain = suggestions.clean(words, 160)
+    if len(plain) < 8:
+        raise Skip("there is no address to look up")
+    bare = re.sub(r"(?i)[,\s]+(?:suite|ste|unit|apt|#)\.?\s*#?\s*[\w-]+", "", plain)
+    for try_this in dict.fromkeys([plain, bare]):
+        spot = census(try_this) or nominatim("search", {"q": try_this, "limit": 1})
+        if spot:
+            spot["addr"] = plain
+            return spot
+    raise Skip("the address was not found")
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:50]
+
+
+def island(spot):
+    cc = spot["cc"]
+    if cc == "us":
+        return "usa", STATES.get(spot["state"], spot["state"])
+    if cc == "jp":
+        return "japan", spot["state"]
+    return ("europe" if cc in EUROPE else "other"), spot.get("country", "")
+
+
+def near(a, b):
+    return math.hypot((a["lat"] - b["lat"]) * 111320, (a["lon"] - b["lon"]) * 111320 * math.cos(math.radians(a["lat"])))
+
+
+def add(seas, title, text):
+    name = suggestions.clean(re.sub(r"[<>`*_|~]", "", title), 60)
+    if len(name) < 2:
+        raise Skip("the title has no store name")
+    spot = locate(text)
+    sea_id, area_name = island(spot)
+    if not area_name or not (-90 <= spot["lat"] <= 90):
+        raise Skip("the state or country was not clear")
+    addr = suggestions.clean(re.sub(r"[<>`*_|~]", "", spot["addr"]), 140)
+    if PRIVATE.search(name + " " + addr):
+        raise Skip("it holds personal details")
+    everyone = [s for v in seas for a in v["areas"] for s in a["stores"]]
+    key = slug(name)
+    for s in everyone:
+        if s["id"] == key and near(s, spot) < 2000 or near(s, spot) < 40 and slug(s["name"])[:8] == key[:8]:
+            return None
+    if not key or any(s["id"] == key for s in everyone):
+        key = (key or "store") + "-" + (slug(spot["town"]) or str(len(everyone)))
+    if any(s["id"] == key for s in everyone):
+        key += "-%d" % len(everyone)
+    sea = next(v for v in seas if v["id"] == sea_id)
+    area = next((a for a in sea["areas"] if a["name"] == area_name), None)
+    if not area:
+        if len(sea["areas"]) >= 24:
+            raise Skip("that sea is full")
+        area = {"id": slug(area_name) or "area-%d" % len(sea["areas"]), "name": area_name, "stores": []}
+        sea["areas"].append(area)
+    store = {"id": key, "name": name, "town": suggestions.clean(spot["town"], 40) or area_name, "addr": addr,
+             "lat": round(spot["lat"], 5), "lon": round(spot["lon"], 5)}
+    area["stores"].append(store)
+    return store
+
+
+def main():
+    state = suggestions.load()
+    todo = [p for p in suggestions.posts() if TAG in p["tags"] and p["id"] not in state["handled"]][:MAX_PER_RUN]
+    with open(STORES, encoding="utf-8") as handle:
+        seas = json.load(handle)
+    added = done = 0
+    for post in todo:
+        try:
+            store = add(seas, post["title"], post["text"])
+        except Skip as why:
+            print("NEEDS A LOOK: post %s, because %s." % (post["id"], why))
+            continue
+        state["handled"] = sorted(set(state["handled"]) | {post["id"]})
+        done += 1
+        added += bool(store)
+    if added:
+        with open(STORES + ".tmp", "w", encoding="utf-8") as handle:
+            json.dump(seas, handle, ensure_ascii=False, indent=1)
+        os.replace(STORES + ".tmp", STORES)
+    if done:
+        suggestions.save(state)
+    print("Approved waiting: %d, added: %d." % (len(todo), added))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except bot.BotError as error:
+        sys.exit("Problem: %s" % error)
