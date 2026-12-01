@@ -1,0 +1,28 @@
+name: Update prices
+on:
+  schedule:
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: site
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_prices.py
+      - name: Save new prices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add deck/cards.json
+          if git diff --cached --quiet; then echo "No new prices."; exit 0; fi
+          git config user.name "Treasure Map"
+          git config user.email "1piecetreasuremap@users.noreply.github.com"
+          git commit -m "Update prices"
+          git pull --rebase
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
