@@ -55,6 +55,14 @@
       "addr": "3925 Chain Bridge Rd, Suite 201, Fairfax, VA 22030",
       "lat": 38.84819,
       "lon": -77.30622
+     },
+     {
+      "id": "anime-pavilion",
+      "name": "Anime Pavilion",
+      "town": "Springfield",
+      "addr": "7700C Backlick Rd, Springfield, VA 22150",
+      "lat": 38.75223,
+      "lon": -77.18533
      }
     ]
    }
