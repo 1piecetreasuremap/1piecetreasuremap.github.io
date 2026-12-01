@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Treasure Map Deck Builder</title>
+<meta name="description" content="Build a One Piece card deck, check the rules, and see what the missing cards cost.">
+<meta property="og:title" content="Treasure Map Deck Builder"><meta property="og:description" content="Build a One Piece card deck, check the rules, and see what the missing cards cost."><meta property="og:type" content="website"><meta property="og:url" content="https://1piecetreasuremap.github.io/deck/">
+<meta property="og:image" content="https://1piecetreasuremap.github.io/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Kreon:wght@400;600;700&display=swap">
+<style>
+/* Layout: card market on the left, your crew list on the right; on phones three tabs. One look: sand ledgers on night water, the same as the Store Map. */
+:root {
+  --deep: #07212b; --water: #0d4656; --foam: #dcf1ea; --sand: #f2d9a2; --sand-2: #dcb771; --paper: #fbeecb; --ink: #2e1b0d; --mut: #6d4c2a;
+  --red: #b3201c; --gold: #f2bb45; --ok: #2d6b35;
+  --display: "Rye", "Rockwell Extra Bold", "Rockwell", serif; --body: "Kreon", "Rockwell", "Georgia", serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: radial-gradient(circle at 30% 0, #17707c, var(--water) 45%, var(--deep)); color: var(--ink); font: 400 17px/1.35 var(--body); overflow: hidden; }
+.app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px; gap: 12px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; color: var(--foam); }
+h1 { margin: 0; font: 400 clamp(21px, 3vw, 36px)/1.1 var(--display); color: var(--gold); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 3px 0 var(--red); }
+header a { color: var(--gold); font-weight: 700; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 14px; min-height: 0; }
+.pane { background: linear-gradient(var(--sand), var(--sand-2)); border: 3px solid var(--ink); outline: 1px solid var(--gold); outline-offset: -8px; min-height: 0; min-width: 0; display: flex; flex-direction: column; padding: 18px; }
+h2 { margin: 0; font: 400 23px/1.15 var(--display); text-wrap: balance; }
+h3 { margin: 14px 0 4px; font: 400 18px/1.2 var(--display); display: flex; justify-content: space-between; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 3px; }
+button, select, input, textarea { font: 600 16px var(--body); color: var(--ink); border: 2px solid var(--ink); border-radius: 0; background: var(--paper); min-height: 44px; }
+input, select { padding: 6px 10px; min-width: 0; } input::placeholder { color: var(--mut); }
+button { cursor: pointer; padding: 6px 13px; background: transparent; } button:hover { background: rgb(255 255 255 / .35); }
+button.main { background: var(--red); color: #fff; } button.main:hover { background: #cf2d28; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--sand); }
+button:disabled { opacity: .4; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.filters { display: grid; gap: 8px; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.line { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+#q { flex: 1 1 200px; } .line select { flex: 1 1 110px; }
+.scroll { overflow-y: auto; min-height: 0; flex: 1; padding-right: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 176px), 1fr)); gap: 10px; padding-block: 12px; }
+.card { background: linear-gradient(160deg, var(--paper), #ecd097); border: 2px solid var(--ink); padding: 11px 12px 10px; display: flex; flex-direction: column; gap: 5px; min-width: 0; position: relative; }
+.art { width: 100%; height: auto; aspect-ratio: 5 / 7; object-fit: contain; display: block; border-radius: 7px; background: rgb(46 27 13 / .12); } .art.fail, .mini.fail { display: none; }
+.mini { width: 40px; height: 56px; object-fit: cover; border-radius: 3px; display: block; background: rgb(46 27 13 / .12); } .row.pic { grid-template-columns: auto minmax(0, 1fr) auto; }
+.card.in { box-shadow: inset 0 0 0 3px var(--gold); }
+.card.no { opacity: .55; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; color: var(--mut); font-weight: 700; }
+.nm { font: 400 18px/1.15 var(--display); overflow-wrap: anywhere; }
+.st { font-size: 15.5px; } .ty { font-size: 15px; color: var(--mut); flex: 1; }
+.bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bot a { color: var(--red); font-weight: 700; }
+.step { display: inline-flex; align-items: center; } .step button { width: 40px; min-height: 40px; padding: 0; font-size: 21px; line-height: 1; } .step b { min-width: 30px; text-align: center; font-variant-numeric: tabular-nums; }
+.dots { display: inline-flex; gap: 4px; } .dot { width: 17px; height: 17px; border: 2px solid var(--ink); display: inline-block; transform: rotate(45deg); scale: .8; }
+.Red { background: #c8322b; } .Green { background: #2f8a4b; } .Blue { background: #2b76c2; } .Purple { background: #7c419f; } .Black { background: #262626; } .Yellow { background: #f0cf3b; }
+.chip { padding: 6px 10px; display: inline-flex; gap: 8px; align-items: center; }
+.sum { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 700; margin-top: 4px; } .sum b { font: 400 19px var(--display); }
+.msg { margin: 8px 0 0; padding: 7px 10px; background: var(--paper); border: 2px solid var(--ink); border-left-width: 2px; } .msg.bad { border-color: var(--red); color: #8a1512; font-weight: 700; } .msg.good { border-color: var(--ok); color: #1d4d24; font-weight: 700; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid rgb(46 27 13 / .3); }
+.row span { min-width: 0; overflow-wrap: anywhere; } .row small { color: var(--mut); font-size: 15px; display: block; }
+.row a { color: var(--red); font-weight: 700; }
+.bars { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; height: 92px; margin-top: 10px; align-items: end; text-align: center; font-size: 14px; font-weight: 700; } .bars div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; } .bars i { display: block; background: var(--red); border: 1.5px solid var(--ink); min-height: 2px; }
+textarea { width: 100%; min-height: 130px; padding: 9px; font-weight: 400; }
+.tools { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.fine { font-size: 15px; color: #4b3116; }
+.tabs { display: none; gap: 6px; }
+.empty { padding: 22px 4px; }
+@media (max-width: 860px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .card { padding: 8px; } .step button { width: 36px; } .step b { min-width: 24px; } .bot { flex-wrap: wrap; } .nm { font-size: 16px; }
+  .app { padding-block: 10px; gap: 8px; } .cols { grid-template-columns: minmax(0, 1fr); } .tabs { display: flex; width: 100%; } .tabs button { flex: 1; background: var(--sand-2); padding: 6px 4px; } .tabs button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+  .pane { padding: 13px; outline-offset: -6px; } .pane.off { display: none; } header p { display: none; } #kinds, #cols { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; } .chip { flex: none; } .line.sel { display: grid; grid-template-columns: 1fr 1fr 1fr; } .chip { padding: 5px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><h1>Treasure Map Deck Builder</h1><p style="margin:0">Pick a captain, gather 50 cards, see what it costs. <a href="/">Store Map</a></p>
+    <div class="tabs" role="group" aria-label="View"><button type="button" data-tab="market">Cards</button><button type="button" data-tab="crew">Deck <span id="tabn"></span></button></div></header>
+  <div class="cols">
+    <section class="pane" id="market" aria-label="Cards">
+      <div class="filters">
+        <div class="line"><input id="q" type="search" placeholder="Card name, number or type" aria-label="Search cards" autocomplete="off"></div>
+        <div class="line" id="kinds" role="group" aria-label="Kind"></div>
+        <div class="line" id="cols" role="group" aria-label="Color"></div>
+        <div class="line sel"><select id="fset" aria-label="Set"></select><select id="fcost" aria-label="Cost"></select><select id="fsort" aria-label="Sort"><option value="no">By number</option><option value="cost">By cost</option><option value="name">By name</option><option value="lo">Cheapest</option><option value="hi">Priciest</option></select></div>
+      </div>
+      <div class="scroll" id="list"><p class="empty">Loading the card list.</p></div>
+    </section>
+    <section class="pane off" id="crew" aria-label="Your deck">
+      <div class="line" style="padding-bottom:10px"><select id="decks" aria-label="Saved decks" style="flex:1 1 150px"></select><button type="button" id="new">New</button><button type="button" id="del">Delete</button></div>
+      <div class="scroll" id="deck"></div>
+    </section>
+  </div>
+</div>
+<script>
+// Official list effective November 27, 2026. Special deck rules come from the cards themselves.
+const BAN = ["OP06-047", "OP03-040", "OP06-086", "ST10-001", "OP06-116", "OP14-020"];
+const PAIRS = [["OP07-115", "EB04-058"], ["OP11-040", "OP11-067"], ["OP11-040", "OP08-069"], ["EB05-001", "OP13-001"], ["EB05-001", "OP01-002"]];
+const ANY = ["OP01-075", "OP08-072", "OP16-042", "OP18-093"];
+const LEAD = { "OP13-079": [c => c.k === "E" && c.cost >= 2, "cannot use Events that cost 2 or more"], "OP12-001": [c => c.cost >= 5, "cannot use cards that cost 5 or more"], "P-117": [c => !/East Blue/.test(c.type), "can only use East Blue type cards"] };
+const KIND = { L: "Leader", C: "Character", E: "Event", S: "Stage" }, COLORS = ["Red", "Green", "Blue", "Purple", "Black", "Yellow"];
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), usd = n => "$" + n.toFixed(2);
+let CARDS = [], BY = {}, updated = "", f = { kind: "L", color: "", shown: 60 };
+let S = { decks: [{ name: "My deck", leader: "", cards: {} }], at: 0, own: {} };
+const okDeck = d => d && typeof d.name === "string" && d.cards && typeof d.cards === "object";
+try { const v = JSON.parse(localStorage.getItem("tm-decks")); if (v && Array.isArray(v.decks) && v.decks.length && v.decks.every(okDeck)) S = { decks: v.decks, at: Math.min(Math.max(0, v.at | 0), v.decks.length - 1), own: v.own || {} }; } catch {}
+const save = () => { try { localStorage.setItem("tm-decks", JSON.stringify(S)); } catch {} };
+const D = () => S.decks[S.at], total = d => Object.values(d.cards).reduce((a, b) => a + b, 0), max = id => ANY.includes(id) ? 50 : 4;
+const link = c => c.pid ? `https://www.tcgplayer.com/product/${c.pid}` : `https://www.tcgplayer.com/search/one-piece-card-game/product?q=${c.id}`;
+const fits = (c, l) => !l || c.k === "L" || c.colors.every(x => l.colors.includes(x));
+const dots = c => `<span class="dots" title="${c.colors.join(" and ")}">${c.colors.map(x => `<i class="dot ${x}"></i>`).join("")}</span>`;
+const stats = c => c.k === "L" ? `Life ${c.life ?? "?"} · Power ${c.power ?? "?"}` : c.k === "C" ? `Cost ${c.cost ?? "?"} · Power ${c.power ?? "?"}${c.counter ? ` · Counter ${c.counter}` : ""}` : `Cost ${c.cost ?? "?"}`;
+const pic = (c, w) => c.pid ? `<img src="https://tcgplayer-cdn.tcgplayer.com/product/${c.pid}_200w.jpg" alt="" width="200" height="280" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="${w}">` : "";
+const price = c => c.price == null ? "No price" : usd(c.price);
+
+function problems(d) {
+  const l = BY[d.leader], out = [], n = total(d), ids = Object.keys(d.cards), all = [d.leader, ...ids];
+  if (!l) out.push("Pick a Leader."); if (n !== 50) out.push(n < 50 ? `${50 - n} more ${50 - n === 1 ? "card" : "cards"} to reach 50.` : `${n - 50} too many. A deck has 50 cards.`);
+  ids.forEach(id => { const c = BY[id]; if (!c) return; if (d.cards[id] > max(id)) out.push(`${c.name} (${id}): only ${max(id)} allowed.`); if (l && !fits(c, l)) out.push(`${c.name} (${id}) does not match your Leader's color.`); if (l && LEAD[l.id] && LEAD[l.id][0](c)) out.push(`${c.name} (${id}): this Leader ${LEAD[l.id][1]}.`); });
+  all.forEach(id => { if (BAN.includes(id) && BY[id]) out.push(`${BY[id].name} (${id}) is banned.`); });
+  PAIRS.forEach(([a, b]) => { if (all.includes(a) && all.includes(b)) out.push(`${BY[a].name} (${a}) and ${BY[b].name} (${b}) are a banned pair.`); });
+  return out;
+}
+function drawList() {
+  const q = $("q").value.trim().toLowerCase(), l = BY[D().leader], set = $("fset").value, cost = $("fcost").value, sort = $("fsort").value;
+  let r = CARDS.filter(c => (!f.kind || c.k === f.kind) && (!f.color || c.colors.includes(f.color)) && (!set || c.id.split("-")[0] === set) && (cost === "" || (cost === "8" ? c.cost >= 8 : c.cost === +cost)) && (c.k === "L" || fits(c, l)) && (!q || q.split(/\s+/).every(w => c.hay.includes(w))));
+  const p = c => c.price ?? 1e9, k = { no: (a, b) => a.id < b.id ? -1 : 1, cost: (a, b) => (a.cost ?? 99) - (b.cost ?? 99), name: (a, b) => a.name.localeCompare(b.name), lo: (a, b) => p(a) - p(b), hi: (a, b) => (b.price ?? -1) - (a.price ?? -1) }[sort]; r.sort(k);
+  $("list").innerHTML = `<p style="margin:10px 0 0;font-weight:700">${f.kind === "L" && !l ? "Pick your captain first. " : ""}${r.length} ${r.length === 1 ? "card" : "cards"}${l && f.kind !== "L" ? ` that match ${esc(l.name)}` : ""}</p><div class="grid">` + r.slice(0, f.shown).map(c => {
+    const n = D().cards[c.id] || 0, isL = D().leader === c.id, ban = BAN.includes(c.id);
+    return `<article class="card${n || isL ? " in" : ""}${ban ? " no" : ""}"><div class="top"><span>${c.id} · ${esc(c.rar)}</span>${dots(c)}</div>${pic(c, "art")}<div class="nm">${esc(c.name)}</div><div class="st">${KIND[c.k]} · ${stats(c)}</div><div class="ty">${esc(c.type)}${ban ? "<br><b>Banned</b>" : ""}</div><div class="bot"><a href="${link(c)}" target="_blank" rel="noopener" aria-label="${esc(c.name)} on TCGplayer">${price(c)}</a>${c.k === "L" ? `<button type="button" class="${isL ? "" : "main"}" data-lead="${c.id}" ${isL ? "disabled" : ""}>${isL ? "Captain" : "Choose"}</button>` : step(c.id, n, "deck")}</div></article>`;
+  }).join("") + `</div>` + (r.length > f.shown ? `<button type="button" id="more">Show more</button>` : r.length ? "" : `<p class="empty">No cards match. Clear a filter or try fewer words.</p>`);
+}
+const step = (id, n, kind) => `<span class="step"><button type="button" data-${kind}="${id}" data-by="-1" ${n ? "" : "disabled"} aria-label="One less ${id}">−</button><b>${n}</b><button type="button" data-${kind}="${id}" data-by="1" ${kind === "deck" && n >= max(id) ? "disabled" : ""} aria-label="One more ${id}">+</button></span>`;
+function drawDeck() {
+  const d = D(), l = BY[d.leader], n = total(d), bad = problems(d), ids = Object.keys(d.cards).filter(id => BY[id]).sort((a, b) => (BY[a].cost ?? 0) - (BY[b].cost ?? 0) || (a < b ? -1 : 1));
+  const need = [...(l ? [[l.id, 1]] : []), ...ids.map(id => [id, d.cards[id]])], miss = need.map(([id, k]) => [id, Math.max(0, k - (S.own[id] || 0))]).filter(x => x[1]);
+  const sum = L => L.reduce((a, [id, k]) => a + (BY[id].price || 0) * k, 0), unk = miss.filter(([id]) => BY[id].price == null).length, curve = Array(11).fill(0); ids.forEach(id => curve[Math.min(10, BY[id].cost ?? 0)] += d.cards[id]); const top = Math.max(1, ...curve);
+  const top0 = $("deck").scrollTop;
+  $("deck").innerHTML = `<input id="dname" value="${esc(d.name)}" maxlength="50" aria-label="Deck name" style="width:100%;font:400 20px var(--display)">
+    <div class="sum"><span>Cards <b>${n}/50</b></span><span>Whole deck <b>${usd(sum(need))}</b></span><span>To buy <b>${usd(sum(miss))}</b></span></div>` +
+    (bad.length ? bad.slice(0, 8).map(b => `<p class="msg ${/more card|Pick a/.test(b) ? "" : "bad"}">${esc(b)}</p>`).join("") : `<p class="msg good">Ready to set sail. This deck passes the main deck rules.</p>`) +
+    `<h3><span>Captain</span></h3>` + (l ? `<div class="row pic">${pic(l, "mini") || "<i></i>"}<span><b>${esc(l.name)}</b><small>${l.id} · ${l.colors.join(" and ")} · Life ${l.life ?? "?"}</small></span>${dots(l)}</div>` : `<p>No Leader yet.</p>`) +
+    ["C", "E", "S"].map(k => { const a = ids.filter(id => BY[id].k === k); return a.length ? `<h3><span>${KIND[k]}s</span><span>${a.reduce((x, id) => x + d.cards[id], 0)}</span></h3>` + a.map(id => `<div class="row pic">${pic(BY[id], "mini") || "<i></i>"}<span><b>${esc(BY[id].name)}</b><small>${id} · Cost ${BY[id].cost ?? "?"} · ${price(BY[id])}</small></span>${step(id, d.cards[id], "deck")}</div>`).join("") : ""; }).join("") +
+    (n ? `<h3><span>Cost curve</span></h3><div class="bars" role="img" aria-label="Cards by cost: ${curve.map((v, i) => `${i}${i === 10 ? " or more" : ""}: ${v}`).join(", ")}">${curve.map((v, i) => `<div>${v || ""}<i style="height:${v / top * 52}px"></i>${i}${i === 10 ? "+" : ""}</div>`).join("")}</div>` : "") +
+    (need.length ? `<h3><span>What I own</span></h3>` + need.map(([id, k]) => `<div class="row"><span>${esc(BY[id].name)}<small>${id} · need ${k}</small></span>${step(id, S.own[id] || 0, "own")}</div>`).join("") + `<h3><span>Buy list</span><span>${usd(sum(miss))}</span></h3>` + (miss.length ? miss.map(([id, k]) => `<div class="row"><span>${k} × ${esc(BY[id].name)}<small>${id}${BY[id].price == null ? "" : ` · ${usd(BY[id].price)} each`}</small></span><a href="${link(BY[id])}" target="_blank" rel="noopener">TCGplayer</a></div>`).join("") + (unk ? `<p class="fine">${unk} without a price, so the total is higher.</p>` : "") + `<div class="tools"><button type="button" data-copy="buy">Copy buy list</button></div>` : `<p>You own every card in this deck.</p>`) : "") +
+    `<h3><span>Share or load a deck</span></h3><div class="tools" style="margin:8px 0"><button type="button" data-copy="deck">Copy deck list</button></div><label for="imp">Paste a deck list, such as 4xOP18-093</label><textarea id="imp" placeholder="1xOP09-042&#10;4xOP09-051"></textarea><div class="tools"><button type="button" class="main" id="load">Load as a new deck</button></div><p id="impmsg" role="status"></p>
+    <p class="fine">Prices are TCGplayer market prices for the cheapest printing, from <a href="https://tcgcsv.com" target="_blank" rel="noopener">TCGCSV</a> on ${esc(updated)}. They leave out shipping and tax. Decks are saved only in this browser, so copy a list you want to keep. Banned cards follow the official list effective November 27, 2026. Check it before an event. Card images are shown from TCGplayer and belong to ©Eiichiro Oda/Shueisha, Toei Animation and Bandai. Fan-made, and not affiliated with Bandai, Shueisha, Toei Animation or TCGplayer.</p>`;
+  $("deck").scrollTop = top0; $("tabn").textContent = `${n}/50`;
+  $("decks").innerHTML = S.decks.map((x, i) => `<option value="${i}" ${i === S.at ? "selected" : ""}>${esc(x.name)}</option>`).join("");
+}
+function change(id, by) { const d = D(), n = Math.max(0, Math.min(max(id), (d.cards[id] || 0) + by)); if (n) d.cards[id] = n; else delete d.cards[id]; }
+function all() { save(); const t = $("list").scrollTop; drawList(); $("list").scrollTop = t; drawDeck(); }
+const kinds = () => { $("kinds").innerHTML = ["L", "C", "E", "S", ""].map(k => `<button type="button" class="chip" data-kind="${k}" aria-pressed="${f.kind === k}">${k ? KIND[k] + "s" : "All"}</button>`).join(""); $("cols").innerHTML = COLORS.map(c => `<button type="button" class="chip" data-color="${c}" aria-pressed="${f.color === c}"><i class="dot ${c}"></i>${c}</button>`).join(""); };
+function tab(t) { for (const p of ["market", "crew"]) $(p).classList.toggle("off", matchMedia("(max-width: 860px)").matches && p !== t); document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-pressed", b.dataset.tab === t)); now = t; }
+let now = "market", sure = 0;
+const lines = (L) => L.map(([id, k]) => `${k}x${id}`).join("\n");
+async function copy(b, text) { try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { $("imp").value = text; $("imp").focus(); $("imp").select(); b.textContent = "Selected below"; } }
+document.addEventListener("error", e => { if (e.target.matches?.("img")) e.target.classList.add("fail"); }, true);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const x = b.dataset; if (b.id !== "del") { sure = 0; $("del").textContent = "Delete"; }
+  if (x.lead) { D().leader = x.lead; if (f.kind === "L") { f.kind = "C"; f.color = ""; f.shown = 60; kinds(); $("list").scrollTop = 0; } all(); }
+  else if (x.deck) { change(x.deck, +x.by); all(); }
+  else if (x.own) { const n = Math.max(0, Math.min(99, (S.own[x.own] || 0) + +x.by)); if (n) S.own[x.own] = n; else delete S.own[x.own]; all(); }
+  else if (x.kind !== undefined) { f.kind = x.kind; f.shown = 60; kinds(); drawList(); $("list").scrollTop = 0; }
+  else if (x.color) { f.color = f.color === x.color ? "" : x.color; f.shown = 60; kinds(); drawList(); $("list").scrollTop = 0; }
+  else if (x.tab) tab(x.tab);
+  else if (x.copy) { const d = D(), need = [...(d.leader ? [[d.leader, 1]] : []), ...Object.entries(d.cards)]; copy(b, x.copy === "deck" ? lines(need) : need.map(([id, k]) => [id, Math.max(0, k - (S.own[id] || 0))]).filter(y => y[1]).map(([id, k]) => `${k} ${BY[id].name} (${id})`).join("\n")); }
+  else if (b.id === "more") { f.shown += 60; const t = $("list").scrollTop; drawList(); $("list").scrollTop = t; }
+  else if (b.id === "new") { S.decks.push({ name: `Deck ${S.decks.length + 1}`, leader: "", cards: {} }); S.at = S.decks.length - 1; f.kind = "L"; kinds(); all(); }
+  else if (b.id === "del") { if (!sure) { sure = 1; b.textContent = "Really delete?"; return; } sure = 0; b.textContent = "Delete"; S.decks.splice(S.at, 1); if (!S.decks.length) S.decks.push({ name: "My deck", leader: "", cards: {} }); S.at = Math.min(S.at, S.decks.length - 1); all(); }
+  else if (b.id === "load") {
+    const d = { name: `Loaded deck ${S.decks.length + 1}`, leader: "", cards: {} }, no = [];
+    $("imp").value.toUpperCase().split("\n").forEach(t => { const m = t.match(/(?:^|[^A-Z])X?([A-Z]+\d*-\d{3})(?!\d)/); if (!m) return; const c = BY[m[1]], k = +(t.replace(m[1], "").match(/\d+/) || [1])[0]; if (!c) no.push(m[1]); else if (c.k === "L") d.leader = c.id; else d.cards[c.id] = Math.min(50, (d.cards[c.id] || 0) + Math.max(1, k)); });
+    if (!d.leader && !total(d)) { $("impmsg").textContent = "No card numbers found. Use lines such as 4xOP18-093."; return; }
+    S.decks.push(d); S.at = S.decks.length - 1; all(); $("deck").scrollTop = 0; if (no.length) $("impmsg").textContent = `Not found: ${no.join(", ")}`;
+  }
+});
+document.addEventListener("input", e => { if (e.target.id === "q") { f.shown = 60; if (e.target.value && f.kind === "L" && D().leader) { f.kind = ""; kinds(); } drawList(); } if (e.target.id === "dname") { D().name = e.target.value || "Deck"; save(); $("decks").selectedOptions[0].textContent = D().name; } });
+document.addEventListener("change", e => { if (["fset", "fcost", "fsort"].includes(e.target.id)) { f.shown = 60; drawList(); } if (e.target.id === "decks") { S.at = +e.target.value; all(); } });
+matchMedia("(max-width: 860px)").addEventListener("change", () => tab(now));
+fetch("cards.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(([meta, ...rows]) => {
+  updated = meta.updated;
+  CARDS = rows.map(([id, name, k, colors, cost, power, counter, life, rar, type, attr, price, pid]) => ({ id, name, k, colors, cost, power, counter, life, rar, type, attr, price, pid, hay: `${id} ${name} ${type} ${attr} ${name.replace(/[.\-"]/g, " ")}`.toLowerCase() }));
+  CARDS.forEach(c => BY[c.id] = c); S.decks.forEach(d => { if (!BY[d.leader]) d.leader = ""; for (const id in d.cards) if (!BY[id]) delete d.cards[id]; });
+  $("fset").innerHTML = `<option value="">All sets</option>` + [...new Set(CARDS.map(c => c.id.split("-")[0]))].sort((a, b) => a.replace(/\d/g, "") < b.replace(/\d/g, "") ? -1 : a.replace(/\d/g, "") > b.replace(/\d/g, "") ? 1 : (+b.replace(/\D/g, "")) - (+a.replace(/\D/g, ""))).map(s => `<option>${s}</option>`).join("");
+  $("fcost").innerHTML = `<option value="">Any cost</option>` + [0, 1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}">Cost ${n}</option>`).join("") + `<option value="8">Cost 8 or more</option>`;
+  if (D().leader) f.kind = "C"; kinds(); drawList(); drawDeck(); tab("market");
+}).catch(() => { $("list").innerHTML = `<p class="empty">The card list could not load. Refresh the page to try again.</p>`; tab("market"); });
+</script>
+</body>
+</html>

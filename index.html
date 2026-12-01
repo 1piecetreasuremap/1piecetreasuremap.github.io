@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One Piece Store Map</title>
+<meta name="description" content="Find One Piece card stores near you, get directions, and set sail.">
+<meta property="og:title" content="One Piece Store Map"><meta property="og:description" content="Find One Piece card stores near you, get directions, and set sail."><meta property="og:type" content="website"><meta property="og:url" content="https://1piecetreasuremap.github.io/">
+<meta property="og:image" content="https://1piecetreasuremap.github.io/preview.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&family=Kreon:wght@400;600;700&display=swap">
+<style>
+/* Layout: a living sea fills the screen; a captain's log sits at the right, or below the sea on phones. One look: painted chart on night water. */
+:root {
+  --deep: #07212b; --water: #0d4656; --foam: #dcf1ea; --sand: #f2d9a2; --sand-2: #dcb771; --ink: #2e1b0d;
+  --red: #c4231f; --gold: #f2bb45;
+  --display: "Rye", "Rockwell Extra Bold", "Rockwell", serif; --place: "Rye", "Rockwell", serif;
+  --body: "Kreon", "Rockwell", "Georgia", serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--deep); color: var(--foam); font: 400 17px/1.4 var(--body); overflow: hidden; }
+.app { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: minmax(0, 1fr); }
+.sea { position: relative; overflow: hidden; touch-action: none; cursor: grab; background: radial-gradient(circle at 50% 50%, #17707c, var(--water) 55%, var(--deep)); user-select: none; -webkit-user-select: none; }
+.sea.drag { cursor: grabbing; }
+.sea canvas, .sea > svg, .pins { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sea > svg, .pins { pointer-events: none; overflow: hidden; }
+.frame { position: absolute; inset: 10px; pointer-events: none; border: 2px solid var(--gold); box-shadow: 0 0 0 1px var(--ink), inset 0 0 0 1px var(--ink), inset 0 0 0 5px rgb(7 33 43 / .55), inset 0 0 0 6px var(--gold), inset 0 0 120px rgb(7 20 28 / .6); }
+h1 { z-index: 2; -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; letter-spacing: 1px; position: absolute; left: max(30px, calc(env(safe-area-inset-left, 0px) + 22px)); top: 24px; margin: 0; pointer-events: none; font: 400 clamp(26px, 3.6vw, 50px)/1.08 var(--display); color: var(--gold); text-shadow: 0 4px 0 var(--red), 0 6px 10px rgb(7 20 28 / .8); }
+.zoom { z-index: 5; position: absolute; left: max(28px, calc(env(safe-area-inset-left, 0px) + 20px)); bottom: 28px; display: flex; gap: 8px; }
+.zoom button { font: 700 18px var(--body); min-width: 46px; height: 46px; padding: 0 14px; color: var(--ink); background: var(--sand); border: 2px solid var(--ink); cursor: pointer; }
+.zoom button:hover { background: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.pin, .banner { position: absolute; left: 0; top: 0; pointer-events: auto; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+.pin { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.pin svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgb(20 10 0 / .65)); transition: scale .2s; }
+.pin:hover svg { scale: 1.12; }
+.pin[aria-pressed="true"] { z-index: 3; }
+.pin[aria-pressed="true"] svg { scale: 1.3; }
+.pin .halo { opacity: 0; }
+.pin[aria-pressed="true"] .halo { opacity: 1; }
+.tag { position: absolute; white-space: nowrap; font: 700 15px/1 var(--body); padding: 6px 10px; background: linear-gradient(var(--sand), var(--sand-2)); border: 1.5px solid var(--ink); box-shadow: 0 2px 5px rgb(20 10 0 / .5); }
+.pin[aria-pressed="true"] .tag { background: var(--gold); }
+.banner { transform-origin: 0 0; white-space: nowrap; text-align: center; font: 400 clamp(19px, 2.3vw, 28px)/1 var(--place); color: var(--sand); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 3px 5px rgb(7 20 28 / .7); }
+.banner small { -webkit-text-stroke: 4px var(--ink); display: block; font: 700 15px/1.2 var(--body); color: var(--gold); margin-top: 3px; }
+.banner.fog { pointer-events: none; color: #2b4046; -webkit-text-stroke: 0; text-shadow: 0 0 8px rgb(235 240 230 / .9); font-size: 15px; }
+.log { background: linear-gradient(180deg, var(--sand), var(--sand-2)); color: var(--ink); overflow-y: auto; border-left: 4px double var(--ink); min-width: 0; padding-block: 22px 28px; padding-left: 22px; padding-right: max(22px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; align-content: start; }
+.log h2 { font: 400 27px/1.12 var(--display); margin: 0 0 8px; text-wrap: balance; }
+.log p { margin: 0 0 10px; }
+#zin, #zout { font: 700 26px/1 var(--body) !important; padding: 0; }
+.poster { background: linear-gradient(160deg, #f9ebc5, #ecd097 60%, #d9b16c); border: 3px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -9px; padding: 22px 22px 20px; box-shadow: 0 5px 12px rgb(46 27 13 / .4); text-align: center; }
+.poster .want { font: 400 43px/1 var(--display); letter-spacing: 4px; margin: 0; padding-left: 4px; }
+.poster svg { display: block; width: 104px; height: 92px; margin: 8px auto; }
+.poster .for { font: 600 17px/1.1 var(--body); margin: 0 0 4px; }
+.poster .acts { justify-content: center; margin-top: 14px; }
+.addr { font-weight: 700; user-select: text; -webkit-user-select: text; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { font: 700 17px var(--body); min-height: 46px; padding: 9px 16px; border: 2px solid var(--ink); background: transparent; color: var(--ink); text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; }
+.btn.main { background: var(--red); color: #fff; }
+.btn:hover { filter: brightness(1.12); }
+.log :focus-visible { outline-color: var(--red); }
+label { font-weight: 700; display: block; margin-bottom: 5px; }
+.sail { font: 400 27px/1 var(--display); letter-spacing: 2px; color: var(--red); margin-bottom: 8px; }
+.zoom button, .seas button, .btn { font-family: var(--display) !important; font-weight: 400 !important; font-size: 15px !important; letter-spacing: .5px; }
+input { width: 100%; font: 400 18px var(--body); padding: 10px 12px; min-height: 46px; color: var(--ink); background: #fbeecb; border: 2px solid var(--ink); border-radius: 0; }
+input::placeholder { color: #7a5c38; }
+.seas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.seas button { font: 700 16px var(--body); min-height: 44px; padding: 6px 13px; color: var(--ink); background: transparent; border: 2px solid var(--ink); cursor: pointer; }
+.seas button[aria-pressed="true"] { background: var(--ink); color: var(--sand); }
+.area { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font: 400 19px/1.15 var(--place); border-bottom: 2px solid var(--ink); padding: 14px 0 5px; }
+.area a { font: 700 15px var(--body); color: #8c1512; white-space: nowrap; }
+.row { width: 100%; display: flex; justify-content: space-between; gap: 12px; text-align: left; font: 700 18px var(--body); color: var(--ink); background: none; border: 0; border-bottom: 1px solid rgb(46 27 13 / .3); padding: 11px 4px; cursor: pointer; }
+.row span:last-child { font-weight: 500; }
+.row:hover { background: rgb(255 255 255 / .28); }
+.row[aria-current="true"] { background: rgb(196 35 31 / .16); }
+.fine { font-size: 15px; }
+@media (max-width: 820px) {
+  .app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 58% minmax(0, 1fr); }
+  .log { border-left: 0; border-top: 4px double var(--ink); padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); padding-top: 16px; gap: 16px; }
+  .log h2 { font-size: 25px; }
+  .frame { inset: 6px; } h1 { top: 20px; left: 0; right: 0; text-align: center; font-size: 22px; -webkit-text-stroke-width: 5px; text-shadow: 0 2px 0 var(--red), 0 4px 8px rgb(7 20 28 / .8); } h1 br { display: none; } .zoom { left: 20px; bottom: 20px; }
+  .tag { font-size: 14px; padding: 5px 8px; white-space: normal; width: max-content; max-width: 108px; text-align: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bob { animation: bob 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 80%; }
+  @keyframes bob { 50% { transform: translateY(4px) rotate(2deg); } }
+  .gulls { animation: glide 46s linear infinite; } @keyframes glide { from { transform: translate(-200px, 420px); } 50% { transform: translate(900px, 180px); } to { transform: translate(1900px, 300px); } }
+  .wing { animation: flap .9s ease-in-out infinite alternate; } @keyframes flap { to { transform: scaleY(.45); } }
+  .sink { animation: sink 9s ease-in-out infinite; } @keyframes sink { 50% { transform: translateY(9px); } }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="sea" id="sea">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <svg aria-hidden="true"><g id="world"></g></svg>
+    <div class="frame"></div>
+    <div class="pins" id="pins"></div>
+    <h1>One Piece <br>Store Map</h1>
+    <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" id="zall">Whole sea</button></div>
+  </main>
+  <aside class="log">
+    <section id="card" aria-live="polite"></section>
+    <section>
+      <div class="seas" id="seas" role="group" aria-label="Choose a sea"></div>
+      <label for="q" class="sail">SET SAIL</label>
+      <input id="q" type="search" placeholder="A store, town or state" autocomplete="off">
+      <div id="rows"></div>
+    </section>
+    <section>
+      <div class="area"><span>Know another store?</span></div>
+      <p style="margin-top:8px">Tell us in #suggest-a-store on our Discord. The post title is the store's name, and the message is just its <b>address or a link</b>. We chart the rest.</p>
+      <a class="btn main" target="_blank" rel="noopener" href="https://discord.com/channels/1574850799199068343/1575376700601270473">Suggest a store</a>
+      <p class="fine" style="margin-top:8px">You need to be in our Discord server to open it.</p>
+      <div class="area"><span>Build a deck</span></div>
+      <p style="margin-top:8px"><a class="btn" href="/deck/">Open the Deck Builder</a></p>
+      <p class="fine">Stores keep their real direction from each other, but distances on the map are adjusted so you can read it. Call ahead, because hours and addresses can change. Fan-made, and not affiliated with Bandai, Shueisha or Toei Animation.</p>
+    </section>
+  </aside>
+</div>
+<script type="module">
+// Stores live in stores.json: a country or region is a sea, a state is an island, and stores go on their island.
+const SEAS = await (await fetch("stores.json", { cache: "no-cache" })).json();
+const SLOTS = [[800, 570, 285], [1330, 330, 175], [270, 330, 165], [1290, 890, 160], [300, 880, 170], [810, -10, 120], [800, 1070, 125], [1640, 620, 150], [-40, 610, 140]];
+for (let i = 0; i < 15; i++) { const a = i / 15 * 2 * Math.PI + .2; SLOTS.push([800 + Math.cos(a) * 1290, 590 + Math.sin(a) * 900, 150]); }
+const $ = id => document.getElementById(id), sea = $("sea"), pinsEl = $("pins"), world = $("world");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let SEA = SEAS[0], AREAS = SEA.areas, STORES = [], fog = [], used = 9;
+
+// Place stores on their island: real directions, spread apart so every one can be read and tapped.
+SEAS.forEach(v => v.areas.forEach((a, i) => {
+  a.sea = v; [a.x, a.y, a.r] = SLOTS[i];
+  const la = a.stores.map(s => s.lat), lo = a.stores.map(s => s.lon);
+  const mla = (Math.min(...la) + Math.max(...la)) / 2, mlo = (Math.min(...lo) + Math.max(...lo)) / 2, cos = Math.cos(mla * Math.PI / 180);
+  const raw = a.stores.map(s => [(s.lon - mlo) * cos, mla - s.lat]), far = Math.max(1e-6, ...raw.map(p => Math.hypot(...p)));
+  const pts = raw.map(p => [p[0] / far * a.r * .55, p[1] / far * a.r * .55]);
+  const gap = Math.min(a.r * .42, a.r * 1.1 / Math.sqrt(pts.length));
+  for (let k = 0; k < 220; k++) for (let m = 0; m < pts.length; m++) {
+    for (let n = m + 1; n < pts.length; n++) {
+      let dx = pts[n][0] - pts[m][0], dy = pts[n][1] - pts[m][1], d = Math.hypot(dx, dy) || 1;
+      if (d < gap) { const f = (gap - d) / d / 2 || .01; pts[m][0] -= dx * f; pts[m][1] -= dy * f; pts[n][0] += dx * f; pts[n][1] += dy * f; }
+    }
+    const d = Math.hypot(...pts[m]), lim = a.r * .58; if (d > lim) { pts[m][0] *= lim / d; pts[m][1] *= lim / d; }
+  }
+  a.stores.forEach((s, j) => { s.area = a; s.x = a.x + pts[j][0]; s.y = a.y + pts[j][1]; });
+}));
+const miles = (a, b) => Math.hypot((a.lat - b.lat) * 69.17, (a.lon - b.lon) * 69.17 * Math.cos(a.lat * Math.PI / 180));
+
+/* ---------- the sea (WebGL) ---------- */
+const FRAG = `precision highp float;
+uniform vec2 R; uniform vec3 V; uniform float T; uniform vec4 I[24];
+float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
+float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}return s;}
+float base(vec2 p){
+  vec2 q=p+500.;
+  vec2 w=p+110.*(vec2(noise(q*.0075),noise(q*.0075+41.))-.5);
+  float h=-1.6;
+  for(int i=0;i<24;i++){h=max(h,1.-length(w-I[i].xy)/I[i].z);}
+  return h+(fbm(q*.0135)-.48)*.62;
+}
+float elev(vec2 p,float h){
+  float m=smoothstep(.3,.85,h);
+  float r=1.-abs(2.*fbm((p+900.)*.021)-1.);
+  return h*.55+m*r*r*.62+smoothstep(.0,.2,h)*fbm((p+300.)*.06)*.07;
+}
+void main(){
+  vec2 f=gl_FragCoord.xy; f.y=R.y-f.y;
+  vec2 p=V.xy+(f-R*.5)/V.z;
+  float h=base(p); vec3 c;
+  float n1=fbm((p+vec2(T*5.,T*2.))*.017);
+  if(h>0.){
+    float e=max(1.6,1.2/V.z),z=elev(p,h);
+    float hx=elev(p+vec2(e,0.),base(p+vec2(e,0.))),hy=elev(p+vec2(0.,e),base(p+vec2(0.,e)));
+    vec3 n=normalize(vec3((z-hx)*62./e*1.6,(z-hy)*62./e*1.6,1.));
+    float l=dot(n,normalize(vec3(-.62,-.62,.62)));
+    float d=fbm((p+700.)*.03),t=hash(floor((p+2000.)*.42));
+    c=mix(vec3(.96,.86,.6),vec3(.87,.71,.42),smoothstep(.0,.1,h));
+    c=mix(c,mix(vec3(.55,.63,.27),vec3(.67,.66,.32),d),smoothstep(.07,.17,h+d*.06));
+    float wood=smoothstep(.46,.58,fbm((p+120.)*.022))*smoothstep(.14,.24,h)*(1.-smoothstep(.42,.5,z));
+    float tree=noise((p+3000.)*.2);
+    c=mix(c,mix(vec3(.11,.27,.15),vec3(.3,.46,.2),smoothstep(.3,.75,tree)+t*.12),wood*(.75+.25*smoothstep(.2,.5,tree)));
+    c=mix(c,mix(vec3(.47,.38,.29),vec3(.62,.52,.4),d),smoothstep(.5,.66,z));
+    c=mix(c,vec3(.97,.96,.93),smoothstep(.86,.95,z+d*.08));
+    c*=.5+.78*clamp(l,0.,1.35);
+    c=mix(c,vec3(.2,.12,.06),(1.-smoothstep(0.,.014,h))*.75);
+  }else{
+    float s=-h;
+    c=mix(vec3(.22,.7,.68),vec3(.07,.43,.51),smoothstep(0.,.32,s));
+    c=mix(c,vec3(.035,.23,.33),smoothstep(.22,1.05,s));
+    c=mix(c,vec3(.02,.14,.23),smoothstep(.9,1.5,s));
+    c+=(n1-.5)*.1;
+    float w=fbm(p*vec2(.02,.045)+vec2(T*.12,-T*.08)),w2=noise(p*vec2(.07,.16)+vec2(-T*.35,T*.2));
+    c+=vec3(.5,.75,.72)*smoothstep(.6,.78,w)*smoothstep(.52,.9,w2)*.3;
+    float b=sin(s*64.-T*1.1+fbm(p*.03)*7.);
+    c=mix(c,vec3(.87,.97,.94),smoothstep(.72,1.,b)*(1.-smoothstep(.02,.24,s))*.5);
+    c=mix(c,vec3(.96,.99,.96),(1.-smoothstep(.0,.032,s))*(.62+.38*noise(p*.16+T*.5)));
+    vec2 k=p-vec2(1165.,640.);float a=atan(k.y,k.x),line=length(k)*abs(sin(a*8.))/8.;
+    c+=vec3(.95,.75,.35)*(1.-smoothstep(.3/V.z,1.5/V.z,line))*.13*smoothstep(60.,130.,length(k));
+  }
+  float cl=fbm((p+vec2(T*9.,T*3.))*.0042);
+  c*=1.-.3*smoothstep(.54,.72,cl);
+  for(int i=0;i<24;i++){
+    if(I[i].w<.5){
+      float d=length(p-I[i].xy)/I[i].z;
+      float g=smoothstep(1.75,.35,d)*(.35+1.25*fbm((p+I[i].xy+vec2(T*6.,T*2.5))*.0125));
+      float u=fbm((p-vec2(5.)+I[i].xy+vec2(T*6.,T*2.5))*.0125)-fbm((p+vec2(5.)+I[i].xy+vec2(T*6.,T*2.5))*.0125);
+      c=mix(c,vec3(.85,.88,.85)-u*1.1,clamp(g*1.15-.12,0.,.9));
+    }
+  }
+  c=mix(c,c*vec3(1.09,1.,.82)+.012,.65);
+  c*=.94+.12*fbm(f*.011)+(hash(f)-.5)*.04;
+  vec2 v=f/R-.5; c*=1.-dot(v,v)*.62;
+  gl_FragColor=vec4(c,1.);
+}`;
+const canvas = $("gl");
+let gl = null, U = {};
+try {
+  gl = canvas.getContext("webgl", { antialias: false, preserveDrawingBuffer: true });
+  const mk = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const P = gl.createProgram();
+  gl.attachShader(P, mk(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+  gl.attachShader(P, mk(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(P);
+  if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error("link");
+  gl.useProgram(P); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.bindAttribLocation(P, 0, "a"); gl.linkProgram(P); gl.useProgram(P); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  for (const k of ["R", "V", "T", "I"]) U[k] = gl.getUniformLocation(P, k);
+} catch (e) { console.warn("The painted sea could not start:", e); gl = null; }
+
+/* ---------- things on the water ---------- */
+const SHIP = `<g class="bob"><path d="M-64 30Q0 46 70 24" fill="none" stroke="#dcf1ea" stroke-width="5" opacity=".6"/>
+<path d="M-62-2L-58-20L-34-18L-30-4L36-4L46-14L72-20Q64 8 46 28Q0 40-44 28Q-58 14-62-2Z" fill="#5b3317" stroke="#1d0f06" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-60 4Q0 18 64-2M-55 14Q0 28 56 10" fill="none" stroke="#2e180a" stroke-width="2"/><path d="M-62-2L-30-4L36-4L46-14L72-20" fill="none" stroke="#e8b546" stroke-width="3.5"/>
+<path d="M72-20L104-36M-44-18V-76M0-4V-104M40-8V-80" stroke="#2e180a" stroke-width="5" stroke-linecap="round"/>
+<g fill="#f6e8c6" stroke="#4a2d14" stroke-width="2" stroke-linejoin="round"><path d="M-26-96Q30-92 28-96Q36-76 26-58Q0-52-28-58Q-18-76-26-96Z"/><path d="M-32-54Q0-48 32-54Q42-34 30-14Q0-8-34-14Q-22-34-32-54Z"/><path d="M22-74Q44-70 60-76Q68-56 58-38Q40-34 22-40Q30-58 22-74Z"/><path d="M-62-70Q-44-66-28-70Q-22-52-30-34Q-46-30-62-36Q-54-54-62-70Z"/><path d="M44-34L100-34L48-16Z"/></g>
+<g transform="translate(0 -33) scale(.36)"><g fill="#f6e8c6" stroke="#2e1b0d" stroke-width="3" stroke-linejoin="round"><rect x="-10" y="-34" width="20" height="62" rx="3" transform="rotate(48) translate(0 3)"/><rect x="-10" y="-34" width="20" height="62" rx="3" transform="rotate(-48) translate(0 3)"/><path d="M0-27C-21-27-26-13-24 0C-23 7-15 8-14 13V22H14V13C15 8 23 7 24 0C26-13 21-27 0-27Z"/></g><g fill="#2e1b0d"><ellipse cx="-9" cy="-3" rx="6.5" ry="7.5"/><ellipse cx="9" cy="-3" rx="6.5" ry="7.5"/><path d="M0 4l-4 7h8zM-6 15v7M0 15v7M6 15v7"/><path d="M-6 15v7M0 15v7M6 15v7" stroke="#2e1b0d" stroke-width="2.5"/></g></g><path d="M-20-78Q4-74 27-79M-27-34Q0-28 33-34M27-56Q42-52 62-58" fill="none" stroke="#c99f60" stroke-width="2"/>
+<path d="M0-104Q18-114 34-104Q26-100 34-92Q16-98 0-92Z" fill="#b3201c" stroke="#1d0f06" stroke-width="2"/><g fill="#f2bb45"><circle cx="-38" cy="8" r="4"/><circle cx="-14" cy="13" r="4"/><circle cx="12" cy="13" r="4"/><circle cx="36" cy="9" r="4"/></g></g>`;
+const SERPENT = `<g class="sink" stroke="#0a2a26" stroke-width="3" stroke-linejoin="round"><path d="M-104 22Q-92-26-62-24Q-34-22-30 22L-46 22Q-50-4-64-4Q-80-4-86 22Z" fill="#2f7a63"/><path d="M-14 22Q-6-18 18-18Q42-18 48 22L34 22Q30 0 18 0Q4 0 0 22Z" fill="#2f7a63"/><path d="M62 22Q58-30 84-58Q104-76 126-60Q142-52 138-42Q124-34 108-38Q88-28 84 22Z" fill="#37896e"/><path d="M84-58L80-76L94-67L98-82L107-69" fill="#c99f3f"/><circle cx="114" cy="-54" r="4.5" fill="#f2bb45"/><path d="M122-44Q130-42 136-45" fill="none"/><path d="M-78-18l4-13 8 9 6-12 7 12M6-13l4-12 8 9 6-11 6 12" fill="#c99f3f"/><path d="M-112 24Q-70 15-22 24T60 24T100 23" fill="none" stroke="#dcf1ea" opacity=".7"/></g>`;
+const KRAKEN = `<g class="sink" fill="#8c3a4c" stroke="#33101d" stroke-width="3" stroke-linejoin="round"><path d="M-66 24Q-82-22-60-52Q-40-74-28-56Q-22-42-36-40Q-40-50-48-42Q-60-18-46 24Z"/><path d="M-16 26Q-30-44-2-82Q20-104 36-86Q44-70 28-64Q22-78 10-64Q-8-30 8 26Z"/><path d="M42 24Q48-18 34-40Q28-54 42-58Q62-54 68-18Q70 6 64 24Z"/><g fill="#e9a8a0" stroke="none"><circle cx="-57" cy="-14" r="4"/><circle cx="-55" cy="2" r="4"/><circle cx="-4" cy="-36" r="4.5"/><circle cx="-6" cy="-18" r="4.5"/><circle cx="-3" cy="0" r="4.5"/><circle cx="58" cy="-14" r="3.5"/><circle cx="60" cy="2" r="3.5"/></g><path d="M-92 26Q-50 16-8 26T90 25" fill="none" stroke="#dcf1ea" opacity=".75"/></g>`;
+function compass(r) {
+  let g = "";
+  for (const [rot, k] of [[22.5, .42], [67.5, .42], [45, .64], [0, 1]]) for (let i = 0; i < 4; i++) g += `<g transform="rotate(${rot + i * 90})"><path d="M0 0L0 ${-r * k}L${-r * .13 * (k + .3)} ${-r * .16}Z" fill="#f2bb45"/><path d="M0 0L0 ${-r * k}L${r * .13 * (k + .3)} ${-r * .16}Z" fill="#7a2416"/></g>`;
+  let t = ""; for (let i = 0; i < 72; i++) t += `<path d="M0 ${-r * .74}V${-r * (i % 2 ? .77 : .81)}" transform="rotate(${i * 5})"/>`;
+  return `<circle r="${r * .83}" fill="#07212b" fill-opacity=".6" stroke="#f2bb45" stroke-width="3"/><circle r="${r * .72}" fill="none" stroke="#f2bb45" stroke-width="1.5"/><g stroke="#f2bb45" stroke-width="1.6">${t}</g>${g}<circle r="${r * .1}" fill="#f2d9a2" stroke="#2e1b0d" stroke-width="2"/><text y="${-r - 8}" text-anchor="middle" font-family="Rye, Rockwell, serif" font-size="${r * .42}" fill="#f2bb45" stroke="#07212b" stroke-width="6" paint-order="stroke">N</text>`;
+}
+const hull = { x: 0, y: 0, flip: 1 };
+world.innerHTML = `<g id="routes"></g><g transform="translate(1165 640)">${compass(46)}</g><g transform="translate(560 130) scale(.62)">${SERPENT}</g><g transform="translate(545 955) scale(.66)">${KRAKEN}</g><text id="water" x="1075" y="150" transform="rotate(14 1075 150)" text-anchor="middle" font-family="Rye, Rockwell, serif" font-size="44" letter-spacing="7" fill="#dcf1ea" opacity=".62"></text><g id="ship"></g><g class="gulls">${[[0,0,1],[46,26,.8],[-40,34,.7]].map(([x,y,k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path class="wing" d="M-30-10Q-14-20 0 0Q14-20 30-10Q14-10 3 6Q0 10-3 6Q-14-10-30-10Z" fill="#fff" stroke="#24343a" stroke-width="2" stroke-linejoin="round"/><path d="M-6 8h12v9h-12z" fill="#8a5a2b" stroke="#2e1b0d" stroke-width="1.5"/><path d="M-4 6l2-2h5l2 2z" fill="#f6e8c6" stroke="#2e1b0d"/></g>`).join("")}</g>`;
+$("ship").innerHTML = SHIP;
+function moveShip() { $("ship").setAttribute("transform", `translate(${hull.x} ${hull.y}) scale(${.62 * hull.flip} .62)`); }
+const berth = s => { const a = Math.atan2(s.y - s.area.y, s.x - s.area.x); return [a, s.area.x + Math.cos(a) * s.area.r * 1.3, s.area.y + Math.sin(a) * s.area.r * 1.3]; };
+let sail = 0;
+function sailTo(s, now) {
+  const [a1, x, y] = berth(s), id = ++sail, from = { ...hull }, same = hull.area === s.area, a0 = Math.atan2(from.y - s.area.y, from.x - s.area.x);
+  hull.area = s.area;
+  if (now || still) { hull.x = x; hull.y = y; moveShip(); return; }
+  let da = a1 - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+  const t0 = performance.now(), dur = 2200;
+  (function step(t) {
+    if (id !== sail) return;
+    let k = Math.min(1, Math.max(0, (t - t0) / dur)), e = k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2, px = hull.x;
+    if (same) { hull.x = s.area.x + Math.cos(a0 + da * e) * s.area.r * 1.3; hull.y = s.area.y + Math.sin(a0 + da * e) * s.area.r * 1.3; }
+    else { hull.x = from.x + (x - from.x) * e; hull.y = from.y + (y - from.y) * e; }
+    if (Math.abs(hull.x - px) > .05) hull.flip = hull.x > px ? 1 : -1;
+    moveShip(); if (k < 1) requestAnimationFrame(step);
+  })(t0);
+}
+
+/* ---------- pins, names and the view ---------- */
+const X = `<svg viewBox="-22 -22 44 44" aria-hidden="true"><circle class="halo" r="19" fill="#f2bb45" fill-opacity=".4" stroke="#f2bb45" stroke-width="2.5"/><path d="M-12-13Q-2-3 13 12M12-13Q2 0-13 13" fill="none" stroke="#2e0a06" stroke-width="10.5" stroke-linecap="round"/><path d="M-12-13Q-2-3 13 12M12-13Q2 0-13 13" fill="none" stroke="#d62a24" stroke-width="6.5" stroke-linecap="round"/><path d="M-11-13Q-5-7 1-2M11-13L6-7" fill="none" stroke="#ff8a78" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const routePath = (a, s) => { const dx = s[0] - a[0], dy = s[1] - a[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, x1 = a[0] + ux * a[2] * 1.28, y1 = a[1] + uy * a[2] * 1.28, x2 = s[0] - ux * s[2] * 1.15, y2 = s[1] - uy * s[2] * 1.15; return `<path d="M${x1} ${y1}Q${(x1 + x2) / 2 - uy * 34} ${(y1 + y2) / 2 + ux * 34} ${x2} ${y2}" fill="none" stroke="#f2d9a2" stroke-width="3.5" stroke-dasharray="3 12" stroke-linecap="round" opacity=".75"/>`; };
+function loadSea(v) {
+  SEA = v; AREAS = v.areas; STORES = AREAS.flatMap(a => a.stores); used = Math.min(24, Math.max(9, AREAS.length + 4)); picked = null; pinsEl.textContent = "";
+  STORES.forEach(s => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "pin"; b.innerHTML = X + `<span class="tag"></span>`;
+    b.querySelector(".tag").textContent = s.name; b.setAttribute("aria-label", `${s.name}, ${s.town}`); b.setAttribute("aria-pressed", "false");
+    b.onclick = () => pick(s.id, true); s.el = b; s.tag = b.lastChild; pinsEl.append(b);
+  });
+  AREAS.forEach(a => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "banner"; b.textContent = a.name;
+    const n = document.createElement("small"); n.textContent = a.stores.length === 1 ? "1 store" : `${a.stores.length} stores`; b.append(n);
+    b.onclick = () => goArea(a); a.el = b; pinsEl.append(b);
+  });
+  fog = SLOTS.slice(AREAS.length, used).map(s => { const d = document.createElement("div"); d.className = "banner fog"; d.textContent = "Uncharted"; pinsEl.append(d); return { s, el: d }; });
+  if (gl) gl.uniform4fv(U.I, SLOTS.flatMap((s, i) => i < used ? [...s, i < AREAS.length ? 1 : 0] : [99999, 99999, 1, 1]));
+  $("routes").innerHTML = SLOTS.slice(1, 5).map(s => routePath(SLOTS[0], s)).join("");
+  document.querySelectorAll(".seas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === v.id));
+  $("q").value = ""; $("water").textContent = v.water;
+}
+const view = { x: 800, y: 570, z: .8 }; let W = 1, H = 1, dirty = true, picked = null;
+const ZMIN = () => used > 9 ? Math.min(W / 2950, H / 2200) : Math.min(W / 1900, H / 1300), clampV = () => { view.z = Math.min(4, Math.max(ZMIN(), view.z)); const ox = used > 9 ? 500 : 0, oy = used > 9 ? 350 : 0; view.x = Math.min(1700 + ox, Math.max(-100 - ox, view.x)); view.y = Math.min(1150 + oy, Math.max(50 - oy, view.y)); };
+const sx = x => (x - view.x) * view.z + W / 2, sy = y => (y - view.y) * view.z + H / 2;
+function layout() {
+  world.setAttribute("transform", `translate(${W / 2 - view.x * view.z} ${H / 2 - view.y * view.z}) scale(${view.z})`);
+  const boxes = [], hit = (x, y, w, h) => boxes.some(b => x < b[0] + b[2] && x + w > b[0] && y < b[1] + b[3] && y + h > b[1]);
+  AREAS.forEach(a => {
+    a.near = a.r * view.z > 92;
+    const w = a.el.offsetWidth, y = a.near ? sy(a.y - a.r * 1.13) - 46 : sy(a.y) - 26, x = sx(a.x) - w / 2;
+    a.el.style.transform = `translate(${x}px,${y}px)`; if (a.near) boxes.push([x, y, w, 48]);
+  });
+  STORES.forEach(s => { s.el.hidden = !s.area.near || s.off; if (s.el.hidden) return; s.px = sx(s.x); s.py = sy(s.y); s.el.style.transform = `translate(${s.px}px,${s.py}px)`; boxes.push([s.px - 15, s.py - 15, 30, 30]); });
+  [...STORES].sort((a, b) => (b === picked) - (a === picked)).forEach(s => {
+    if (s.el.hidden) return;
+    s.tag.hidden = false; const w = s.tag.offsetWidth, h = s.tag.offsetHeight, c = [[20, -h / 2], [-20 - w, -h / 2], [-w / 2, -20 - h], [-w / 2, 20], [14, 14], [-14 - w, 14], [14, -14 - h], [-14 - w, -14 - h]];
+    const fit = ([x, y]) => { const X = s.px + x, Y = s.py + y; return X > 14 && X + w < W - 14 && !hit(X, Y, w, h); };
+    const p = c.find(fit) || (s === picked ? c[3] : null);
+    if (!p) { s.tag.hidden = true; return; }
+    s.tag.style.left = p[0] + 22 + "px"; s.tag.style.top = p[1] + 22 + "px"; boxes.push([s.px + p[0], s.py + p[1], w, h]);
+  });
+  fog.forEach(f => { f.el.hidden = f.s[2] * view.z < 38; if (!f.el.hidden) f.el.style.transform = `translate(${sx(f.s[0]) - f.el.offsetWidth / 2}px,${sy(f.s[1]) - 12}px)`; });
+}
+function size() {
+  W = sea.clientWidth; H = sea.clientHeight; const q = Math.min(devicePixelRatio || 1, 1.5);
+  canvas.width = Math.max(1, Math.round(W * q)); canvas.height = Math.max(1, Math.round(H * q)); if (gl) gl.viewport(0, 0, canvas.width, canvas.height); dirty = true;
+}
+function paint(t) {
+  if (!gl) return;
+  const q = canvas.width / W; gl.uniform2f(U.R, canvas.width, canvas.height); gl.uniform3f(U.V, view.x, view.y, view.z * q); gl.uniform1f(U.T, still ? 8 : 8 + t / 1000);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+}
+let last = -99;
+function loop(t) { if (dirty) { clampV(); layout(); } if (dirty || (!still && !document.hidden && t - last > 40)) { paint(t); last = t; } dirty = false; requestAnimationFrame(loop); }
+let fly = 0;
+function flyTo(x, y, z, now) {
+  const id = ++fly, f = { ...view }, t0 = performance.now();
+  if (now || still) { Object.assign(view, { x, y, z }); dirty = true; return; }
+  (function step(t) { if (id !== fly) return; const k = Math.min(1, Math.max(0, (t - t0) / 900)), e = 1 - (1 - k) ** 3; view.x = f.x + (x - f.x) * e; view.y = f.y + (y - f.y) * e; view.z = Math.exp(Math.log(f.z) + (Math.log(z) - Math.log(f.z)) * e); dirty = true; if (k < 1) requestAnimationFrame(step); })(t0);
+}
+const fitZ = a => Math.min(W / (a.r * 2.75), H / (a.r * 3.05));
+const goArea = (a, now) => flyTo(a.x, a.y - a.r * .15, fitZ(a), now);
+
+/* ---------- log ---------- */
+const EMBLEM = `<g transform="translate(0 2) scale(1.35)"><g fill="#f6e8c6" stroke="#2e1b0d" stroke-width="3" stroke-linejoin="round"><rect x="-10" y="-34" width="20" height="62" rx="3" transform="rotate(48) translate(0 3)"/><rect x="-10" y="-34" width="20" height="62" rx="3" transform="rotate(-48) translate(0 3)"/><path d="M0-27C-21-27-26-13-24 0C-23 7-15 8-14 13V22H14V13C15 8 23 7 24 0C26-13 21-27 0-27Z"/></g><g fill="#2e1b0d"><ellipse cx="-9" cy="-3" rx="6.5" ry="7.5"/><ellipse cx="9" cy="-3" rx="6.5" ry="7.5"/><path d="M0 4l-4 7h8zM-6 15v7M0 15v7M6 15v7"/><path d="M-6 15v7M0 15v7M6 15v7" stroke="#2e1b0d" stroke-width="2.5"/></g></g>`;
+const enc = encodeURIComponent, esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), place = s => s.name + ", " + s.addr;
+function pick(id, user) {
+  const home = SEAS.find(v => v.areas.some(a => a.stores.some(s => s.id === id)));
+  if (home && home !== SEA) { loadSea(home); list(); }
+  const s = STORES.find(s => s.id === id) || STORES[0]; picked = s || null;
+  if (!s) { $("card").innerHTML = `<h2>${esc(SEA.name)}</h2><p>Nobody has charted this sea yet. Know a store here? Post it in #suggest-a-store on our Discord.</p>`; hull.area = null; hull.x = 800; hull.y = 985; moveShip(); dirty = true; return; }
+  const near = STORES.filter(o => o !== s).sort((a, b) => miles(s, a) - miles(s, b))[0];
+  $("card").innerHTML = `<div class="poster"><p class="want">WANTED</p><p class="for">players and collectors at</p><svg viewBox="-56 -48 112 98" aria-hidden="true">${EMBLEM}</svg><h2>${esc(s.name)}</h2><p class="addr" id="addr">${esc(s.addr)}</p>${near ? `<p>The Log Pose points next to ${esc(near.name)}, ${miles(s, near).toFixed(1)} miles in a straight line.</p>` : ""}<div class="acts"><a class="btn main" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=${enc(place(s))}">Get directions</a><button class="btn" type="button" id="copy">Copy address</button></div></div>`;
+  $("copy").onclick = async e => { try { await navigator.clipboard.writeText(s.addr); e.target.textContent = "Copied"; } catch { getSelection().selectAllChildren($("addr")); e.target.textContent = "Address selected"; } };
+  STORES.forEach(o => o.el.setAttribute("aria-pressed", o === s)); document.querySelectorAll(".row").forEach(r => r.setAttribute("aria-current", r.dataset.id === s.id));
+  sailTo(s, !user); if (user) { if (!s.area.near) goArea(s.area); try { if (location.hash !== "#" + s.id) location.hash = s.id; } catch {} }
+  dirty = true;
+}
+function list() {
+  const q = $("q").value.trim().toLowerCase(); let html = "";
+  AREAS.forEach(a => {
+    const m = a.stores.filter(s => { s.off = !!q && !(s.name + " " + s.town + " " + s.addr + " " + a.name).toLowerCase().includes(q); return !s.off; });
+    if (!m.length) return;
+    const st = m.slice(0, 10).map(place), route = st.length > 1 ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;origin=${enc(st[0])}&amp;destination=${enc(st[st.length - 1])}&amp;waypoints=${enc(st.slice(1, -1).join("|"))}">Route through ${st.length}</a>` : "";
+    html += `<div class="area"><span>${esc(a.name)}</span>${route}</div>` + m.map(s => `<button class="row" type="button" data-id="${s.id}" aria-current="${s === picked}"><span>${esc(s.name)}</span><span>${esc(s.town)}</span></button>`).join("");
+  });
+  $("rows").innerHTML = html || `<p style="margin-top:12px">${$("q").value ? "No store matches that yet. Try a town name." : "No stores in this sea yet."}</p>`; dirty = true;
+}
+$("q").addEventListener("input", list);
+$("q").addEventListener("keydown", e => { const f = e.key === "Enter" && STORES.find(s => !s.off); if (f) { pick(f.id, true); goArea(f.area); } });
+$("rows").addEventListener("click", e => { const b = e.target.closest(".row"); if (b) pick(b.dataset.id, true); });
+addEventListener("hashchange", () => { const id = location.hash.slice(1); if (!picked || id !== picked.id) if (SEAS.some(v => v.areas.some(a => a.stores.some(s => s.id === id)))) pick(id, true); });
+function goSea(v) { if (v === SEA) return; loadSea(v); pick("", false); list(); AREAS.length ? goArea(AREAS[0]) : flyTo(800, 590, ZMIN() * 1.15); }
+$("seas").innerHTML = SEAS.map(v => `<button type="button" data-id="${v.id}" aria-pressed="false">${esc(v.name)}</button>`).join("");
+$("seas").addEventListener("click", e => { const b = e.target.closest("button"); if (b) goSea(SEAS.find(v => v.id === b.dataset.id)); });
+
+/* ---------- hands ---------- */
+const ptr = new Map(); let pinch = 0, moved = 0;
+function zoomAt(px, py, k) { fly++; const wx = view.x + (px - W / 2) / view.z, wy = view.y + (py - H / 2) / view.z; view.z = Math.min(4, Math.max(ZMIN(), view.z * k)); view.x = wx - (px - W / 2) / view.z; view.y = wy - (py - H / 2) / view.z; dirty = true; }
+sea.addEventListener("pointerdown", e => { moved = 0; if (e.target.closest(".zoom")) return; ptr.set(e.pointerId, [e.clientX, e.clientY]); fly++; sea.classList.add("drag"); });
+addEventListener("pointermove", e => {
+  const o = ptr.get(e.pointerId); if (!o) return; const n = [e.clientX, e.clientY], r = sea.getBoundingClientRect();
+  moved += Math.hypot(n[0] - o[0], n[1] - o[1]); ptr.set(e.pointerId, n);
+  if (ptr.size === 1) { view.x -= (n[0] - o[0]) / view.z; view.y -= (n[1] - o[1]) / view.z; }
+  else { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoomAt((a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top, d / pinch); pinch = d; }
+  dirty = true;
+});
+const up = e => { ptr.delete(e.pointerId); pinch = 0; if (!ptr.size) sea.classList.remove("drag"); };
+addEventListener("pointerup", up); addEventListener("pointercancel", up);
+sea.addEventListener("click", e => { if (moved > 9 && !e.target.closest(".zoom")) { e.stopPropagation(); e.preventDefault(); } }, true);
+sea.addEventListener("wheel", e => { e.preventDefault(); const r = sea.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * .0022)); }, { passive: false });
+$("zin").onclick = () => flyTo(view.x, view.y, Math.min(4, view.z * 1.5)); $("zout").onclick = () => flyTo(view.x, view.y, Math.max(ZMIN(), view.z / 1.5)); $("zall").onclick = () => flyTo(800, 590, ZMIN());
+new ResizeObserver(() => { const w = W; size(); if (w === 1 && AREAS[0]) goArea(AREAS[0], true); }).observe(sea);
+size(); loadSea(SEA); goArea(AREAS[0], true); pick(location.hash.slice(1)); list(); clampV(); layout(); paint(0); requestAnimationFrame(loop);
+document.fonts?.ready.then(() => { dirty = true; });
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+[
+ {
+  "id": "usa",
+  "name": "United States",
+  "water": "Grand Line",
+  "areas": [
+   {
+    "id": "virginia",
+    "name": "Virginia",
+    "stores": [
+     {
+      "id": "treehippy-gaming",
+      "name": "Treehippy Gaming",
+      "town": "Herndon",
+      "addr": "720 Grant St, Suite F, Herndon, VA 20170",
+      "lat": 38.96972,
+      "lon": -77.37915
+     },
+     {
+      "id": "hashtag-gaming-arena",
+      "name": "Hashtag Gaming Arena",
+      "town": "Herndon",
+      "addr": "13320 Franklin Farm Rd, Suite G, Herndon, VA 20171",
+      "lat": 38.90743,
+      "lon": -77.40683
+     },
+     {
+      "id": "the-fantastic-store",
+      "name": "The Fantastic Store",
+      "town": "Chantilly",
+      "addr": "14508 Lee Rd #F, Chantilly, VA 20151",
+      "lat": 38.89827,
+      "lon": -77.44715
+     },
+     {
+      "id": "tcg-village",
+      "name": "TCG Village",
+      "town": "Chantilly",
+      "addr": "14240 Sullyfield Circle, Unit N, Chantilly, VA",
+      "lat": 38.88984,
+      "lon": -77.43696
+     },
+     {
+      "id": "the-guild",
+      "name": "The Guild Game & Hobby",
+      "town": "Fairfax",
+      "addr": "11750 Fair Oaks Mall, Suite M202, Fairfax, VA 22033",
+      "lat": 38.86398,
+      "lon": -77.35567
+     },
+     {
+      "id": "gaming-giant",
+      "name": "Gaming Giant",
+      "town": "Fairfax",
+      "addr": "3925 Chain Bridge Rd, Suite 201, Fairfax, VA 22030",
+      "lat": 38.84819,
+      "lon": -77.30622
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "japan",
+  "name": "Japan",
+  "water": "New World",
+  "areas": []
+ },
+ {
+  "id": "europe",
+  "name": "Europe",
+  "water": "North Blue",
+  "areas": []
+ },
+ {
+  "id": "other",
+  "name": "Other seas",
+  "water": "All Blue",
+  "areas": []
+ }
+]
