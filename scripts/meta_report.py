@@ -124,8 +124,7 @@ def messages(events, stats, winners, info):
                 e["thumbnail"] = {"url": pic(w[2])}
             cards3.append(e)
     return [{"embeds": [head], "allowed_mentions": {"parse": []}}] + (
-           [{"content": "🏆 **Top 3**", "embeds": cards3, "allowed_mentions": {"parse": []}}] if cards3 else []) + [
-            {"content": "📊 **Most played leaders**", "embeds": rows, "allowed_mentions": {"parse": []}}], total
+           [{"content": "🏆 **Top 3**", "embeds": cards3, "allowed_mentions": {"parse": []}}] if cards3 else []), total
 
 
 def maybe_post(now=None, yes=True):
