@@ -268,7 +268,7 @@ def queue_market(up, down, then_day, now_day):
     def draw(paths):
         import render
         big = lambda r: card_url(r.get("pid"), "in_1000x1000")
-        pages = [render.cover_html(up, down, then_day, now_day, big)] + [render.card_html(r, i + 1, then_day, now_day, big(r)) for i, r in enumerate(rows)]
+        pages = [render.hype_cover_html(up, down, then_day, now_day, big)] + [render.hype_card_html(r, i + 1, then_day, now_day, big(r)) for i, r in enumerate(rows)]
         if not render.render(pages, paths):  # simpler pictures if the browser is missing
             market_picture(up, down, "%s to %s" % (then_day, now_day), paths[0])
             for i, r in enumerate(rows):
@@ -282,7 +282,7 @@ def queue_product(product):
                   "\n🏷️ Premium Bandai" if product.get("premium") else "", "Product image © Bandai. Fan-made, not affiliated.\n\n" + TAGS))
     def draw(path):
         import render
-        if not render.render([render.product_html(product)], [path]):
+        if not render.render([render.hype_product_html(product)], [path]):
             product_picture(product, path)
     _add("product", caption, draw)
 

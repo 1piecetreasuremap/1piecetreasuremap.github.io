@@ -166,3 +166,205 @@ def render(pages, paths):
                 os.remove(h.name)
         browser.close()
     return True
+
+
+# ---------- other looks, picked with STYLE ----------
+
+PAPER = (".paper { background: var(--paper, #e9d3a4) url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'>"
+         "<filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 .55 0'/></filter>"
+         "<rect width='400' height='400' filter='url(%23p)'/></svg>\"); }")
+
+
+def _bare(body, extra=""):
+    return ("<!doctype html><html><head><meta charset='utf-8'><style>" + CSS % {"f": FONTS} + extra + "</style></head><body>%s</body></html>" % body)
+
+
+def wanted_html(r, rank, then_day, now_day, img):
+    up = r["percent"] > 0
+    pic = "<img src='%s' style='height:600px;display:block;border:6px solid #3b2410;filter:sepia(.18) contrast(1.05)'>" % esc(img) if img else ""
+    body = """
+<div class='paper' style='position:absolute;inset:0'></div>
+<div style='position:absolute;inset:0;box-shadow:inset 0 0 180px rgba(70,35,5,.75)'></div>
+<div style='position:absolute;inset:40px;border:5px solid #3b2410;outline:2px solid #3b2410;outline-offset:-14px'></div>
+<div style='position:absolute;top:62px;left:0;right:0;text-align:center;color:#3b2410'>
+  <div style='font:400 150px/1 Rye;letter-spacing:10px'>WANTED</div>
+  <div style='font:700 30px Kreon;letter-spacing:12px;margin-top:6px'>ON THE MARKET · #%d</div>
+</div>
+<div style='position:absolute;top:300px;left:0;right:0;display:flex;justify-content:center'>%s</div>
+<div style='position:absolute;top:925px;left:0;right:0;text-align:center;color:#3b2410'>
+  <div style='font:400 58px/1.05 Rye'>%s</div>
+  <div style='font:700 26px Kreon;letter-spacing:6px;margin-top:6px;opacity:.8'>%s</div>
+</div>
+<div style='position:absolute;top:1060px;left:90px;right:90px;display:flex;justify-content:space-between;align-items:flex-end;color:#3b2410'>
+  <div style='text-align:left'><div style='font:700 24px Kreon;letter-spacing:5px'>BOUNTY %s</div><div style='font:400 50px Rye;text-decoration:line-through;text-decoration-thickness:4px;opacity:.6'>%s</div></div>
+  <div style='font:400 70px Rye;color:%s;transform:rotate(-8deg);border:6px solid;padding:0 18px;border-radius:8px'>%+d%%</div>
+  <div style='text-align:right'><div style='font:700 24px Kreon;letter-spacing:5px'>BOUNTY %s</div><div style='font:400 64px Rye'>%s</div></div>
+</div>
+<div style='position:absolute;bottom:58px;left:90px;right:90px;text-align:center;font:600 19px Kreon;color:#5a3a18'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
+""" % (rank, pic, esc(r["name"]), esc(r["number"]), esc(then_day).upper(), money(r["before"]),
+       "#1f7a44" if up else "#a3221c", round(r["percent"]), esc(now_day).upper(), money(r["now"]))
+    return _bare(body, PAPER)
+
+
+def ticker_html(r, rank, then_day, now_day, img):
+    up = r["percent"] > 0
+    c = "#22d17b" if up else "#ff5a4f"
+    pic = "<img src='%s' style='height:720px;border-radius:26px;display:block;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)'>" % esc(img) if img else ""
+    pts = [0, 12, 7, 18, 14, 24, 21, 30] if up else [30, 22, 26, 15, 19, 9, 12, 0]
+    path = " ".join("%d,%d" % (i * 60, 120 - v * 3.6) for i, v in enumerate(pts))
+    body = """
+<div style='position:absolute;inset:0;background:radial-gradient(90%% 60%% at 50%% 30%%,%s33,transparent 60%%),linear-gradient(#0e1116,#07080b)'></div>
+<div style='position:absolute;top:70px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;color:#9aa3ad;font:600 26px Kreon;letter-spacing:4px'>
+  <span>MARKET WATCH</span><span>#%d · %s → %s</span></div>
+<div style='position:absolute;top:150px;left:0;right:0;display:flex;justify-content:center'>%s</div>
+<div style='position:absolute;top:905px;left:80px;right:80px;color:#fff'>
+  <div style='font:700 46px Kreon;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>%s <span style='color:#9aa3ad;font-weight:400'>%s</span></div>
+  <div style='display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px'>
+    <div><div style='font:400 130px/1 Kreon;font-weight:700;color:%s'>%+d%%</div>
+      <div style='font:600 34px Kreon;color:#cfd6dd;margin-top:14px'>%s <span style='color:#6b747e'>→</span> <b style='color:#fff'>%s</b></div></div>
+    <svg width='440' height='130' viewBox='0 0 420 130'><polyline points='%s' fill='none' stroke='%s' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>
+  </div>
+</div>
+<div style='position:absolute;bottom:52px;left:80px;right:80px;font:400 19px Kreon;color:#6b747e'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai. TCGplayer market prices via TCGCSV, a guide, not advice. Fan-made, not affiliated.</div>
+""" % (c, rank, esc(then_day), esc(now_day), pic, esc(r["name"]), esc(r["number"]), c, round(r["percent"]), money(r["before"]), money(r["now"]), path, c)
+    return _bare(body)
+
+
+def gazette_html(r, rank, then_day, now_day, img):
+    up = r["percent"] > 0
+    head = ("PRICE SURGE!" if up else "PRICE PLUNGE!") if abs(r["percent"]) >= 25 else ("ON THE RISE" if up else "SLIPPING")
+    pic = "<img src='%s' style='height:700px;display:block;border:3px solid #1d1a16;transform:rotate(%sdeg);box-shadow:8px 10px 0 rgba(0,0,0,.25)'>" % (esc(img), "2" if up else "-2") if img else ""
+    body = """
+<div class='paper' style='position:absolute;inset:0;--paper:#efe6cf'></div>
+<div style='position:absolute;inset:0;box-shadow:inset 0 0 140px rgba(80,60,20,.45)'></div>
+<div style='position:absolute;top:56px;left:70px;right:70px;color:#1d1a16;text-align:center'>
+  <div style='display:flex;justify-content:space-between;font:700 22px Kreon;letter-spacing:3px;border-bottom:2px solid;padding-bottom:8px'><span>WEEK OF %s</span><span>NO. %d</span><span>ONE PIECE TCG</span></div>
+  <div style='font:400 84px/1.05 Rye;margin-top:16px;white-space:nowrap'>The Market Gazette</div>
+  <div style='border-top:6px double #1d1a16;border-bottom:2px solid #1d1a16;margin-top:12px;padding:14px 0 12px;font:700 76px/1 Kreon;letter-spacing:2px;color:%s'>%s</div>
+</div>
+<div style='position:absolute;top:390px;left:70px;right:70px;display:flex;gap:40px;color:#1d1a16'>
+  <div style='flex:none'>%s</div>
+  <div style='flex:1;font:400 30px/1.4 Kreon;column-rule:1px solid #1d1a16'>
+    <div style='font:700 44px/1.1 Kreon'>%s</div><div style='font:700 24px Kreon;letter-spacing:4px;margin:6px 0 22px;opacity:.7'>%s</div>
+    <div style='font:400 140px/1 Rye;color:%s'>%+d%%</div>
+    <p style='margin-top:24px'>Worth <b>%s</b> on %s, now trading near <b>%s</b> as of %s.</p>
+    <p style='margin-top:18px;font-size:22px;opacity:.75'>TCGplayer market prices via TCGCSV. Prices move daily; this is a guide, not advice.</p>
+  </div>
+</div>
+<div style='position:absolute;bottom:56px;left:70px;right:70px;border-top:2px solid #1d1a16;padding-top:10px;text-align:center;font:600 19px Kreon;color:#3b352c'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Fan-made, not affiliated</div>
+""" % (esc(now_day).upper(), rank, "#1f7a44" if up else "#a3221c", head, pic, esc(r["name"]), esc(r["number"]),
+       "#1f7a44" if up else "#a3221c", round(r["percent"]), money(r["before"]), esc(then_day), money(r["now"]), esc(now_day))
+    return _bare(body, PAPER)
+
+
+# ---------- "Hype" look: each slide is built from its own card's art ----------
+
+HYPE = """
+@font-face { font-family: Anton; src: url("file://%(f)s/Anton-Regular.ttf"); }
+.bg { position:absolute; inset:-80px; background-size:cover; background-position:center 30%%;
+  filter: blur(30px) saturate(2) brightness(.78) contrast(1.1); transform: scale(1.15); }
+.tint { position:absolute; inset:0; background: linear-gradient(180deg, rgba(5,8,14,.15) 0%%, rgba(5,8,14,.05) 40%%, rgba(5,8,14,.85) 78%%, #05080e 100%%); }
+.speed { position:absolute; left:50%%; top:44%%; width:2200px; height:2200px; margin:-1100px; border-radius:50%%;
+  background: repeating-conic-gradient(rgba(255,255,255,.16) 0 .7deg, transparent .7deg 4.5deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 24%%, #000 46%%, transparent 70%%); }
+.dots { position:absolute; inset:0; opacity:.22; background: radial-gradient(circle, #fff 1.3px, transparent 1.6px) 0 0/14px 14px;
+  -webkit-mask: linear-gradient(115deg, #000 0%%, transparent 38%%, transparent 64%%, #000 100%%); }
+.top { position:absolute; top:44px; left:52px; right:52px; display:flex; justify-content:space-between; align-items:center; }
+.chip { font: 400 30px Anton; letter-spacing:1px; color:#fff; background:#0b0f17; border:3px solid #fff; padding:6px 18px 4px; border-radius:8px; text-transform:uppercase; }
+.kicker { font: 400 34px Anton; letter-spacing:2px; color: var(--c); text-transform:uppercase; text-shadow: 0 3px 0 #000; }
+.mega { position:absolute; left:0; right:0; text-align:center; font: 400 132px/0.88 Anton; text-transform:uppercase; color:#fff; letter-spacing:1px;
+  -webkit-text-stroke: 3px #000; paint-order: stroke fill; text-shadow: 6px 6px 0 var(--c), 0 18px 40px rgba(0,0,0,.6); }
+.cardwrap { position:absolute; left:50%%; perspective: 1400px; }
+.card { position:relative; transform: rotateY(var(--ry, -10deg)) rotateZ(var(--rz, 2deg)); border-radius: 26px; overflow:hidden;
+  box-shadow: 0 0 0 6px #fff, 0 0 0 10px #000, 0 50px 90px rgba(0,0,0,.75), 0 0 140px var(--c); }
+.card img { display:block; height: var(--h); }
+.card::after { content:""; position:absolute; inset:0; mix-blend-mode: color-dodge; opacity:.55;
+  background: linear-gradient(115deg, transparent 30%%, rgba(255,0,170,.35) 42%%, rgba(0,255,230,.4) 50%%, rgba(255,240,0,.35) 58%%, transparent 70%%); }
+.price { position:absolute; text-align:center; width:250px; }
+.price .l { display:inline-block; font:400 34px Anton; letter-spacing:2px; color:#fff; padding:4px 18px 2px; border:3px solid #000; border-radius:8px 8px 0 0; }
+.price .v { font:400 58px/1 Anton; color:#000; background:#fff; border:4px solid #000; border-radius:12px; padding:12px 10px 8px; box-shadow: 6px 6px 0 #000; white-space:nowrap; }
+.price .d { margin-top:12px; font:700 22px Kreon; color:#fff; letter-spacing:2px; text-transform:uppercase; text-shadow:0 2px 6px #000; }
+.pct { position:absolute; left:0; right:0; text-align:center; }
+.pct span { display:inline-block; font:400 150px/0.9 Anton; color:#fff; background: var(--c); padding: 18px 46px 6px; border:6px solid #000;
+  transform: skewX(-8deg) rotate(-3deg); box-shadow: 10px 10px 0 #000, 0 0 80px var(--c); }
+.name { position:absolute; left:60px; right:60px; text-align:center; font:400 44px/1.1 Anton; color:#fff; letter-spacing:1px; text-transform:uppercase; text-shadow:0 3px 0 #000, 0 0 20px rgba(0,0,0,.8); }
+.legal { position:absolute; bottom:22px; left:60px; right:60px; text-align:center; font:400 17px/1.3 Kreon; color:rgba(255,255,255,.6); }
+.swipe { font:400 30px Anton; letter-spacing:2px; color:#fff; text-transform:uppercase; }
+"""
+
+
+def _hype(body, color, art):
+    return ("<!doctype html><html><head><meta charset='utf-8'><style>" + CSS % {"f": FONTS} + HYPE % {"f": FONTS}
+            + "</style></head><body style='--c:%s;background:#05080e'>" % color
+            + ("<div class='bg' style=\"background-image:url('%s')\"></div>" % esc(art) if art else "")
+            + "<div class='speed'></div><div class='tint'></div><div class='dots'></div>%s</body></html>" % body)
+
+
+def hype_card_html(r, rank, then_day, now_day, img):
+    up = r["percent"] > 0
+    c = "#19d36b" if up else "#ff3b3b"
+    big = abs(r["percent"]) >= 25
+    word = ("PRICE SURGE" if up else "PRICE CRASH") if big else ("ON THE RISE" if up else "COOLING OFF")
+    body = """
+<div class='top'><span class='chip'>OP TCG Market</span><span class='kicker'>#%d %s</span></div>
+<div class='mega' style='top:120px'>%s</div>
+<div class='cardwrap' style='top:290px;margin-left:-245px;--h:680px;--ry:%s;--rz:%s'><div class='card'>%s</div></div>
+<div class='price' style='left:40px;top:640px'><div class='l' style='background:#5b6270'>THEN</div><div class='v'>%s</div><div class='d'>%s</div></div>
+<div class='price' style='right:40px;top:640px'><div class='l' style='background:%s'>NOW</div><div class='v'>%s</div><div class='d'>%s</div></div>
+<div class='name' style='top:1000px'>%s <span style='opacity:.6'>%s</span></div>
+<div class='pct' style='top:1066px'><span>%+d%%</span></div>
+<div class='legal'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
+""" % (rank, "RISER" if up else "DROP", word, "-12deg" if up else "12deg", "2deg" if up else "-2deg",
+       "<img src='%s'>" % esc(img) if img else "", money(r["before"]), esc(then_day), c, money(r["now"]), esc(now_day),
+       esc(r["name"]), esc(r["number"]), round(r["percent"]))
+    body = body.replace("<div class='v'>$", "<div class='v' style='font-size:%dpx'>$" % 58, 2)
+    for v in (money(r["before"]), money(r["now"])):
+        if len(v) > 8:
+            body = body.replace("style='font-size:58px'>%s<" % v, "style='font-size:%dpx'>%s<" % (44 if len(v) <= 10 else 36, v))
+    return _hype(body, c, img)
+
+
+def hype_cover_html(up, down, then_day, now_day, img_for):
+    hero = (up or down)[0]
+    def fan(rows, color, top):
+        n = len(rows)
+        out = ""
+        for i, r in enumerate(rows):
+            x = 540 + (i - (n - 1) / 2) * 232
+            rot = (i - (n - 1) / 2) * 5
+            out += """<div style='position:absolute;left:%dpx;top:%dpx;width:200px;margin-left:-100px;transform:rotate(%sdeg);text-align:center'>
+  <img src='%s' style='width:200px;border-radius:12px;display:block;box-shadow:0 0 0 4px #fff,0 0 0 7px #000,0 24px 40px rgba(0,0,0,.7),0 0 50px %s'>
+  <div style='margin-top:-26px;position:relative;display:inline-block;font:400 44px/1 Anton;color:#fff;background:%s;border:4px solid #000;padding:6px 14px 2px;box-shadow:5px 5px 0 #000'>%+d%%</div></div>""" % (
+                x, top + abs(i - (n - 1) / 2) * 14, rot, esc(img_for(r) or ""), color, color, round(r["percent"]))
+        return out
+    body = """
+<div class='top'><span class='chip'>OP TCG Market</span><span class='kicker' style='color:#ffd23f'>%s → %s</span></div>
+<div class='mega' style='top:118px;font-size:150px;--c:#ffd23f'>WEEKLY<br>MARKET WATCH</div>
+<div style='position:absolute;top:418px;left:64px' class='kicker'><span style='color:#19d36b'>▲ BIGGEST RISERS</span></div>
+%s
+<div style='position:absolute;top:842px;left:64px' class='kicker'><span style='color:#ff3b3b'>▼ BIGGEST DROPS</span></div>
+%s
+<div style='position:absolute;bottom:66px;right:60px' class='swipe'>Swipe for every card ➜</div>
+<div class='legal'>Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Fan-made, not affiliated</div>
+""" % (esc(then_day), esc(now_day), fan(up, "#19d36b", 470), fan(down, "#ff3b3b", 890))
+    return _hype(body, "#ffd23f", img_for(hero))
+
+
+def hype_product_html(product):
+    img = product.get("img")
+    chips = ""
+    if product.get("premium"):
+        chips += "<span class='chip' style='background:#ff3b3b'>Premium Bandai</span> "
+    if product.get("date"):
+        chips += "<span class='chip'>Release · %s</span>" % esc(product["date"])
+    body = """
+<div class='top'><span class='chip'>OP TCG News</span><span class='kicker' style='color:#ffd23f'>Just announced</span></div>
+<div class='mega' style='top:120px;--c:#ffd23f'>NEW DROP</div>
+<div style='position:absolute;top:270px;left:0;right:0;height:640px;display:flex;justify-content:center;align-items:center'>
+  <img src='%s' style='height:640px;max-width:900px;object-fit:contain;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 30px 50px rgba(0,0,0,.7)) drop-shadow(0 0 90px rgba(255,210,63,.6));transform:rotate(-4deg)'>
+</div>
+<div class='name' style='top:945px;font-size:60px'>%s</div>
+<div style='position:absolute;top:1090px;left:0;right:0;display:flex;gap:16px;justify-content:center'>%s</div>
+<div class='legal'>Details on the official One Piece Card Game site · Product image © Bandai · Fan-made, not affiliated</div>
+""" % (esc(img or ""), esc(product["title"]), chips)
+    return _hype(body, "#ffd23f", img)
