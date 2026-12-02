@@ -80,8 +80,8 @@ def collect(state, now):
             s["w"] += r.get("wins", 0); s["l"] += r.get("losses", 0); s["t"] += r.get("ties", 0)
             if t["players"] >= 16 and (p.get("placing") or 99) <= 8:
                 s["top"] += 1
-            if p.get("placing") == 1:
-                winners.append((t, deck["id"], s["name"]))
+            if (p.get("placing") or 99) <= 3:
+                winners.append((t, p["placing"], deck["id"], s["name"]))
     return [t for t in events if t.get("read")], stats, winners, done_before
 
 
@@ -92,10 +92,14 @@ def messages(events, stats, winners, info):
     twice = {n for n in [s["name"] for _, s in top] if [s["name"] for _, s in top].count(n) > 1}
     label = lambda i, s: "%s (%s)" % (s["name"], i) if s["name"] in twice else s["name"]
     pic = lambda i: "https://tcgplayer-cdn.tcgplayer.com/product/%s_200w.jpg" % info[i]["pid"] if info.get(i, {}).get("pid") else None
-    win = sorted([w for w in winners if w[0]["players"] >= 16], key=lambda w: -w[0]["players"])[:3]
+    medal = {1: "🥇", 2: "🥈", 3: "🥉"}
+    big = sorted({w[0]["id"]: w[0] for w in winners if w[0]["players"] >= 16}.values(), key=lambda t: -t["players"])[:3]
+    podium = {t["id"]: sorted([w for w in winners if w[0]["id"] == t["id"]], key=lambda w: w[1])[:3] for t in big}
+    page = lambda t: "https://play.limitlesstcg.com/tournament/%s/standings" % t["id"]
     head = {"title": "🏆 Yesterday's Meta", "color": 0xF2BB45,
             "description": "%d %s · %d players with a known leader\n\n" % (len(events), "tournament" if len(events) == 1 else "tournaments", total)
-            + ("🥇 **Winners**\n" + "\n".join("%s · %s (%d players)" % (n, safe(t["name"]), t["players"]) for t, _, n in win) + "\n\n" if win else "")
+            + "".join("🏆 **[%s](%s)** (%d players)\n%s\n\n" % (safe(t["name"]), page(t), t["players"],
+                      "\n".join("%s %s" % (medal[w[1]], w[3]) for w in podium[t["id"]])) for t in big)
             + "🔗 Decklists: [Limitless](https://play.limitlesstcg.com/tournaments?game=OP) · [OnePieceTopDecks](https://onepiecetopdecks.com/)",
             "footer": {"text": "Results from online events on Limitless. Card images from TCGplayer, © Eiichiro Oda/Shueisha, Toei Animation, Bandai."}}
     if pic(lead):
@@ -109,7 +113,18 @@ def messages(events, stats, winners, info):
         if pic(i):
             e["thumbnail"] = {"url": pic(i)}
         rows.append(e)
-    return [{"embeds": [head], "allowed_mentions": {"parse": []}},
+    cards3 = []
+    if big:
+        t = big[0]
+        for w in podium[t["id"]]:
+            e = {"title": "%s %s" % (medal[w[1]], w[3]), "url": page(t),
+                 "description": "%s place · %s" % ({1: "1st", 2: "2nd", 3: "3rd"}[w[1]], safe(t["name"])),
+                 "color": COLORS.get((info.get(w[2], {}).get("colors") or ["?"])[0], 0x2E1B0D)}
+            if pic(w[2]):
+                e["image"] = {"url": pic(w[2]).replace("_200w", "_400w")}
+            cards3.append(e)
+    return [{"embeds": [head], "allowed_mentions": {"parse": []}}] + (
+           [{"embeds": cards3, "allowed_mentions": {"parse": []}}] if cards3 else []) + [
             {"embeds": rows, "allowed_mentions": {"parse": []}}], total
 
 
