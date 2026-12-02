@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 
 import bot
+import market_watch
 import meta_report
 import store_channels
 import suggestions
@@ -215,6 +216,10 @@ def main():
         meta_report.maybe_post()
     except Exception as error:  # the report must never stop the map
         print("Meta report will be tried again: %s" % type(error).__name__)
+    try:
+        market_watch.maybe_post()
+    except Exception as error:  # never stop the map
+        print("Market watch will be tried again: %s" % type(error).__name__)
 
 
 if __name__ == "__main__":
