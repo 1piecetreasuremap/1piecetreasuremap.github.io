@@ -99,7 +99,7 @@ def maybe_post():
                 bot.call("POST", "/channels/%s/messages" % state["channel"],
                          {"content": "**%s**" % title, "embeds": [card(m, names) for m in rows], "allowed_mentions": {"parse": []}})
         print("Market watch posted: %d up, %d down." % (len(up), len(down)))
-        row = lambda m: dict(zip(("name", "number"), names.get(int(m[4].rstrip("f")), ("Unknown product", ""))), percent=m[0], before=m[2], now=m[3])
+        row = lambda m: dict(zip(("name", "number"), names.get(int(m[4].rstrip("f")), ("Unknown product", ""))), percent=m[0], before=m[2], now=m[3], pid=int(m[4].rstrip("f")))
         try:
             social.queue_market([row(m) for m in up], [row(m) for m in down])
         except Exception as error:  # Discord already has it, so never fail here

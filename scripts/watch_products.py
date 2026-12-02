@@ -15,6 +15,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 import bot
@@ -54,9 +55,11 @@ def parse(page):
         if not link or not title or not LINK.match(link.group(1)):
             continue
         date = re.search(r'<time class="newsDate"[^>]*>(.*?)</time>', box, re.S)
+        pic = re.search(r'data-src="([^"]+)"', box)
         products.append({"link": link.group(1), "title": clean(title.group(1)),
                          "date": clean(date.group(1), 40) if date else "",
-                         "premium": "PREMIUM BANDAI" in box})
+                         "premium": "PREMIUM BANDAI" in box,
+                         "img": urllib.parse.urljoin("https://en.onepiece-cardgame.com/", html.unescape(pic.group(1))) if pic else None})
     return products
 
 

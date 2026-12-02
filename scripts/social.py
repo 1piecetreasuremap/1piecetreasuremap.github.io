@@ -26,6 +26,8 @@ DEEP, WATER, SAND, SAND2, INK, GOLD = (7, 33, 43), (13, 70, 86), (242, 217, 162)
 UP, DOWN = (45, 138, 75), (179, 32, 28)
 TAGS = "#onepiecetcg #onepiececardgame #optcg #tcg"
 NOTE = "Prices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice."
+CREDIT = "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
+IMAGE_HOSTS = ("tcgplayer-cdn.tcgplayer.com", "en.onepiece-cardgame.com")
 
 
 # ---------- pictures ----------
@@ -78,6 +80,30 @@ def _canvas(title, kicker):
     return img, d
 
 
+def _picture(url, box):
+    """Downloads a card or product picture and fits it into box (width, height). None if it fails."""
+    from io import BytesIO
+    from PIL import Image
+    if not url or urllib.parse.urlparse(url).hostname not in IMAGE_HOSTS:
+        return None
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; treasure-map)"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            img = Image.open(BytesIO(r.read(5_000_000))).convert("RGBA")
+    except Exception:
+        return None
+    img.thumbnail(box)
+    return img
+
+
+def _paste(canvas, pic, x, y):
+    canvas.paste(pic, (int(x), int(y)), pic)
+
+
+def card_url(pid, size="400w"):
+    return "https://tcgplayer-cdn.tcgplayer.com/product/%d_%s.jpg" % (pid, size) if pid else None
+
+
 def _footer(d, text):
     f = _font("Kreon.ttf", 26)
     for i, line in enumerate(_wrap(d, text, f, W - 180)[:3]):
@@ -102,36 +128,44 @@ def _compass(d, cx, cy, r):
 
 def market_picture(up, down, day, path):
     img, d = _canvas("MARKET WATCH", "One Piece TCG price moves · " + day)
-    y = 290
+    y = 285
     for label, rows, color in (("GOING UP", up, UP), ("GOING DOWN", down, DOWN)):
         if not rows:
             continue
-        d.text((90, y), label, font=_font("Rye-Regular.ttf", 40), fill=GOLD, anchor="lm")
-        y += 44
-        for r in rows:
-            d.rounded_rectangle([80, y, W - 80, y + 82], radius=8, fill=SAND, outline=INK, width=3)
-            d.rectangle([80, y, 96, y + 82], fill=color)
-            pct = "%+d%%" % round(r["percent"])
-            pf = _font("Rye-Regular.ttf", 38)
-            pw = d.textlength(pct, font=pf)
-            d.text((W - 105, y + 41), pct, font=pf, fill=color, anchor="rm")
-            room = W - 105 - pw - 140
-            nf, name = _fit(d, r["name"], "Kreon.ttf", 32, room, 22)
-            d.text((118, y + 26), name, font=nf, fill=INK, anchor="lm")
-            d.text((118, y + 60), ("%s  ·  " % r["number"] if r["number"] else "") + "$%s  to  $%s" % (_money(r["before"]), _money(r["now"])),
-                   font=_font("Kreon.ttf", 26), fill=(95, 60, 25), anchor="lm")
-            y += 94
-        y += 18
+        d.text((90, y + 22), label, font=_font("Rye-Regular.ttf", 42), fill=GOLD, anchor="lm")
+        y += 58
+        n = len(rows)
+        tile, gap = 172, 14
+        x0 = (W - (n * tile + (n - 1) * gap)) / 2
+        for i, r in enumerate(rows):
+            x = x0 + i * (tile + gap)
+            d.rounded_rectangle([x, y, x + tile, y + 338], radius=10, fill=SAND, outline=INK, width=3)
+            d.rectangle([x + 3, y + 3, x + tile - 3, y + 11], fill=color)
+            pic = _picture(card_url(r.get("pid")), (tile - 20, 214))
+            if pic:
+                _paste(img, pic, x + (tile - pic.width) / 2, y + 18 + (214 - pic.height) / 2)
+            else:
+                f, t = _fit(d, r["name"], "Kreon.ttf", 24, tile - 20, 16)
+                d.text((x + tile / 2, y + 125), t, font=f, fill=INK, anchor="mm")
+            d.text((x + tile / 2, y + 260), "%+d%%" % round(r["percent"]), font=_font("Rye-Regular.ttf", 40), fill=color, anchor="mm")
+            pf, pt = _fit(d, "$%s → $%s".replace("→", "to") % (_money(r["before"]), _money(r["now"])), "Kreon.ttf", 22, tile - 14, 14)
+            d.text((x + tile / 2, y + 298), pt, font=pf, fill=(95, 60, 25), anchor="mm")
+            d.text((x + tile / 2, y + 323), r["number"] or "Sealed", font=_font("Kreon.ttf", 20), fill=(95, 60, 25), anchor="mm")
+        y += 338 + 26
     if y < 1000:
         _compass(d, W / 2, (y + 1150) / 2, min(110, (1150 - y) / 2 - 20))
-    _footer(d, NOTE)
+    _footer(d, NOTE + " " + CREDIT)
     img.save(path, "JPEG", quality=90)
 
 
 def product_picture(product, path):
     img, d = _canvas("NEW ON THE OFFICIAL SITE", "One Piece Card Game")
-    d.rounded_rectangle([90, 340, W - 90, 980], radius=12, fill=SAND, outline=INK, width=4)
-    y = 400
+    d.rounded_rectangle([90, 290, W - 90, 1150], radius=12, fill=SAND, outline=INK, width=4)
+    pic = _picture(product.get("img"), (760, 560))
+    y = 340
+    if pic:
+        _paste(img, pic, (W - pic.width) / 2, 320 + (560 - pic.height) / 2)
+        y = 905
     if product.get("premium"):
         tag = "PREMIUM BANDAI"
         tf = _font("Kreon.ttf", 30)
@@ -139,20 +173,21 @@ def product_picture(product, path):
         d.rounded_rectangle([W / 2 - tw / 2 - 20, y - 26, W / 2 + tw / 2 + 20, y + 26], radius=26, fill=DOWN)
         d.text((W / 2, y), tag, font=tf, fill=(255, 255, 255), anchor="mm")
         y += 70
-    size = 60
+    size = 60 if not pic else 44
     while size > 34:
         f = _font("Rye-Regular.ttf", size)
         lines = _wrap(d, product["title"], f, W - 260)
-        if len(lines) * size * 1.25 <= 420:
+        if len(lines) * size * 1.25 <= (420 if not pic else 190):
             break
         size -= 4
-    for line in lines[:6]:
+    for line in lines[:6 if not pic else 3]:
         d.text((W / 2, y + size * .6), line, font=f, fill=INK, anchor="mm")
         y += size * 1.25
     if product.get("date"):
-        d.text((W / 2, 920), "Release: " + product["date"], font=_font("Kreon.ttf", 40), fill=(95, 60, 25), anchor="mm")
-    _compass(d, W / 2, 1100, 90)
-    _footer(d, "Details on the official One Piece Card Game site.")
+        d.text((W / 2, min(1100, y + 50)), "Release: " + product["date"], font=_font("Kreon.ttf", 40), fill=(95, 60, 25), anchor="mm")
+    if not pic:
+        _compass(d, W / 2, 1230, 50)
+    _footer(d, "Details on the official One Piece Card Game site. Product image © Bandai.")
     img.save(path, "JPEG", quality=90)
 
 
@@ -192,14 +227,14 @@ def queue_market(up, down):
     line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", r["name"],
                                                      " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
     caption = ("📈 Market Watch · %s\n\n" % day + "\n".join(line(r) for r in up + down)
-               + "\n\n" + NOTE + "\n\n" + TAGS + " #cardprices")
+               + "\n\n" + NOTE + "\n" + CREDIT + "\n\n" + TAGS + " #cardprices")
     _add("market", caption, lambda p: market_picture(up, down, day, p))
 
 
 def queue_product(product):
     caption = ("🔔 New on the official One Piece Card Game site:\n%s%s%s\n\n%s"
                % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
-                  "\n🏷️ Premium Bandai" if product.get("premium") else "", TAGS))
+                  "\n🏷️ Premium Bandai" if product.get("premium") else "", "Product image © Bandai. Fan-made, not affiliated.\n\n" + TAGS))
     _add("product", caption, lambda p: product_picture(product, p))
 
 
