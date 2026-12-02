@@ -258,16 +258,21 @@ def _add(kind, caption, draw, count=1):
 
 def queue_market(up, down, then_day, now_day):
     """A weekly carousel: a cover, then one slide per card (at most 8)."""
-    rows = (up[:4] + down[:4])
+    up, down = up[:4], down[:4]
+    rows = up + down
     line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", r["name"],
                                                    " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
     caption = ("📈 Market Watch · %s to %s\n\nThe biggest One Piece TCG price moves this week:\n\n" % (then_day, now_day)
                + "\n".join(line(r) for r in rows) + "\n\n" + NOTE + "\n" + CREDIT + "\n\n" + TAGS + " #cardprices")
 
     def draw(paths):
-        market_picture(up[:4], down[:4], "%s to %s" % (then_day, now_day), paths[0])
-        for i, r in enumerate(rows):
-            card_slide(r, i + 1, then_day, now_day, paths[i + 1])
+        import render
+        big = lambda r: card_url(r.get("pid"), "in_1000x1000")
+        pages = [render.cover_html(up, down, then_day, now_day, big)] + [render.card_html(r, i + 1, then_day, now_day, big(r)) for i, r in enumerate(rows)]
+        if not render.render(pages, paths):  # simpler pictures if the browser is missing
+            market_picture(up, down, "%s to %s" % (then_day, now_day), paths[0])
+            for i, r in enumerate(rows):
+                card_slide(r, i + 1, then_day, now_day, paths[i + 1])
     _add("market", caption, draw, count=1 + len(rows))
 
 
@@ -275,7 +280,11 @@ def queue_product(product):
     caption = ("🔔 New on the official One Piece Card Game site:\n%s%s%s\n\n%s"
                % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
                   "\n🏷️ Premium Bandai" if product.get("premium") else "", "Product image © Bandai. Fan-made, not affiliated.\n\n" + TAGS))
-    _add("product", caption, lambda p: product_picture(product, p))
+    def draw(path):
+        import render
+        if not render.render([render.product_html(product)], [path]):
+            product_picture(product, path)
+    _add("product", caption, draw)
 
 
 # ---------- publishing ----------
