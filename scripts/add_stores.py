@@ -16,6 +16,7 @@ import urllib.request
 
 import bot
 import market_watch
+import social
 import meta_report
 import store_channels
 import suggestions
@@ -220,6 +221,10 @@ def main():
         market_watch.maybe_post()
     except Exception as error:  # never stop the map
         print("Market watch will be tried again: %s" % type(error).__name__)
+    try:
+        social.publish()
+    except Exception as error:  # never stop the map
+        print("Social will be tried again: %s" % type(error).__name__)
 
 
 if __name__ == "__main__":

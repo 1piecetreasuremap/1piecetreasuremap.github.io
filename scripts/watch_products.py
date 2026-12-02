@@ -18,6 +18,7 @@ import urllib.error
 import urllib.request
 
 import bot
+import social
 
 PAGE = "https://en.onepiece-cardgame.com/products/?page=%d&view=normal"
 LINK = re.compile(r"https://en\.onepiece-cardgame\.com/products/[\w/.-]+(?:\.html|\.php|/)\Z")
@@ -156,6 +157,10 @@ def check(yes):
     else:
         for product in new:
             send(channel, message(product))
+            try:
+                social.queue_product(product)
+            except Exception as error:  # Discord already has it
+                print("Social: could not queue: %s" % type(error).__name__)
             # saved after each alert so a failure never repeats one
             state["seen"] = sorted(set(state["seen"]) | {key(product)})
             save(state)
