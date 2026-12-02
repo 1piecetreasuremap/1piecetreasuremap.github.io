@@ -158,6 +158,40 @@ def market_picture(up, down, day, path):
     img.save(path, "JPEG", quality=90)
 
 
+def _plaque(d, x, y, w, label, price, day, color):
+    d.rounded_rectangle([x, y, x + w, y + 150], radius=10, fill=SAND, outline=INK, width=4)
+    d.rectangle([x + 4, y + 4, x + w - 4, y + 50], fill=color)
+    d.text((x + w / 2, y + 28), label, font=_font("Rye-Regular.ttf", 32), fill=(255, 255, 255), anchor="mm")
+    f, t = _fit(d, "$" + _money(price), "Rye-Regular.ttf", 46, w - 24, 24)
+    d.text((x + w / 2, y + 92), t, font=f, fill=INK, anchor="mm")
+    d.text((x + w / 2, y + 132), day, font=_font("Kreon.ttf", 24), fill=(95, 60, 25), anchor="mm")
+
+
+def card_slide(r, rank, then_day, now_day, path):
+    color = UP if r["percent"] > 0 else DOWN
+    img, d = _canvas("MARKET WATCH", "One Piece TCG · %s to %s" % (then_day, now_day))
+    pic = _picture(card_url(r.get("pid"), "in_1000x1000"), (540, 670)) or _picture(card_url(r.get("pid")), (540, 670))
+    cx, top = W / 2, 285
+    if pic:
+        d.rounded_rectangle([cx - pic.width / 2 - 12, top - 12, cx + pic.width / 2 + 12, top + pic.height + 12], radius=16, fill=GOLD)
+        _paste(img, pic, cx - pic.width / 2, top)
+        bottom = top + pic.height
+    else:
+        d.rounded_rectangle([cx - 280, top, cx + 280, top + 700], radius=16, fill=SAND, outline=INK, width=4)
+        bottom = top + 700
+    d.ellipse([cx - pic.width / 2 - 40 if pic else cx - 320, top - 40, (cx - pic.width / 2 + 40) if pic else cx - 240, top + 40], fill=INK, outline=GOLD, width=4)
+    d.text(((cx - pic.width / 2) if pic else cx - 280, top), str(rank), font=_font("Rye-Regular.ttf", 40), fill=GOLD, anchor="mm")
+    _plaque(d, 52, top + 420, 190, "THEN", r["before"], then_day, (90, 70, 50))
+    _plaque(d, W - 242, top + 420, 190, "NOW", r["now"], now_day, color)
+    name = r["name"] + ("  ·  " + r["number"] if r["number"] else "")
+    f, t = _fit(d, name, "Kreon.ttf", 40, W - 200, 24)
+    d.rounded_rectangle([110, bottom + 22, W - 110, bottom + 86], radius=10, fill=SAND, outline=INK, width=3)
+    d.text((W / 2, bottom + 54), t, font=f, fill=INK, anchor="mm")
+    d.text((W / 2, bottom + 148), "%+d%%" % round(r["percent"]), font=_font("Rye-Regular.ttf", 92), fill=color, anchor="mm", stroke_width=7, stroke_fill=SAND)
+    _footer(d, CREDIT)
+    img.save(path, "JPEG", quality=90)
+
+
 def product_picture(product, path):
     img, d = _canvas("NEW ON THE OFFICIAL SITE", "One Piece Card Game")
     d.rounded_rectangle([90, 290, W - 90, 1150], radius=12, fill=SAND, outline=INK, width=4)
@@ -206,29 +240,35 @@ def _save(q):
         json.dump(q[-60:], h, indent=1)
 
 
-def _add(kind, caption, draw):
+def _add(kind, caption, draw, count=1):
     try:
         import PIL  # noqa: F401
     except ImportError:
         print("Social: the picture tool is missing, so nothing was queued.")
         return
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
-    rel = "posts/%s-%s.jpg" % (stamp, kind)
     os.makedirs(os.path.join(SITE, "posts"), exist_ok=True)
-    draw(os.path.join(SITE, rel))
+    rels = ["posts/%s-%s%s.jpg" % (stamp, kind, "" if count == 1 else "-%d" % (i + 1)) for i in range(count)]
+    draw([os.path.join(SITE, r) for r in rels] if count > 1 else os.path.join(SITE, rels[0]))
     q = _load()
-    q.append({"id": stamp + "-" + kind, "image": rel, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "tries": 0})
+    q.append({"id": stamp + "-" + kind, "images": rels, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "tries": 0})
     _save(q)
-    print("Social: queued %s." % rel)
+    print("Social: queued %s." % ", ".join(rels))
 
 
-def queue_market(up, down):
-    day = datetime.now(timezone.utc).strftime("%b %-d")
+def queue_market(up, down, then_day, now_day):
+    """A weekly carousel: a cover, then one slide per card (at most 8)."""
+    rows = (up[:4] + down[:4])
     line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", r["name"],
-                                                     " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
-    caption = ("📈 Market Watch · %s\n\n" % day + "\n".join(line(r) for r in up + down)
-               + "\n\n" + NOTE + "\n" + CREDIT + "\n\n" + TAGS + " #cardprices")
-    _add("market", caption, lambda p: market_picture(up, down, day, p))
+                                                   " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
+    caption = ("📈 Market Watch · %s to %s\n\nThe biggest One Piece TCG price moves this week:\n\n" % (then_day, now_day)
+               + "\n".join(line(r) for r in rows) + "\n\n" + NOTE + "\n" + CREDIT + "\n\n" + TAGS + " #cardprices")
+
+    def draw(paths):
+        market_picture(up[:4], down[:4], "%s to %s" % (then_day, now_day), paths[0])
+        for i, r in enumerate(rows):
+            card_slide(r, i + 1, then_day, now_day, paths[i + 1])
+    _add("market", caption, draw, count=1 + len(rows))
 
 
 def queue_product(product):
@@ -263,6 +303,13 @@ def _live(url):
         return False
 
 
+def _wait(box, token):
+    for _ in range(12):
+        if _graph("GET", "/" + box, fields="status_code", access_token=token).get("status_code") == "FINISHED":
+            return
+        time.sleep(5)
+
+
 def publish():
     token, page, ig = (os.environ.get(k, "").strip() for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_ID"))
     if not (token and page and ig):
@@ -271,21 +318,29 @@ def publish():
     for item in q:
         if (item["ig"] and item["fb"]) or item["tries"] >= 5:
             continue
-        url = BASE_URL + item["image"]
-        if not _live(url):
-            continue  # the site has not published the picture yet
+        urls = [BASE_URL + r for r in item.get("images") or [item["image"]]]
+        if not all(_live(u) for u in urls):
+            continue  # the site has not published every picture yet
         try:
             if not item["ig"]:
-                box = _graph("POST", "/%s/media" % ig, image_url=url, caption=item["caption"], access_token=token)["id"]
-                for _ in range(12):
-                    if _graph("GET", "/" + box, fields="status_code", access_token=token).get("status_code") == "FINISHED":
-                        break
-                    time.sleep(5)
+                if len(urls) == 1:
+                    box = _graph("POST", "/%s/media" % ig, image_url=urls[0], caption=item["caption"], access_token=token)["id"]
+                else:
+                    kids = [_graph("POST", "/%s/media" % ig, image_url=u, is_carousel_item="true", access_token=token)["id"] for u in urls]
+                    for k in kids:
+                        _wait(k, token)
+                    box = _graph("POST", "/%s/media" % ig, media_type="CAROUSEL", children=",".join(kids), caption=item["caption"], access_token=token)["id"]
+                _wait(box, token)
                 _graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
                 item["ig"] = True
                 print("Social: posted to Instagram (%s)." % item["id"])
             if not item["fb"]:
-                _graph("POST", "/%s/photos" % page, url=url, message=item["caption"], access_token=token)
+                if len(urls) == 1:
+                    _graph("POST", "/%s/photos" % page, url=urls[0], message=item["caption"], access_token=token)
+                else:
+                    ids = [_graph("POST", "/%s/photos" % page, url=u, published="false", access_token=token)["id"] for u in urls]
+                    extra = {"attached_media[%d]" % i: json.dumps({"media_fbid": x}) for i, x in enumerate(ids)}
+                    _graph("POST", "/%s/feed" % page, message=item["caption"], access_token=token, **extra)
                 item["fb"] = True
                 print("Social: posted to Facebook (%s)." % item["id"])
         except (RuntimeError, OSError, KeyError) as error:

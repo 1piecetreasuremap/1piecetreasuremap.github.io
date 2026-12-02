@@ -8,6 +8,7 @@ import json
 import os
 import re
 import time
+from datetime import datetime
 import urllib.request
 
 import bot
@@ -99,12 +100,33 @@ def maybe_post():
                 bot.call("POST", "/channels/%s/messages" % state["channel"],
                          {"content": "**%s**" % title, "embeds": [card(m, names) for m in rows], "allowed_mentions": {"parse": []}})
         print("Market watch posted: %d up, %d down." % (len(up), len(down)))
-        row = lambda m: dict(zip(("name", "number"), names.get(int(m[4].rstrip("f")), ("Unknown product", ""))), percent=m[0], before=m[2], now=m[3], pid=int(m[4].rstrip("f")))
-        try:
-            social.queue_market([row(m) for m in up], [row(m) for m in down])
-        except Exception as error:  # Discord already has it, so never fail here
-            print("Social: could not queue: %s" % type(error).__name__)
     else:
         print("Market watch: no big moves today." if state["prices"] else "Market watch: saved the first prices to compare tomorrow.")
+    weekly(state, prices, names, stamp)
     state.update(updated=stamp, prices=prices)
     save(state)
+
+
+def weekly(state, prices, names, stamp):
+    """Keeps one price list a day for 8 days; on Sundays queues the week's carousel for Instagram and Facebook."""
+    day = stamp[:10]
+    history = state.setdefault("history", {})
+    history[day] = prices
+    for old in sorted(history)[:-8]:
+        del history[old]
+    now = datetime.strptime(day, "%Y-%m-%d")
+    week_ago = [d for d in history if (now - datetime.strptime(d, "%Y-%m-%d")).days >= 7]
+    if now.weekday() != 6 or not week_ago or state.get("weekly_done") == day:
+        return
+    then = max(week_ago)
+    up, down = movers(history[then], prices)
+    if not (up or down):
+        return
+    row = lambda m: dict(zip(("name", "number"), names.get(int(m[4].rstrip("f")), ("Unknown product", ""))),
+                         percent=m[0], before=m[2], now=m[3], pid=int(m[4].rstrip("f")))
+    nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
+    try:
+        social.queue_market([row(m) for m in up], [row(m) for m in down], nice(then), nice(day))
+        state["weekly_done"] = day
+    except Exception as error:  # Discord already has the daily post
+        print("Social: could not queue: %s" % type(error).__name__)
