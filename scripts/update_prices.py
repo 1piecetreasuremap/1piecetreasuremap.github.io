@@ -90,4 +90,5 @@ def main():
     print("Updated %d cards to %s." % (len(cards), updated))
 
 
-main()
+if __name__ == "__main__":
+    main()
