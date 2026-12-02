@@ -385,16 +385,19 @@ def hype_product_html(product):
     if ygo:
         chips = ("<span class='chip' style='background:#ff3b3b'>%s</span> " % ("TCG" if product.get("region") == "TCG" else "OCG · Japan")) + chips
     news = "Yu-Gi-Oh! News" if ygo else "OP TCG News"
+    soon = product.get("soon")  # "today" or "week": a release reminder, not a new announcement
+    kicker = "Release reminder" if soon else "Just announced"
+    headline = "OUT TODAY" if soon == "today" else ("OUT THIS WEEK" if soon else "NEW DROP")
     legal = ("Details on the official Yu-Gi-Oh! site · Product image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Fan-made, not affiliated"
              if ygo else "Details on the official One Piece Card Game site · Product image © Bandai · Fan-made, not affiliated")
     body = """
-<div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>Just announced</span></div>
-<div class='mega' style='top:120px;--c:%s'>NEW DROP</div>
+<div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>%s</span></div>
+<div class='mega' style='top:120px;--c:%s'>%s</div>
 <div style='position:absolute;top:270px;left:0;right:0;height:640px;display:flex;justify-content:center;align-items:center'>
   <img src='%s' style='height:640px;max-width:900px;object-fit:contain;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 30px 50px rgba(0,0,0,.7)) drop-shadow(0 0 90px %s);transform:rotate(-4deg)'>
 </div>
 <div class='name' style='top:945px;font-size:60px'>%s</div>
 <div style='position:absolute;top:1090px;left:0;right:0;display:flex;gap:16px;justify-content:center'>%s</div>
 <div class='legal'>%s</div>
-""" % (news, color, color, esc(img or ""), "rgba(179,136,255,.6)" if ygo else "rgba(255,210,63,.6)", esc(product["title"]), chips, legal)
+""" % (news, color, kicker, color, headline, esc(img or ""), "rgba(179,136,255,.6)" if ygo else "rgba(255,210,63,.6)", esc(product["title"]), chips, legal)
     return _hype(body, color, img)

@@ -293,7 +293,9 @@ def queue_product(product):
                 product_picture(product, path)
         _add("product", caption, draw)
         return
-    caption = ("🔔 New on the official One Piece Card Game site:\n%s%s%s\n\n%s"
+    head = ("📅 Out today:" if product.get("soon") == "today" else "📅 Out this week:") if product.get("soon") \
+        else "🔔 New on the official One Piece Card Game site:"
+    caption = (head + "\n%s%s%s\n\n%s"
                % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
                   "\n🏷️ Premium Bandai" if product.get("premium") else "", "Product image © Bandai. Fan-made, not affiliated.\n\n" + TAGS))
     def draw(path):

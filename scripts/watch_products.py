@@ -170,6 +170,32 @@ def check(yes):
     print("Sent alerts for %d new products." % len(new))
 
 
+def release_reminders(yes, days=7):
+    """Instagram and Facebook posts for products releasing within a week, once each.
+    Discord already has every product, so this only feeds the social queue."""
+    from datetime import datetime, timezone
+    state = load()
+    done = set(state.get("reminded", []))
+    today = datetime.now(timezone.utc).date()
+    for product in collect():
+        try:
+            day = datetime.strptime(product["date"], "%B %d, %Y").date()
+        except ValueError:
+            continue
+        if not 0 <= (day - today).days <= days or key(product) in done:
+            continue
+        product["soon"] = "today" if day == today else "week"
+        if not yes:
+            print("PREVIEW, release reminder: %s (%s)" % (product["title"], product["date"]))
+            continue
+        social.queue_product(product)
+        done.add(key(product))
+        state = load()
+        state["reminded"] = sorted(done)
+        save(state)
+        print("Release reminder queued: %s" % product["title"])
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["baseline", "check"])
@@ -184,6 +210,11 @@ def main(argv=None):
     except bot.BotError as error:
         print("Problem: %s" % error, file=sys.stderr)
         code = 1
+    if args.command == "check":
+        try:
+            release_reminders(args.yes)
+        except Exception as error:
+            print("Release reminders problem: %s" % error, file=sys.stderr)
     if args.command == "check":  # Yu-Gi-Oh! runs on its own, so one never blocks the other
         import watch_yugioh
         try:
