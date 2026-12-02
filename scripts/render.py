@@ -351,7 +351,8 @@ def hype_cover_html(up, down, then_day, now_day, img_for):
 
 
 def _cutout(url):
-    """Product photos on a plain white box: make the white around the edges see-through."""
+    """Product photos: make a plain white box around them see-through, then trim the empty
+    edges so the product fills the space in the post."""
     try:
         import base64, io, urllib.request
         from PIL import Image, ImageDraw
@@ -359,11 +360,15 @@ def _cutout(url):
         im = Image.open(io.BytesIO(raw)).convert("RGBA")
         w, h = im.size
         corners = [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
-        if not all(im.getpixel(c)[3] > 200 and min(im.getpixel(c)[:3]) > 235 for c in corners):
-            return url  # already see-through or not a white box
-        for c in corners:
-            if im.getpixel(c)[3]:
-                ImageDraw.floodfill(im, c, (255, 255, 255, 0), thresh=40)
+        if all(im.getpixel(c)[3] > 200 and min(im.getpixel(c)[:3]) > 235 for c in corners):
+            for c in corners:
+                if im.getpixel(c)[3]:
+                    ImageDraw.floodfill(im, c, (255, 255, 255, 0), thresh=40)
+        elif not all(im.getpixel(c)[3] < 30 for c in corners):
+            return url  # a full photo, nothing to trim
+        box = im.getchannel("A").point(lambda a: 255 if a > 30 else 0).getbbox()
+        if box:
+            im = im.crop(box)
         out = io.BytesIO()
         im.save(out, "PNG")
         return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
@@ -393,8 +398,8 @@ def hype_product_html(product):
     body = """
 <div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>%s</span></div>
 <div class='mega' style='top:120px;--c:%s'>%s</div>
-<div style='position:absolute;top:270px;left:0;right:0;height:640px;display:flex;justify-content:center;align-items:center'>
-  <img src='%s' style='height:640px;max-width:900px;object-fit:contain;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 30px 50px rgba(0,0,0,.7)) drop-shadow(0 0 90px %s);transform:rotate(-4deg)'>
+<div style='position:absolute;top:255px;left:0;right:0;height:680px;display:flex;justify-content:center;align-items:center'>
+  <img src='%s' style='width:1000px;height:680px;object-fit:contain;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 30px 50px rgba(0,0,0,.7)) drop-shadow(0 0 90px %s);transform:rotate(-4deg)'>
 </div>
 <div class='name' style='top:945px;font-size:60px'>%s</div>
 <div style='position:absolute;top:1090px;left:0;right:0;display:flex;gap:16px;justify-content:center'>%s</div>
