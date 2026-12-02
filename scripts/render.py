@@ -350,21 +350,51 @@ def hype_cover_html(up, down, then_day, now_day, img_for):
     return _hype(body, "#ffd23f", img_for(hero))
 
 
+def _cutout(url):
+    """Product photos on a plain white box: make the white around the edges see-through."""
+    try:
+        import base64, io, urllib.request
+        from PIL import Image, ImageDraw
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
+        im = Image.open(io.BytesIO(raw)).convert("RGBA")
+        w, h = im.size
+        corners = [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
+        if not all(im.getpixel(c)[3] > 200 and min(im.getpixel(c)[:3]) > 235 for c in corners):
+            return url  # already see-through or not a white box
+        for c in corners:
+            if im.getpixel(c)[3]:
+                ImageDraw.floodfill(im, c, (255, 255, 255, 0), thresh=40)
+        out = io.BytesIO()
+        im.save(out, "PNG")
+        return "data:image/png;base64," + base64.b64encode(out.getvalue()).decode()
+    except Exception:
+        return url
+
+
 def hype_product_html(product):
     img = product.get("img")
+    if img:
+        img = _cutout(img)
     chips = ""
     if product.get("premium"):
         chips += "<span class='chip' style='background:#ff3b3b'>Premium Bandai</span> "
     if product.get("date"):
         chips += "<span class='chip'>Release · %s</span>" % esc(product["date"])
+    ygo = product.get("game") == "ygo"
+    color = "#b388ff" if ygo else "#ffd23f"
+    if ygo:
+        chips = ("<span class='chip' style='background:#ff3b3b'>%s</span> " % ("TCG" if product.get("region") == "TCG" else "OCG · Japan")) + chips
+    news = "Yu-Gi-Oh! News" if ygo else "OP TCG News"
+    legal = ("Details on the official Yu-Gi-Oh! site · Product image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Fan-made, not affiliated"
+             if ygo else "Details on the official One Piece Card Game site · Product image © Bandai · Fan-made, not affiliated")
     body = """
-<div class='top'><span class='chip'>OP TCG News</span><span class='kicker' style='color:#ffd23f'>Just announced</span></div>
-<div class='mega' style='top:120px;--c:#ffd23f'>NEW DROP</div>
+<div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>Just announced</span></div>
+<div class='mega' style='top:120px;--c:%s'>NEW DROP</div>
 <div style='position:absolute;top:270px;left:0;right:0;height:640px;display:flex;justify-content:center;align-items:center'>
-  <img src='%s' style='height:640px;max-width:900px;object-fit:contain;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 30px 50px rgba(0,0,0,.7)) drop-shadow(0 0 90px rgba(255,210,63,.6));transform:rotate(-4deg)'>
+  <img src='%s' style='height:640px;max-width:900px;object-fit:contain;filter:drop-shadow(0 0 0 #fff) drop-shadow(0 30px 50px rgba(0,0,0,.7)) drop-shadow(0 0 90px %s);transform:rotate(-4deg)'>
 </div>
 <div class='name' style='top:945px;font-size:60px'>%s</div>
 <div style='position:absolute;top:1090px;left:0;right:0;display:flex;gap:16px;justify-content:center'>%s</div>
-<div class='legal'>Details on the official One Piece Card Game site · Product image © Bandai · Fan-made, not affiliated</div>
-""" % (esc(img or ""), esc(product["title"]), chips)
-    return _hype(body, "#ffd23f", img)
+<div class='legal'>%s</div>
+""" % (news, color, color, esc(img or ""), "rgba(179,136,255,.6)" if ygo else "rgba(255,210,63,.6)", esc(product["title"]), chips, legal)
+    return _hype(body, color, img)

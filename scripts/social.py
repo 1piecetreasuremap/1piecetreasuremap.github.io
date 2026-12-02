@@ -276,7 +276,23 @@ def queue_market(up, down, then_day, now_day):
     _add("market", caption, draw, count=1 + len(rows))
 
 
+YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
+YGO_CREDIT = "Product image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."
+
+
 def queue_product(product):
+    if product.get("game") == "ygo":
+        where = "🇺🇸 Yu-Gi-Oh! TCG" if product.get("region") == "TCG" else "🇯🇵 Yu-Gi-Oh! OCG (Japan)"
+        caption = ("🔔 New %s product:\n%s%s%s\n\n%s\n\n%s"
+                   % (where, product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
+                      "\nOCG is the Japanese release. It often comes out before the English TCG." if product.get("region") == "OCG" else "",
+                      YGO_CREDIT, YGO_TAGS))
+        def draw(path):
+            import render
+            if not render.render([render.hype_product_html(product)], [path]):
+                product_picture(product, path)
+        _add("product", caption, draw)
+        return
     caption = ("🔔 New on the official One Piece Card Game site:\n%s%s%s\n\n%s"
                % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
                   "\n🏷️ Premium Bandai" if product.get("premium") else "", "Product image © Bandai. Fan-made, not affiliated.\n\n" + TAGS))

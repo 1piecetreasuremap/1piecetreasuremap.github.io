@@ -180,10 +180,17 @@ def main(argv=None):
             baseline()
         else:
             check(args.yes)
-        return 0
+        code = 0
     except bot.BotError as error:
         print("Problem: %s" % error, file=sys.stderr)
-        return 1
+        code = 1
+    if args.command == "check":  # Yu-Gi-Oh! runs on its own, so one never blocks the other
+        import watch_yugioh
+        try:
+            watch_yugioh.check(args.yes)
+        except Exception as error:
+            print("Yu-Gi-Oh! problem: %s" % error, file=sys.stderr)
+    return code
 
 
 if __name__ == "__main__":
