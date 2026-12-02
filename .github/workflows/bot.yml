@@ -14,22 +14,29 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - run: pip install --quiet pillow==11.0.0
       - name: Look for new products
         if: github.event.schedule != '31,51 * * * *'
         continue-on-error: true
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_ID: ${{ secrets.META_IG_ID }}
         run: python3 scripts/watch_products.py check --yes
       - name: Add approved stores
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_ID: ${{ secrets.META_IG_ID }}
         run: python3 scripts/add_stores.py
       - name: Save
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add stores.json data
+          mkdir -p posts && git add stores.json data posts
           if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
           git config user.name "Treasure Map"
           git config user.email "1piecetreasuremap@users.noreply.github.com"
