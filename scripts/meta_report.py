@@ -107,7 +107,7 @@ def messages(events, stats, winners, info):
     rows = []
     for rank, (i, s) in enumerate(top, 1):
         games = s["w"] + s["l"] + s["t"]
-        e = {"title": "%d. %s" % (rank, label(i, s)), "url": "https://1piecetreasuremap.github.io/deck/",
+        e = {"title": "%d. %s" % (rank, label(i, s)), "url": "https://1piecetreasuremap.github.io/deck/#" + i,
              "description": "Played %d%% · Win rate %s · Top 8s %d" % (round(100 * s["players"] / total), "%d%%" % round(100 * s["w"] / games) if games else "?", s["top"]),
              "color": COLORS.get((info.get(i, {}).get("colors") or ["?"])[0], 0x2E1B0D)}
         if pic(i):
@@ -117,15 +117,15 @@ def messages(events, stats, winners, info):
     if big:
         t = big[0]
         for w in podium[t["id"]]:
-            e = {"title": "%s %s" % (medal[w[1]], w[3]), "url": page(t),
+            e = {"title": "%s %d. %s" % (medal[w[1]], w[1], w[3]), "url": "%s#place-%d-%s" % (page(t), w[1], w[2]),
                  "description": "%s place · %s" % ({1: "1st", 2: "2nd", 3: "3rd"}[w[1]], safe(t["name"])),
                  "color": COLORS.get((info.get(w[2], {}).get("colors") or ["?"])[0], 0x2E1B0D)}
             if pic(w[2]):
-                e["image"] = {"url": pic(w[2]).replace("_200w", "_400w")}
+                e["thumbnail"] = {"url": pic(w[2])}
             cards3.append(e)
     return [{"embeds": [head], "allowed_mentions": {"parse": []}}] + (
-           [{"embeds": cards3, "allowed_mentions": {"parse": []}}] if cards3 else []) + [
-            {"embeds": rows, "allowed_mentions": {"parse": []}}], total
+           [{"content": "🏆 **Top 3**", "embeds": cards3, "allowed_mentions": {"parse": []}}] if cards3 else []) + [
+            {"content": "📊 **Most played leaders**", "embeds": rows, "allowed_mentions": {"parse": []}}], total
 
 
 def maybe_post(now=None, yes=True):
