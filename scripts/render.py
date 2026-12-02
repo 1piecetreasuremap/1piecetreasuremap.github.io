@@ -147,14 +147,14 @@ def _browser():
         return False
 
 
-def render(pages, paths):
+def render(pages, paths, size=(1080, 1350)):
     """Photographs each HTML page into the matching JPEG path. False if the browser is missing."""
     if not _browser():
         return False
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        tab = browser.new_page(viewport={"width": 1080, "height": 1350})
+        tab = browser.new_page(viewport={"width": size[0], "height": size[1]})
         for doc, path in zip(pages, paths):
             with tempfile.NamedTemporaryFile("w", suffix=".html", dir=FONTS, delete=False, encoding="utf-8") as h:
                 h.write(doc)

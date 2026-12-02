@@ -227,6 +227,11 @@ def main():
     except Exception as error:  # never stop the map
         print("Market watch will be tried again: %s" % type(error).__name__)
     try:
+        import bounty
+        bounty.run()
+    except Exception as error:  # never stop the map
+        print("Bounty will be tried again: %s" % error)
+    try:
         social.publish()
     except Exception as error:  # never stop the map
         print("Social will be tried again: %s" % type(error).__name__)

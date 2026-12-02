@@ -51,3 +51,29 @@ def find(items, channel_id):
         if item["id"] == channel_id:
             return item
     raise BotError("That channel is not in the server.")
+
+
+def send_file(channel_id, path, content=""):
+    """Post one picture (with optional text) to a channel."""
+    import uuid
+    token = os.environ.get("DISCORD_TOKEN", "").strip()
+    if not token:
+        raise BotError("The DISCORD_TOKEN secret is missing.")
+    edge = uuid.uuid4().hex
+    payload = json.dumps({"content": content, "allowed_mentions": {"parse": []},
+                          "attachments": [{"id": 0, "filename": os.path.basename(path)}]})
+    with open(path, "rb") as handle:
+        picture = handle.read()
+    body = ("--%s\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n%s\r\n"
+            "--%s\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n"
+            % (edge, payload, edge, os.path.basename(path))).encode() + picture + ("\r\n--%s--\r\n" % edge).encode()
+    request = urllib.request.Request(API + "/channels/%s/messages" % channel_id, data=body, method="POST", headers={
+        "Authorization": "Bot " + token, "Content-Type": "multipart/form-data; boundary=" + edge,
+        "User-Agent": "DiscordBot (https://1piecetreasuremap.github.io, 1.0)"})
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.loads(response.read())
+    except urllib.error.HTTPError as error:
+        raise BotError("Discord error %s" % error.code)
+    except urllib.error.URLError:
+        raise BotError("Could not reach Discord.")
