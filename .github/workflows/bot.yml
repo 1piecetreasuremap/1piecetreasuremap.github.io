@@ -14,7 +14,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet pillow==11.0.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install --quiet pillow==11.0.0
       - name: Look for new products
         if: github.event.schedule != '31,51 * * * *'
         continue-on-error: true
