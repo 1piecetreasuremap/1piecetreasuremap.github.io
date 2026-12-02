@@ -15,6 +15,7 @@ import urllib.parse
 import urllib.request
 
 import bot
+import meta_report
 import store_channels
 import suggestions
 
@@ -210,6 +211,10 @@ def main():
         store_channels.run(seas)
     except bot.BotError as error:
         print("Store channels will be tried again: %s" % error)
+    try:
+        meta_report.maybe_post()
+    except Exception as error:  # the report must never stop the map
+        print("Meta report will be tried again: %s" % type(error).__name__)
 
 
 if __name__ == "__main__":
