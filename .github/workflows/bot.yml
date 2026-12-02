@@ -39,7 +39,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p posts && git add stores.json data posts
+          mkdir -p posts && git add stores.json data posts deck/cards.json
           if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
           git config user.name "Treasure Map"
           git config user.email "1piecetreasuremap@users.noreply.github.com"
