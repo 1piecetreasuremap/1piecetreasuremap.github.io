@@ -192,12 +192,12 @@ def queue_market(up, down):
     line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", r["name"],
                                                      " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
     caption = ("📈 Market Watch · %s\n\n" % day + "\n".join(line(r) for r in up + down)
-               + "\n\nBuying or waiting? Tell us below 👇\n\n" + NOTE + "\n\n" + TAGS + " #cardprices")
+               + "\n\n" + NOTE + "\n\n" + TAGS + " #cardprices")
     _add("market", caption, lambda p: market_picture(up, down, day, p))
 
 
 def queue_product(product):
-    caption = ("🔔 New on the official One Piece Card Game site:\n%s%s%s\n\nAre you picking this up? 👇\n\n%s"
+    caption = ("🔔 New on the official One Piece Card Game site:\n%s%s%s\n\n%s"
                % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
                   "\n🏷️ Premium Bandai" if product.get("premium") else "", TAGS))
     _add("product", caption, lambda p: product_picture(product, p))
