@@ -256,7 +256,7 @@ def _add(kind, caption, draw, count=1):
     rels = ["posts/%s-%s%s.jpg" % (stamp, kind, "" if count == 1 else "-%d" % (i + 1)) for i in range(count)]
     draw([os.path.join(SITE, r) for r in rels] if count > 1 else os.path.join(SITE, rels[0]))
     q = _load()
-    q.append({"id": stamp + "-" + kind, "images": rels, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "tries": 0})
+    q.append({"id": stamp + "-" + kind, "images": rels, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "th": False, "tries": 0})
     _save(q)
     print("Social: queued %s." % ", ".join(rels))
 
@@ -309,7 +309,7 @@ def queue_product(product):
 
     q = _load()
     for item in reversed(q):  # join a post from this run that has not gone out yet
-        if (item.get("run") == RUN and item.get("head") == head and not item["ig"] and not item["fb"]
+        if (item.get("run") == RUN and item.get("head") == head and not item["ig"] and not item["fb"] and not item.get("th")
                 and not item["tries"] and len(item["images"]) < MAX_SLIDES):
             break
     else:
@@ -335,9 +335,9 @@ def queue_product(product):
 
 # ---------- publishing ----------
 
-def _graph(method, path, **params):
+def _graph(method, path, base=GRAPH, **params):
     data = urllib.parse.urlencode(params).encode()
-    url = GRAPH + path + ("" if method == "POST" else "?" + data.decode())
+    url = base + path + ("" if method == "POST" else "?" + data.decode())
     try:
         req = urllib.request.Request(url, data=data if method == "POST" else None, method=method, headers={"User-Agent": "treasure-map"})
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -347,7 +347,7 @@ def _graph(method, path, **params):
             msg = json.loads(e.read())["error"].get("message", "")
         except Exception:
             msg = ""
-        raise RuntimeError("Meta error %s %s" % (e.code, re.sub(r"EAA\w+", "[key]", msg)[:160]))
+        raise RuntimeError("Meta error %s %s" % (e.code, re.sub(r"(EAA|TH)\w{20,}", "[key]", msg)[:160]))
 
 
 def _live(url):
@@ -365,13 +365,86 @@ def _wait(box, token):
         time.sleep(5)
 
 
+THREADS = "https://graph.threads.net/v1.0"
+THREADS_STATE = os.path.join(SITE, "data", "threads.json")
+
+
+def _threads_text(caption):
+    """Threads allows 500 characters and one topic tag."""
+    lines = caption.split("\n")
+    tags = [w for l in lines if l.startswith("#") for w in l.split()]
+    text = "\n".join(l for l in lines if not l.startswith("#")).strip()
+    tag = tags[0] if tags else ""
+    room = 500 - len(tag) - 3
+    if len(text) > room:  # keep the first and last parts (the credit line), shorten the middle
+        parts = text.split("\n\n")
+        tail = parts[-1] if len(parts) > 1 else ""
+        middle = "\n\n".join(parts[:-1]) if tail else text
+        keep = room - len(tail) - 4
+        middle = middle[:keep].rsplit("\n", 1)[0].rstrip() + "\n…"
+        text = (middle + "\n\n" + tail).strip()[:room]
+    return (text + "\n\n" + tag).strip()
+
+
+def _threads_wait(box, token):
+    for _ in range(12):
+        if _graph("GET", "/" + box, base=THREADS, fields="status", access_token=token).get("status") == "FINISHED":
+            return
+        time.sleep(5)
+
+
+def _threads_post(urls, caption, user, token):
+    text = _threads_text(caption)
+    if len(urls) == 1:
+        box = _graph("POST", "/%s/threads" % user, base=THREADS, media_type="IMAGE", image_url=urls[0], text=text, access_token=token)["id"]
+    else:
+        kids = [_graph("POST", "/%s/threads" % user, base=THREADS, media_type="IMAGE", image_url=u, is_carousel_item="true", access_token=token)["id"] for u in urls]
+        for k in kids:
+            _threads_wait(k, token)
+        box = _graph("POST", "/%s/threads" % user, base=THREADS, media_type="CAROUSEL", children=",".join(kids), text=text, access_token=token)["id"]
+    _threads_wait(box, token)
+    _graph("POST", "/%s/threads_publish" % user, base=THREADS, creation_id=box, access_token=token)
+
+
+def refresh_threads():
+    """The Threads key lasts 60 days. Once a week the bot swaps it for a fresh one and saves
+    it back as the THREADS_TOKEN secret, using the SECRET_KEEPER key. Nothing is printed."""
+    token, keeper, repo = (os.environ.get(k, "").strip() for k in ("THREADS_TOKEN", "SECRET_KEEPER", "GITHUB_REPOSITORY"))
+    if not (token and keeper and repo):
+        return token
+    try:
+        with open(THREADS_STATE, encoding="utf-8") as h:
+            state = json.load(h)
+    except (FileNotFoundError, ValueError):
+        state = {}
+    today = datetime.now(timezone.utc)
+    last = state.get("refreshed")
+    if last and (today - datetime.strptime(last, "%Y-%m-%d").replace(tzinfo=timezone.utc)).days < 7:
+        return token
+    try:
+        new = _graph("GET", "/refresh_access_token", base="https://graph.threads.net", grant_type="th_refresh_token", access_token=token)["access_token"]
+        import subprocess
+        subprocess.run(["gh", "secret", "set", "THREADS_TOKEN", "--repo", repo], input=new, text=True, check=True,
+                       capture_output=True, env=dict(os.environ, GH_TOKEN=keeper))
+    except Exception as error:
+        print("Threads: could not renew the key yet: %s" % type(error).__name__)
+        return token
+    state["refreshed"] = today.strftime("%Y-%m-%d")
+    with open(THREADS_STATE, "w", encoding="utf-8") as h:
+        json.dump(state, h)
+    print("Threads: key renewed for another 60 days.")
+    return new
+
+
 def publish():
     token, page, ig = (os.environ.get(k, "").strip() for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_ID"))
+    th_user = os.environ.get("THREADS_ID", "").strip()
+    th_token = refresh_threads() if th_user else ""
     if not (token and page and ig):
         return
     q, changed = _load(), False
     for item in q:
-        if (item["ig"] and item["fb"]) or item["tries"] >= 5:
+        if (item["ig"] and item["fb"] and (item.get("th", True) or not th_token)) or item["tries"] >= 5:
             continue
         urls = [BASE_URL + r for r in item.get("images") or [item["image"]]]
         if not all(_live(u) for u in urls):
@@ -398,6 +471,10 @@ def publish():
                     _graph("POST", "/%s/feed" % page, message=item["caption"], access_token=token, **extra)
                 item["fb"] = True
                 print("Social: posted to Facebook (%s)." % item["id"])
+            if th_token and item.get("th") is False:
+                _threads_post(urls, item["caption"], th_user, th_token)
+                item["th"] = True
+                print("Social: posted to Threads (%s)." % item["id"])
         except (RuntimeError, OSError, KeyError) as error:
             item["tries"] += 1
             print("Social: will try again later: %s" % error)
