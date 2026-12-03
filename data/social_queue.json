@@ -4,21 +4,23 @@
   "images": [
    "posts/20261202-233320-product.jpg"
   ],
-  "caption": "\ud83d\udcc5 Out this week:\nIllustration Box Vol.10\n\ud83d\udcc5 Release: December 4, 2026\n\nProduct image \u00a9 Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg",
+  "caption": "📅 Out this week:\nIllustration Box Vol.10\n📅 Release: December 4, 2026\n\nProduct image © Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg",
   "made": "20261202-233320",
   "ig": true,
   "fb": true,
-  "tries": 0
+  "tries": 0,
+  "th": true
  },
  {
   "id": "20261202-233326-product",
   "images": [
    "posts/20261202-233326-product.jpg"
   ],
-  "caption": "\ud83d\udcc5 Out this week:\nIllustration Box Vol.9\n\ud83d\udcc5 Release: December 4, 2026\n\nProduct image \u00a9 Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg",
+  "caption": "📅 Out this week:\nIllustration Box Vol.9\n📅 Release: December 4, 2026\n\nProduct image © Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg",
   "made": "20261202-233326",
   "ig": true,
   "fb": true,
-  "tries": 0
+  "tries": 0,
+  "th": true
  }
 ]
