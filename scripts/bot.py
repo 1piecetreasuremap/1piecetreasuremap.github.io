@@ -55,18 +55,27 @@ def find(items, channel_id):
 
 def send_file(channel_id, path, content=""):
     """Post one picture (with optional text) to a channel."""
+    return send_files(channel_id, [path], content)
+
+
+def send_files(channel_id, paths, content=""):
+    """Post up to 10 pictures (with optional text) in one message."""
     import uuid
     token = os.environ.get("DISCORD_TOKEN", "").strip()
     if not token:
         raise BotError("The DISCORD_TOKEN secret is missing.")
     edge = uuid.uuid4().hex
+    names = [os.path.basename(p) for p in paths]
     payload = json.dumps({"content": content, "allowed_mentions": {"parse": []},
-                          "attachments": [{"id": 0, "filename": os.path.basename(path)}]})
-    with open(path, "rb") as handle:
-        picture = handle.read()
+                          "attachments": [{"id": i, "filename": n} for i, n in enumerate(names)]})
     body = ("--%s\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n%s\r\n"
-            "--%s\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n"
-            % (edge, payload, edge, os.path.basename(path))).encode() + picture + ("\r\n--%s--\r\n" % edge).encode()
+            % (edge, payload)).encode()
+    for i, (path, name) in enumerate(zip(paths, names)):
+        with open(path, "rb") as handle:
+            picture = handle.read()
+        body += ("--%s\r\nContent-Disposition: form-data; name=\"files[%d]\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n"
+                 % (edge, i, name)).encode() + picture + b"\r\n"
+    body += ("--%s--\r\n" % edge).encode()
     request = urllib.request.Request(API + "/channels/%s/messages" % channel_id, data=body, method="POST", headers={
         "Authorization": "Bot " + token, "Content-Type": "multipart/form-data; boundary=" + edge,
         "User-Agent": "DiscordBot (https://1piecetreasuremap.github.io, 1.0)"})

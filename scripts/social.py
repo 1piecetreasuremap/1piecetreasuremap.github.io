@@ -256,7 +256,7 @@ def _add(kind, caption, draw, count=1):
     rels = ["posts/%s-%s%s.jpg" % (stamp, kind, "" if count == 1 else "-%d" % (i + 1)) for i in range(count)]
     draw([os.path.join(SITE, r) for r in rels] if count > 1 else os.path.join(SITE, rels[0]))
     q = _load()
-    q.append({"id": stamp + "-" + kind, "images": rels, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "th": False, "tries": 0})
+    q.append({"id": stamp + "-" + kind, "images": rels, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "th": False, "kit": False, "tries": 0})
     _save(q)
     print("Social: queued %s." % ", ".join(rels))
 
@@ -369,21 +369,74 @@ THREADS = "https://graph.threads.net/v1.0"
 THREADS_STATE = os.path.join(SITE, "data", "threads.json")
 
 
+def _fit_text(caption, limit, tags=1, size=len):
+    """Shortens a caption to fit a limit: keeps the first lines and the last part (the credit
+    line), drops lines from the middle, and keeps only the first few hashtags."""
+    lines = caption.split("\n")
+    tag = " ".join([w for l in lines if l.startswith("#") for w in l.split()][:tags])
+    text = "\n".join(l for l in lines if not l.startswith("#")).strip()
+
+    def build(t):
+        return (t + "\n\n" + tag).strip()
+    if size(build(text)) <= limit:
+        return build(text)
+    parts = text.split("\n\n")
+    tail = parts[-1] if len(parts) > 1 else ""
+    middle = "\n\n".join(parts[:-1] if tail else parts).split("\n")
+    while middle:
+        middle.pop()
+        t = ("\n".join(middle).rstrip() + "\n…\n\n" + tail).strip()
+        if size(build(t)) <= limit:
+            return build(t)
+    return build(tail)[:limit]
+
+
 def _threads_text(caption):
     """Threads allows 500 characters and one topic tag."""
-    lines = caption.split("\n")
-    tags = [w for l in lines if l.startswith("#") for w in l.split()]
-    text = "\n".join(l for l in lines if not l.startswith("#")).strip()
-    tag = tags[0] if tags else ""
-    room = 500 - len(tag) - 3
-    if len(text) > room:  # keep the first and last parts (the credit line), shorten the middle
-        parts = text.split("\n\n")
-        tail = parts[-1] if len(parts) > 1 else ""
-        middle = "\n\n".join(parts[:-1]) if tail else text
-        keep = room - len(tail) - 4
-        middle = middle[:keep].rsplit("\n", 1)[0].rstrip() + "\n…"
-        text = (middle + "\n\n" + tail).strip()[:room]
-    return (text + "\n\n" + tag).strip()
+    return _fit_text(caption, 500, 1)
+
+
+def _x_size(text):
+    """X counts most letters as 1 and emoji and other symbols as 2."""
+    return sum(1 if o <= 0x10FF or 0x2000 <= o <= 0x200D or 0x2010 <= o <= 0x201F or 0x2032 <= o <= 0x2037 else 2
+               for o in map(ord, text))
+
+
+KIT_NAME = "post-kit"
+_kit_channel = []
+
+
+def _kit_id():
+    """The private post-kit channel. Only the owner (and the bot) can see it."""
+    if _kit_channel:
+        return _kit_channel[0]
+    import bot
+    for c in bot.channels():
+        if c["type"] == 0 and c["name"] == KIT_NAME:
+            _kit_channel.append(c["id"])
+            return c["id"]
+    me = bot.call("GET", "/%s/@me" % "users")["id"]  # the bot itself
+    made = bot.call("POST", "/guilds/%s/channels" % bot.GUILD_ID, {
+        "name": KIT_NAME, "type": 0,
+        "topic": "Only you can see this. Pictures and text ready to post on X and YouTube.",
+        "permission_overwrites": [{"id": bot.GUILD_ID, "type": 0, "deny": str(1024)},
+                                  {"id": me, "type": 1, "allow": str(1024 | 2048 | 32768 | 65536)}]})
+    print("Post kit: made the private #%s channel." % KIT_NAME)
+    _kit_channel.append(made["id"])
+    return made["id"]
+
+
+def send_kit(item):
+    """Pictures, then the X text, then the YouTube post text, each as its own message
+    so a long press, Copy Text, copies just that text."""
+    import bot
+    channel = _kit_id()
+    paths = [os.path.join(SITE, r) for r in item.get("images") or [item["image"]]]
+    for i in range(0, len(paths), 10):
+        note = "📦 **Post kit** · save the pictures · next message: X text · after that: YouTube post text" if i == 0 else ""
+        bot.send_files(channel, paths[i:i + 10], note)
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": _fit_text(item["caption"], 280, 2, _x_size), "allowed_mentions": {"parse": []}})
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": _fit_text(item["caption"], 1900, 5), "allowed_mentions": {"parse": []}})
 
 
 def _threads_wait(box, token):
@@ -440,15 +493,26 @@ def publish():
     token, page, ig = (os.environ.get(k, "").strip() for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_ID"))
     th_user = os.environ.get("THREADS_ID", "").strip()
     th_token = refresh_threads() if th_user else ""
-    if not (token and page and ig):
-        return
+    meta = bool(token and page and ig)
+    kit = bool(os.environ.get("DISCORD_TOKEN", "").strip())
     q, changed = _load(), False
     for item in q:
-        if (item["ig"] and item["fb"] and (item.get("th", True) or not th_token)) or item["tries"] >= 5:
+        social_done = not meta or (item["ig"] and item["fb"] and (item.get("th", True) or not th_token)) or item["tries"] >= 5
+        if social_done and (item.get("kit", True) or not kit):
             continue
         urls = [BASE_URL + r for r in item.get("images") or [item["image"]]]
         if not all(_live(u) for u in urls):
             continue  # the site has not published every picture yet
+        if kit and item.get("kit") is False:
+            try:
+                send_kit(item)
+                item["kit"] = True
+                changed = True
+                print("Post kit: sent (%s)." % item["id"])
+            except (Exception) as error:  # the kit never blocks the real posts
+                print("Post kit: will try again later: %s" % error)
+        if social_done:
+            continue
         try:
             if not item["ig"]:
                 if len(urls) == 1:
