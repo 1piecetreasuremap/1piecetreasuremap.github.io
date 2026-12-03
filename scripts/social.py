@@ -427,16 +427,22 @@ def _kit_id():
 
 
 def send_kit(item):
-    """Pictures, then the X text, then the YouTube post text, each as its own message
+    """Pictures, then the X, YouTube and TikTok texts, each as its own message
     so a long press, Copy Text, copies just that text."""
     import bot
     channel = _kit_id()
     paths = [os.path.join(SITE, r) for r in item.get("images") or [item["image"]]]
     for i in range(0, len(paths), 10):
-        note = "📦 **Post kit** · save the pictures · next message: X text · after that: YouTube post text" if i == 0 else ""
+        note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok" if i == 0 else ""
         bot.send_files(channel, paths[i:i + 10], note)
     bot.call("POST", "/channels/%s/messages" % channel, {"content": _fit_text(item["caption"], 280, 2, _x_size), "allowed_mentions": {"parse": []}})
     bot.call("POST", "/channels/%s/messages" % channel, {"content": _fit_text(item["caption"], 1900, 5), "allowed_mentions": {"parse": []}})
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
+
+
+def tiktok_text(caption):
+    """TikTok: the full caption with up to 5 hashtags (TikTok allows long captions)."""
+    return _fit_text(caption, 1900, 5)
 
 
 def _threads_wait(box, token):
