@@ -108,7 +108,7 @@ def cover_html(up, down, then_day, now_day, img_for):
         return ("<div style='margin-top:26px'><div style='font:400 44px Rye;color:#f2bb45;margin-left:96px;letter-spacing:2px;text-shadow:0 3px 0 #2e1b0d'>%s</div>"
                 "<div style='display:flex;justify-content:center;gap:24px;margin-top:16px'>%s</div></div>" % (label, cards))
     body = """
-<div class='head'><h1 class='gold' style='font-size:84px'>MARKET WATCH</h1><p>Weekly · %s → %s</p></div>
+<div class='head'><h1 class='gold' style='font-size:84px'>MARKET WATCH</h1><p>Daily · %s → %s</p></div>
 <div style='position:absolute;top:240px;left:0;right:0'>%s%s</div>
 <div class='foot'>Swipe for every card →<br>Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.</div>
 """ % (esc(then_day), esc(now_day), row("BIGGEST RISERS", up, UP), row("BIGGEST DROPS", down, DOWN))
@@ -317,6 +317,9 @@ def hype_card_html(r, rank, then_day, now_day, img):
 """ % (rank, "RISER" if up else "DROP", word, "-12deg" if up else "12deg", "2deg" if up else "-2deg",
        "<img src='%s'>" % esc(img) if img else "", money(r["before"]), esc(then_day), c, money(r["now"]), esc(now_day),
        esc(r["name"]), esc(r["number"]), round(r["percent"]))
+    n = len(r["name"]) + len(r["number"]) + 1  # long names shrink to one line so the % banner never covers them
+    size = 44 if n <= 50 else max(22, int(44 * 50 / n))
+    body = body.replace("<div class='name' style='top:1000px'>", "<div class='name' style='top:%dpx;font-size:%dpx;white-space:nowrap'>" % (1000 + 44 - size, size))
     body = body.replace("<div class='v'>$", "<div class='v' style='font-size:%dpx'>$" % 58, 2)
     for v in (money(r["before"]), money(r["now"])):
         if len(v) > 8:
@@ -339,7 +342,7 @@ def hype_cover_html(up, down, then_day, now_day, img_for):
         return out
     body = """
 <div class='top'><span class='chip'>OP TCG Market</span><span class='kicker' style='color:#ffd23f'>%s → %s</span></div>
-<div class='mega' style='top:118px;font-size:150px;--c:#ffd23f'>WEEKLY<br>MARKET WATCH</div>
+<div class='mega' style='top:118px;font-size:150px;--c:#ffd23f'>DAILY<br>MARKET WATCH</div>
 <div style='position:absolute;top:418px;left:64px' class='kicker'><span style='color:#19d36b'>▲ BIGGEST RISERS</span></div>
 %s
 <div style='position:absolute;top:842px;left:64px' class='kicker'><span style='color:#ff3b3b'>▼ BIGGEST DROPS</span></div>

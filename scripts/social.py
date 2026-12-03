@@ -262,12 +262,12 @@ def _add(kind, caption, draw, count=1):
 
 
 def queue_market(up, down, then_day, now_day):
-    """A weekly carousel: a cover, then one slide per card (at most 8)."""
+    """The daily carousel: a cover, then one slide per card (at most 8)."""
     up, down = up[:4], down[:4]
     rows = up + down
     line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", r["name"],
                                                    " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
-    caption = ("📈 Market Watch · %s to %s\n\nThe biggest One Piece TCG price moves this week:\n\n" % (then_day, now_day)
+    caption = ("📈 Market Watch · %s\n\nThe biggest One Piece TCG price moves since %s:\n\n" % (now_day, then_day)
                + "\n".join(line(r) for r in rows) + "\n\n" + NOTE + "\n" + CREDIT + "\n\n" + TAGS + " #cardprices")
 
     def draw(paths):
