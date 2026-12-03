@@ -247,6 +247,11 @@ def _add(kind, caption, draw, count=1):
         print("Social: the picture tool is missing, so nothing was queued.")
         return
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    taken = {i["id"] for i in _load()}
+    base, n = stamp, 1
+    while stamp + "-" + kind in taken:  # two posts in the same second
+        n += 1
+        stamp = "%s%s" % (base, chr(96 + n))
     os.makedirs(os.path.join(SITE, "posts"), exist_ok=True)
     rels = ["posts/%s-%s%s.jpg" % (stamp, kind, "" if count == 1 else "-%d" % (i + 1)) for i in range(count)]
     draw([os.path.join(SITE, r) for r in rels] if count > 1 else os.path.join(SITE, rels[0]))
@@ -278,31 +283,54 @@ def queue_market(up, down, then_day, now_day):
 
 YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
 YGO_CREDIT = "Product image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."
+RUN = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")  # one bot run
+MAX_SLIDES = 10  # Instagram's limit for one carousel
 
 
 def queue_product(product):
+    """Products found in the same run with the same heading share one post, one picture each."""
     if product.get("game") == "ygo":
         where = "🇺🇸 Yu-Gi-Oh! TCG" if product.get("region") == "TCG" else "🇯🇵 Yu-Gi-Oh! OCG (Japan)"
-        caption = ("🔔 New %s product:\n%s%s%s\n\n%s\n\n%s"
-                   % (where, product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
-                      "\nOCG is the Japanese release. It often comes out before the English TCG." if product.get("region") == "OCG" else "",
-                      YGO_CREDIT, YGO_TAGS))
-        def draw(path):
-            import render
-            if not render.render([render.hype_product_html(product)], [path]):
-                product_picture(product, path)
-        _add("product", caption, draw)
-        return
-    head = ("📅 Out today:" if product.get("soon") == "today" else "📅 Out this week:") if product.get("soon") \
-        else "🔔 New on the official One Piece Card Game site:"
-    caption = (head + "\n%s%s%s\n\n%s"
-               % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
-                  "\n🏷️ Premium Bandai" if product.get("premium") else "", "Product image © Bandai. Fan-made, not affiliated.\n\n" + TAGS))
+        head = "🔔 New %s product:" % where
+        line = "%s%s" % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "")
+        foot = (("OCG is the Japanese release. It often comes out before the English TCG.\n\n" if product.get("region") == "OCG" else "")
+                + YGO_CREDIT + "\n\n" + YGO_TAGS)
+    else:
+        head = ("📅 Out today:" if product.get("soon") == "today" else "📅 Out this week:") if product.get("soon") \
+            else "🔔 New on the official One Piece Card Game site:"
+        line = "%s%s%s" % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
+                           "\n🏷️ Premium Bandai" if product.get("premium") else "")
+        foot = "Product image © Bandai. Fan-made, not affiliated.\n\n" + TAGS
+
     def draw(path):
         import render
         if not render.render([render.hype_product_html(product)], [path]):
             product_picture(product, path)
-    _add("product", caption, draw)
+
+    q = _load()
+    for item in reversed(q):  # join a post from this run that has not gone out yet
+        if (item.get("run") == RUN and item.get("head") == head and not item["ig"] and not item["fb"]
+                and not item["tries"] and len(item["images"]) < MAX_SLIDES):
+            break
+    else:
+        item = None
+    if item is None:
+        _add("product", head + "\n" + line + "\n\n" + foot, draw)
+        q = _load()
+        q[-1].update({"run": RUN, "head": head, "lines": [line], "foot": foot})
+        _save(q)
+        return
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        return
+    rel = "posts/%s-product-%d.jpg" % (item["made"], len(item["images"]) + 1)
+    draw(os.path.join(SITE, rel))
+    item["images"].append(rel)
+    item["lines"].append(line)
+    item["caption"] = (item["head"].replace(" product:", " products:") + "\n" + "\n\n".join(item["lines"]) + "\n\n" + item["foot"])[:2000]
+    _save(q)
+    print("Social: added %s to the same post." % rel)
 
 
 # ---------- publishing ----------
