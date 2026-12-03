@@ -26,6 +26,8 @@ jobs:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_IG_ID: ${{ secrets.META_IG_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_ID: ${{ secrets.THREADS_ID }}
         run: python3 scripts/watch_products.py check --yes
       - name: Add approved stores
         env:
@@ -33,6 +35,9 @@ jobs:
           META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
           META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
           META_IG_ID: ${{ secrets.META_IG_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_ID: ${{ secrets.THREADS_ID }}
+          SECRET_KEEPER: ${{ secrets.SECRET_KEEPER }}
         run: python3 scripts/add_stores.py
       - name: Save
         if: always()
