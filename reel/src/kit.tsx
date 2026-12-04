@@ -1,0 +1,155 @@
+// "Hype" kit for data reels (Market Watch, Meta Results, product posts).
+// Card art as a blurred, saturated background, speed lines, halftone dots,
+// chunky black-outlined type, green for risers and red for drops.
+import React from 'react';
+import {AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, staticFile, useCurrentFrame} from 'remotion';
+
+// bundled fonts (SIL Open Font License) so Linux renders match macOS
+if (typeof document !== 'undefined') {
+  for (const [family, file, weight] of [['Anton', 'Anton-Regular.ttf', '400'], ['Kreon', 'Kreon.ttf', '300 700']]) {
+    const handle = delayRender(`load ${family}`);
+    const face = new FontFace(family, `url(${staticFile(`fonts/${file}`)})`, {weight});
+    face.load()
+      .then(() => { document.fonts.add(face); continueRender(handle); })
+      .catch((e) => { console.warn('font failed', e); continueRender(handle); });
+  }
+}
+
+export const FPS = 30;
+export const W = 1080, H = 1920;
+// SAFE BOX for one master that works on IG Reels, TikTok, YT Shorts, FB Reels and Threads:
+// top 290, bottom 480, right 190, left 90 kept clear -> x 90..890, y 290..1440. All key text lives inside it.
+export const SAFE = {x: 90, y: 290, w: 800, h: 1150, cx: 490};
+export const COL_X = SAFE.x, COL_W = SAFE.w;
+
+export const UP = '#19d36b', DOWN = '#ff3b3b', HYPE = '#ffd23f', SLATE = '#5b6270', INK = '#05080e';
+export const FONT = "Anton, Impact, 'Arial Black', 'DejaVu Sans', sans-serif";
+export const BODY = "Kreon, Georgia, 'DejaVu Serif', serif";
+
+export const ease = (f: number, a: number, b: number, from: number, to: number, e = Easing.out(Easing.cubic)) =>
+  interpolate(f, [a, b], [from, to], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e});
+
+// black-outlined poster type with a hard colored drop shadow
+export const megaText = (c: string): React.CSSProperties => ({
+  fontFamily: FONT, color: '#fff', textTransform: 'uppercase', letterSpacing: 1,
+  WebkitTextStroke: '4px #000', paintOrder: 'stroke fill',
+  textShadow: `7px 7px 0 ${c}, 0 18px 40px rgba(0,0,0,.6)`,
+});
+
+// ---- impacts: shake + flash + punch zoom ----
+export const impactAt = (f: number, impacts: [number, number][]) => {
+  let x = 0, y = 0, flash = 0, zoom = 0;
+  for (const [at, s] of impacts) {
+    const d = f - at;
+    if (d < 0 || d > 12) continue;
+    const k = Math.pow(1 - d / 12, 2) * s;
+    x += Math.sin(d * 2.7 + at) * 20 * k;
+    y += Math.cos(d * 3.3 + at) * 14 * k;
+    flash = Math.max(flash, d < 5 ? (1 - d / 5) * 0.45 * s : 0);
+    zoom += 0.03 * k;
+  }
+  return {x, y, flash, zoom};
+};
+
+// ---- background: blurred card art + color lean + speed lines + halftone ----
+export const HypeBg: React.FC<{img: string | null; color: string; spin?: number}> = ({img, color, spin = 0}) => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{background: INK, overflow: 'hidden'}}>
+      {img && (
+        <Img src={staticFile(img)} style={{
+          position: 'absolute', left: -120, top: -120, width: W + 240, height: H + 240, objectFit: 'cover', objectPosition: 'center 30%',
+          filter: 'blur(30px) saturate(2) brightness(.78) contrast(1.1)', transform: `scale(${1.15 + f * 0.0006})`,
+        }} />
+      )}
+      <AbsoluteFill style={{background: `radial-gradient(circle at 50% 42%, ${color}55 0%, ${color}22 35%, transparent 70%)`, mixBlendMode: 'screen'}} />
+      <AbsoluteFill style={{background: `linear-gradient(180deg, rgba(5,8,14,.25) 0%, rgba(5,8,14,.05) 35%, rgba(5,8,14,.55) 70%, rgba(5,8,14,.92) 100%)`}} />
+      <div style={{
+        position: 'absolute', left: W / 2 - 1500, top: H * 0.42 - 1500, width: 3000, height: 3000, borderRadius: '50%',
+        background: 'repeating-conic-gradient(rgba(255,255,255,.16) 0 .7deg, transparent .7deg 4.5deg)',
+        WebkitMaskImage: 'radial-gradient(circle, transparent 0 18%, #000 36%, transparent 62%)',
+        transform: `rotate(${spin + f * 0.12}deg)`,
+      }} />
+      <AbsoluteFill style={{
+        opacity: .22, background: 'radial-gradient(circle, #fff 1.4px, transparent 1.8px) 0 0/15px 15px',
+        WebkitMaskImage: 'linear-gradient(115deg, #000 0%, transparent 38%, transparent 64%, #000 100%)',
+      }} />
+    </AbsoluteFill>
+  );
+};
+
+export const Flash: React.FC<{opacity: number; color?: string}> = ({opacity, color = '#fff'}) => (
+  <AbsoluteFill style={{background: `radial-gradient(circle at 50% 50%, #fff, ${color}aa 40%, transparent 75%)`, opacity}} />
+);
+
+// ---- top row: "OP TCG MARKET" chip + right-hand kicker ----
+export const TopRow: React.FC<{left: string; right: string; color: string; show?: number}> = ({left, right, color, show = 1}) => (
+  <div style={{position: 'absolute', top: SAFE.y + 6, left: SAFE.x, width: SAFE.w, display: 'flex', justifyContent: 'space-between', alignItems: 'center', opacity: show}}>
+    <div style={{fontFamily: FONT, fontSize: 34, letterSpacing: 1, color: '#fff', background: '#0b0f17', border: '3px solid #fff',
+      padding: '6px 20px 3px', borderRadius: 9, textTransform: 'uppercase'}}>{left}</div>
+    <div style={{fontFamily: FONT, fontSize: 40, letterSpacing: 2, color, textTransform: 'uppercase', textShadow: '0 3px 0 #000, 0 0 18px rgba(0,0,0,.7)'}}>{right}</div>
+  </div>
+);
+
+// ---- the card: white + black frame, tilt, glow, sweeping holo shine ----
+export const HoloCard: React.FC<{img: string | null; name: string; h: number; color: string; ry: number; rz: number; glow?: number}> = (
+  {img, name, h, color, ry, rz, glow = 140},
+) => {
+  const f = useCurrentFrame();
+  const shine = ((f * 2.2) % 260) - 80; // percent
+  return (
+    <div style={{perspective: 1400}}>
+      <div style={{
+        position: 'relative', transform: `rotateY(${ry}deg) rotateZ(${rz}deg)`, borderRadius: h * 0.036, overflow: 'hidden',
+        boxShadow: `0 0 0 ${Math.max(3, h * 0.0065)}px #fff, 0 0 0 ${Math.max(6, h * 0.0105)}px #000, 0 ${h * 0.05}px ${h * 0.09}px rgba(0,0,0,.75), 0 0 ${glow}px ${color}`,
+        background: '#111',
+      }}>
+        {img
+          ? <Img src={staticFile(img)} style={{display: 'block', height: h}} />
+          : <div style={{height: h, width: h * 0.716, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
+            padding: 30, fontFamily: FONT, fontSize: h * 0.08, color: '#fff', background: `linear-gradient(160deg, #1b2230, ${INK})`}}>{name}</div>}
+        <div style={{position: 'absolute', inset: 0, mixBlendMode: 'color-dodge', opacity: .55,
+          background: `linear-gradient(115deg, transparent ${shine - 30}%, rgba(255,0,170,.35) ${shine - 12}%, rgba(0,255,230,.4) ${shine}%, rgba(255,240,0,.35) ${shine + 12}%, transparent ${shine + 30}%)`}} />
+      </div>
+    </div>
+  );
+};
+
+// ---- small credit line on every scene ----
+export const Legal: React.FC<{text: string}> = ({text}) => (
+  <div style={{position: 'absolute', bottom: 125, left: 60, right: 60, textAlign: 'center', fontFamily: BODY, fontSize: 19, lineHeight: 1.3,
+    color: 'rgba(255,255,255,.62)', textShadow: '0 1px 4px #000'}}>{text}</div>
+);
+
+// ---- word-by-word captions for one voice line ----
+export const Captions: React.FC<{text: string; dur: number; from: number; top: number}> = ({text, dur, from, top}) => {
+  const f = useCurrentFrame() - from;
+  if (f < 0 || f > dur * FPS + 8) return null;
+  const words = text.split(' ');
+  const total = words.reduce((a, w) => a + w.length + 1, 0);
+  const local = f / (dur * FPS);
+  let acc = 0;
+  return (
+    <div style={{position: 'absolute', left: COL_X, width: COL_W, top, textAlign: 'center', fontFamily: FONT, fontSize: 44, lineHeight: 1.12, letterSpacing: 1}}>
+      {words.map((w, k) => {
+        const a = acc / total; acc += w.length + 1;
+        const b = acc / total;
+        const on = local >= a && local < b;
+        return (
+          <span key={k} style={{display: 'inline-block', margin: '0 13px', color: on ? HYPE : local >= b ? '#fff' : 'rgba(255,255,255,.45)',
+            transform: `scale(${on ? 1.07 : 1})`, WebkitTextStroke: '2px #000', paintOrder: 'stroke fill', textShadow: '0 4px 0 #000'}}>
+            {w.toUpperCase()}
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+// ---- debug: draws the safe box (render with DEBUG_SAFE=1) ----
+export const SafeBox: React.FC = () => (
+  <AbsoluteFill style={{pointerEvents: 'none'}}>
+    <div style={{position: 'absolute', left: SAFE.x, top: SAFE.y, width: SAFE.w, height: SAFE.h, outline: '4px dashed #ff00ff',
+      boxShadow: '0 0 0 2000px rgba(255,0,255,0.18)'}} />
+  </AbsoluteFill>
+);

@@ -1,0 +1,209 @@
+"""The nightly Market Watch reel: at 8 PM New York time it turns the day's price moves into a
+reel and posts it to Instagram and Threads, then sends the post kit to #post-kit.
+
+The owner approved this on 2026-12-04: it posts without asking, then tells them in #post-kit
+so they can share it to Facebook, X, YouTube and TikTok themselves.
+
+Run by .github/workflows/reel.yml:
+  python3 scripts/reel_post.py due           # prints "yes" and writes reel/today.json when a reel is due
+  node reel/render.mjs reel/today.json reel/out/reel.mp4
+  python3 scripts/reel_post.py post reel/out/reel.mp4
+"""
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import social
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.join(HERE, "..")
+STATE = os.path.join(SITE, "data", "reel.json")
+TODAY_INPUT = os.path.join(SITE, "reel", "today.json")
+NY = ZoneInfo("America/New_York")
+POST_HOUR = 20  # 8 PM New York
+RELEASE_TAG = "reels"
+# A saved Instagram sound, kept low under the voice (the owner lets me pick; never their own voice sounds)
+IG_SOUND = {"audio_id": "27040248002245754", "audio_volume": 20, "video_volume": 100}
+
+
+def _load():
+    try:
+        with open(STATE, encoding="utf-8") as h:
+            return json.load(h)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def _save(state):
+    with open(STATE, "w", encoding="utf-8") as h:
+        json.dump(state, h, indent=1, ensure_ascii=False)
+
+
+def remember(up, down, then_day, now_day):
+    """Called when the daily Market Watch carousel is queued: keeps its moves for tonight's reel."""
+    state = _load()
+    state.update(made=datetime.now(NY).strftime("%Y-%m-%d"),
+                 input={"then": then_day, "now": now_day, "game": "One Piece", "up": up[:4], "down": down[:4]})
+    _save(state)
+
+
+def due(force=False):
+    state, now = _load(), datetime.now(NY)
+    today = now.strftime("%Y-%m-%d")
+    if not state.get("input") or state.get("made") != today or state.get("posted") == today:
+        return False
+    if now.hour < POST_HOUR and not force:
+        return False
+    os.makedirs(os.path.dirname(TODAY_INPUT), exist_ok=True)
+    with open(TODAY_INPUT, "w", encoding="utf-8") as h:
+        json.dump(state["input"], h, ensure_ascii=False)
+    return True
+
+
+# ---------- hosting the video (a GitHub release, deleted after the owner confirms) ----------
+
+def _gh(method, url, body=None, raw=None, ctype="application/json"):
+    token, data = os.environ["GH_TOKEN"], raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
+    req = urllib.request.Request(url if url.startswith("http") else "https://api.github.com" + url, data=data, method=method,
+                                 headers={"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+                                          "Content-Type": ctype, "User-Agent": "treasure-map"})
+    with urllib.request.urlopen(req, timeout=300) as r:
+        text = r.read()
+        return json.loads(text) if text else {}
+
+
+def host(path, name):
+    repo = os.environ["GITHUB_REPOSITORY"]
+    try:
+        rel = _gh("GET", "/repos/%s/releases/tags/%s" % (repo, RELEASE_TAG))
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        rel = _gh("POST", "/repos/%s/releases" % repo, {"tag_name": RELEASE_TAG, "target_commitish": "main", "name": "Reels",
+                                                        "body": "Reel videos waiting to be posted. Each is deleted once it is posted everywhere."})
+    for a in rel.get("assets", []):
+        if a["name"] == name:
+            _gh("DELETE", "/repos/%s/releases/assets/%d" % (repo, a["id"]))
+    with open(path, "rb") as h:
+        asset = _gh("POST", "https://uploads.github.com/repos/%s/releases/%d/assets?name=%s" % (repo, rel["id"], name),
+                    raw=h.read(), ctype="video/mp4")
+    url = asset["browser_download_url"]
+    for _ in range(12):  # wait until the file can be fetched by Instagram and Threads
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
+                if r.status == 200:
+                    break
+        except OSError:
+            pass
+        time.sleep(5)
+    return url
+
+
+# ---------- posting ----------
+
+def _ig_wait(box, token):
+    for _ in range(60):  # videos take a few minutes
+        status = social._graph("GET", "/" + box, fields="status_code", access_token=token).get("status_code")
+        if status == "FINISHED":
+            return
+        if status == "ERROR":
+            raise RuntimeError("Instagram could not process the video")
+        time.sleep(10)
+    raise RuntimeError("Instagram took too long to process the video")
+
+
+def instagram(url, caption):
+    token, ig = os.environ["META_PAGE_TOKEN"].strip(), os.environ["META_IG_ID"].strip()
+    base = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", is_ai_generated="true", access_token=token)
+    try:
+        box = social._graph("POST", "/%s/media" % ig, audio_configuration=json.dumps(IG_SOUND), **base)["id"]
+    except RuntimeError as error:  # post without the extra sound rather than not at all
+        print("Reel: Instagram sound not accepted (%s), posting without it." % error)
+        box = social._graph("POST", "/%s/media" % ig, **base)["id"]
+    _ig_wait(box, token)
+    pub = social._graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
+    print("Reel: posted to Instagram.")
+    return pub.get("id"), token
+
+
+def threads(url, caption):
+    user = os.environ.get("THREADS_ID", "").strip()
+    token = social.refresh_threads() if user else ""
+    if not token:
+        return
+    box = social._graph("POST", "/%s/threads" % user, base=social.THREADS, media_type="VIDEO", video_url=url,
+                        text=social._threads_text(caption), access_token=token)["id"]
+    for _ in range(60):
+        status = social._graph("GET", "/" + box, base=social.THREADS, fields="status", access_token=token).get("status")
+        if status == "FINISHED":
+            break
+        if status == "ERROR":
+            raise RuntimeError("Threads could not process the video")
+        time.sleep(10)
+    social._graph("POST", "/%s/threads_publish" % user, base=social.THREADS, creation_id=box, access_token=token)
+    print("Reel: posted to Threads.")
+
+
+def kit(url, title, caption):
+    import bot
+    channel = social._kit_id()
+    say = lambda text: bot.call("POST", "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}})
+    say("🎬 **Market Watch reel** · it's live on Instagram and Threads · download the video: %s\nThen copy each text below: 1) X  2) YouTube  3) TikTok" % url)
+    say(social._fit_text(caption, 280, 2, social._x_size))
+    say(title + "\n\n" + social._fit_text(caption, 1890 - len(title), 5))
+    say(social.tiktok_text(caption))
+
+
+def post(mp4):
+    with open(mp4[:-4] + ".txt", encoding="utf-8") as h:
+        text = h.read().strip()
+    title, caption = ("", text)
+    if text.startswith("YouTube title:"):
+        first, _, rest = text.partition("\n")
+        title, caption = first.split(":", 1)[1].strip(), rest.strip()
+    state = _load()
+    today = datetime.now(NY).strftime("%Y-%m-%d")
+    name = "market-watch-%s.mp4" % today
+    url = host(mp4, name)
+    done = state.setdefault("done", {})
+    errors = []
+    if not done.get("ig") == today:
+        try:
+            media, token = instagram(url, caption)
+            done["ig"] = today
+            social.share_nudge(media, token)
+        except Exception as error:
+            errors.append("Instagram: %s" % error)
+    if not done.get("th") == today:
+        try:
+            threads(url, caption)
+            done["th"] = today
+        except Exception as error:
+            errors.append("Threads: %s" % error)
+    if not done.get("kit") == today:
+        try:
+            kit(url, title or social.youtube_title(caption), caption)
+            done["kit"] = today
+        except Exception as error:
+            errors.append("Post kit: %s" % error)
+    state.setdefault("assets", [])
+    if name not in state["assets"]:
+        state["assets"].append(name)
+    if not errors:
+        state["posted"] = today
+    _save(state)
+    for e in errors:
+        print("Reel: %s" % e)
+    return not errors
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["due"]:
+        print("yes" if due("--force" in sys.argv) else "no")
+    elif sys.argv[1:2] == ["post"]:
+        sys.exit(0 if post(sys.argv[2]) else 1)

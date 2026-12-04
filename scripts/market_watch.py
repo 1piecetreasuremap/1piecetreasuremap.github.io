@@ -125,3 +125,8 @@ def to_socials(up, down, names, then, day):
         social.queue_market([row(m) for m in up], [row(m) for m in down], nice(then), nice(day))
     except Exception as error:  # Discord already has the post
         print("Social: could not queue: %s" % type(error).__name__)
+    try:  # tonight's 8 PM reel uses the same moves
+        import reel_post
+        reel_post.remember([row(m) for m in up], [row(m) for m in down], nice(then), nice(day))
+    except Exception as error:
+        print("Reel: could not save tonight's moves: %s" % type(error).__name__)

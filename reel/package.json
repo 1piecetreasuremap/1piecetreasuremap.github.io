@@ -1,0 +1,16 @@
+{
+  "name": "tcg-market-watch-reel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Daily TCG market movers reel: input JSON -> 1080x1920 MP4 with a free local AI voice.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "^19",
+    "react-dom": "^19",
+    "remotion": "4.0.548"
+  }
+}
