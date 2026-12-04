@@ -44,7 +44,7 @@ const game = input.game || 'One Piece';
 // spelling hints for names the voices get wrong (whole words, case-sensitive)
 const SAY = {Vinsmoke: 'Vin smoke'};
 const parse = (raw) => {
-  const name = raw.replace(/·\s*foil/i, '').replace(/\s*\([^)]*\)/g, '').trim();
+  const name = raw.replace(/·\s*foil/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s*\(.*$/, '').replace(/\s+-\s+[A-Z]+\d*-\d+\s*$/, '').trim();  // also drops a cut-off "(..." and a trailing " - P-145"
   const spoken = Object.entries(SAY).reduce((t, [k, v]) => t.replace(new RegExp(`\\b${k}\\b`, 'g'), v), name).replace(/\bVol\.\s*/gi, 'Volume ').replace(/\./g, ' ').replace(/!!/g, '').replace(/&/g, ' and ').replace(/\s+/g, ' ').trim();
   return {name, spoken};
 };
