@@ -1,0 +1,76 @@
+{
+ "made": "2026-12-04",
+ "input": {
+  "then": "Dec 3",
+  "now": "Dec 4",
+  "game": "One Piece",
+  "up": [
+   {
+    "name": "Tony Tony.Chopper (ST01-006) (Jolly Roger Foil)",
+    "number": "ST01-006",
+    "percent": 120.68965517241378,
+    "before": 1.74,
+    "now": 3.84,
+    "pid": 586180
+   },
+   {
+    "name": "Ms. Wednesday - P-145 (Premium Card Collection -Live Action Edition Vol.2 Baroqu",
+    "number": "P-145",
+    "percent": 50.17895490336435,
+    "before": 13.97,
+    "now": 20.98,
+    "pid": 690666
+   },
+   {
+    "name": "Hattori",
+    "number": "OP07-088",
+    "percent": 15.755102040816324,
+    "before": 12.25,
+    "now": 14.18,
+    "pid": 552122
+   },
+   {
+    "name": "Crocodile - OP14-120",
+    "number": "OP14-120",
+    "percent": 11.612364243943182,
+    "before": 11.97,
+    "now": 13.36,
+    "pid": 668640
+   }
+  ],
+  "down": [
+   {
+    "name": "One Piece Card Game Illustration Box Vol. 9",
+    "number": "",
+    "percent": -49.535356021909045,
+    "before": 162.49,
+    "now": 82.0,
+    "pid": 733411
+   },
+   {
+    "name": "One Piece Card Game Illustration Box Vol. 10",
+    "number": "",
+    "percent": -40.44172234595397,
+    "before": 161.64,
+    "now": 96.27,
+    "pid": 733414
+   },
+   {
+    "name": "Monkey.D.Luffy - P-080",
+    "number": "P-080",
+    "percent": -22.709576953023618,
+    "before": 38.53,
+    "now": 29.78,
+    "pid": 705727
+   },
+   {
+    "name": "Dracule Mihawk",
+    "number": "OP09-048",
+    "percent": -22.633744855967088,
+    "before": 2.43,
+    "now": 1.88,
+    "pid": 596978
+   }
+  ]
+ }
+}
