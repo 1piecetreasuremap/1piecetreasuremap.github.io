@@ -442,6 +442,18 @@ def send_kit(item):
     bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
 
 
+def share_nudge(media_id, token):
+    """Tells the owner in #post-kit that an Instagram post is live, so they can share it to
+    Facebook themselves (the bot no longer posts there). Never blocks the posting."""
+    try:
+        import bot
+        link = _graph("GET", "/" + media_id, fields="permalink", access_token=token).get("permalink", "")
+        bot.call("POST", "/channels/%s/messages" % _kit_id(), {
+            "content": "📣 **Now on Instagram** · go share it to Facebook: %s" % link, "allowed_mentions": {"parse": []}})
+    except Exception as error:
+        print("Post kit: no share reminder: %s" % error)
+
+
 def youtube_title(caption):
     """A YouTube headline in the style that gets views in this niche (from a YouTube search on
     2026-12-04): one card or product, a big number, a punchy word in caps, under 100 characters."""
@@ -560,9 +572,11 @@ def publish():
                         _wait(k, token)
                     box = _graph("POST", "/%s/media" % ig, media_type="CAROUSEL", children=",".join(kids), caption=item["caption"], access_token=token)["id"]
                 _wait(box, token)
-                _graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
+                pub = _graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
                 item["ig"] = True
                 print("Social: posted to Instagram (%s)." % item["id"])
+                if kit and not FACEBOOK:
+                    share_nudge(pub.get("id"), token)
             if FACEBOOK and not item["fb"]:
                 if len(urls) == 1:
                     _graph("POST", "/%s/photos" % page, url=urls[0], message=item["caption"], access_token=token)
