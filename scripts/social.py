@@ -21,6 +21,7 @@ QUEUE = os.path.join(SITE, "data", "social_queue.json")
 FONTS = os.path.join(SITE, "assets", "fonts")
 BASE_URL = "https://1piecetreasuremap.github.io/"
 GRAPH = "https://graph.facebook.com/v21.0"
+FACEBOOK = False  # the owner shares Instagram posts to Facebook by hand (decided 2026-12-03)
 W, H = 1080, 1350
 DEEP, WATER, SAND, SAND2, INK, GOLD = (7, 33, 43), (13, 70, 86), (242, 217, 162), (220, 183, 113), (46, 27, 13), (242, 187, 69)
 UP, DOWN = (45, 138, 75), (179, 32, 28)
@@ -436,8 +437,38 @@ def send_kit(item):
         note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok" if i == 0 else ""
         bot.send_files(channel, paths[i:i + 10], note)
     bot.call("POST", "/channels/%s/messages" % channel, {"content": _fit_text(item["caption"], 280, 2, _x_size), "allowed_mentions": {"parse": []}})
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": _fit_text(item["caption"], 1900, 5), "allowed_mentions": {"parse": []}})
+    title = youtube_title(item["caption"])
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": title + "\n\n" + _fit_text(item["caption"], 1890 - len(title), 5), "allowed_mentions": {"parse": []}})
     bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
+
+
+def youtube_title(caption):
+    """A YouTube headline in the style that gets views in this niche (from a YouTube search on
+    2026-12-04): one card or product, a big number, a punchy word in caps, under 100 characters."""
+    lines = caption.split("\n")
+    rows = re.findall(r"^[🟢🔴] (.+?)(?: \((.+?)\))?: \$([\d,.]+) → \$([\d,.]+) \(([+-]\d+)%\)$", caption, re.M)
+    if rows:
+        name, number, before, now, pct = max(rows, key=lambda r: abs(int(r[4])))
+        up = int(pct) > 0
+        title = "%s Just %s %s%% to $%s %s" % (name, "JUMPED" if up else "CRASHED", pct, now, "📈" if up else "📉")
+        tail = " | One Piece TCG"
+    else:
+        head = lines[0]
+        name = lines[1].strip() if len(lines) > 1 else head
+        more = " & More" if "products:" in head else ""
+        if "Out today" in head:
+            title, tail = "%s%s Is OUT TODAY!" % (name, more), " | One Piece Card Game"
+        elif "Out this week" in head:
+            title, tail = "%s%s Drops THIS WEEK!" % (name, more), " | One Piece Card Game"
+        elif "OCG" in head:
+            title, tail = "NEW in Japan: %s%s" % (name, more), " | Yu-Gi-Oh! OCG"
+        elif "Yu-Gi-Oh" in head:
+            title, tail = "NEW: %s%s" % (name, more), " | Yu-Gi-Oh! TCG"
+        elif "One Piece" in head:
+            title, tail = "NEW: %s%s Just Revealed" % (name, more), " | One Piece Card Game"
+        else:
+            title, tail = re.sub(r"^\W+", "", head), ""
+    return (title + tail) if len(title + tail) <= 100 else title[:100]
 
 
 def tiktok_text(caption):
@@ -503,7 +534,7 @@ def publish():
     kit = bool(os.environ.get("DISCORD_TOKEN", "").strip())
     q, changed = _load(), False
     for item in q:
-        social_done = not meta or (item["ig"] and item["fb"] and (item.get("th", True) or not th_token)) or item["tries"] >= 5
+        social_done = not meta or (item["ig"] and (item["fb"] or not FACEBOOK) and (item.get("th", True) or not th_token)) or item["tries"] >= 5
         if social_done and (item.get("kit", True) or not kit):
             continue
         urls = [BASE_URL + r for r in item.get("images") or [item["image"]]]
@@ -532,7 +563,7 @@ def publish():
                 _graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
                 item["ig"] = True
                 print("Social: posted to Instagram (%s)." % item["id"])
-            if not item["fb"]:
+            if FACEBOOK and not item["fb"]:
                 if len(urls) == 1:
                     _graph("POST", "/%s/photos" % page, url=urls[0], message=item["caption"], access_token=token)
                 else:
