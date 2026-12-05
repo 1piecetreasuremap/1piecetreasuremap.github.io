@@ -155,48 +155,62 @@ def ygo_prices():
 
 
 def ygo_maybe_post(force=False):
+    """TCGCSV updates once a day (about 3-4 PM New York). When new prices land, the moves are worked
+    out and kept as "pending"; they post at the next noon slot (or at once, if today's slot passed
+    with nothing to post). Fixed 2026-12-05: it used to wait for new prices AT noon, so it never posted."""
     try:
         with open(YGO_FILE, encoding="utf-8") as handle:
             state = json.load(handle)
     except FileNotFoundError:
         state = {}
     now = datetime.now(NY)
-    day = now.strftime("%Y-%m-%d")
-    if state.get("day") == day or (now.hour < YGO_HOUR and not force):
-        return
+    today = now.strftime("%Y-%m-%d")
+    changed = False
     stamp = get("https://tcgcsv.com/last-updated.txt").strip()
-    if stamp == state.get("updated"):
-        return  # no new prices yet
-    prices, group_of = ygo_prices()
-    if len(prices) < 5000:
-        print("Yu-Gi-Oh market watch: the price list looked too short, so it waits.")
-        return
-    pid = lambda key: int(re.match(r"\d+", key).group())
-    up, down = movers(state["prices"], prices) if state.get("prices") else ([], [])
-    up, down = up[:4], down[:4]
-    if up or down:
-        names = {}
-        for gid in sorted({group_of[pid(m[4])] for m in up + down}):
-            time.sleep(0.1)
-            for p in json.loads(get("%s/%d/products" % (YGO_BASE, gid)))["results"]:
-                number = next((x["value"] for x in p["extendedData"] if x["name"] == "Number"), "")
-                names[p["productId"]] = (re.sub(r"[\\*_`~|<>@#\[\]]", "", html.unescape(p["name"]))[:70], number)
+    if stamp != state.get("updated"):
+        prices, group_of = ygo_prices()
+        if len(prices) < 5000:
+            print("Yu-Gi-Oh market watch: the price list looked too short, so it waits.")
+            return
+        up, down = movers(state["prices"], prices) if state.get("prices") else ([], [])
+        up, down = up[:4], down[:4]
+        if up or down:
+            pid = lambda key: int(re.match(r"\d+", key).group())
+            names = {}
+            for gid in sorted({group_of[pid(m[4])] for m in up + down}):
+                time.sleep(0.1)
+                for p in json.loads(get("%s/%d/products" % (YGO_BASE, gid)))["results"]:
+                    number = next((x["value"] for x in p["extendedData"] if x["name"] == "Number"), "")
+                    names[p["productId"]] = (re.sub(r"[\\*_`~|<>@#\[\]]", "", html.unescape(p["name"]))[:70], number)
 
-        def row(m):
-            name, number = names.get(pid(m[4]), ("Unknown product", ""))
-            if m[4].endswith("e"):
-                name += " · 1st Edition"
-            return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid(m[4]))
-        nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
-        ups, downs, then, day = [row(m) for m in up], [row(m) for m in down], nice(state["updated"][:10]), nice(stamp[:10])
-        social.queue_market(ups, downs, then, day, game="ygo")
+            def row(m):
+                name, number = names.get(pid(m[4]), ("Unknown product", ""))
+                if m[4].endswith("e"):
+                    name += " · 1st Edition"
+                return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid(m[4]))
+            nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
+            state["pending"] = {"for": today if state.get("day") != today else "next",
+                                "up": [row(m) for m in up], "down": [row(m) for m in down],
+                                "then": nice(state["updated"][:10]), "now": nice(stamp[:10])}
+            print("Yu-Gi-Oh market watch: new moves saved for the next noon post.")
+        else:
+            print("Yu-Gi-Oh market watch: no big moves." if state.get("prices") else "Yu-Gi-Oh market watch: saved the first prices.")
+        state.update(updated=stamp, prices=prices)
+        changed = True
+    pending = state.get("pending")
+    if pending and pending["for"] == "next" and state.get("day") != today:
+        pending["for"] = today
+    if pending and pending["for"] <= today and state.get("day") != today and (now.hour >= YGO_HOUR or force):
+        social.queue_market(pending["up"], pending["down"], pending["then"], pending["now"], game="ygo")
         try:  # the 1 PM Yu-Gi-Oh! reel uses the same moves
             import reel_post
-            reel_post.remember(ups, downs, then, day, game="ygo")
+            reel_post.remember(pending["up"], pending["down"], pending["then"], pending["now"], game="ygo")
         except Exception as error:
             print("Reel: could not save the Yu-Gi-Oh! moves: %s" % type(error).__name__)
-        print("Yu-Gi-Oh market watch queued: %d up, %d down." % (len(up), len(down)))
-    else:
-        print("Yu-Gi-Oh market watch: no big moves today." if state.get("prices") else "Yu-Gi-Oh market watch: saved the first prices to compare tomorrow.")
-    with open(YGO_FILE, "w", encoding="utf-8") as handle:
-        json.dump({"day": day, "updated": stamp, "prices": prices}, handle, separators=(",", ":"))
+        print("Yu-Gi-Oh market watch queued: %d up, %d down." % (len(pending["up"]), len(pending["down"])))
+        state["day"] = today
+        state.pop("pending")
+        changed = True
+    if changed:
+        with open(YGO_FILE, "w", encoding="utf-8") as handle:
+            json.dump(state, handle, separators=(",", ":"))
