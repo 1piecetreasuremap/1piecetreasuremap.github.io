@@ -58,3 +58,22 @@ def run():
     with open(STATE, "w", encoding="utf-8") as h:
         json.dump(state, h)
     print("Watchdog: reported %d problem(s)." % len(new))
+
+
+def reminders():
+    """One-time reminders the owner asked for, sent to #post-kit at a New York time.
+    data/reminders.json: [{"at": "YYYY-MM-DD HH:MM", "text": "...", "sent": false}]"""
+    items = _read("reminders.json")
+    if not isinstance(items, list):
+        return
+    now = datetime.now(NY).strftime("%Y-%m-%d %H:%M")
+    due = [r for r in items if not r.get("sent") and r["at"] <= now]
+    if not due:
+        return
+    import bot
+    import social
+    for r in due:
+        bot.call("POST", "/channels/%s/messages" % social._kit_id(), {"content": "⏰ Reminder: " + r["text"], "allowed_mentions": {"parse": []}})
+        r["sent"] = True
+    with open(os.path.join(DATA, "reminders.json"), "w", encoding="utf-8") as h:
+        json.dump(items, h, indent=1, ensure_ascii=False)

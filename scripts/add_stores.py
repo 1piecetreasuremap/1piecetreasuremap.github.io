@@ -229,6 +229,7 @@ def main():
     try:
         import watchdog
         watchdog.run()
+        watchdog.reminders()
     except Exception as error:  # never stop the map
         print("Watchdog will be tried again: %s" % type(error).__name__)
     try:
