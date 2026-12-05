@@ -300,20 +300,24 @@ def _hype(body, color, art):
             + "<div class='speed'></div><div class='tint'></div><div class='dots'></div>%s</body></html>" % body)
 
 
-def hype_card_html(r, rank, then_day, now_day, img):
+GAME_CHIP = {"op": "OP TCG Market", "ygo": "YGO TCG Market"}
+GAME_ART = {"op": "Eiichiro Oda/Shueisha, Toei Animation, Bandai", "ygo": "Studio Dice/SHUEISHA, TV TOKYO, KONAMI"}
+
+
+def hype_card_html(r, rank, then_day, now_day, img, game="op"):
     up = r["percent"] > 0
     c = "#19d36b" if up else "#ff3b3b"
     big = abs(r["percent"]) >= 25
     word = ("PRICE SURGE" if up else "PRICE CRASH") if big else ("ON THE RISE" if up else "COOLING OFF")
     body = """
-<div class='top'><span class='chip'>OP TCG Market</span><span class='kicker'>#%d %s</span></div>
+<div class='top'><span class='chip'>__CHIP__</span><span class='kicker'>#%d %s</span></div>
 <div class='mega' style='top:120px'>%s</div>
 <div class='cardwrap' style='top:290px;margin-left:-245px;--h:680px;--ry:%s;--rz:%s'><div class='card'>%s</div></div>
 <div class='price' style='left:40px;top:640px'><div class='l' style='background:#5b6270'>THEN</div><div class='v'>%s</div><div class='d'>%s</div></div>
 <div class='price' style='right:40px;top:640px'><div class='l' style='background:%s'>NOW</div><div class='v'>%s</div><div class='d'>%s</div></div>
 <div class='name' style='top:1000px'>%s <span style='opacity:.6'>%s</span></div>
 <div class='pct' style='top:1066px'><span>%+d%%</span></div>
-<div class='legal'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
+<div class='legal'>Card image © __ART__ · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
 """ % (rank, "RISER" if up else "DROP", word, "-12deg" if up else "12deg", "2deg" if up else "-2deg",
        "<img src='%s'>" % esc(img) if img else "", money(r["before"]), esc(then_day), c, money(r["now"]), esc(now_day),
        esc(r["name"]), esc(r["number"]), round(r["percent"]))
@@ -324,10 +328,10 @@ def hype_card_html(r, rank, then_day, now_day, img):
     for v in (money(r["before"]), money(r["now"])):
         if len(v) > 8:
             body = body.replace("style='font-size:58px'>%s<" % v, "style='font-size:%dpx'>%s<" % (44 if len(v) <= 10 else 36, v))
-    return _hype(body, c, img)
+    return _hype(body.replace("__CHIP__", GAME_CHIP[game]).replace("__ART__", GAME_ART[game]), c, img)
 
 
-def hype_cover_html(up, down, then_day, now_day, img_for):
+def hype_cover_html(up, down, then_day, now_day, img_for, game="op"):
     hero = (up or down)[0]
     def fan(rows, color, top):
         n = len(rows)
@@ -341,16 +345,16 @@ def hype_cover_html(up, down, then_day, now_day, img_for):
                 x, top + abs(i - (n - 1) / 2) * 14, rot, esc(img_for(r) or ""), color, color, round(r["percent"]))
         return out
     body = """
-<div class='top'><span class='chip'>OP TCG Market</span><span class='kicker' style='color:#ffd23f'>%s → %s</span></div>
+<div class='top'><span class='chip'>__CHIP__</span><span class='kicker' style='color:#ffd23f'>%s → %s</span></div>
 <div class='mega' style='top:118px;font-size:150px;--c:#ffd23f'>DAILY<br>MARKET WATCH</div>
 <div style='position:absolute;top:418px;left:64px' class='kicker'><span style='color:#19d36b'>▲ BIGGEST RISERS</span></div>
 %s
 <div style='position:absolute;top:842px;left:64px' class='kicker'><span style='color:#ff3b3b'>▼ BIGGEST DROPS</span></div>
 %s
 <div style='position:absolute;bottom:66px;right:60px' class='swipe'>Swipe for every card ➜</div>
-<div class='legal'>Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Fan-made, not affiliated</div>
+<div class='legal'>Card images © __ART__ · Fan-made, not affiliated</div>
 """ % (esc(then_day), esc(now_day), fan(up, "#19d36b", 470), fan(down, "#ff3b3b", 890))
-    return _hype(body, "#ffd23f", img_for(hero))
+    return _hype(body.replace("__CHIP__", GAME_CHIP[game]).replace("__ART__", GAME_ART[game]), "#ffd23f", img_for(hero))
 
 
 def _cutout(url):

@@ -262,24 +262,29 @@ def _add(kind, caption, draw, count=1):
     print("Social: queued %s." % ", ".join(rels))
 
 
-def queue_market(up, down, then_day, now_day):
-    """The daily carousel: a cover, then one slide per card (at most 8)."""
+def queue_market(up, down, then_day, now_day, game="op"):
+    """The daily carousel: a cover, then one slide per card (at most 8). game "ygo" is the noon Yu-Gi-Oh! one."""
     up, down = up[:4], down[:4]
     rows = up + down
     line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", r["name"],
                                                    " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
-    caption = ("📈 Market Watch · %s\n\nThe biggest One Piece TCG price moves since %s:\n\n" % (now_day, then_day)
-               + "\n".join(line(r) for r in rows) + "\n\n" + NOTE + "\n" + CREDIT + "\n\n" + TAGS + " #cardprices")
+    ygo = game == "ygo"
+    caption = ("📈 %sMarket Watch · %s\n\nThe biggest %s price moves since %s:\n\n" % ("Yu-Gi-Oh! " if ygo else "", now_day, "Yu-Gi-Oh! TCG" if ygo else "One Piece TCG", then_day)
+               + "\n".join(line(r) for r in rows) + "\n\n" + NOTE + "\n"
+               + ("Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated." if ygo else CREDIT)
+               + "\n\n" + (YGO_TAGS if ygo else TAGS) + " #cardprices")
 
     def draw(paths):
         import render
         big = lambda r: card_url(r.get("pid"), "in_1000x1000")
-        pages = [render.hype_cover_html(up, down, then_day, now_day, big)] + [render.hype_card_html(r, i + 1, then_day, now_day, big(r)) for i, r in enumerate(rows)]
+        pages = [render.hype_cover_html(up, down, then_day, now_day, big, game)] + [render.hype_card_html(r, i + 1, then_day, now_day, big(r), game) for i, r in enumerate(rows)]
         if not render.render(pages, paths):  # simpler pictures if the browser is missing
+            if ygo:  # the simple pictures are One Piece only
+                raise RuntimeError("no browser for the Yu-Gi-Oh! pictures")
             market_picture(up, down, "%s to %s" % (then_day, now_day), paths[0])
             for i, r in enumerate(rows):
                 card_slide(r, i + 1, then_day, now_day, paths[i + 1])
-    _add("market", caption, draw, count=1 + len(rows))
+    _add("market-ygo" if ygo else "market", caption, draw, count=1 + len(rows))
 
 
 YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
@@ -463,7 +468,7 @@ def youtube_title(caption):
         name, number, before, now, pct = max(rows, key=lambda r: abs(int(r[4])))
         up = int(pct) > 0
         title = "%s Just %s %s%% to $%s %s" % (name, "JUMPED" if up else "CRASHED", pct, now, "📈" if up else "📉")
-        tail = " | One Piece TCG"
+        tail = " | Yu-Gi-Oh! TCG" if "Yu-Gi-Oh" in lines[0] else " | One Piece TCG"
     else:
         head = lines[0]
         name = lines[1].strip() if len(lines) > 1 else head

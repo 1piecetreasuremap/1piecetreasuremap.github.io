@@ -9,6 +9,7 @@ import os
 import re
 import time
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import urllib.request
 
 import bot
@@ -130,3 +131,66 @@ def to_socials(up, down, names, then, day):
         reel_post.remember([row(m) for m in up], [row(m) for m in down], nice(then), nice(day))
     except Exception as error:
         print("Reel: could not save tonight's moves: %s" % type(error).__name__)
+
+
+# ---------- Yu-Gi-Oh! (approved 2026-12-04: a daily carousel "just like one piece", at noon New York time) ----------
+# Socials only (Instagram, Threads, #post-kit): the Discord server is about One Piece.
+
+YGO_FILE = os.path.join(bot.DATA, "ygo_market.json")
+YGO_BASE = "https://tcgcsv.com/tcgplayer/2"
+YGO_HOUR = 12
+NY = ZoneInfo("America/New_York")
+EDITION = {"Unlimited": "", "Normal": "", "1st Edition": "e", "Limited": "l"}  # one price per printing
+
+
+def ygo_prices():
+    prices, group_of = {}, {}
+    for group in json.loads(get(YGO_BASE + "/groups"))["results"]:
+        time.sleep(0.05)
+        for p in json.loads(get("%s/%d/prices" % (YGO_BASE, group["groupId"])))["results"]:
+            if (p["marketPrice"] or 0) >= 1:
+                prices["%d%s" % (p["productId"], EDITION.get(p["subTypeName"], "x" + p["subTypeName"][:1].lower()))] = p["marketPrice"]
+                group_of[p["productId"]] = group["groupId"]
+    return prices, group_of
+
+
+def ygo_maybe_post(force=False):
+    try:
+        with open(YGO_FILE, encoding="utf-8") as handle:
+            state = json.load(handle)
+    except FileNotFoundError:
+        state = {}
+    now = datetime.now(NY)
+    day = now.strftime("%Y-%m-%d")
+    if state.get("day") == day or (now.hour < YGO_HOUR and not force):
+        return
+    stamp = get("https://tcgcsv.com/last-updated.txt").strip()
+    if stamp == state.get("updated"):
+        return  # no new prices yet
+    prices, group_of = ygo_prices()
+    if len(prices) < 5000:
+        print("Yu-Gi-Oh market watch: the price list looked too short, so it waits.")
+        return
+    pid = lambda key: int(re.match(r"\d+", key).group())
+    up, down = movers(state["prices"], prices) if state.get("prices") else ([], [])
+    up, down = up[:4], down[:4]
+    if up or down:
+        names = {}
+        for gid in sorted({group_of[pid(m[4])] for m in up + down}):
+            time.sleep(0.1)
+            for p in json.loads(get("%s/%d/products" % (YGO_BASE, gid)))["results"]:
+                number = next((x["value"] for x in p["extendedData"] if x["name"] == "Number"), "")
+                names[p["productId"]] = (re.sub(r"[\\*_`~|<>@#\[\]]", "", html.unescape(p["name"]))[:70], number)
+
+        def row(m):
+            name, number = names.get(pid(m[4]), ("Unknown product", ""))
+            if m[4].endswith("e"):
+                name += " · 1st Edition"
+            return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid(m[4]))
+        nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
+        social.queue_market([row(m) for m in up], [row(m) for m in down], nice(state["updated"][:10]), nice(stamp[:10]), game="ygo")
+        print("Yu-Gi-Oh market watch queued: %d up, %d down." % (len(up), len(down)))
+    else:
+        print("Yu-Gi-Oh market watch: no big moves today." if state.get("prices") else "Yu-Gi-Oh market watch: saved the first prices to compare tomorrow.")
+    with open(YGO_FILE, "w", encoding="utf-8") as handle:
+        json.dump({"day": day, "updated": stamp, "prices": prices}, handle, separators=(",", ":"))
