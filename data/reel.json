@@ -1,75 +1,76 @@
 {
- "made": "2026-12-04",
+ "made": "2026-12-05",
  "input": {
-  "then": "Dec 3",
-  "now": "Dec 4",
+  "then": "Dec 4",
+  "now": "Dec 5",
   "game": "One Piece",
+  "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Tony Tony.Chopper (ST01-006) (Jolly Roger Foil)",
-    "number": "ST01-006",
-    "percent": 120.68965517241378,
-    "before": 1.74,
-    "now": 3.84,
-    "pid": 586180
+    "name": "Monkey.D.Luffy (OP18 4th Anniversary)",
+    "number": "P-161",
+    "percent": 20.30075187969925,
+    "before": 5.32,
+    "now": 6.4,
+    "pid": 733375
    },
    {
-    "name": "Ms. Wednesday - P-145 (Premium Card Collection -Live Action Edition Vol.2 Baroqu",
-    "number": "P-145",
-    "percent": 50.17895490336435,
-    "before": 13.97,
-    "now": 20.98,
-    "pid": 690666
+    "name": "Devil Fruits Collection Vol. 3 (Retail Box Version)",
+    "number": "",
+    "percent": 20.0,
+    "before": 50.0,
+    "now": 60.0,
+    "pid": 714385
    },
    {
-    "name": "Hattori",
-    "number": "OP07-088",
-    "percent": 15.755102040816324,
-    "before": 12.25,
-    "now": 14.18,
-    "pid": 552122
+    "name": "Jinbe - OP14-040 (Alternate Art)",
+    "number": "OP14-040",
+    "percent": 19.95221027479092,
+    "before": 8.37,
+    "now": 10.04,
+    "pid": 668569
    },
    {
-    "name": "Crocodile - OP14-120",
-    "number": "OP14-120",
-    "percent": 11.612364243943182,
-    "before": 11.97,
-    "now": 13.36,
-    "pid": 668640
+    "name": "Rocks.D.Xebec (118)",
+    "number": "OP17-118",
+    "percent": 16.529774127310056,
+    "before": 9.74,
+    "now": 11.35,
+    "pid": 709836
    }
   ],
   "down": [
    {
     "name": "One Piece Card Game Illustration Box Vol. 9",
     "number": "",
-    "percent": -49.535356021909045,
-    "before": 162.49,
-    "now": 82.0,
+    "percent": -37.98780487804878,
+    "before": 82.0,
+    "now": 50.85,
     "pid": 733411
    },
    {
-    "name": "One Piece Card Game Illustration Box Vol. 10",
+    "name": "Iceburg (Alternate Art)",
+    "number": "OP18-061",
+    "percent": -19.797421731123375,
+    "before": 10.86,
+    "now": 8.71,
+    "pid": 735161
+   },
+   {
+    "name": "Monkey.D.Luffy (118)",
+    "number": "OP18-118",
+    "percent": -14.329268292682919,
+    "before": 13.12,
+    "now": 11.24,
+    "pid": 733015
+   },
+   {
+    "name": "DON!! Card (Enel Lightning) (Double Pack Set Vol. 10)",
     "number": "",
-    "percent": -40.44172234595397,
-    "before": 161.64,
-    "now": 96.27,
-    "pid": 733414
-   },
-   {
-    "name": "Monkey.D.Luffy - P-080",
-    "number": "P-080",
-    "percent": -22.709576953023618,
-    "before": 38.53,
-    "now": 29.78,
-    "pid": 705727
-   },
-   {
-    "name": "Dracule Mihawk",
-    "number": "OP09-048",
-    "percent": -22.633744855967088,
-    "before": 2.43,
-    "now": 1.88,
-    "pid": 596978
+    "percent": -14.090909090909102,
+    "before": 4.4,
+    "now": 3.78,
+    "pid": 689810
    }
   ]
  },
@@ -81,5 +82,82 @@
  "assets": [
   "market-watch-2026-12-04.mp4"
  ],
- "posted": "2026-12-04"
+ "posted": "2026-12-04",
+ "ygo": {
+  "made": "2026-12-05",
+  "input": {
+   "then": "Dec 4",
+   "now": "Dec 5",
+   "game": "Yu-Gi-Oh!",
+   "market": "YGO TCG MARKET",
+   "up": [
+    {
+     "name": "Colossal Fighter (Blue)",
+     "number": "DL09-EN012",
+     "percent": 400.6677796327212,
+     "before": 5.99,
+     "now": 29.99,
+     "pid": 77368
+    },
+    {
+     "name": "Sinister Serpent (Mosaic Rare)",
+     "number": "BP02-EN015",
+     "percent": 171.5,
+     "before": 2.0,
+     "now": 5.43,
+     "pid": 69493
+    },
+    {
+     "name": "The Bright Lights of Raise Moon (Super Rare) · 1st Edition",
+     "number": "GLVI-EN026",
+     "percent": 116.969696969697,
+     "before": 1.65,
+     "now": 3.58,
+     "pid": 735854
+    },
+    {
+     "name": "Armed Samurai - Ben Kei (Red)",
+     "number": "DL14-EN003",
+     "percent": 80.18018018018017,
+     "before": 9.99,
+     "now": 18.0,
+     "pid": 77579
+    }
+   ],
+   "down": [
+    {
+     "name": "After the Struggle",
+     "number": "LOD-EN086",
+     "percent": -71.69421487603306,
+     "before": 9.68,
+     "now": 2.74,
+     "pid": 137437
+    },
+    {
+     "name": "Gorz the Emissary of Darkness (Blue)",
+     "number": "DL13-EN013",
+     "percent": -37.813021702838064,
+     "before": 11.98,
+     "now": 7.45,
+     "pid": 80451
+    },
+    {
+     "name": "Funny Dark Rabbit (Secret Rare) · 1st Edition",
+     "number": "MAMS-EN039",
+     "percent": -32.17665615141956,
+     "before": 3.17,
+     "now": 2.15,
+     "pid": 731602
+    },
+    {
+     "name": "Zenet Revelator Nefertari · 1st Edition",
+     "number": "GLVI-EN001",
+     "percent": -31.378763866877964,
+     "before": 6.31,
+     "now": 4.33,
+     "pid": 735803
+    }
+   ]
+  }
+ }
 }
