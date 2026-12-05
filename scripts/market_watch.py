@@ -188,7 +188,13 @@ def ygo_maybe_post(force=False):
                 name += " · 1st Edition"
             return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid(m[4]))
         nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
-        social.queue_market([row(m) for m in up], [row(m) for m in down], nice(state["updated"][:10]), nice(stamp[:10]), game="ygo")
+        ups, downs, then, day = [row(m) for m in up], [row(m) for m in down], nice(state["updated"][:10]), nice(stamp[:10])
+        social.queue_market(ups, downs, then, day, game="ygo")
+        try:  # the 1 PM Yu-Gi-Oh! reel uses the same moves
+            import reel_post
+            reel_post.remember(ups, downs, then, day, game="ygo")
+        except Exception as error:
+            print("Reel: could not save the Yu-Gi-Oh! moves: %s" % type(error).__name__)
         print("Yu-Gi-Oh market watch queued: %d up, %d down." % (len(up), len(down)))
     else:
         print("Yu-Gi-Oh market watch: no big moves today." if state.get("prices") else "Yu-Gi-Oh market watch: saved the first prices to compare tomorrow.")

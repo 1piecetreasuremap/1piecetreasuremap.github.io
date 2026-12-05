@@ -38,6 +38,7 @@ const today = new Date();
 const now = input.now || fmt(today);
 const then = input.then || fmt(new Date(today.getTime() - 864e5));
 const game = input.game || 'One Piece';
+const ART = game === 'One Piece' ? 'Eiichiro Oda/Shueisha, Toei Animation, Bandai' : 'Studio Dice/SHUEISHA, TV TOKYO, KONAMI';
 
 // ---------- clean names ----------
 // "Edward.Newgate (001) (Alternate Art) · Foil" -> display "Edward.Newgate", spoken "Edward Newgate"
@@ -45,7 +46,7 @@ const game = input.game || 'One Piece';
 const SAY = {Vinsmoke: 'Vin smoke'};
 const parse = (raw) => {
   const name = raw.replace(/·\s*foil/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s*\(.*$/, '').replace(/\s+-\s+[A-Z]+\d*-\d+\s*$/, '').trim();  // also drops a cut-off "(..." and a trailing " - P-145"
-  const spoken = Object.entries(SAY).reduce((t, [k, v]) => t.replace(new RegExp(`\\b${k}\\b`, 'g'), v), name).replace(/\bVol\.\s*/gi, 'Volume ').replace(/\./g, ' ').replace(/!!/g, '').replace(/&/g, ' and ').replace(/\s+/g, ' ').trim();
+  const spoken = Object.entries(SAY).reduce((t, [k, v]) => t.replace(new RegExp(`\\b${k}\\b`, 'g'), v), name).replace(/\bVol\.\s*/gi, 'Volume ').replace(/\./g, ' ').replace(/!!/g, '').replace(/&/g, ' and ').replace(/·/g, ',').replace(/\s+/g, ' ').trim();
   return {name, spoken};
 };
 const sayMoney = (v) => {
@@ -257,7 +258,7 @@ const toCard = async (c) => {
 const props = {
   then, now,
   market: input.market || (game === 'One Piece' ? 'OP TCG MARKET' : `${game} MARKET`.toUpperCase()),
-  credit: input.credit || 'Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated',
+  credit: input.credit || `Card image © ${ART} · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated`,
   ups: await Promise.all(ups.map(toCard)),
   downs: await Promise.all(downs.map(toCard)),
   lines: vo, whoosh: 'run/whoosh.wav', hit: 'run/hit.wav', room: 'run/room.wav',
@@ -292,14 +293,14 @@ const ytTitle = (() => {
 const caption = [
   `YouTube title: ${ytTitle}`,
   '',
-  `📈 Market Watch · ${now}`,
+  `📈 ${game === 'One Piece' ? '' : game + ' '}Market Watch · ${now}`,
   '',
   `The biggest ${game} TCG price moves since ${then}:`,
   '',
   ...all.map(row),
   '',
   'Prices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.',
-  'Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.',
+  `Card images © ${ART}. Fan-made, not affiliated.`,
   '',
   game === 'One Piece' ? '#onepiecetcg #onepiececardgame #optcg #tcg #cardprices' : '#yugioh #yugiohtcg #tcg #cardprices #yugiohcards',
 ].join('\n');

@@ -1,5 +1,7 @@
-"""The nightly Market Watch reel: at 8 PM New York time it turns the day's price moves into a
-reel and posts it to Instagram and Threads, then sends the post kit to #post-kit.
+"""The daily Market Watch reels: they turn the day's price moves into a reel and post it to
+Instagram and Threads, then send the post kit to #post-kit.
+  One Piece: 6 PM New York (moved from 8 PM by the owner's schedule, 2026-12-04).
+  Yu-Gi-Oh!: 1 PM New York (added 2026-12-04, from the noon Yu-Gi-Oh! carousel).
 
 The owner approved this on 2026-12-04: it posts without asking, then tells them in #post-kit
 so they can share it to Facebook, X, YouTube and TikTok themselves.
@@ -24,8 +26,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, "..")
 STATE = os.path.join(SITE, "data", "reel.json")
 TODAY_INPUT = os.path.join(SITE, "reel", "today.json")
+TODAY_GAME = os.path.join(SITE, "reel", "game.txt")  # which game today.json is for
 NY = ZoneInfo("America/New_York")
-POST_HOUR = 20  # 8 PM New York
+POST_HOUR = {"op": 18, "ygo": 13}  # New York time
+GAME = {"op": ("One Piece", "OP TCG MARKET", ""), "ygo": ("Yu-Gi-Oh!", "YGO TCG MARKET", "Yu-Gi-Oh! ")}
 RELEASE_TAG = "reels"
 # A saved Instagram sound, kept low under the voice (the owner lets me pick; never their own voice sounds)
 IG_SOUND = {"audio_id": "27040248002245754", "audio_volume": 20, "video_volume": 100}
@@ -44,25 +48,37 @@ def _save(state):
         json.dump(state, h, indent=1, ensure_ascii=False)
 
 
-def remember(up, down, then_day, now_day):
-    """Called when the daily Market Watch carousel is queued: keeps its moves for tonight's reel."""
+def _part(state, game):
+    """One Piece keeps the top level of data/reel.json (as before); Yu-Gi-Oh! lives under "ygo"."""
+    return state if game == "op" else state.setdefault(game, {})
+
+
+def remember(up, down, then_day, now_day, game="op"):
+    """Called when a daily Market Watch carousel is queued: keeps its moves for that game's reel."""
     state = _load()
-    state.update(made=datetime.now(NY).strftime("%Y-%m-%d"),
-                 input={"then": then_day, "now": now_day, "game": "One Piece", "up": up[:4], "down": down[:4]})
+    name, market, _ = GAME[game]
+    _part(state, game).update(made=datetime.now(NY).strftime("%Y-%m-%d"),
+                              input={"then": then_day, "now": now_day, "game": name, "market": market, "up": up[:4], "down": down[:4]})
     _save(state)
 
 
 def due(force=False):
+    """Writes reel/today.json and reel/game.txt for the first reel that is due (one per run)."""
     state, now = _load(), datetime.now(NY)
     today = now.strftime("%Y-%m-%d")
-    if not state.get("input") or state.get("made") != today or state.get("posted") == today:
-        return False
-    if now.hour < POST_HOUR and not force:
-        return False
-    os.makedirs(os.path.dirname(TODAY_INPUT), exist_ok=True)
-    with open(TODAY_INPUT, "w", encoding="utf-8") as h:
-        json.dump(state["input"], h, ensure_ascii=False)
-    return True
+    for game in ("op", "ygo"):
+        part = _part(state, game)
+        if not part.get("input") or part.get("made") != today or part.get("posted") == today:
+            continue
+        if now.hour < POST_HOUR[game] and not force:
+            continue
+        os.makedirs(os.path.dirname(TODAY_INPUT), exist_ok=True)
+        with open(TODAY_INPUT, "w", encoding="utf-8") as h:
+            json.dump(part["input"], h, ensure_ascii=False)
+        with open(TODAY_GAME, "w") as h:
+            h.write(game)
+        return True
+    return False
 
 
 # ---------- hosting the video (a GitHub release, deleted after the owner confirms) ----------
@@ -149,17 +165,22 @@ def threads(url, caption):
     print("Reel: posted to Threads.")
 
 
-def kit(url, title, caption):
+def kit(url, title, caption, label=""):
     import bot
     channel = social._kit_id()
     say = lambda text: bot.call("POST", "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}})
-    say("🎬 **Market Watch reel** · it's live on Instagram and Threads · download the video: %s\nThen copy each text below: 1) X  2) YouTube  3) TikTok" % url)
+    say("🎬 **%sMarket Watch reel** · it's live on Instagram and Threads · download the video: %s\nThen copy each text below: 1) X  2) YouTube  3) TikTok" % (label, url))
     say(social._fit_text(caption, 280, 2, social._x_size))
     say(title + "\n\n" + social._fit_text(caption, 1890 - len(title), 5))
     say(social.tiktok_text(caption))
 
 
 def post(mp4):
+    try:
+        with open(TODAY_GAME) as h:
+            game = h.read().strip() or "op"
+    except FileNotFoundError:
+        game = "op"
     with open(mp4[:-4] + ".txt", encoding="utf-8") as h:
         text = h.read().strip()
     title, caption = ("", text)
@@ -167,10 +188,11 @@ def post(mp4):
         first, _, rest = text.partition("\n")
         title, caption = first.split(":", 1)[1].strip(), rest.strip()
     state = _load()
+    part = _part(state, game)
     today = datetime.now(NY).strftime("%Y-%m-%d")
-    name = "market-watch-%s.mp4" % today
+    name = "market-watch-%s%s.mp4" % ("" if game == "op" else game + "-", today)
     url = host(mp4, name)
-    done = state.setdefault("done", {})
+    done = part.setdefault("done", {})
     errors = []
     if not done.get("ig") == today:
         try:
@@ -187,7 +209,7 @@ def post(mp4):
             errors.append("Threads: %s" % error)
     if not done.get("kit") == today:
         try:
-            kit(url, title or social.youtube_title(caption), caption)
+            kit(url, title or social.youtube_title(caption), caption, GAME[game][2])
             done["kit"] = today
         except Exception as error:
             errors.append("Post kit: %s" % error)
@@ -195,7 +217,7 @@ def post(mp4):
     if name not in state["assets"]:
         state["assets"].append(name)
     if not errors:
-        state["posted"] = today
+        part["posted"] = today
     _save(state)
     for e in errors:
         print("Reel: %s" % e)
