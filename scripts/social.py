@@ -500,6 +500,8 @@ def yt_fit(title):
     if len(t) > YT_DESKTOP and " | " in t:
         head, tail = t.rsplit(" | ", 1)
         tail = tail.split(",")[0].strip() if len(head) + len(tail) + 3 > YT_DESKTOP else tail  # keep the subject whole
+        if len(head) + len(tail) + 3 > YT_DESKTOP:  # still too long: keep just the game name
+            tail = next((g for g in ("Yu-Gi-Oh!", "Yu-Gi-Oh", "One Piece TCG", "One Piece") if g in tail), tail)
         room = YT_DESKTOP - len(tail) - 3
         t = (head if len(head) <= room else head[:room - 1].rstrip() + "…") + " | " + tail
     return t if len(t) <= YT_DESKTOP else t[:YT_DESKTOP - 1].rstrip() + "…"
