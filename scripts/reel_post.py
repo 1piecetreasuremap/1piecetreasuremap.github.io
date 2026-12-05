@@ -33,6 +33,9 @@ GAME = {"op": ("One Piece", "OP TCG MARKET", ""), "ygo": ("Yu-Gi-Oh!", "YGO TCG 
 RELEASE_TAG = "reels"
 # A saved Instagram sound, kept low under the voice (the owner lets me pick; never their own voice sounds)
 IG_SOUND = {"audio_id": "27040248002245754", "audio_volume": 20, "video_volume": 100}
+# Music is picked from Instagram's own sounds, never baked into the video (owner's rule, 2026-12-04):
+# Yu-Gi-Oh! posts get a Yu-Gi-Oh! sound (the owner's saved "熱き決闘者たち" duel BGM).
+IG_SOUNDS = {"op": IG_SOUND, "ygo": dict(IG_SOUND, audio_id="1481675799207843")}
 
 
 def _load():
@@ -133,11 +136,11 @@ def _ig_wait(box, token):
     raise RuntimeError("Instagram took too long to process the video")
 
 
-def instagram(url, caption):
+def instagram(url, caption, sound=None):
     token, ig = os.environ["META_PAGE_TOKEN"].strip(), os.environ["META_IG_ID"].strip()
     base = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", is_ai_generated="true", access_token=token)
     try:
-        box = social._graph("POST", "/%s/media" % ig, audio_configuration=json.dumps(IG_SOUND), **base)["id"]
+        box = social._graph("POST", "/%s/media" % ig, audio_configuration=json.dumps(sound or IG_SOUND), **base)["id"]
     except RuntimeError as error:  # post without the extra sound rather than not at all
         print("Reel: Instagram sound not accepted (%s), posting without it." % error)
         box = social._graph("POST", "/%s/media" % ig, **base)["id"]
@@ -196,7 +199,7 @@ def post(mp4):
     errors = []
     if not done.get("ig") == today:
         try:
-            media, token = instagram(url, caption)
+            media, token = instagram(url, caption, IG_SOUNDS[game])
             done["ig"] = today
             social.share_nudge(media, token)
         except Exception as error:
