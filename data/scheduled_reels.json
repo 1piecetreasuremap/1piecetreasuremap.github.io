@@ -19,6 +19,10 @@
   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/rulings-fuwalos-2026-12-04.mp4",
   "title": "A NEGATED Fuwalos Still Counts | Yu-Gi-Oh Ruling, Konami Q&A #7813",
   "caption": "📖 Read It Again: Mulcharmy Fuwalos\n\nYour Fuwalos gets hit by Solemn Strike. You've still got a second Fuwalos and a Purulia in hand, so you'd think there are two more drops left this turn.\n\nThere's one.\n\nLook at the card's last line: \"You can only activate 1 other 'Mulcharmy' monster effect, the turn you activate this effect.\" Negated doesn't mean it wasn't activated, so the first one still counts. The second Fuwalos is fine, and Purulia's locked for the rest of the turn.\n\nSource: Konami's official card database, Q&A #7813. It works the same way for Purulia and Nyarus.\n\nCard images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohrulings",
-  "done": {}
+  "done": {
+   "ig": true,
+   "th": true,
+   "kit": true
+  }
  }
 ]
