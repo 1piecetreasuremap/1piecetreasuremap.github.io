@@ -442,8 +442,7 @@ def send_kit(item):
         note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok" if i == 0 else ""
         bot.send_files(channel, paths[i:i + 10], note)
     bot.call("POST", "/channels/%s/messages" % channel, {"content": _fit_text(item["caption"], 280, 2, _x_size), "allowed_mentions": {"parse": []}})
-    title = youtube_title(item["caption"])
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": title + "\n\n" + _fit_text(item["caption"], 1890 - len(title), 5), "allowed_mentions": {"parse": []}})
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": youtube_text(youtube_title(item["caption"]), item["caption"]), "allowed_mentions": {"parse": []}})
     bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
 
 
@@ -486,6 +485,50 @@ def youtube_title(caption):
         else:
             title, tail = re.sub(r"^\W+", "", head), ""
     return (title + tail) if len(title + tail) <= 100 else title[:100]
+
+
+YT_DESKTOP = 60  # YouTube search cuts titles near 60 characters (yt-package skill rules)
+
+
+def yt_fit(title):
+    """yt-package rules: subject first, at most 60 characters, no emoji eating the space."""
+    t = re.sub(r"\s*[📈📉🔥]\s*", " ", title).strip()
+    t = re.sub(r"\s+", " ", t)
+    for cut in (" Market Watch", " · 1st Edition", " Just"):
+        if len(t) > YT_DESKTOP:
+            t = t.replace(cut, "", 1)
+    if len(t) > YT_DESKTOP and " | " in t:
+        head, tail = t.rsplit(" | ", 1)
+        tail = tail.split(",")[0].strip() if len(head) + len(tail) + 3 > YT_DESKTOP else tail  # keep the subject whole
+        room = YT_DESKTOP - len(tail) - 3
+        t = (head if len(head) <= room else head[:room - 1].rstrip() + "…") + " | " + tail
+    return t if len(t) <= YT_DESKTOP else t[:YT_DESKTOP - 1].rstrip() + "…"
+
+
+def youtube_text(title, caption):
+    """The YouTube kit message (yt-seo skill rules): the title, two search-facing lines up top
+    (they show above "...more"), the caption, then up to 15 plain tags for YouTube's tag box."""
+    ygo = "yugioh" in caption.lower() or "yu-gi-oh" in caption.lower()
+    game = "Yu-Gi-Oh!" if ygo else "One Piece"
+    rows = re.findall(r"^[🟢🔴] (.+?)(?: \((.+?)\))?: \$([\d,.]+) → \$([\d,.]+) \(([+-]\d+)%\)$", caption, re.M)
+    names = [re.sub(r"\s*\(.*?\)|\s*·.*$", "", r[0]).strip() for r in rows]
+    lead = ""
+    if rows:
+        top = sorted(rows, key=lambda r: -abs(int(r[4])))[:2]
+        moves = ", ".join("%s %s%%" % (re.sub(r"\s*\(.*?\)|\s*·.*$", "", r[0]).strip(), r[4]) for r in top)
+        lead = ("Today's biggest %s card price changes: %s.\n"
+                "%s TCG market prices from TCGplayer, updated daily.\n\n" % (game, moves, game))
+    base = (["yugioh", "yu-gi-oh", "yugioh tcg", "ygo", "yugioh cards"] if ygo
+            else ["one piece tcg", "one piece card game", "optcg", "one piece cards"])
+    if rows:
+        base += ["yugioh card prices", "yugioh market watch"] if ygo else ["one piece card prices", "optcg market watch"]
+    tags = []
+    for tag in base + [n.lower() for n in names]:
+        if tag and tag not in tags and len(tags) < 15:
+            tags.append(tag)
+    title = yt_fit(title)
+    tail = "\n\nTags: " + ", ".join(tags)
+    return title + "\n\n" + lead + _fit_text(caption, 1890 - len(title) - len(lead) - len(tail), 5) + tail
 
 
 def tiktok_text(caption):
