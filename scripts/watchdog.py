@@ -1,0 +1,60 @@
+"""Watchdog (added 2026-12-05 after the Yu-Gi-Oh! noon post was missed). Runs inside the bot on GitHub
+every ~20 minutes. If a daily post is late, it says so ONCE in #post-kit, so nothing fails silently.
+Nothing here needs the Mac."""
+import json
+import os
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+NY = ZoneInfo("America/New_York")
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+STATE = os.path.join(DATA, "watchdog.json")
+
+
+def _read(name):
+    try:
+        with open(os.path.join(DATA, name), encoding="utf-8") as h:
+            return json.load(h)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def problems(now):
+    today, hm = now.strftime("%Y-%m-%d"), now.hour * 100 + now.minute
+    found = []
+    ygo, reel, market = _read("ygo_market.json"), _read("reel.json"), _read("market.json")
+    if hm >= 1645 and ygo.get("day") != today:
+        found.append(("ygo-carousel", "the Yu-Gi-Oh! Market Watch carousel hasn't posted today"))
+    if hm >= 1730 and not str(market.get("updated", "")).startswith(today):
+        found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today (no new prices yet)"))
+    y = reel.get("ygo", {})
+    if hm >= 1830 and y.get("made") == today and y.get("posted") != today:
+        found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
+    if hm >= 1930 and reel.get("made") == today and reel.get("posted") != today:
+        found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
+    for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
+        if item.get("tries", 0) >= 5 and not item.get("ig"):
+            found.append(("queue-" + item["id"], "a post (%s) failed 5 times on Instagram" % item["id"]))
+    for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:
+        if item.get("tries", 0) >= 3:
+            found.append(("timed-" + item["at"], "the timed reel \"%s\" failed 3 times" % item["label"]))
+    return found
+
+
+def run():
+    now = datetime.now(NY)
+    today = now.strftime("%Y-%m-%d")
+    state = _read("watchdog.json")
+    said = set(state.get(today, []))
+    new = [(k, text) for k, text in problems(now) if k not in said]
+    if not new:
+        return
+    import bot
+    import social
+    bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
+        "content": "⚠️ **Watchdog** · " + "; ".join(t for _, t in new) + ". Tell Boss in Claude to fix it.",
+        "allowed_mentions": {"parse": []}})
+    state = {today: sorted(said | {k for k, _ in new})}  # keeps only today
+    with open(STATE, "w", encoding="utf-8") as h:
+        json.dump(state, h)
+    print("Watchdog: reported %d problem(s)." % len(new))

@@ -29,7 +29,7 @@ def run():
         errors = []
         if not done.get("ig"):
             try:
-                media, token = reel_post.instagram(item["ig_url"], item["caption"], reel_post.IG_SOUNDS[item.get("game", "ygo" if "#yugioh" in item["caption"] else "op")])
+                media, token = reel_post.instagram(item["ig_url"], item["caption"], reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]))
                 done["ig"] = True
                 social.share_nudge(media, token)
             except Exception as error:

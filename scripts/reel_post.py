@@ -32,10 +32,25 @@ POST_HOUR = {"op": 18, "ygo": 13}  # New York time
 GAME = {"op": ("One Piece", "OP TCG MARKET", ""), "ygo": ("Yu-Gi-Oh!", "YGO TCG MARKET", "Yu-Gi-Oh! ")}
 RELEASE_TAG = "reels"
 # A saved Instagram sound, kept low under the voice (the owner lets me pick; never their own voice sounds)
-IG_SOUND = {"audio_id": "27040248002245754", "audio_volume": 20, "video_volume": 100}
-# Music is picked from Instagram's own sounds, never baked into the video (owner's rule, 2026-12-04):
-# Yu-Gi-Oh! posts get a Yu-Gi-Oh! sound (the owner's saved "熱き決闘者たち" duel BGM).
-IG_SOUNDS = {"op": IG_SOUND, "ygo": dict(IG_SOUND, audio_id="1481675799207843")}
+# Music comes ONLY from sounds the owner saved on Instagram that belong to OTHER accounts, never the
+# owner's own (rule, 2026-12-05), rotated so reels don't repeat. Owners checked with the API on 2026-12-05.
+SAVED = {"ygo": ["1481675799207843",   # 熱き決闘者たち (flcdesu), Yu-Gi-Oh! duel BGM
+                 "35770127332635880"],  # KIMERU - Overlap (zubatcg), Yu-Gi-Oh! opening
+         "op": ["27040248002245754"],   # anime song (dailyanime_song)
+         "any": ["26965815049678656",   # darkelfshop
+                 "25439525272387964",   # alteredaberrations
+                 "797895432413524"]}    # scarabguild
+OWNER_SOUNDS = {"2472672589767353", "712302188213713", "1057203885838984", "925542146333444", "720116063796656", "2640752229389179"}
+
+
+def pick_sound(game, salt=""):
+    """A different saved sound each day (and per reel), from the game's own sounds plus the general ones."""
+    pool = [a for a in SAVED[game] + SAVED["any"] if a not in OWNER_SOUNDS]
+    n = datetime.now(NY).toordinal() * 7 + sum(map(ord, salt))
+    return {"audio_id": pool[n % len(pool)], "audio_volume": 20, "video_volume": 100}
+
+
+IG_SOUND = pick_sound("op")
 
 
 def _load():
@@ -199,7 +214,7 @@ def post(mp4):
     errors = []
     if not done.get("ig") == today:
         try:
-            media, token = instagram(url, caption, IG_SOUNDS[game])
+            media, token = instagram(url, caption, pick_sound(game, name))
             done["ig"] = today
             social.share_nudge(media, token)
         except Exception as error:

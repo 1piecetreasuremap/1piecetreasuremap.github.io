@@ -227,6 +227,11 @@ def main():
     except Exception as error:  # never stop the map
         print("Market watch will be tried again: %s" % type(error).__name__)
     try:
+        import watchdog
+        watchdog.run()
+    except Exception as error:  # never stop the map
+        print("Watchdog will be tried again: %s" % type(error).__name__)
+    try:
         import scheduled_reels
         scheduled_reels.run()
     except Exception as error:  # never stop the map
