@@ -90,7 +90,8 @@
  "assets": [
   "market-watch-2026-12-04.mp4",
   "market-watch-ygo-2026-12-05.mp4",
-  "market-watch-2026-12-05.mp4"
+  "market-watch-2026-12-05.mp4",
+  "market-watch-ygo-2026-12-06.mp4"
  ],
  "posted": "2026-12-05",
  "ygo": {
@@ -102,7 +103,7 @@
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Stars of Raise Moon \u00b7 1st Edition",
+     "name": "Stars of Raise Moon · 1st Edition",
      "number": "GLVI-EN024",
      "percent": 219.2405063291139,
      "before": 7.9,
@@ -111,7 +112,7 @@
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/735849_in_1000x1000.jpg"
     },
     {
-     "name": "Suijin \u00b7 1st Edition",
+     "name": "Suijin · 1st Edition",
      "number": "MRD-027",
      "percent": 193.33986287952985,
      "before": 20.42,
@@ -120,7 +121,7 @@
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/22461_in_1000x1000.jpg"
     },
     {
-     "name": "Squeeze, the New Moon of Raise Moon \u00b7 1st Edition",
+     "name": "Squeeze, the New Moon of Raise Moon · 1st Edition",
      "number": "GLVI-EN021",
      "percent": 136.6858237547893,
      "before": 10.44,
@@ -140,7 +141,7 @@
    ],
    "down": [
     {
-     "name": "Dragon Knight Draco-Equiste (Ghost Rare) \u00b7 1st Edition",
+     "name": "Dragon Knight Draco-Equiste (Ghost Rare) · 1st Edition",
      "number": "DREV-EN038",
      "percent": -64.72319895330772,
      "before": 122.29,
@@ -149,7 +150,7 @@
      "image": "https://tcgplayer-cdn.tcgplayer.com/product/57792_in_1000x1000.jpg"
     },
     {
-     "name": "Exodia the Forbidden One \u00b7 1st Edition",
+     "name": "Exodia the Forbidden One · 1st Edition",
      "number": "LOB-124",
      "percent": -50.184816183823585,
      "before": 1349.99,
@@ -167,7 +168,7 @@
      "image": "https://images.ygoprodeck.com/images/cards/58120309.jpg"
     },
     {
-     "name": "Zenet-Nakhte Sphinx \u00b7 1st Edition",
+     "name": "Zenet-Nakhte Sphinx · 1st Edition",
      "number": "GLVI-EN003",
      "percent": -45.205479452054796,
      "before": 2.19,
@@ -178,10 +179,10 @@
    ]
   },
   "done": {
-   "ig": "2026-12-05",
-   "th": "2026-12-05",
-   "kit": "2026-12-05"
+   "ig": "2026-12-06",
+   "th": "2026-12-06",
+   "kit": "2026-12-06"
   },
-  "posted": "2026-12-05"
+  "posted": "2026-12-06"
  }
 }
