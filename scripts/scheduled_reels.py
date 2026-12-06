@@ -64,3 +64,30 @@ def reel_post_kit(item):
     say(social._fit_text(caption, 280, 2, social._x_size))
     say(social.youtube_text(title, caption))
     say(social.tiktok_text(caption))
+
+
+# ---------- one-off picture posts (e.g. the Pulls tab), added 2026-12-05 ----------
+PHOTOS = os.path.join(HERE, "..", "data", "scheduled_posts.json")
+
+
+def run_photos():
+    """data/scheduled_posts.json: [{"at": "YYYY-MM-DD HH:MM", "id", "images": ["posts/....jpg"], "caption", "queued": false}]
+    At its time, an item joins the normal post queue: Instagram + Threads, then the #post-kit kit."""
+    try:
+        with open(PHOTOS, encoding="utf-8") as h:
+            items = json.load(h)
+    except (FileNotFoundError, ValueError):
+        return
+    now = datetime.now(NY).strftime("%Y-%m-%d %H:%M")
+    due = [i for i in items if not i.get("queued") and i["at"] <= now]
+    if not due:
+        return
+    q = social._load()
+    for i in due:
+        q.append({"id": i["id"], "images": i["images"], "caption": i["caption"][:2000], "made": i["id"],
+                  "ig": False, "fb": False, "th": False, "kit": False, "tries": 0})
+        i["queued"] = True
+        print("Scheduled post queued: %s" % i["id"])
+    social._save(q)
+    with open(PHOTOS, "w", encoding="utf-8") as h:
+        json.dump(items, h, indent=1, ensure_ascii=False)

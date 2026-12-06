@@ -235,6 +235,7 @@ def main():
     try:
         import scheduled_reels
         scheduled_reels.run()
+        scheduled_reels.run_photos()
     except Exception as error:  # never stop the map
         print("Scheduled reels will be tried again: %s" % type(error).__name__)
     try:
