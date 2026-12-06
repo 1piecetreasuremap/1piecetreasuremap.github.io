@@ -246,7 +246,7 @@ def _add(kind, caption, draw, count=1):
         import PIL  # noqa: F401
     except ImportError:
         print("Social: the picture tool is missing, so nothing was queued.")
-        return
+        return None
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     taken = {i["id"] for i in _load()}
     base, n = stamp, 1
@@ -260,6 +260,7 @@ def _add(kind, caption, draw, count=1):
     q.append({"id": stamp + "-" + kind, "images": rels, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "th": False, "kit": False, "tries": 0})
     _save(q)
     print("Social: queued %s." % ", ".join(rels))
+    return [os.path.join(SITE, r) for r in rels]
 
 
 def _loads(url):
@@ -337,7 +338,7 @@ def queue_market(up, down, then_day, now_day, game="op"):
             market_picture(up, down, "%s to %s" % (then_day, now_day), paths[0])
             for i, r in enumerate(rows):
                 card_slide(r, i + 1, then_day, now_day, paths[i + 1])
-    _add("market-ygo" if ygo else "market", caption, draw, count=1 + len(rows))
+    return _add("market-ygo" if ygo else "market", caption, draw, count=1 + len(rows))
 
 
 YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"

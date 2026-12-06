@@ -92,16 +92,29 @@ def maybe_post():
         return
     up, down = movers(state["prices"], prices) if state["prices"] else ([], [])
     if up or down:
-        head = {"title": "📈 Market Watch", "color": 0xF2BB45,
-                "description": "Biggest One Piece price moves since the last update. Cards and sealed products over $2.\nTap a card to see it on TCGplayer.",
-                "footer": {"text": "TCGplayer market prices via TCGCSV. Prices change daily, so this is a guide, not buying advice. Images © Eiichiro Oda/Shueisha, Toei Animation, Bandai."}}
-        bot.call("POST", "/channels/%s/messages" % state["channel"], {"embeds": [head], "allowed_mentions": {"parse": []}})
-        for title, rows in (("Going up", up), ("Going down", down)):
-            if rows:
-                bot.call("POST", "/channels/%s/messages" % state["channel"],
-                         {"content": "**%s**" % title, "embeds": [card(m, names) for m in rows], "allowed_mentions": {"parse": []}})
+        # #market-watch gets the same carousel pictures as Instagram (user, 2026-12-06: "Yes, One Piece only").
+        # No post-kit wording here: sharing instructions stay in #post-kit only.
+        pictures = to_socials(up, down, names, state["updated"][:10], stamp[:10])
+        nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
+        sent = False
+        if pictures:
+            try:
+                bot.send_files(state["channel"], pictures,
+                               "📈 **One Piece Market Watch** · %s\nThe biggest price moves since %s. TCGplayer market prices via TCGCSV: a guide, not buying advice."
+                               % (nice(stamp[:10]), nice(state["updated"][:10])))
+                sent = True
+            except Exception as error:
+                print("Market watch: pictures not sent (%s), sending the text version." % error)
+        if not sent:  # the old text cards, only if the pictures could not be made or sent
+            head = {"title": "📈 Market Watch", "color": 0xF2BB45,
+                    "description": "Biggest One Piece price moves since the last update. Cards and sealed products over $2.\nTap a card to see it on TCGplayer.",
+                    "footer": {"text": "TCGplayer market prices via TCGCSV. Prices change daily, so this is a guide, not buying advice. Images © Eiichiro Oda/Shueisha, Toei Animation, Bandai."}}
+            bot.call("POST", "/channels/%s/messages" % state["channel"], {"embeds": [head], "allowed_mentions": {"parse": []}})
+            for title, rows in (("Going up", up), ("Going down", down)):
+                if rows:
+                    bot.call("POST", "/channels/%s/messages" % state["channel"],
+                             {"content": "**%s**" % title, "embeds": [card(m, names) for m in rows], "allowed_mentions": {"parse": []}})
         print("Market watch posted: %d up, %d down." % (len(up), len(down)))
-        to_socials(up, down, names, state["updated"][:10], stamp[:10])
     else:
         print("Market watch: no big moves today." if state["prices"] else "Market watch: saved the first prices to compare tomorrow.")
     weekly(state, prices, names, stamp)
@@ -123,15 +136,17 @@ def to_socials(up, down, names, then, day):
                          percent=m[0], before=m[2], now=m[3], pid=int(m[4].rstrip("f")))
     nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
     ups, downs = social.with_images([row(m) for m in up]), social.with_images([row(m) for m in down])
+    pictures = None
     try:
-        social.queue_market(ups, downs, nice(then), nice(day))
-    except Exception as error:  # Discord already has the post
+        pictures = social.queue_market(ups, downs, nice(then), nice(day))
+    except Exception as error:  # Discord then gets the text version
         print("Social: could not queue: %s" % type(error).__name__)
     try:  # tonight's 8 PM reel uses the same moves
         import reel_post
         reel_post.remember(ups, downs, nice(then), nice(day))
     except Exception as error:
         print("Reel: could not save tonight's moves: %s" % type(error).__name__)
+    return pictures
 
 
 # ---------- Yu-Gi-Oh! (approved 2026-12-04: a daily carousel "just like one piece", at noon New York time) ----------
