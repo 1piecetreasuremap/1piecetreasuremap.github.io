@@ -12,7 +12,8 @@
     "percent": 53.28,
     "before": 12.5,
     "now": 19.16,
-    "pid": 736391
+    "pid": 736391,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/736391_in_1000x1000.jpg"
    },
    {
     "name": "Mr. 1 (Daz.Bonez)",
@@ -20,7 +21,8 @@
     "percent": 23.68827160493827,
     "before": 12.96,
     "now": 16.03,
-    "pid": 544557
+    "pid": 544557,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/544557_in_1000x1000.jpg"
    },
    {
     "name": "Ms. Wednesday - P-145 (Premium Card Collection -Live Action Edition Vol.2 Baroqu",
@@ -28,7 +30,8 @@
     "percent": 19.39942802669209,
     "before": 20.98,
     "now": 25.05,
-    "pid": 690666
+    "pid": 690666,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/690666_in_1000x1000.jpg"
    },
    {
     "name": "Happiness Punch",
@@ -36,7 +39,8 @@
     "percent": 19.32114882506528,
     "before": 22.98,
     "now": 27.42,
-    "pid": 516844
+    "pid": 516844,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/516844_in_1000x1000.jpg"
    }
   ],
   "down": [
@@ -46,7 +50,8 @@
     "percent": -19.452887537993924,
     "before": 3.29,
     "now": 2.65,
-    "pid": 718681
+    "pid": 718681,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/718681_in_1000x1000.jpg"
    },
    {
     "name": "Crocodile - P-143 (Premium Card Collection -Live Action Edition Vol.2 Baroque Wo",
@@ -54,7 +59,8 @@
     "percent": -16.226071103008213,
     "before": 10.97,
     "now": 9.19,
-    "pid": 690662
+    "pid": 690662,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/690662_in_1000x1000.jpg"
    },
    {
     "name": "When Two Men Are Fighting the Last Thing I Need Is Some Half-Hearted Assistance!",
@@ -62,7 +68,8 @@
     "percent": -15.56064073226545,
     "before": 4.37,
     "now": 3.69,
-    "pid": 634495
+    "pid": 634495,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/634495_in_1000x1000.jpg"
    },
    {
     "name": "Buggy (CS 26-27 Event Pack)",
@@ -70,7 +77,8 @@
     "percent": -15.129582068643467,
     "before": 42.83,
     "now": 36.35,
-    "pid": 710254
+    "pid": 710254,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/710254_in_1000x1000.jpg"
    }
   ]
  },
@@ -94,28 +102,31 @@
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Stars of Raise Moon · 1st Edition",
+     "name": "Stars of Raise Moon \u00b7 1st Edition",
      "number": "GLVI-EN024",
      "percent": 219.2405063291139,
      "before": 7.9,
      "now": 25.22,
-     "pid": 735849
+     "pid": 735849,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/735849_in_1000x1000.jpg"
     },
     {
-     "name": "Suijin · 1st Edition",
+     "name": "Suijin \u00b7 1st Edition",
      "number": "MRD-027",
      "percent": 193.33986287952985,
      "before": 20.42,
      "now": 59.9,
-     "pid": 22461
+     "pid": 22461,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/22461_in_1000x1000.jpg"
     },
     {
-     "name": "Squeeze, the New Moon of Raise Moon · 1st Edition",
+     "name": "Squeeze, the New Moon of Raise Moon \u00b7 1st Edition",
      "number": "GLVI-EN021",
      "percent": 136.6858237547893,
      "before": 10.44,
      "now": 24.71,
-     "pid": 735843
+     "pid": 735843,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/735843_in_1000x1000.jpg"
     },
     {
      "name": "Skilled Dark Magician (Green)",
@@ -123,25 +134,28 @@
      "percent": 109.7902097902098,
      "before": 1.43,
      "now": 3.0,
-     "pid": 80074
+     "pid": 80074,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/80074_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Dragon Knight Draco-Equiste (Ghost Rare) · 1st Edition",
+     "name": "Dragon Knight Draco-Equiste (Ghost Rare) \u00b7 1st Edition",
      "number": "DREV-EN038",
      "percent": -64.72319895330772,
      "before": 122.29,
      "now": 43.14,
-     "pid": 57792
+     "pid": 57792,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/57792_in_1000x1000.jpg"
     },
     {
-     "name": "Exodia the Forbidden One · 1st Edition",
+     "name": "Exodia the Forbidden One \u00b7 1st Edition",
      "number": "LOB-124",
      "percent": -50.184816183823585,
      "before": 1349.99,
      "now": 672.5,
-     "pid": 21954
+     "pid": 21954,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/21954_in_1000x1000.jpg"
     },
     {
      "name": "Starlight Road (Green)",
@@ -149,15 +163,17 @@
      "percent": -50.08347245409015,
      "before": 29.95,
      "now": 14.95,
-     "pid": 80610
+     "pid": 80610,
+     "image": "https://images.ygoprodeck.com/images/cards/58120309.jpg"
     },
     {
-     "name": "Zenet-Nakhte Sphinx · 1st Edition",
+     "name": "Zenet-Nakhte Sphinx \u00b7 1st Edition",
      "number": "GLVI-EN003",
      "percent": -45.205479452054796,
      "before": 2.19,
      "now": 1.2,
-     "pid": 735808
+     "pid": 735808,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/735808_in_1000x1000.jpg"
     }
    ]
   },
