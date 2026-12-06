@@ -161,6 +161,21 @@ def render(pages, paths, size=(1080, 1350)):
             try:
                 tab.goto("file://" + h.name, wait_until="networkidle", timeout=60000)
                 tab.evaluate("document.fonts.ready")
+                broken = tab.evaluate("""async () => {
+                    const urls = [...document.images].map(i => i.currentSrc || i.src);
+                    for (const el of document.querySelectorAll('*')) {
+                        const m = getComputedStyle(el).backgroundImage.match(/url\\(["']?(.*?)["']?\\)/);
+                        if (m && !m[1].startsWith('data:')) urls.push(m[1]);
+                    }
+                    const bad = [];
+                    for (const u of urls) {
+                        const ok = await new Promise(res => { const im = new Image(); im.onload = () => res(im.naturalWidth > 50); im.onerror = () => res(false); im.src = u; });
+                        if (!ok) bad.push(u);
+                    }
+                    return bad;
+                }""")
+                if broken:  # never post a slide with an empty card (rule, 2026-12-06)
+                    raise RuntimeError("a picture did not load: %s" % broken[0][:120])
                 tab.screenshot(path=path, type="jpeg", quality=92)
             finally:
                 os.remove(h.name)

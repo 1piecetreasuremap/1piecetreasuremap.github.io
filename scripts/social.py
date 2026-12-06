@@ -142,7 +142,7 @@ def market_picture(up, down, day, path):
             x = x0 + i * (tile + gap)
             d.rounded_rectangle([x, y, x + tile, y + 338], radius=10, fill=SAND, outline=INK, width=3)
             d.rectangle([x + 3, y + 3, x + tile - 3, y + 11], fill=color)
-            pic = _picture(card_url(r.get("pid")), (tile - 20, 214))
+            pic = _picture(r.get("image") or card_url(r.get("pid")), (tile - 20, 214))
             if pic:
                 _paste(img, pic, x + (tile - pic.width) / 2, y + 18 + (214 - pic.height) / 2)
             else:
@@ -171,7 +171,7 @@ def _plaque(d, x, y, w, label, price, day, color):
 def card_slide(r, rank, then_day, now_day, path):
     color = UP if r["percent"] > 0 else DOWN
     img, d = _canvas("MARKET WATCH", "One Piece TCG · %s to %s" % (then_day, now_day))
-    pic = _picture(card_url(r.get("pid"), "in_1000x1000"), (540, 670)) or _picture(card_url(r.get("pid")), (540, 670))
+    pic = _picture(r.get("image") or card_url(r.get("pid"), "in_1000x1000"), (540, 670)) or _picture(card_url(r.get("pid")), (540, 670))
     cx, top = W / 2, 285
     if pic:
         d.rounded_rectangle([cx - pic.width / 2 - 12, top - 12, cx + pic.width / 2 + 12, top + pic.height + 12], radius=16, fill=GOLD)
@@ -262,6 +262,59 @@ def _add(kind, caption, draw, count=1):
     print("Social: queued %s." % ", ".join(rels))
 
 
+def _loads(url):
+    """True only if this address really gives a picture (not an error page or an empty file)."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200 and r.headers.get("Content-Type", "").startswith("image/") and len(r.read()) > 5000
+    except Exception:
+        return False
+
+
+def picture_for(r, game="op"):
+    """A working picture for one card: TCGplayer first, then a free backup source, else None.
+    Added 2026-12-06 after a Yu-Gi-Oh! post went out with an empty card (TCGplayer had no picture)."""
+    import re, urllib.parse
+    first = card_url(r.get("pid"), "in_1000x1000")
+    if r.get("pid") and _loads(first):
+        return first
+    if game == "ygo":  # YGOPRODeck, by card name
+        name = r.get("name", "").replace(" · 1st Edition", "").strip()
+        for n in dict.fromkeys([name, re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()]):
+            try:
+                data = json.loads(urllib.request.urlopen(urllib.request.Request(
+                    "https://db.ygoprodeck.com/api/v7/cardinfo.php?name=" + urllib.parse.quote(n),
+                    headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())
+                url = data["data"][0]["card_images"][0]["image_url"]
+                if _loads(url):
+                    return url
+            except Exception:
+                pass
+    else:  # the official One Piece card list, by card number
+        num = (r.get("number") or "").strip()
+        if re.fullmatch(r"[A-Z]+\d*-\d+", num):
+            url = "https://en.onepiece-cardgame.com/images/cardlist/card/%s.png" % num
+            if _loads(url):
+                return url
+    return None
+
+
+def with_images(rows, n=4, game="op"):
+    """The first n rows that have a working picture (saved as "image"). Cards with no picture anywhere are skipped."""
+    out = []
+    for r in rows:
+        if len(out) == n:
+            break
+        url = picture_for(r, game)
+        if url:
+            out.append(dict(r, image=url))
+        else:
+            print("Social: skipped %s (no card picture anywhere)." % r.get("name"))
+    return out
+
+
 def queue_market(up, down, then_day, now_day, game="op"):
     """The daily carousel: a cover, then one slide per card (at most 8). game "ygo" is the noon Yu-Gi-Oh! one."""
     up, down = up[:4], down[:4]
@@ -276,7 +329,7 @@ def queue_market(up, down, then_day, now_day, game="op"):
 
     def draw(paths):
         import render
-        big = lambda r: card_url(r.get("pid"), "in_1000x1000")
+        big = lambda r: r.get("image") or card_url(r.get("pid"), "in_1000x1000")
         pages = [render.hype_cover_html(up, down, then_day, now_day, big, game)] + [render.hype_card_html(r, i + 1, then_day, now_day, big(r), game) for i, r in enumerate(rows)]
         if not render.render(pages, paths):  # simpler pictures if the browser is missing
             if ygo:  # the simple pictures are One Piece only

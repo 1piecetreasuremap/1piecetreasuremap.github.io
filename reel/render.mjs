@@ -249,7 +249,7 @@ const toCard = async (c) => {
     img = `run/${pid || c.rank + c.dir}.${best.ext}`;
     fs.writeFileSync(path.join(ROOT, 'public', img), best.buf);
     if (best.w < 600) console.warn(`small image for ${c.name}: ${best.w}x${best.h}, shown at most 1.5x`);
-  } else console.warn(`no image for ${c.name}`);
+  } else throw new Error(`no image for ${c.name}: the reel is not made, so it never posts with an empty card`);
   return {dir: c.dir, rank: c.rank, name: c.name, number: c.raw.number || '', before: c.raw.before, now: c.raw.now, percent: c.raw.percent,
     img, imgW: best?.w, imgH: best?.h, cash: `run/cash-${all.indexOf(c)}.wav`};
 };

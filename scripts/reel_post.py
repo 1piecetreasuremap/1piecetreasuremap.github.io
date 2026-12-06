@@ -151,9 +151,15 @@ def _ig_wait(box, token):
     raise RuntimeError("Instagram took too long to process the video")
 
 
+TRIAL = {"graduation_strategy": "SS_PERFORMANCE"}
+
+
 def instagram(url, caption, sound=None):
     token, ig = os.environ["META_PAGE_TOKEN"].strip(), os.environ["META_IG_ID"].strip()
-    base = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", is_ai_generated="true", access_token=token)
+    # Every reel is a trial reel (the user's rule, 2026-12-06): shown to non-followers first.
+    # SS_PERFORMANCE = Instagram shares it with followers on its own if it does well (no tapping needed).
+    base = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", is_ai_generated="true",
+                trial_params=json.dumps(TRIAL), access_token=token)
     try:
         box = social._graph("POST", "/%s/media" % ig, audio_configuration=json.dumps(sound or IG_SOUND), **base)["id"]
     except RuntimeError as error:  # post without the extra sound rather than not at all

@@ -54,7 +54,7 @@ def today_prices():
     return prices, names
 
 
-def movers(old, new):
+def movers(old, new, n=SHOW):
     out = []
     for key, now in new.items():
         before = old.get(key)
@@ -64,8 +64,8 @@ def movers(old, new):
         percent = 100 * change / before
         if abs(change) >= MIN_CHANGE and abs(percent) >= MIN_PERCENT:
             out.append((percent, change, before, now, key))
-    up = sorted([m for m in out if m[0] > 0], reverse=True)[:SHOW]
-    down = sorted([m for m in out if m[0] < 0])[:SHOW]
+    up = sorted([m for m in out if m[0] > 0], reverse=True)[:n]
+    down = sorted([m for m in out if m[0] < 0])[:n]
     return up, down
 
 
@@ -122,13 +122,14 @@ def to_socials(up, down, names, then, day):
     row = lambda m: dict(zip(("name", "number"), names.get(int(m[4].rstrip("f")), ("Unknown product", ""))),
                          percent=m[0], before=m[2], now=m[3], pid=int(m[4].rstrip("f")))
     nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
+    ups, downs = social.with_images([row(m) for m in up]), social.with_images([row(m) for m in down])
     try:
-        social.queue_market([row(m) for m in up], [row(m) for m in down], nice(then), nice(day))
+        social.queue_market(ups, downs, nice(then), nice(day))
     except Exception as error:  # Discord already has the post
         print("Social: could not queue: %s" % type(error).__name__)
     try:  # tonight's 8 PM reel uses the same moves
         import reel_post
-        reel_post.remember([row(m) for m in up], [row(m) for m in down], nice(then), nice(day))
+        reel_post.remember(ups, downs, nice(then), nice(day))
     except Exception as error:
         print("Reel: could not save tonight's moves: %s" % type(error).__name__)
 
@@ -172,8 +173,7 @@ def ygo_maybe_post(force=False):
         if len(prices) < 5000:
             print("Yu-Gi-Oh market watch: the price list looked too short, so it waits.")
             return
-        up, down = movers(state["prices"], prices) if state.get("prices") else ([], [])
-        up, down = up[:4], down[:4]
+        up, down = movers(state["prices"], prices, 10) if state.get("prices") else ([], [])
         if up or down:
             pid = lambda key: int(re.match(r"\d+", key).group())
             names = {}
@@ -190,7 +190,7 @@ def ygo_maybe_post(force=False):
                 return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid(m[4]))
             nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
             state["pending"] = {"for": today if state.get("day") != today else "next",
-                                "up": [row(m) for m in up], "down": [row(m) for m in down],
+                                "up": social.with_images([row(m) for m in up], game="ygo"), "down": social.with_images([row(m) for m in down], game="ygo"),
                                 "then": nice(state["updated"][:10]), "now": nice(stamp[:10])}
             print("Yu-Gi-Oh market watch: new moves saved for the next noon post.")
         else:
