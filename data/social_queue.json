@@ -119,5 +119,47 @@
   "th": true,
   "kit": true,
   "tries": 0
+ },
+ {
+  "id": "20261206-201305-market",
+  "images": [
+   "posts/20261206-201305-market-1.jpg",
+   "posts/20261206-201305-market-2.jpg",
+   "posts/20261206-201305-market-3.jpg",
+   "posts/20261206-201305-market-4.jpg",
+   "posts/20261206-201305-market-5.jpg",
+   "posts/20261206-201305-market-6.jpg",
+   "posts/20261206-201305-market-7.jpg",
+   "posts/20261206-201305-market-8.jpg",
+   "posts/20261206-201305-market-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Market Watch \u00b7 Dec 6\n\nThe biggest One Piece TCG price moves since Dec 5:\n\n\ud83d\udfe2 Nico Robin (033) (O-Robi Misprint) (EB05-033): $12.50 \u2192 $19.16 (+53%)\n\ud83d\udfe2 Mr. 1 (Daz.Bonez) (EB01-027): $12.96 \u2192 $16.03 (+24%)\n\ud83d\udfe2 Ms. Wednesday - P-145 (Premium Card Collection -Live Action Edition Vol.2 Baroqu (P-145): $20.98 \u2192 $25.05 (+19%)\n\ud83d\udfe2 Happiness Punch (OP04-017): $22.98 \u2192 $27.42 (+19%)\n\ud83d\udd34 Nami (055) (EB05-055): $3.29 \u2192 $2.65 (-19%)\n\ud83d\udd34 Crocodile - P-143 (Premium Card Collection -Live Action Edition Vol.2 Baroque Wo (P-143): $10.97 \u2192 $9.19 (-16%)\n\ud83d\udd34 When Two Men Are Fighting the Last Thing I Need Is Some Half-Hearted Assistance! (OP11-079): $4.37 \u2192 $3.69 (-16%)\n\ud83d\udd34 Buggy (CS 26-27 Event Pack) (P-098): $42.83 \u2192 $36.35 (-15%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "made": "20261206-201305",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
+ },
+ {
+  "id": "20261206-201443-market-ygo",
+  "images": [
+   "posts/20261206-201443-market-ygo-1.jpg",
+   "posts/20261206-201443-market-ygo-2.jpg",
+   "posts/20261206-201443-market-ygo-3.jpg",
+   "posts/20261206-201443-market-ygo-4.jpg",
+   "posts/20261206-201443-market-ygo-5.jpg",
+   "posts/20261206-201443-market-ygo-6.jpg",
+   "posts/20261206-201443-market-ygo-7.jpg",
+   "posts/20261206-201443-market-ygo-8.jpg",
+   "posts/20261206-201443-market-ygo-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 6\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 5:\n\n\ud83d\udfe2 Stars of Raise Moon \u00b7 1st Edition (GLVI-EN024): $7.90 \u2192 $25.22 (+219%)\n\ud83d\udfe2 Suijin \u00b7 1st Edition (MRD-027): $20.42 \u2192 $59.90 (+193%)\n\ud83d\udfe2 Squeeze, the New Moon of Raise Moon \u00b7 1st Edition (GLVI-EN021): $10.44 \u2192 $24.71 (+137%)\n\ud83d\udfe2 Skilled Dark Magician (Green) (DL15-EN001): $1.43 \u2192 $3.00 (+110%)\n\ud83d\udd34 Dragon Knight Draco-Equiste (Ghost Rare) \u00b7 1st Edition (DREV-EN038): $122.29 \u2192 $43.14 (-65%)\n\ud83d\udd34 Exodia the Forbidden One \u00b7 1st Edition (LOB-124): $1,349.99 \u2192 $672.50 (-50%)\n\ud83d\udd34 Starlight Road (Green) (DL17-EN020): $29.95 \u2192 $14.95 (-50%)\n\ud83d\udd34 Zenet-Nakhte Sphinx \u00b7 1st Edition (GLVI-EN003): $2.19 \u2192 $1.20 (-45%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "made": "20261206-201443",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]

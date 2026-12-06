@@ -1,76 +1,76 @@
 {
- "made": "2026-12-05",
+ "made": "2026-12-06",
  "input": {
-  "then": "Dec 4",
-  "now": "Dec 5",
+  "then": "Dec 5",
+  "now": "Dec 6",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Monkey.D.Luffy (OP18 4th Anniversary)",
-    "number": "P-161",
-    "percent": 20.30075187969925,
-    "before": 5.32,
-    "now": 6.4,
-    "pid": 733375
+    "name": "Nico Robin (033) (O-Robi Misprint)",
+    "number": "EB05-033",
+    "percent": 53.28,
+    "before": 12.5,
+    "now": 19.16,
+    "pid": 736391
    },
    {
-    "name": "Devil Fruits Collection Vol. 3 (Retail Box Version)",
-    "number": "",
-    "percent": 20.0,
-    "before": 50.0,
-    "now": 60.0,
-    "pid": 714385
+    "name": "Mr. 1 (Daz.Bonez)",
+    "number": "EB01-027",
+    "percent": 23.68827160493827,
+    "before": 12.96,
+    "now": 16.03,
+    "pid": 544557
    },
    {
-    "name": "Jinbe - OP14-040 (Alternate Art)",
-    "number": "OP14-040",
-    "percent": 19.95221027479092,
-    "before": 8.37,
-    "now": 10.04,
-    "pid": 668569
+    "name": "Ms. Wednesday - P-145 (Premium Card Collection -Live Action Edition Vol.2 Baroqu",
+    "number": "P-145",
+    "percent": 19.39942802669209,
+    "before": 20.98,
+    "now": 25.05,
+    "pid": 690666
    },
    {
-    "name": "Rocks.D.Xebec (118)",
-    "number": "OP17-118",
-    "percent": 16.529774127310056,
-    "before": 9.74,
-    "now": 11.35,
-    "pid": 709836
+    "name": "Happiness Punch",
+    "number": "OP04-017",
+    "percent": 19.32114882506528,
+    "before": 22.98,
+    "now": 27.42,
+    "pid": 516844
    }
   ],
   "down": [
    {
-    "name": "One Piece Card Game Illustration Box Vol. 9",
-    "number": "",
-    "percent": -37.98780487804878,
-    "before": 82.0,
-    "now": 50.85,
-    "pid": 733411
+    "name": "Nami (055)",
+    "number": "EB05-055",
+    "percent": -19.452887537993924,
+    "before": 3.29,
+    "now": 2.65,
+    "pid": 718681
    },
    {
-    "name": "Iceburg (Alternate Art)",
-    "number": "OP18-061",
-    "percent": -19.797421731123375,
-    "before": 10.86,
-    "now": 8.71,
-    "pid": 735161
+    "name": "Crocodile - P-143 (Premium Card Collection -Live Action Edition Vol.2 Baroque Wo",
+    "number": "P-143",
+    "percent": -16.226071103008213,
+    "before": 10.97,
+    "now": 9.19,
+    "pid": 690662
    },
    {
-    "name": "Monkey.D.Luffy (118)",
-    "number": "OP18-118",
-    "percent": -14.329268292682919,
-    "before": 13.12,
-    "now": 11.24,
-    "pid": 733015
+    "name": "When Two Men Are Fighting the Last Thing I Need Is Some Half-Hearted Assistance!",
+    "number": "OP11-079",
+    "percent": -15.56064073226545,
+    "before": 4.37,
+    "now": 3.69,
+    "pid": 634495
    },
    {
-    "name": "DON!! Card (Enel Lightning) (Double Pack Set Vol. 10)",
-    "number": "",
-    "percent": -14.090909090909102,
-    "before": 4.4,
-    "now": 3.78,
-    "pid": 689810
+    "name": "Buggy (CS 26-27 Event Pack)",
+    "number": "P-098",
+    "percent": -15.129582068643467,
+    "before": 42.83,
+    "now": 36.35,
+    "pid": 710254
    }
   ]
  },
@@ -86,78 +86,78 @@
  ],
  "posted": "2026-12-05",
  "ygo": {
-  "made": "2026-12-05",
+  "made": "2026-12-06",
   "input": {
-   "then": "Dec 4",
-   "now": "Dec 5",
+   "then": "Dec 5",
+   "now": "Dec 6",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Colossal Fighter (Blue)",
-     "number": "DL09-EN012",
-     "percent": 400.6677796327212,
-     "before": 5.99,
-     "now": 29.99,
-     "pid": 77368
+     "name": "Stars of Raise Moon · 1st Edition",
+     "number": "GLVI-EN024",
+     "percent": 219.2405063291139,
+     "before": 7.9,
+     "now": 25.22,
+     "pid": 735849
     },
     {
-     "name": "Sinister Serpent (Mosaic Rare)",
-     "number": "BP02-EN015",
-     "percent": 171.5,
-     "before": 2.0,
-     "now": 5.43,
-     "pid": 69493
+     "name": "Suijin · 1st Edition",
+     "number": "MRD-027",
+     "percent": 193.33986287952985,
+     "before": 20.42,
+     "now": 59.9,
+     "pid": 22461
     },
     {
-     "name": "The Bright Lights of Raise Moon (Super Rare) · 1st Edition",
-     "number": "GLVI-EN026",
-     "percent": 116.969696969697,
-     "before": 1.65,
-     "now": 3.58,
-     "pid": 735854
+     "name": "Squeeze, the New Moon of Raise Moon · 1st Edition",
+     "number": "GLVI-EN021",
+     "percent": 136.6858237547893,
+     "before": 10.44,
+     "now": 24.71,
+     "pid": 735843
     },
     {
-     "name": "Armed Samurai - Ben Kei (Red)",
-     "number": "DL14-EN003",
-     "percent": 80.18018018018017,
-     "before": 9.99,
-     "now": 18.0,
-     "pid": 77579
+     "name": "Skilled Dark Magician (Green)",
+     "number": "DL15-EN001",
+     "percent": 109.7902097902098,
+     "before": 1.43,
+     "now": 3.0,
+     "pid": 80074
     }
    ],
    "down": [
     {
-     "name": "After the Struggle",
-     "number": "LOD-EN086",
-     "percent": -71.69421487603306,
-     "before": 9.68,
-     "now": 2.74,
-     "pid": 137437
+     "name": "Dragon Knight Draco-Equiste (Ghost Rare) · 1st Edition",
+     "number": "DREV-EN038",
+     "percent": -64.72319895330772,
+     "before": 122.29,
+     "now": 43.14,
+     "pid": 57792
     },
     {
-     "name": "Gorz the Emissary of Darkness (Blue)",
-     "number": "DL13-EN013",
-     "percent": -37.813021702838064,
-     "before": 11.98,
-     "now": 7.45,
-     "pid": 80451
+     "name": "Exodia the Forbidden One · 1st Edition",
+     "number": "LOB-124",
+     "percent": -50.184816183823585,
+     "before": 1349.99,
+     "now": 672.5,
+     "pid": 21954
     },
     {
-     "name": "Funny Dark Rabbit (Secret Rare) · 1st Edition",
-     "number": "MAMS-EN039",
-     "percent": -32.17665615141956,
-     "before": 3.17,
-     "now": 2.15,
-     "pid": 731602
+     "name": "Starlight Road (Green)",
+     "number": "DL17-EN020",
+     "percent": -50.08347245409015,
+     "before": 29.95,
+     "now": 14.95,
+     "pid": 80610
     },
     {
-     "name": "Zenet Revelator Nefertari · 1st Edition",
-     "number": "GLVI-EN001",
-     "percent": -31.378763866877964,
-     "before": 6.31,
-     "now": 4.33,
-     "pid": 735803
+     "name": "Zenet-Nakhte Sphinx · 1st Edition",
+     "number": "GLVI-EN003",
+     "percent": -45.205479452054796,
+     "before": 2.19,
+     "now": 1.2,
+     "pid": 735808
     }
    ]
   },
