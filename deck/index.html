@@ -69,7 +69,7 @@ textarea { width: 100%; min-height: 130px; padding: 9px; font-weight: 400; }
 @media (max-width: 860px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .card { padding: 8px; } .step button { width: 36px; } .step b { min-width: 24px; } .bot { flex-wrap: wrap; } .nm { font-size: 16px; }
   .app { padding-block: 10px; gap: 8px; } .cols { grid-template-columns: minmax(0, 1fr); } .tabs { display: flex; width: 100%; } .tabs button { flex: 1; background: var(--sand-2); padding: 6px 4px; } .tabs button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
-  .pane { padding: 13px; outline-offset: -6px; } .pane.off { display: none; } header p { display: none; } #kinds, #cols { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; } .chip { flex: none; } .line.sel { display: grid; grid-template-columns: 1fr 1fr 1fr; } .chip { padding: 5px 8px; }
+  .pane { padding: 13px; outline-offset: -6px; } .pane.off { display: none; } header p { display: none; } #kinds, #cols { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; } .chip { flex: none; } .line.sel { display: grid; grid-template-columns: 1fr 1fr; } .chip { padding: 5px 8px; }
 }
 </style>
 </head>
@@ -83,7 +83,7 @@ textarea { width: 100%; min-height: 130px; padding: 9px; font-weight: 400; }
         <div class="line"><input id="q" type="search" placeholder="Card name, number or type" aria-label="Search cards" autocomplete="off"></div>
         <div class="line" id="kinds" role="group" aria-label="Kind"></div>
         <div class="line" id="cols" role="group" aria-label="Color"></div>
-        <div class="line sel"><select id="fset" aria-label="Set"></select><select id="fcost" aria-label="Cost"></select><select id="fsort" aria-label="Sort"><option value="no">By number</option><option value="cost">By cost</option><option value="name">By name</option><option value="lo">Cheapest</option><option value="hi">Priciest</option></select></div>
+        <div class="line sel"><select id="fset" aria-label="Set"></select><select id="fcost" aria-label="Cost"></select><select id="fsort" aria-label="Sort"><option value="no">By number</option><option value="cost">By cost</option><option value="name">By name</option><option value="lo">Cheapest</option><option value="hi">Priciest</option></select><select id="freg" aria-label="Format"><option value="std">Standard</option><option value="extra">Extra</option></select></div>
       </div>
       <div class="scroll" id="list"><p class="empty">Loading the card list.</p></div>
     </section>
@@ -95,10 +95,10 @@ textarea { width: 100%; min-height: 130px; padding: 9px; font-weight: 400; }
 </div>
 <script>
 // Official list effective November 27, 2026. Special deck rules come from the cards themselves.
-const BAN = ["OP06-047", "OP03-040", "OP06-086", "ST10-001", "OP06-116", "OP14-020"];
-const PAIRS = [["OP07-115", "EB04-058"], ["OP11-040", "OP11-067"], ["OP11-040", "OP08-069"], ["EB05-001", "OP13-001"], ["EB05-001", "OP01-002"]];
-const ANY = ["OP01-075", "OP08-072", "OP16-042", "OP18-093"];
-const LEAD = { "OP13-079": [c => c.k === "E" && c.cost >= 2, "cannot use Events that cost 2 or more"], "OP12-001": [c => c.cost >= 5, "cannot use cards that cost 5 or more"], "P-117": [c => !/East Blue/.test(c.type), "can only use East Blue type cards"] };
+let BAN = ["OP06-047", "OP03-040", "OP06-086", "ST10-001", "OP06-116", "OP14-020"];
+let PAIRS = [["OP07-115", "EB04-058"], ["OP11-040", "OP11-067"], ["OP11-040", "OP08-069"], ["EB05-001", "OP13-001"], ["EB05-001", "OP01-002"]];
+let ANY = ["OP01-075", "OP08-072", "OP16-042", "OP18-093"];
+let LEAD = { "OP13-079": [c => c.k === "E" && c.cost >= 2, "cannot use Events that cost 2 or more"], "OP12-001": [c => c.cost >= 5, "cannot use cards that cost 5 or more"], "P-117": [c => !/East Blue/.test(c.type), "can only use East Blue type cards"] };
 const KIND = { L: "Leader", C: "Character", E: "Event", S: "Stage" }, COLORS = ["Red", "Green", "Blue", "Purple", "Black", "Yellow"];
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]), usd = n => "$" + n.toFixed(2);
 let CARDS = [], BY = {}, updated = "", f = { kind: "L", color: "", shown: 60 };
@@ -106,12 +106,14 @@ let S = { decks: [{ name: "My deck", leader: "", cards: {} }], at: 0, own: {} };
 const okDeck = d => d && typeof d.name === "string" && d.cards && typeof d.cards === "object";
 try { const v = JSON.parse(localStorage.getItem("tm-decks")); if (v && Array.isArray(v.decks) && v.decks.length && v.decks.every(okDeck)) S = { decks: v.decks, at: Math.min(Math.max(0, v.at | 0), v.decks.length - 1), own: v.own || {} }; } catch {}
 const save = () => { try { localStorage.setItem("tm-decks", JSON.stringify(S)); } catch {} };
-const D = () => S.decks[S.at], total = d => Object.values(d.cards).reduce((a, b) => a + b, 0), max = id => ANY.includes(id) ? 50 : 4;
+const D = () => S.decks[S.at], total = d => Object.values(d.cards).reduce((a, b) => a + b, 0), max = id => ANY.includes(id) ? 50 : RESTR.includes(id) ? 1 : 4;
+let RESTR = [], MINB = 2, EFFECTIVE = "November 27, 2026";
+const rotated = c => $("freg").value === "std" && c.block != null && c.block < MINB;
 const link = c => c.pid ? `https://www.tcgplayer.com/product/${c.pid}` : `https://www.tcgplayer.com/search/one-piece-card-game/product?q=${c.id}`;
 const fits = (c, l) => !l || c.k === "L" || c.colors.every(x => l.colors.includes(x));
 const dots = c => `<span class="dots" title="${c.colors.join(" and ")}">${c.colors.map(x => `<i class="dot ${x}"></i>`).join("")}</span>`;
 const stats = c => c.k === "L" ? `Life ${c.life ?? "?"} · Power ${c.power ?? "?"}` : c.k === "C" ? `Cost ${c.cost ?? "?"} · Power ${c.power ?? "?"}${c.counter ? ` · Counter ${c.counter}` : ""}` : `Cost ${c.cost ?? "?"}`;
-const pic = (c, w) => c.pid ? `<img src="https://tcgplayer-cdn.tcgplayer.com/product/${c.pid}_200w.jpg" alt="" width="200" height="280" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="${w}">` : "";
+const pic = (c, w) => c.pid ? `<img src="https://tcgplayer-cdn.tcgplayer.com/product/${c.pid}_200w.jpg" alt="" width="200" height="280" loading="lazy" decoding="async" referrerpolicy="no-referrer" class="${w}" data-id="${c.id}">` : "";
 const price = c => c.price == null ? "No price" : usd(c.price);
 
 function problems(d) {
@@ -119,6 +121,7 @@ function problems(d) {
   if (!l) out.push("Pick a Leader."); if (n !== 50) out.push(n < 50 ? `${50 - n} more ${50 - n === 1 ? "card" : "cards"} to reach 50.` : `${n - 50} too many. A deck has 50 cards.`);
   ids.forEach(id => { const c = BY[id]; if (!c) return; if (d.cards[id] > max(id)) out.push(`${c.name} (${id}): only ${max(id)} allowed.`); if (l && !fits(c, l)) out.push(`${c.name} (${id}) does not match your Leader's color.`); if (l && LEAD[l.id] && LEAD[l.id][0](c)) out.push(`${c.name} (${id}): this Leader ${LEAD[l.id][1]}.`); });
   all.forEach(id => { if (BAN.includes(id) && BY[id]) out.push(`${BY[id].name} (${id}) is banned.`); });
+  all.forEach(id => { const c = BY[id]; if (c && rotated(c)) out.push(`${c.name} (${id}) is Block ${c.block}: not allowed in Standard (Block ${MINB} and newer). Switch to Extra to use it.`); });
   PAIRS.forEach(([a, b]) => { if (all.includes(a) && all.includes(b)) out.push(`${BY[a].name} (${a}) and ${BY[b].name} (${b}) are a banned pair.`); });
   return out;
 }
@@ -128,7 +131,7 @@ function drawList() {
   const p = c => c.price ?? 1e9, k = { no: (a, b) => a.id < b.id ? -1 : 1, cost: (a, b) => (a.cost ?? 99) - (b.cost ?? 99), name: (a, b) => a.name.localeCompare(b.name), lo: (a, b) => p(a) - p(b), hi: (a, b) => (b.price ?? -1) - (a.price ?? -1) }[sort]; r.sort(k);
   $("list").innerHTML = `<p style="margin:10px 0 0;font-weight:700">${f.kind === "L" && !l ? "Pick your captain first. " : ""}${r.length} ${r.length === 1 ? "card" : "cards"}${l && f.kind !== "L" ? ` that match ${esc(l.name)}` : ""}</p><div class="grid">` + r.slice(0, f.shown).map(c => {
     const n = D().cards[c.id] || 0, isL = D().leader === c.id, ban = BAN.includes(c.id);
-    return `<article class="card${n || isL ? " in" : ""}${ban ? " no" : ""}"><div class="top"><span>${c.id} · ${esc(c.rar)}</span>${dots(c)}</div>${pic(c, "art")}<div class="nm">${esc(c.name)}</div><div class="st">${KIND[c.k]} · ${stats(c)}</div><div class="ty">${esc(c.type)}${ban ? "<br><b>Banned</b>" : ""}</div><div class="bot"><a href="${link(c)}" target="_blank" rel="noopener" aria-label="${esc(c.name)} on TCGplayer">${price(c)}</a>${c.k === "L" ? `<button type="button" class="${isL ? "" : "main"}" data-lead="${c.id}" ${isL ? "disabled" : ""}>${isL ? "Captain" : "Choose"}</button>` : step(c.id, n, "deck")}</div></article>`;
+    return `<article class="card${n || isL ? " in" : ""}${ban || rotated(c) ? " no" : ""}"><div class="top"><span>${c.id} · ${esc(c.rar)}</span>${dots(c)}</div>${pic(c, "art")}<div class="nm">${esc(c.name)}</div><div class="st">${KIND[c.k]} · ${stats(c)}</div><div class="ty">${esc(c.type)}${ban ? "<br><b>Banned</b>" : rotated(c) ? "<br><b>Not in Standard</b>" : ""}</div><div class="bot"><a href="${link(c)}" target="_blank" rel="noopener" aria-label="${esc(c.name)} on TCGplayer">${price(c)}</a>${c.k === "L" ? `<button type="button" class="${isL ? "" : "main"}" data-lead="${c.id}" ${isL ? "disabled" : ""}>${isL ? "Captain" : "Choose"}</button>` : step(c.id, n, "deck")}</div></article>`;
   }).join("") + `</div>` + (r.length > f.shown ? `<button type="button" id="more">Show more</button>` : r.length ? "" : `<p class="empty">No cards match. Clear a filter or try fewer words.</p>`);
 }
 const step = (id, n, kind) => `<span class="step"><button type="button" data-${kind}="${id}" data-by="-1" ${n ? "" : "disabled"} aria-label="One less ${id}">−</button><b>${n}</b><button type="button" data-${kind}="${id}" data-by="1" ${kind === "deck" && n >= max(id) ? "disabled" : ""} aria-label="One more ${id}">+</button></span>`;
@@ -145,7 +148,7 @@ function drawDeck() {
     (n ? `<h3><span>Cost curve</span></h3><div class="bars" role="img" aria-label="Cards by cost: ${curve.map((v, i) => `${i}${i === 10 ? " or more" : ""}: ${v}`).join(", ")}">${curve.map((v, i) => `<div>${v || ""}<i style="height:${v / top * 52}px"></i>${i}${i === 10 ? "+" : ""}</div>`).join("")}</div>` : "") +
     (need.length ? `<h3><span>What I own</span></h3>` + need.map(([id, k]) => `<div class="row"><span>${esc(BY[id].name)}<small>${id} · need ${k}</small></span>${step(id, S.own[id] || 0, "own")}</div>`).join("") + `<h3><span>Buy list</span><span>${usd(sum(miss))}</span></h3>` + (miss.length ? miss.map(([id, k]) => `<div class="row"><span>${k} × ${esc(BY[id].name)}<small>${id}${BY[id].price == null ? "" : ` · ${usd(BY[id].price)} each`}</small></span><a href="${link(BY[id])}" target="_blank" rel="noopener">TCGplayer</a></div>`).join("") + (unk ? `<p class="fine">${unk} without a price, so the total is higher.</p>` : "") + `<div class="tools"><button type="button" data-copy="buy">Copy buy list</button></div>` : `<p>You own every card in this deck.</p>`) : "") +
     `<h3><span>Share or load a deck</span></h3><div class="tools" style="margin:8px 0"><button type="button" data-copy="deck">Copy deck list</button></div><label for="imp">Paste a deck list, such as 4xOP18-093</label><textarea id="imp" placeholder="1xOP09-042&#10;4xOP09-051"></textarea><div class="tools"><button type="button" class="main" id="load">Load as a new deck</button></div><p id="impmsg" role="status"></p>
-    <p class="fine">Prices are TCGplayer market prices for the cheapest printing, from <a href="https://tcgcsv.com" target="_blank" rel="noopener">TCGCSV</a> on ${esc(updated)}. They leave out shipping and tax. Decks are saved only in this browser, so copy a list you want to keep. Banned cards follow the official list effective November 27, 2026. Check it before an event. Card images are shown from TCGplayer and belong to ©Eiichiro Oda/Shueisha, Toei Animation and Bandai. Fan-made, and not affiliated with Bandai, Shueisha, Toei Animation or TCGplayer.</p>`;
+    <p class="fine">Prices are TCGplayer market prices for the cheapest printing, from <a href="https://tcgcsv.com" target="_blank" rel="noopener">TCGCSV</a> on ${esc(updated)}. They leave out shipping and tax. Decks are saved only in this browser, so copy a list you want to keep. Banned cards follow the official list effective ${esc(EFFECTIVE)}. Standard uses Block ${MINB} and newer (Bandai’s yearly rotation); Extra allows every block. Both update daily from the official site. Check it before an event. Card images are shown from TCGplayer and belong to ©Eiichiro Oda/Shueisha, Toei Animation and Bandai. Fan-made, and not affiliated with Bandai, Shueisha, Toei Animation or TCGplayer.</p>`;
   $("deck").scrollTop = top0; $("tabn").textContent = `${n}/50`;
   $("decks").innerHTML = S.decks.map((x, i) => `<option value="${i}" ${i === S.at ? "selected" : ""}>${esc(x.name)}</option>`).join("");
 }
@@ -156,7 +159,9 @@ function tab(t) { for (const p of ["market", "crew"]) $(p).classList.toggle("off
 let now = "market", sure = 0;
 const lines = (L) => L.map(([id, k]) => `${k}x${id}`).join("\n");
 async function copy(b, text) { try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { $("imp").value = text; $("imp").focus(); $("imp").select(); b.textContent = "Selected below"; } }
-document.addEventListener("error", e => { if (e.target.matches?.("img")) e.target.classList.add("fail"); }, true);
+// No TCGplayer picture: try the same card from Limitless (free, allowed on other sites) before hiding it.
+document.addEventListener("error", e => { const i = e.target; if (!i.matches?.("img")) return; const id = i.dataset.id;
+  if (id && !i.dataset.backup) { i.dataset.backup = 1; i.src = `https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/${id.split("-")[0]}/${id}_EN.webp`; } else i.classList.add("fail"); }, true);
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const x = b.dataset; if (b.id !== "del") { sure = 0; $("del").textContent = "Delete"; }
   if (x.lead) { D().leader = x.lead; if (f.kind === "L") { f.kind = "C"; f.color = ""; f.shown = 60; kinds(); $("list").scrollTop = 0; } all(); }
@@ -177,11 +182,19 @@ document.addEventListener("click", e => {
   }
 });
 document.addEventListener("input", e => { if (e.target.id === "q") { f.shown = 60; if (e.target.value && f.kind === "L" && D().leader) { f.kind = ""; kinds(); } drawList(); } if (e.target.id === "dname") { D().name = e.target.value || "Deck"; save(); $("decks").selectedOptions[0].textContent = D().name; } });
-document.addEventListener("change", e => { if (["fset", "fcost", "fsort"].includes(e.target.id)) { f.shown = 60; drawList(); } if (e.target.id === "decks") { S.at = +e.target.value; all(); } });
+document.addEventListener("change", e => { if (["fset", "fcost", "fsort"].includes(e.target.id)) { f.shown = 60; drawList(); } if (e.target.id === "freg") all(); if (e.target.id === "decks") { S.at = +e.target.value; all(); } });
 matchMedia("(max-width: 860px)").addEventListener("change", () => tab(now));
 fetch("cards.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(([meta, ...rows]) => {
   updated = meta.updated;
-  CARDS = rows.map(([id, name, k, colors, cost, power, counter, life, rar, type, attr, price, pid]) => ({ id, name, k, colors, cost, power, counter, life, rar, type, attr, price, pid, hay: `${id} ${name} ${type} ${attr} ${name.replace(/[.\-"]/g, " ")}`.toLowerCase() }));
+  const R = meta.rules;
+  if (R) {
+    BAN = R.ban || BAN; PAIRS = R.pairs || PAIRS; ANY = R.any || ANY; RESTR = R.restricted || []; MINB = R.minBlock || MINB; EFFECTIVE = R.effective || EFFECTIVE;
+    const NAMES = { E: "Events", C: "Characters", S: "Stages" };
+    if (R.lead) LEAD = Object.fromEntries(Object.entries(R.lead).map(([id, x]) => [id, x.type
+      ? [c => !c.type.includes(x.type), `can only use ${x.type} type cards`]
+      : [c => (!x.kind || c.k === x.kind) && c.cost >= x.cost, `cannot use ${x.kind ? NAMES[x.kind] : "cards"} that cost ${x.cost} or more`]]));
+  }
+  CARDS = rows.map(([id, name, k, colors, cost, power, counter, life, rar, type, attr, price, pid, block]) => ({ id, name, k, colors, cost, power, counter, life, rar, type, attr, price, pid, block, hay: `${id} ${name} ${type} ${attr} ${name.replace(/[.\-"]/g, " ")}`.toLowerCase() }));
   CARDS.forEach(c => BY[c.id] = c); S.decks.forEach(d => { if (!BY[d.leader]) d.leader = ""; for (const id in d.cards) if (!BY[id]) delete d.cards[id]; });
   $("fset").innerHTML = `<option value="">All sets</option>` + [...new Set(CARDS.map(c => c.id.split("-")[0]))].sort((a, b) => a.replace(/\d/g, "") < b.replace(/\d/g, "") ? -1 : a.replace(/\d/g, "") > b.replace(/\d/g, "") ? 1 : (+b.replace(/\D/g, "")) - (+a.replace(/\D/g, ""))).map(s => `<option>${s}</option>`).join("");
   $("fcost").innerHTML = `<option value="">Any cost</option>` + [0, 1, 2, 3, 4, 5, 6, 7].map(n => `<option value="${n}">Cost ${n}</option>`).join("") + `<option value="8">Cost 8 or more</option>`;
