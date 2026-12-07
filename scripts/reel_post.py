@@ -31,26 +31,40 @@ NY = ZoneInfo("America/New_York")
 POST_HOUR = {"op": 18, "ygo": 13}  # New York time
 GAME = {"op": ("One Piece", "OP TCG MARKET", ""), "ygo": ("Yu-Gi-Oh!", "YGO TCG MARKET", "Yu-Gi-Oh! ")}
 RELEASE_TAG = "reels"
-# A saved Instagram sound, kept low under the voice (the owner lets me pick; never their own voice sounds)
-# Music comes ONLY from sounds the owner saved on Instagram that belong to OTHER accounts, never the
-# owner's own (rule, 2026-12-05), rotated so reels don't repeat. Owners checked with the API on 2026-12-05.
-SAVED = {"ygo": ["1481675799207843",   # 熱き決闘者たち (flcdesu), Yu-Gi-Oh! duel BGM
-                 "35770127332635880"],  # KIMERU - Overlap (zubatcg), Yu-Gi-Oh! opening
-         "op": ["27040248002245754"],   # anime song (dailyanime_song)
-         "any": ["26965815049678656",   # darkelfshop
-                 "25439525272387964",   # alteredaberrations
-                 "797895432413524"]}    # scarabguild
-OWNER_SOUNDS = {"2472672589767353", "712302188213713", "1057203885838984", "925542146333444", "720116063796656", "2640752229389179"}
+# Music = ONLY the user's saved Instagram sounds, matched to the game, never the user's own (user, 2026-12-06,
+# third time: "You will choose any of the one piece saved sounds on instagram from OP posts and you will use any of
+# the Yugioh audio for yugioh posts."). Each sound below was checked on 2026-12-06 by opening its Instagram page:
+# all usable saved sounds come from Yu-Gi-Oh! posts. The saved One Piece sounds are licensed songs that the API
+# cannot attach, so One Piece reels get NO added sound until a One Piece "Original audio" is saved (never Yu-Gi-Oh!).
+SAVED = {"ygo": ["1481675799207843",    # 熱き決闘者たち (flcdesu), Yu-Gi-Oh! duel music
+                 "35770127332635880",   # KIMERU - Overlap (zubatcg), Yu-Gi-Oh! opening
+                 "27040248002245754",   # dailyanime_song: a Yu-Gi-Oh! manga post
+                 "26965815049678656",   # darkelfshop: a Yu-Gi-Oh! card shop post
+                 "25439525272387964",   # alteredaberrations: Dark Magician Girl cosplay
+                 "797895432413524",     # scarabguild: Yu-Gi-Oh! Overlap edit
+                 "441082525600163"],    # venom_romulus_creations: Yu-Gi-Oh! decks
+         "op": []}
+OWNER_SOUNDS = {"2472672589767353", "712302188213713", "1057203885838984", "925542146333444", "720116063796656",
+                "2640752229389179", "28572116719124644"}  # the user's own sounds: never
 
 
 def pick_sound(game, salt=""):
-    """A different saved sound each day (and per reel), from the game's own sounds plus the general ones."""
-    pool = [a for a in SAVED[game] + SAVED["any"] if a not in OWNER_SOUNDS]
+    """A different saved sound each day (and per reel), ONLY from this game's own sounds. None = no added sound."""
+    pool = [a for a in SAVED.get(game, []) if a not in OWNER_SOUNDS]
+    if not pool:
+        return None
     n = datetime.now(NY).toordinal() * 7 + sum(map(ord, salt))
     return {"audio_id": pool[n % len(pool)], "audio_volume": 20, "video_volume": 100}
 
 
-IG_SOUND = pick_sound("op")
+def _not_owners(sound, token, ig):
+    """Last check before posting: the sound must belong to another account, never the user's own."""
+    try:
+        me = social._graph("GET", "/" + ig, fields="username", access_token=token).get("username", "")
+        who = social._graph("GET", "/" + sound["audio_id"], user_id=ig, access_token=token).get("ig_username", "")
+        return bool(who) and who.lower() != me.lower()
+    except Exception:
+        return False
 
 
 def _load():
@@ -160,10 +174,16 @@ def instagram(url, caption, sound=None):
     # SS_PERFORMANCE = Instagram shares it with followers on its own if it does well (no tapping needed).
     base = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", is_ai_generated="true",
                 trial_params=json.dumps(TRIAL), access_token=token)
-    try:
-        box = social._graph("POST", "/%s/media" % ig, audio_configuration=json.dumps(sound or IG_SOUND), **base)["id"]
-    except RuntimeError as error:  # post without the extra sound rather than not at all
-        print("Reel: Instagram sound not accepted (%s), posting without it." % error)
+    if sound and not _not_owners(sound, token, ig):
+        print("Reel: that sound is the user's own (or unknown), so no added sound.")
+        sound = None
+    box = None
+    if sound:
+        try:
+            box = social._graph("POST", "/%s/media" % ig, audio_configuration=json.dumps(sound), **base)["id"]
+        except RuntimeError as error:  # post without the extra sound rather than not at all
+            print("Reel: Instagram sound not accepted (%s), posting without it." % error)
+    if not box:
         box = social._graph("POST", "/%s/media" % ig, **base)["id"]
     _ig_wait(box, token)
     pub = social._graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
