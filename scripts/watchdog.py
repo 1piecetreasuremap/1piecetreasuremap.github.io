@@ -28,9 +28,9 @@ def problems(now):
     if hm >= 1730 and not str(market.get("updated", "")).startswith(today):
         found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today (no new prices yet)"))
     y = reel.get("ygo", {})
-    if hm >= 1830 and y.get("made") == today and y.get("posted") != today:
+    if hm >= 1900 and y.get("made") == today and y.get("posted") != today:
         found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
-    if hm >= 1930 and reel.get("made") == today and reel.get("posted") != today:
+    if hm >= 2000 and reel.get("made") == today and reel.get("posted") != today:
         found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
     for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
         if item.get("tries", 0) >= 5 and not item.get("ig"):
