@@ -174,5 +174,47 @@
   "th": true,
   "kit": true,
   "tries": 0
+ },
+ {
+  "id": "20261207-201451-market",
+  "images": [
+   "posts/20261207-201451-market-1.jpg",
+   "posts/20261207-201451-market-2.jpg",
+   "posts/20261207-201451-market-3.jpg",
+   "posts/20261207-201451-market-4.jpg",
+   "posts/20261207-201451-market-5.jpg",
+   "posts/20261207-201451-market-6.jpg",
+   "posts/20261207-201451-market-7.jpg",
+   "posts/20261207-201451-market-8.jpg",
+   "posts/20261207-201451-market-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Market Watch \u00b7 Dec 7\n\nThe biggest One Piece TCG price moves since Dec 6:\n\n\ud83d\udfe2 Monkey.D.Luffy (003) (OP01-003): $5.47 \u2192 $8.18 (+50%)\n\ud83d\udfe2 Arlong (Alternate Art) (OP14-042): $4.15 \u2192 $5.24 (+26%)\n\ud83d\udfe2 Jinbe - OP14-040 (Alternate Art) (OP14-040): $10.81 \u2192 $13.21 (+22%)\n\ud83d\udfe2 Emptee Bluffs Island (OP09-060): $4.34 \u2192 $5.16 (+19%)\n\ud83d\udd34 You'll Frighten Me... (OP14-118): $3.67 \u2192 $2.76 (-25%)\n\ud83d\udd34 Nami - P-139 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew- (P-139): $25.49 \u2192 $20.68 (-19%)\n\ud83d\udd34 Pirates Docking Six (OP15-088): $3.22 \u2192 $2.63 (-18%)\n\ud83d\udd34 Monkey.D.Luffy (OP18 4th Anniversary) (P-161): $6.18 \u2192 $5.10 (-17%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "made": "20261207-201451",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
+ },
+ {
+  "id": "20261207-201903-market-ygo",
+  "images": [
+   "posts/20261207-201903-market-ygo-1.jpg",
+   "posts/20261207-201903-market-ygo-2.jpg",
+   "posts/20261207-201903-market-ygo-3.jpg",
+   "posts/20261207-201903-market-ygo-4.jpg",
+   "posts/20261207-201903-market-ygo-5.jpg",
+   "posts/20261207-201903-market-ygo-6.jpg",
+   "posts/20261207-201903-market-ygo-7.jpg",
+   "posts/20261207-201903-market-ygo-8.jpg",
+   "posts/20261207-201903-market-ygo-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 7\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 6:\n\n\ud83d\udfe2 D.D. Survivor (DR3-EN203): $3.50 \u2192 $5.99 (+71%)\n\ud83d\udfe2 Zenet Revelator Nefertari (Starlight Rare) \u00b7 1st Edition (GLVI-EN001): $27.08 \u2192 $38.33 (+42%)\n\ud83d\udfe2 Double Evolution Pill \u00b7 1st Edition (BLLR-EN028): $1.47 \u2192 $2.06 (+40%)\n\ud83d\udfe2 B.E.S. Tetran (UTR) \u00b7 1st Edition (EEN-EN017): $20.00 \u2192 $27.00 (+35%)\n\ud83d\udd34 Acid Trap Hole (SDD-E002): $44.61 \u2192 $20.19 (-55%)\n\ud83d\udd34 Penalty Game! (DR3-EN171): $2.10 \u2192 $1.00 (-52%)\n\ud83d\udd34 Metal Dragon (LOB-EN102): $3.47 \u2192 $1.91 (-45%)\n\ud83d\udd34 Speedroid Terrortop (Starfoil) \u00b7 1st Edition (SP17-EN022): $2.80 \u2192 $1.84 (-34%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "made": "20261207-201903",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]
