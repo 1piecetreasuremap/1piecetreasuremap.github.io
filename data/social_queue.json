@@ -232,10 +232,10 @@
   ],
   "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 8\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 7:\n\n\ud83d\udfe2 Rank-Up-Magic Skip Force \u00b7 1st Edition (MP17-EN029): $1.13 \u2192 $3.09 (+173%)\n\ud83d\udfe2 Fusion Sage (TP6-EN003): $13.50 \u2192 $29.95 (+122%)\n\ud83d\udfe2 Dark Magician (PCY-004): $42.99 \u2192 $90.00 (+109%)\n\ud83d\udfe2 Caius the Shadow Monarch (Blue) (DL15-EN006): $15.86 \u2192 $29.99 (+89%)\n\ud83d\udd34 Cyber Laser Dragon (UTR) \u00b7 1st Edition (SOI-EN007): $169.94 \u2192 $94.95 (-44%)\n\ud83d\udd34 D.D. Survivor (DR3-EN203): $5.99 \u2192 $3.50 (-42%)\n\ud83d\udd34 Assault Beast (CRMS-EN024): $2.75 \u2192 $1.77 (-36%)\n\ud83d\udd34 Rainbow Bridge Bifrost \u00b7 1st Edition (MAMO-EN023): $3.44 \u2192 $2.35 (-32%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
   "made": "20261208-201627",
-  "ig": false,
+  "ig": true,
   "fb": false,
-  "th": false,
-  "kit": false,
+  "th": true,
+  "kit": true,
   "tries": 0
  }
 ]
