@@ -2,7 +2,8 @@
  "connected": "yes",
  "checked": "2026-12-08",
  "uploaded": {
-  "deck-list-sd1-2026-12-08.mp4": "cgZRB-V0j7s"
+  "deck-list-sd1-2026-12-08.mp4": "cgZRB-V0j7s",
+  "deck-list-ygo-meta-2026-12-08.mp4": "aLztHN6WffI"
  },
  "log": [
   {
@@ -29,6 +30,32 @@
     "yugioh",
     "mail",
     "opening"
+   ]
+  },
+  {
+   "at": "2026-12-08 14:10",
+   "video": "aLztHN6WffI",
+   "title": "Angelechy Deck List: Top 4 at YCS Bologna, $233 | Yu-Gi-Oh!",
+   "playlist": null,
+   "privacy": "public",
+   "searched": "yugioh deck list",
+   "niche_words": [
+    "yugioh",
+    "yu-gi-oh",
+    "deck",
+    "dragon",
+    "support",
+    "yugiohcommunity"
+   ],
+   "own_words": [
+    "yu-gi-oh",
+    "tcg",
+    "piece",
+    "surges",
+    "one",
+    "opening",
+    "yugioh",
+    "mail"
    ]
   }
  ]
