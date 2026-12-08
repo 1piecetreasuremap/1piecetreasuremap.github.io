@@ -1,84 +1,84 @@
 {
- "made": "2026-12-07",
+ "made": "2026-12-08",
  "input": {
-  "then": "Dec 6",
-  "now": "Dec 7",
+  "then": "Dec 7",
+  "now": "Dec 8",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Monkey.D.Luffy (003)",
-    "number": "OP01-003",
-    "percent": 49.54296160877514,
-    "before": 5.47,
-    "now": 8.18,
-    "pid": 602806,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/602806_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (Tin Pack Set Vol. 2)",
+    "number": "P-075",
+    "percent": 62.24832214765101,
+    "before": 11.92,
+    "now": 19.34,
+    "pid": 669279,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/669279_in_1000x1000.jpg"
    },
    {
-    "name": "Arlong (Alternate Art)",
-    "number": "OP14-042",
-    "percent": 26.265060240963848,
-    "before": 4.15,
-    "now": 5.24,
-    "pid": 670597,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/670597_in_1000x1000.jpg"
+    "name": "Tashigi",
+    "number": "OP02-105",
+    "percent": 35.524256651017225,
+    "before": 6.39,
+    "now": 8.66,
+    "pid": 486688,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/486688_in_1000x1000.jpg"
    },
    {
-    "name": "Jinbe - OP14-040 (Alternate Art)",
-    "number": "OP14-040",
-    "percent": 22.201665124884368,
-    "before": 10.81,
-    "now": 13.21,
-    "pid": 668569,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668569_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (006) (CS 2023 Celebration Pack)",
+    "number": "P-006",
+    "percent": 34.41704801584593,
+    "before": 146.41,
+    "now": 196.8,
+    "pid": 525310,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/525310_in_1000x1000.jpg"
    },
    {
-    "name": "Emptee Bluffs Island",
-    "number": "OP09-060",
-    "percent": 18.89400921658987,
-    "before": 4.34,
-    "now": 5.16,
-    "pid": 600735,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/600735_in_1000x1000.jpg"
+    "name": "Happiness Punch",
+    "number": "OP04-017",
+    "percent": 30.853391684901535,
+    "before": 27.42,
+    "now": 35.88,
+    "pid": 516844,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/516844_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "You'll Frighten Me...",
-    "number": "OP14-118",
-    "percent": -24.79564032697548,
-    "before": 3.67,
-    "now": 2.76,
-    "pid": 671447,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/671447_in_1000x1000.jpg"
+    "name": "Saint Gunko (060) (Super Leader Alternate Art)",
+    "number": "OP18-060",
+    "percent": -78.17477593790815,
+    "before": 666.11,
+    "now": 145.38,
+    "pid": 731750,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/731750_in_1000x1000.jpg"
    },
    {
-    "name": "Nami - P-139 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew-",
-    "number": "P-139",
-    "percent": -18.870145154962728,
-    "before": 25.49,
-    "now": 20.68,
-    "pid": 690671,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/690671_in_1000x1000.jpg"
+    "name": "Would You Let Me Eat the Flame-Flame Fruit?",
+    "number": "OP15-056",
+    "percent": -21.509433962264147,
+    "before": 2.65,
+    "now": 2.08,
+    "pid": 686379,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/686379_in_1000x1000.jpg"
    },
    {
-    "name": "Pirates Docking Six",
-    "number": "OP15-088",
-    "percent": -18.322981366459636,
-    "before": 3.22,
-    "now": 2.63,
-    "pid": 685441,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685441_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (016)",
+    "number": "OP18-016",
+    "percent": -17.22627737226277,
+    "before": 6.85,
+    "now": 5.67,
+    "pid": 733303,
+    "image": "https://en.onepiece-cardgame.com/images/cardlist/card/OP18-016.png"
    },
    {
-    "name": "Monkey.D.Luffy (OP18 4th Anniversary)",
-    "number": "P-161",
-    "percent": -17.475728155339805,
-    "before": 6.18,
-    "now": 5.1,
-    "pid": 733375,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733375_in_1000x1000.jpg"
+    "name": "Nico Robin",
+    "number": "OP18-031",
+    "percent": -16.975308641975317,
+    "before": 3.24,
+    "now": 2.69,
+    "pid": 712892,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712892_in_1000x1000.jpg"
    }
   ]
  },
@@ -98,86 +98,86 @@
  ],
  "posted": "2026-12-07",
  "ygo": {
-  "made": "2026-12-07",
+  "made": "2026-12-08",
   "input": {
-   "then": "Dec 6",
-   "now": "Dec 7",
+   "then": "Dec 7",
+   "now": "Dec 8",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "D.D. Survivor",
-     "number": "DR3-EN203",
-     "percent": 71.14285714285715,
-     "before": 3.5,
-     "now": 5.99,
-     "pid": 25997,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25997_in_1000x1000.jpg"
+     "name": "Rank-Up-Magic Skip Force · 1st Edition",
+     "number": "MP17-EN029",
+     "percent": 173.45132743362834,
+     "before": 1.13,
+     "now": 3.09,
+     "pid": 141338,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/141338_in_1000x1000.jpg"
     },
     {
-     "name": "Zenet Revelator Nefertari (Starlight Rare) · 1st Edition",
-     "number": "GLVI-EN001",
-     "percent": 41.543574593796166,
-     "before": 27.08,
-     "now": 38.33,
-     "pid": 735805,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/735805_in_1000x1000.jpg"
+     "name": "Fusion Sage",
+     "number": "TP6-EN003",
+     "percent": 121.85185185185185,
+     "before": 13.5,
+     "now": 29.95,
+     "pid": 25314,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25314_in_1000x1000.jpg"
     },
     {
-     "name": "Double Evolution Pill · 1st Edition",
-     "number": "BLLR-EN028",
-     "percent": 40.13605442176871,
-     "before": 1.47,
-     "now": 2.06,
-     "pid": 136817,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/136817_in_1000x1000.jpg"
+     "name": "Dark Magician",
+     "number": "PCY-004",
+     "percent": 109.351011863224,
+     "before": 42.99,
+     "now": 90.0,
+     "pid": 22809,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/22809_in_1000x1000.jpg"
     },
     {
-     "name": "B.E.S. Tetran (UTR) · 1st Edition",
-     "number": "EEN-EN017",
-     "percent": 35.0,
-     "before": 20.0,
-     "now": 27.0,
-     "pid": 58710,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58710_in_1000x1000.jpg"
+     "name": "Caius the Shadow Monarch (Blue)",
+     "number": "DL15-EN006",
+     "percent": 89.09205548549811,
+     "before": 15.86,
+     "now": 29.99,
+     "pid": 122719,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/122719_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Acid Trap Hole",
-     "number": "SDD-E002",
-     "percent": -54.74108944182919,
-     "before": 44.61,
-     "now": 20.19,
-     "pid": 273935,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/273935_in_1000x1000.jpg"
+     "name": "Cyber Laser Dragon (UTR) · 1st Edition",
+     "number": "SOI-EN007",
+     "percent": -44.127339060845,
+     "before": 169.94,
+     "now": 94.95,
+     "pid": 58683,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58683_in_1000x1000.jpg"
     },
     {
-     "name": "Penalty Game!",
-     "number": "DR3-EN171",
-     "percent": -52.38095238095239,
-     "before": 2.1,
-     "now": 1.0,
-     "pid": 25966,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25966_in_1000x1000.jpg"
+     "name": "D.D. Survivor",
+     "number": "DR3-EN203",
+     "percent": -41.56928213689483,
+     "before": 5.99,
+     "now": 3.5,
+     "pid": 25997,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25997_in_1000x1000.jpg"
     },
     {
-     "name": "Metal Dragon",
-     "number": "LOB-EN102",
-     "percent": -44.95677233429395,
-     "before": 3.47,
-     "now": 1.91,
-     "pid": 476427,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/476427_in_1000x1000.jpg"
+     "name": "Assault Beast",
+     "number": "CRMS-EN024",
+     "percent": -35.63636363636363,
+     "before": 2.75,
+     "now": 1.77,
+     "pid": 28993,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/28993_in_1000x1000.jpg"
     },
     {
-     "name": "Speedroid Terrortop (Starfoil) · 1st Edition",
-     "number": "SP17-EN022",
-     "percent": -34.28571428571428,
-     "before": 2.8,
-     "now": 1.84,
-     "pid": 129210,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/129210_in_1000x1000.jpg"
+     "name": "Rainbow Bridge Bifrost · 1st Edition",
+     "number": "MAMO-EN023",
+     "percent": -31.686046511627904,
+     "before": 3.44,
+     "now": 2.35,
+     "pid": 714741,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/714741_in_1000x1000.jpg"
     }
    ]
   },
