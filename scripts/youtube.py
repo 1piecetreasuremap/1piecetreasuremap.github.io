@@ -203,6 +203,18 @@ def upload(token, item, state):
 
 
 def run():
+    state = _read("youtube.json", {})
+    today = datetime.now(NY).strftime("%Y-%m-%d")
+    if state.get("checked") != today:  # once a day: are the YouTube keys still working? (shown by Boss/smoke)
+        try:
+            token = _token()
+            ok = bool(token) and bool(_api(token, "GET", "channels", part="id", mine="true").get("items"))
+            state["connected"] = "yes" if ok else ("no keys" if token is None else "no channel")
+        except Exception as error:
+            state["connected"] = "error: %s" % type(error).__name__
+        state["checked"] = today
+        with open(STATE, "w", encoding="utf-8") as h:
+            json.dump(state, h, indent=1, ensure_ascii=False)
     items = pending()
     if not items:
         return
@@ -210,7 +222,6 @@ def run():
     if not token:
         return
     import bot
-    state = _read("youtube.json", {})
     item = items[0]  # one per run keeps the bot inside its 10 minutes
     try:
         vid, title, name, privacy = upload(token, item, state)
