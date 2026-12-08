@@ -20,7 +20,7 @@ STATE = os.path.join(bot.DATA, "meta.json")
 CARDS = os.path.join(bot.DATA, "..", "deck", "cards.json")
 API = "https://play.limitlesstcg.com/api"
 POST_HOUR_UTC = 14
-MIN_EVENT, MIN_TOTAL, MAX_EVENTS = 8, 40, 30
+MIN_EVENT, MIN_TOTAL, MAX_EVENTS = 1, 1, 30  # user, 2026-12-07: "take any result and post it no matter how small"
 COLORS = {"Red": 0xC8322B, "Green": 0x2F8A4B, "Blue": 0x2B76C2, "Purple": 0x7C419F, "Black": 0x262626, "Yellow": 0xF0CF3B}
 
 
@@ -88,21 +88,22 @@ def collect(state, now):
 def messages(events, stats, winners, info):
     total = sum(s["players"] for s in stats.values())
     top = sorted(stats.items(), key=lambda x: (-x[1]["players"], -x[1]["top"]))[:10]
-    lead = top[0][0]
+    lead = top[0][0] if top else None
     twice = {n for n in [s["name"] for _, s in top] if [s["name"] for _, s in top].count(n) > 1}
     label = lambda i, s: "%s (%s)" % (s["name"], i) if s["name"] in twice else s["name"]
     pic = lambda i: "https://tcgplayer-cdn.tcgplayer.com/product/%s_200w.jpg" % info[i]["pid"] if info.get(i, {}).get("pid") else None
     medal = {1: "🥇", 2: "🥈", 3: "🥉"}
-    big = sorted({w[0]["id"]: w[0] for w in winners if w[0]["players"] >= 16}.values(), key=lambda t: -t["players"])[:3]
+    big = sorted(events, key=lambda t: -t["players"])[:3]  # any size counts now
     podium = {t["id"]: sorted([w for w in winners if w[0]["id"] == t["id"]], key=lambda w: w[1])[:3] for t in big}
     page = lambda t: "https://play.limitlesstcg.com/tournament/%s/standings" % t["id"]
     head = {"title": "🏆 Yesterday's Meta", "color": 0xF2BB45,
-            "description": "%d %s · %d players with a known leader\n\n" % (len(events), "tournament" if len(events) == 1 else "tournaments", total)
+            "description": "%d %s · %d players%s\n\n" % (len(events), "tournament" if len(events) == 1 else "tournaments", sum(t["players"] for t in events),
+                                                   " · %d with a known leader" % total if total else " · no leaders reported yet")
             + "".join("🏆 **[%s](%s)** (%d players)\n%s\n\n" % (safe(t["name"]), page(t), t["players"],
-                      "\n".join("%s %s" % (medal[w[1]], w[3]) for w in podium[t["id"]])) for t in big)
+                      "\n".join("%s %s" % (medal[w[1]], w[3]) for w in podium[t["id"]]) or "No decks reported") for t in big)
             + "🔗 Decklists: [Limitless](https://play.limitlesstcg.com/tournaments?game=OP) · [OnePieceTopDecks](https://onepiecetopdecks.com/)",
             "footer": {"text": "Results from online events on Limitless. Card images from TCGplayer, © Eiichiro Oda/Shueisha, Toei Animation, Bandai."}}
-    if pic(lead):
+    if lead and pic(lead):
         head["thumbnail"] = {"url": pic(lead)}
     rows = []
     for rank, (i, s) in enumerate(top, 1):
@@ -135,10 +136,10 @@ def maybe_post(now=None, yes=True):
     if now.hour < POST_HOUR_UTC or state["last_post_day"] == now.date().isoformat():
         return
     events, stats, winners, cutoff = collect(state, now)
-    out, total = messages(events, stats, winners, cards()) if stats else ([], 0)
-    if total < MIN_TOTAL:
-        print("Meta report: only %d players so far, waiting for more." % total)
-        if yes and not events:
+    out, total = messages(events, stats, winners, cards())
+    if not events:
+        print("Meta report: no finished tournaments since the last report.")
+        if yes:
             state["last_post_day"] = now.date().isoformat()
             with open(STATE, "w", encoding="utf-8") as handle:
                 json.dump(state, handle, indent=1)
