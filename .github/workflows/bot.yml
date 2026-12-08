@@ -38,6 +38,9 @@ jobs:
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
           THREADS_ID: ${{ secrets.THREADS_ID }}
           SECRET_KEEPER: ${{ secrets.SECRET_KEEPER }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python3 scripts/add_stores.py
       - name: Save
         if: always()
