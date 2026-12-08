@@ -198,7 +198,7 @@ def upload(token, item, state):
             _api(token, "POST", "playlistItems", {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}, part="snippet")
     state.setdefault("uploaded", {})[item["key"]] = vid
     state["log"] = (state.get("log", []) + [{"at": datetime.now(NY).strftime("%Y-%m-%d %H:%M"), "video": vid, "title": title,
-                    "playlist": name, "privacy": privacy, "searched": topic, "niche_words": common, "own_words": own, "niche_top": top[:5]}])[-40:]
+                    "playlist": name, "privacy": privacy, "searched": topic, "niche_words": common, "own_words": own}])[-40:]
     return vid, title, name, privacy
 
 
