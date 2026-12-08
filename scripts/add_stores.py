@@ -239,6 +239,11 @@ def main():
     except Exception as error:  # never stop the map
         print("Scheduled reels will be tried again: %s" % type(error).__name__)
     try:
+        import youtube
+        youtube.run()
+    except Exception as error:  # never stop the map
+        print("YouTube will be tried again: %s" % type(error).__name__)
+    try:
         market_watch.ygo_maybe_post()
     except Exception as error:  # never stop the map
         print("Yu-Gi-Oh market watch will be tried again: %s" % type(error).__name__)

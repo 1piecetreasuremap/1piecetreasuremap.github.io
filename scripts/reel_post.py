@@ -237,6 +237,8 @@ def post(mp4):
     name = "market-watch-%s%s.mp4" % ("" if game == "op" else game + "-", today)
     url = host(mp4, name)
     done = part.setdefault("done", {})
+    part["youtube"] = {"day": today, "url": url, "title": title or social.youtube_title(caption), "caption": caption,
+                       "label": "%sMarket Watch reel" % GAME[game][2]}  # youtube.py uploads it from the bot
     errors = []
     if not done.get("ig") == today:
         try:
