@@ -3,12 +3,16 @@ every ~20 minutes. If a daily post is late, it says so ONCE in #post-kit, so not
 Nothing here needs the Mac."""
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 NY = ZoneInfo("America/New_York")
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 STATE = os.path.join(DATA, "watchdog.json")
+# Weekly Deck List reels from schedule/Schedule.md (Mon=0). Added 2026-12-07 after the Mon 7 AM reel was missed:
+# "Please do not ignore the schedule from now on and take it seriously."
+DECK_SLOTS = {0: "7 AM Yu-Gi-Oh! starter deck", 1: "2 PM Yu-Gi-Oh! meta deck", 2: "7 AM One Piece starter deck",
+              3: "2 PM One Piece meta deck", 4: "7 AM Yu-Gi-Oh! starter deck", 5: "7 AM One Piece starter deck"}
 
 
 def _read(name):
@@ -38,6 +42,12 @@ def problems(now):
     for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:
         if item.get("tries", 0) >= 3:
             found.append(("timed-" + item["at"], "the timed reel \"%s\" failed 3 times" % item["label"]))
+    reels = _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []
+    for ahead in range(3):  # today and the next 2 days: warns early so there is time to make it
+        day = now + timedelta(days=ahead)
+        slot, date = DECK_SLOTS.get(day.weekday()), day.strftime("%Y-%m-%d")
+        if slot and not any(r.get("at", "").startswith(date) and "deck" in r.get("label", "").lower() for r in reels):
+            found.append(("deck-" + date, "no Deck List reel is queued for %s %s (%s)" % (day.strftime("%a %b %-d"), slot.split(" ", 2)[0] + " " + slot.split(" ", 2)[1], slot.split(" ", 2)[2])))
     return found
 
 
