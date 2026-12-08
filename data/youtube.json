@@ -1,4 +1,35 @@
 {
  "connected": "yes",
- "checked": "2026-12-08"
+ "checked": "2026-12-08",
+ "uploaded": {
+  "deck-list-sd1-2026-12-08.mp4": "cgZRB-V0j7s"
+ },
+ "log": [
+  {
+   "at": "2026-12-08 07:14",
+   "video": "cgZRB-V0j7s",
+   "title": "Dragon's Roar SD1 Deck List: Worth $23, Sells for $159",
+   "playlist": null,
+   "privacy": "public",
+   "searched": "yugioh deck list",
+   "niche_words": [
+    "yugioh",
+    "yu-gi-oh",
+    "deck",
+    "dragon",
+    "support",
+    "yugiohcommunity"
+   ],
+   "own_words": [
+    "yu-gi-oh",
+    "tcg",
+    "surges",
+    "piece",
+    "one",
+    "yugioh",
+    "mail",
+    "opening"
+   ]
+  }
+ ]
 }
