@@ -6,7 +6,8 @@
   "deck-list-ygo-meta-2026-12-08.mp4": "aLztHN6WffI",
   "market-watch-ygo-2026-12-08.mp4": "tC9xXqTHv3s",
   "market-watch-2026-12-08.mp4": "nfV5mmA8Nv4",
-  "deck-list-st01-2026-12-09.mp4": "aw2Ww4qTxVE"
+  "deck-list-st01-2026-12-09.mp4": "aw2Ww4qTxVE",
+  "market-watch-2026-12-09.mp4": "jaHBD4Iu9T4"
  },
  "log": [
   {
@@ -135,6 +136,34 @@
     "piece",
     "one",
     "surges"
+   ]
+  },
+  {
+   "at": "2026-12-09 18:31",
+   "video": "jaHBD4Iu9T4",
+   "title": "Saint Gunko SURGES +153% to $367.99 | One Piece TCG",
+   "playlist": "One Piece Market Moves",
+   "privacy": "public",
+   "searched": "one piece tcg card prices",
+   "niche_words": [
+    "onepiece",
+    "one",
+    "cards",
+    "onepiecetcg",
+    "tcg",
+    "piece",
+    "onepiececardgame",
+    "op18",
+    "card"
+   ],
+   "own_words": [
+    "tcg",
+    "yu-gi-oh",
+    "surges",
+    "one",
+    "piece",
+    "list",
+    "deck"
    ]
   }
  ]
