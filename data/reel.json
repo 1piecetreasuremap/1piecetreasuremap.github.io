@@ -1,84 +1,84 @@
 {
- "made": "2026-12-08",
+ "made": "2026-12-09",
  "input": {
-  "then": "Dec 7",
-  "now": "Dec 8",
+  "then": "Dec 8",
+  "now": "Dec 9",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Monkey.D.Luffy (Tin Pack Set Vol. 2)",
-    "number": "P-075",
-    "percent": 62.24832214765101,
-    "before": 11.92,
-    "now": 19.34,
-    "pid": 669279,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/669279_in_1000x1000.jpg"
-   },
-   {
-    "name": "Tashigi",
-    "number": "OP02-105",
-    "percent": 35.524256651017225,
-    "before": 6.39,
-    "now": 8.66,
-    "pid": 486688,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/486688_in_1000x1000.jpg"
-   },
-   {
-    "name": "Monkey.D.Luffy (006) (CS 2023 Celebration Pack)",
-    "number": "P-006",
-    "percent": 34.41704801584593,
-    "before": 146.41,
-    "now": 196.8,
-    "pid": 525310,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/525310_in_1000x1000.jpg"
-   },
-   {
-    "name": "Happiness Punch",
-    "number": "OP04-017",
-    "percent": 30.853391684901535,
-    "before": 27.42,
-    "now": 35.88,
-    "pid": 516844,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/516844_in_1000x1000.jpg"
-   }
-  ],
-  "down": [
-   {
     "name": "Saint Gunko (060) (Super Leader Alternate Art)",
     "number": "OP18-060",
-    "percent": -78.17477593790815,
-    "before": 666.11,
-    "now": 145.38,
+    "percent": 153.1228504608612,
+    "before": 145.38,
+    "now": 367.99,
     "pid": 731750,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/731750_in_1000x1000.jpg"
    },
    {
-    "name": "Would You Let Me Eat the Flame-Flame Fruit?",
-    "number": "OP15-056",
-    "percent": -21.509433962264147,
-    "before": 2.65,
-    "now": 2.08,
-    "pid": 686379,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/686379_in_1000x1000.jpg"
+    "name": "Mr.2.Bon.Kurei (Bentham)",
+    "number": "OP14-091",
+    "percent": 30.22151898734177,
+    "before": 6.32,
+    "now": 8.23,
+    "pid": 670639,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/670639_in_1000x1000.jpg"
    },
    {
-    "name": "Monkey.D.Luffy (016)",
-    "number": "OP18-016",
-    "percent": -17.22627737226277,
-    "before": 6.85,
-    "now": 5.67,
-    "pid": 733303,
-    "image": "https://en.onepiece-cardgame.com/images/cardlist/card/OP18-016.png"
+    "name": "Charlotte Chiffon (Online Regional 2023) Participant",
+    "number": "OP03-109",
+    "percent": 15.52238805970148,
+    "before": 10.05,
+    "now": 11.61,
+    "pid": 514042,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/514042_in_1000x1000.jpg"
    },
    {
-    "name": "Nico Robin",
-    "number": "OP18-031",
-    "percent": -16.975308641975317,
-    "before": 3.24,
-    "now": 2.69,
-    "pid": 712892,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712892_in_1000x1000.jpg"
+    "name": "Donquixote Doflamingo - OP14-069 (Alternate Art)",
+    "number": "OP14-069",
+    "percent": 14.338235294117656,
+    "before": 13.6,
+    "now": 15.55,
+    "pid": 668639,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668639_in_1000x1000.jpg"
+   }
+  ],
+  "down": [
+   {
+    "name": "Buggy (Event Pack Vol. 8)",
+    "number": "P-098",
+    "percent": -27.77777777777778,
+    "before": 6.3,
+    "now": 4.55,
+    "pid": 675736,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/675736_in_1000x1000.jpg"
+   },
+   {
+    "name": "Kaido (Winner Pack Vol. 5)",
+    "number": "ST04-003",
+    "percent": -22.53333333333334,
+    "before": 7.5,
+    "now": 5.81,
+    "pid": 519824,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/519824_in_1000x1000.jpg"
+   },
+   {
+    "name": "Shanks - OP09-004 (SP) (Gold)",
+    "number": "OP09-004",
+    "percent": -22.30264879681538,
+    "before": 1451.98,
+    "now": 1128.15,
+    "pid": 657442,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657442_in_1000x1000.jpg"
+   },
+   {
+    "name": "Monkey.D.Luffy (001)",
+    "number": "ST21-001",
+    "percent": -20.000000000000004,
+    "before": 3.2,
+    "now": 2.56,
+    "pid": 615564,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/615564_in_1000x1000.jpg"
    }
   ]
  },
@@ -100,86 +100,86 @@
  ],
  "posted": "2026-12-08",
  "ygo": {
-  "made": "2026-12-08",
+  "made": "2026-12-09",
   "input": {
-   "then": "Dec 7",
-   "now": "Dec 8",
+   "then": "Dec 8",
+   "now": "Dec 9",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Rank-Up-Magic Skip Force · 1st Edition",
-     "number": "MP17-EN029",
-     "percent": 173.45132743362834,
-     "before": 1.13,
-     "now": 3.09,
-     "pid": 141338,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/141338_in_1000x1000.jpg"
+     "name": "Flamvell Commando (UTR) · 1st Edition",
+     "number": "ANPR-EN086",
+     "percent": 223.66071428571428,
+     "before": 4.48,
+     "now": 14.5,
+     "pid": 58482,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58482_in_1000x1000.jpg"
     },
     {
-     "name": "Fusion Sage",
-     "number": "TP6-EN003",
-     "percent": 121.85185185185185,
-     "before": 13.5,
-     "now": 29.95,
-     "pid": 25314,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25314_in_1000x1000.jpg"
+     "name": "XX-Saber Gardestrike · 1st Edition",
+     "number": "ANPR-EN000",
+     "percent": 219.70607882431528,
+     "before": 14.97,
+     "now": 47.86,
+     "pid": 33123,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33123_in_1000x1000.jpg"
     },
     {
-     "name": "Dark Magician",
-     "number": "PCY-004",
-     "percent": 109.351011863224,
-     "before": 42.99,
-     "now": 90.0,
-     "pid": 22809,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/22809_in_1000x1000.jpg"
+     "name": "Penguin Soldier",
+     "number": "RP01-EN089",
+     "percent": 153.37995337995335,
+     "before": 4.29,
+     "now": 10.87,
+     "pid": 78159,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78159_in_1000x1000.jpg"
     },
     {
-     "name": "Caius the Shadow Monarch (Blue)",
-     "number": "DL15-EN006",
-     "percent": 89.09205548549811,
-     "before": 15.86,
-     "now": 29.99,
-     "pid": 122719,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/122719_in_1000x1000.jpg"
+     "name": "Time Machine · 1st Edition",
+     "number": "CSOC-EN091",
+     "percent": 103.06062389640968,
+     "before": 16.99,
+     "now": 34.5,
+     "pid": 28484,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/28484_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Cyber Laser Dragon (UTR) · 1st Edition",
-     "number": "SOI-EN007",
-     "percent": -44.127339060845,
-     "before": 169.94,
-     "now": 94.95,
-     "pid": 58683,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58683_in_1000x1000.jpg"
+     "name": "Koa'ki Meiru Drago",
+     "number": "RGBT-EN024",
+     "percent": -75.02679528403002,
+     "before": 27.99,
+     "now": 6.99,
+     "pid": 31867,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/31867_in_1000x1000.jpg"
     },
     {
-     "name": "D.D. Survivor",
-     "number": "DR3-EN203",
-     "percent": -41.56928213689483,
-     "before": 5.99,
-     "now": 3.5,
-     "pid": 25997,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25997_in_1000x1000.jpg"
+     "name": "Serial Spell (UTR)",
+     "number": "RDS-EN037",
+     "percent": -65.60435289545279,
+     "before": 25.73,
+     "now": 8.85,
+     "pid": 58800,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58800_in_1000x1000.jpg"
     },
     {
-     "name": "Assault Beast",
-     "number": "CRMS-EN024",
-     "percent": -35.63636363636363,
-     "before": 2.75,
-     "now": 1.77,
-     "pid": 28993,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/28993_in_1000x1000.jpg"
+     "name": "Dark Magician the Magician of Black Magic · 1st Edition",
+     "number": "INFO-EN006",
+     "percent": -42.74809160305344,
+     "before": 2.62,
+     "now": 1.5,
+     "pid": 559181,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/559181_in_1000x1000.jpg"
     },
     {
-     "name": "Rainbow Bridge Bifrost · 1st Edition",
-     "number": "MAMO-EN023",
-     "percent": -31.686046511627904,
-     "before": 3.44,
-     "now": 2.35,
-     "pid": 714741,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/714741_in_1000x1000.jpg"
+     "name": "Saber Slash · 1st Edition",
+     "number": "ANPR-EN058",
+     "percent": -39.285714285714285,
+     "before": 11.76,
+     "now": 7.14,
+     "pid": 33181,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33181_in_1000x1000.jpg"
     }
    ]
   },

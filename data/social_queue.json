@@ -237,5 +237,47 @@
   "th": true,
   "kit": true,
   "tries": 0
+ },
+ {
+  "id": "20261209-201447-market",
+  "images": [
+   "posts/20261209-201447-market-1.jpg",
+   "posts/20261209-201447-market-2.jpg",
+   "posts/20261209-201447-market-3.jpg",
+   "posts/20261209-201447-market-4.jpg",
+   "posts/20261209-201447-market-5.jpg",
+   "posts/20261209-201447-market-6.jpg",
+   "posts/20261209-201447-market-7.jpg",
+   "posts/20261209-201447-market-8.jpg",
+   "posts/20261209-201447-market-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Market Watch \u00b7 Dec 9\n\nThe biggest One Piece TCG price moves since Dec 8:\n\n\ud83d\udfe2 Saint Gunko (060) (Super Leader Alternate Art) (OP18-060): $145.38 \u2192 $367.99 (+153%)\n\ud83d\udfe2 Mr.2.Bon.Kurei (Bentham) (OP14-091): $6.32 \u2192 $8.23 (+30%)\n\ud83d\udfe2 Charlotte Chiffon (Online Regional 2023) Participant (OP03-109): $10.05 \u2192 $11.61 (+16%)\n\ud83d\udfe2 Donquixote Doflamingo - OP14-069 (Alternate Art) (OP14-069): $13.60 \u2192 $15.55 (+14%)\n\ud83d\udd34 Buggy (Event Pack Vol. 8) (P-098): $6.30 \u2192 $4.55 (-28%)\n\ud83d\udd34 Kaido (Winner Pack Vol. 5) (ST04-003): $7.50 \u2192 $5.81 (-23%)\n\ud83d\udd34 Shanks - OP09-004 (SP) (Gold) (OP09-004): $1,451.98 \u2192 $1,128.15 (-22%)\n\ud83d\udd34 Monkey.D.Luffy (001) (ST21-001): $3.20 \u2192 $2.56 (-20%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "made": "20261209-201447",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
+ },
+ {
+  "id": "20261209-201825-market-ygo",
+  "images": [
+   "posts/20261209-201825-market-ygo-1.jpg",
+   "posts/20261209-201825-market-ygo-2.jpg",
+   "posts/20261209-201825-market-ygo-3.jpg",
+   "posts/20261209-201825-market-ygo-4.jpg",
+   "posts/20261209-201825-market-ygo-5.jpg",
+   "posts/20261209-201825-market-ygo-6.jpg",
+   "posts/20261209-201825-market-ygo-7.jpg",
+   "posts/20261209-201825-market-ygo-8.jpg",
+   "posts/20261209-201825-market-ygo-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 9\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 8:\n\n\ud83d\udfe2 Flamvell Commando (UTR) \u00b7 1st Edition (ANPR-EN086): $4.48 \u2192 $14.50 (+224%)\n\ud83d\udfe2 XX-Saber Gardestrike \u00b7 1st Edition (ANPR-EN000): $14.97 \u2192 $47.86 (+220%)\n\ud83d\udfe2 Penguin Soldier (RP01-EN089): $4.29 \u2192 $10.87 (+153%)\n\ud83d\udfe2 Time Machine \u00b7 1st Edition (CSOC-EN091): $16.99 \u2192 $34.50 (+103%)\n\ud83d\udd34 Koa'ki Meiru Drago (RGBT-EN024): $27.99 \u2192 $6.99 (-75%)\n\ud83d\udd34 Serial Spell (UTR) (RDS-EN037): $25.73 \u2192 $8.85 (-66%)\n\ud83d\udd34 Dark Magician the Magician of Black Magic \u00b7 1st Edition (INFO-EN006): $2.62 \u2192 $1.50 (-43%)\n\ud83d\udd34 Saber Slash \u00b7 1st Edition (ANPR-EN058): $11.76 \u2192 $7.14 (-39%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "made": "20261209-201825",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]
