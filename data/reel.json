@@ -83,9 +83,9 @@
   ]
  },
  "done": {
-  "ig": "2026-12-08",
-  "th": "2026-12-08",
-  "kit": "2026-12-08"
+  "ig": "2026-12-09",
+  "th": "2026-12-09",
+  "kit": "2026-12-09"
  },
  "assets": [
   "market-watch-2026-12-04.mp4",
@@ -96,9 +96,10 @@
   "market-watch-ygo-2026-12-07.mp4",
   "market-watch-2026-12-07.mp4",
   "market-watch-ygo-2026-12-08.mp4",
-  "market-watch-2026-12-08.mp4"
+  "market-watch-2026-12-08.mp4",
+  "market-watch-2026-12-09.mp4"
  ],
- "posted": "2026-12-08",
+ "posted": "2026-12-09",
  "ygo": {
   "made": "2026-12-09",
   "input": {
@@ -198,10 +199,10 @@
   }
  },
  "youtube": {
-  "day": "2026-12-08",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-08.mp4",
-  "title": "Saint Gunko CRASHES -78% to $145 | One Piece TCG Market Watch",
-  "caption": "📈 Market Watch · Dec 8\n\nThe biggest One Piece TCG price moves since Dec 7:\n\n🟢 Monkey.D.Luffy (P-075): $11.92 → $19.34 (+62%)\n🟢 Tashigi (OP02-105): $6.39 → $8.66 (+36%)\n🟢 Monkey.D.Luffy (P-006): $146.41 → $196.80 (+34%)\n🟢 Happiness Punch (OP04-017): $27.42 → $35.88 (+31%)\n🔴 Saint Gunko (OP18-060): $666.11 → $145.38 (-78%)\n🔴 Would You Let Me Eat the Flame-Flame Fruit? (OP15-056): $2.65 → $2.08 (-22%)\n🔴 Monkey.D.Luffy (OP18-016): $6.85 → $5.67 (-17%)\n🔴 Nico Robin (OP18-031): $3.24 → $2.69 (-17%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "day": "2026-12-09",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-09.mp4",
+  "title": "Saint Gunko SURGES +153% to $368 | One Piece TCG Market Watch",
+  "caption": "📈 Market Watch · Dec 9\n\nThe biggest One Piece TCG price moves since Dec 8:\n\n🟢 Saint Gunko (OP18-060): $145.38 → $367.99 (+153%)\n🟢 Mr.2.Bon.Kurei (OP14-091): $6.32 → $8.23 (+30%)\n🟢 Charlotte Chiffon Participant (OP03-109): $10.05 → $11.61 (+16%)\n🟢 Donquixote Doflamingo (OP14-069): $13.60 → $15.55 (+14%)\n🔴 Buggy (P-098): $6.30 → $4.55 (-28%)\n🔴 Kaido (ST04-003): $7.50 → $5.81 (-23%)\n🔴 Shanks (OP09-004): $1451.98 → $1128.15 (-22%)\n🔴 Monkey.D.Luffy (ST21-001): $3.20 → $2.56 (-20%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
   "label": "Market Watch reel"
  }
 }
