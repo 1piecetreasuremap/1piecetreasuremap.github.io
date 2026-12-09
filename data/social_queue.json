@@ -253,10 +253,10 @@
   ],
   "caption": "\ud83d\udcc8 Market Watch \u00b7 Dec 9\n\nThe biggest One Piece TCG price moves since Dec 8:\n\n\ud83d\udfe2 Saint Gunko (060) (Super Leader Alternate Art) (OP18-060): $145.38 \u2192 $367.99 (+153%)\n\ud83d\udfe2 Mr.2.Bon.Kurei (Bentham) (OP14-091): $6.32 \u2192 $8.23 (+30%)\n\ud83d\udfe2 Charlotte Chiffon (Online Regional 2023) Participant (OP03-109): $10.05 \u2192 $11.61 (+16%)\n\ud83d\udfe2 Donquixote Doflamingo - OP14-069 (Alternate Art) (OP14-069): $13.60 \u2192 $15.55 (+14%)\n\ud83d\udd34 Buggy (Event Pack Vol. 8) (P-098): $6.30 \u2192 $4.55 (-28%)\n\ud83d\udd34 Kaido (Winner Pack Vol. 5) (ST04-003): $7.50 \u2192 $5.81 (-23%)\n\ud83d\udd34 Shanks - OP09-004 (SP) (Gold) (OP09-004): $1,451.98 \u2192 $1,128.15 (-22%)\n\ud83d\udd34 Monkey.D.Luffy (001) (ST21-001): $3.20 \u2192 $2.56 (-20%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
   "made": "20261209-201447",
-  "ig": false,
+  "ig": true,
   "fb": false,
-  "th": false,
-  "kit": false,
+  "th": true,
+  "kit": true,
   "tries": 0
  },
  {
@@ -277,7 +277,7 @@
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
-  "tries": 0
+  "kit": true,
+  "tries": 1
  }
 ]
