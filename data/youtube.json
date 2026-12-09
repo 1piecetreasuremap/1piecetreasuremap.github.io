@@ -4,7 +4,8 @@
  "uploaded": {
   "deck-list-sd1-2026-12-08.mp4": "cgZRB-V0j7s",
   "deck-list-ygo-meta-2026-12-08.mp4": "aLztHN6WffI",
-  "market-watch-ygo-2026-12-08.mp4": "tC9xXqTHv3s"
+  "market-watch-ygo-2026-12-08.mp4": "tC9xXqTHv3s",
+  "market-watch-2026-12-08.mp4": "nfV5mmA8Nv4"
  },
  "log": [
   {
@@ -79,6 +80,31 @@
     "tcg",
     "piece",
     "surges",
+    "one"
+   ]
+  },
+  {
+   "at": "2026-12-08 19:08",
+   "video": "nfV5mmA8Nv4",
+   "title": "Saint Gunko CRASHES -78% to $145 | One Piece TCG",
+   "playlist": "One Piece Market Moves",
+   "privacy": "public",
+   "searched": "one piece tcg card prices",
+   "niche_words": [
+    "onepiece",
+    "cards",
+    "one",
+    "onepiecetcg",
+    "onepiececardgame",
+    "tcg",
+    "piece",
+    "op18"
+   ],
+   "own_words": [
+    "yu-gi-oh",
+    "tcg",
+    "surges",
+    "piece",
     "one"
    ]
   }
