@@ -274,9 +274,9 @@
   ],
   "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 9\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 8:\n\n\ud83d\udfe2 Flamvell Commando (UTR) \u00b7 1st Edition (ANPR-EN086): $4.48 \u2192 $14.50 (+224%)\n\ud83d\udfe2 XX-Saber Gardestrike \u00b7 1st Edition (ANPR-EN000): $14.97 \u2192 $47.86 (+220%)\n\ud83d\udfe2 Penguin Soldier (RP01-EN089): $4.29 \u2192 $10.87 (+153%)\n\ud83d\udfe2 Time Machine \u00b7 1st Edition (CSOC-EN091): $16.99 \u2192 $34.50 (+103%)\n\ud83d\udd34 Koa'ki Meiru Drago (RGBT-EN024): $27.99 \u2192 $6.99 (-75%)\n\ud83d\udd34 Serial Spell (UTR) (RDS-EN037): $25.73 \u2192 $8.85 (-66%)\n\ud83d\udd34 Dark Magician the Magician of Black Magic \u00b7 1st Edition (INFO-EN006): $2.62 \u2192 $1.50 (-43%)\n\ud83d\udd34 Saber Slash \u00b7 1st Edition (ANPR-EN058): $11.76 \u2192 $7.14 (-39%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
   "made": "20261209-201825",
-  "ig": false,
+  "ig": true,
   "fb": false,
-  "th": false,
+  "th": true,
   "kit": true,
   "tries": 1
  }
