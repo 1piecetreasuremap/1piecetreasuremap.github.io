@@ -140,7 +140,13 @@ def to_socials(up, down, names, then, day):
     try:
         pictures = social.queue_market(ups, downs, nice(then), nice(day))
     except Exception as error:  # Discord then gets the text version
-        print("Social: could not queue: %s" % type(error).__name__)
+        print("Social: could not queue: %s: %s" % (type(error).__name__, error))
+        try:  # never fail silently (the One Piece carousel was missed on 2026-12-08)
+            bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
+                "content": "⚠️ The One Piece Market Watch carousel could not be made today (%s). Tell Boss in Claude." % str(error)[:300],
+                "allowed_mentions": {"parse": []}})
+        except Exception:
+            pass
     try:  # tonight's 8 PM reel uses the same moves
         import reel_post
         reel_post.remember(ups, downs, nice(then), nice(day))

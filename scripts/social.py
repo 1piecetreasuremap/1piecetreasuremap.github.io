@@ -293,10 +293,11 @@ def picture_for(r, game="op"):
                     return url
             except Exception:
                 pass
-    else:  # the official One Piece card list, by card number
+    else:  # by card number: Limitless (the official Bandai pictures do not load in the renderer, which
+        # stopped the One Piece carousel on 2026-12-08)
         num = (r.get("number") or "").strip()
         if re.fullmatch(r"[A-Z]+\d*-\d+", num):
-            url = "https://en.onepiece-cardgame.com/images/cardlist/card/%s.png" % num
+            url = "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/%s/%s_EN.webp" % (num.split("-")[0], num)
             if _loads(url):
                 return url
     return None

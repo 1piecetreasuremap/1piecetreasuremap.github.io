@@ -187,7 +187,23 @@ def add(seas, title, text):
     return store
 
 
+def fresh():
+    """Start from the newest saved data (added 2026-12-09). Two bot runs can start at the same minute (the
+    timer and the extra trigger); the second one used to get the data from before the first one saved,
+    and posted the Dragon's Roar reel twice. Any change made earlier in this run is kept."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    import subprocess
+    run = lambda *a: subprocess.run(["git"] + list(a), capture_output=True, text=True)
+    stashed = "No local changes" not in run("stash", "--include-untracked").stdout
+    run("fetch", "-q", "origin", "main")
+    run("reset", "-q", "--hard", "origin/main")
+    if stashed and run("stash", "pop").returncode:
+        print("Fresh start: could not re-apply this run's earlier changes.")
+
+
 def main():
+    fresh()
     state = suggestions.load()
     todo = [p for p in suggestions.posts() if TAG in p["tags"] and p["id"] not in state["handled"]][:MAX_PER_RUN]
     with open(STORES, encoding="utf-8") as handle:
