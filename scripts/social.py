@@ -496,8 +496,8 @@ def send_kit(item):
     for i in range(0, len(paths), 10):
         note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok" if i == 0 else ""
         bot.send_files(channel, paths[i:i + 10], note)
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": _fit_text(item["caption"], 280, 2, _x_size), "allowed_mentions": {"parse": []}})
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": youtube_text(youtube_title(item["caption"]), item["caption"]), "allowed_mentions": {"parse": []}})
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": x_text(item["caption"]), "allowed_mentions": {"parse": []}})
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": youtube_post_text(item["caption"]), "allowed_mentions": {"parse": []}})
     bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
 
 
@@ -586,6 +586,67 @@ def youtube_text(title, caption):
     title = yt_fit(title)
     tail = "\n\nTags: " + ", ".join(tags)
     return title + "\n\n" + lead + _fit_text(caption, 1890 - len(title) - len(lead) - len(tail), 5) + tail
+
+
+MOVE = r"^[🟢🔴] (.+?)(?: \((.+?)\))?: \$([\d,.]+) → \$([\d,.]+) \(([+-]\d+)%\)$"
+
+
+def _short_name(name):
+    return re.sub(r"\s*\(.*?\)|\s*·.*$|\s+-\s+\S+-\S+.*$", "", name).strip()
+
+
+def _tags(caption, n):
+    return " ".join([w for l in caption.split("\n") if l.startswith("#") for w in l.split()][:n])
+
+
+def x_text(caption, title="", video=False):
+    """The X text (user, 2026-12-09: "improve the x descriptions for posts and video"). Written for X,
+    not a cut-down Instagram caption: a hook line first, the key numbers, a question that invites
+    replies, 2 hashtags, always under 280 (X counts emoji as 2)."""
+    lines = [l for l in caption.split("\n")]
+    game = "Yu-Gi-Oh!" if "yu-gi-oh" in caption.lower() or "yugioh" in caption.lower() else "One Piece TCG"
+    tags = _tags(caption, 2)
+    rows = re.findall(MOVE, caption, re.M)
+    if rows:  # Market Watch: the biggest move as the hook, then the top risers and fallers
+        top = max(rows, key=lambda r: abs(int(r[4])))
+        verb = "JUMPED" if int(top[4]) > 0 else "CRASHED"
+        hook = "%s %s %s%% in a day (now $%s) %s" % (_short_name(top[0]), verb, top[4], top[3], "📈" if int(top[4]) > 0 else "📉")
+        ups = sorted([r for r in rows if int(r[4]) > 0 and r is not top], key=lambda r: -int(r[4]))
+        downs = sorted([r for r in rows if int(r[4]) < 0 and r is not top], key=lambda r: int(r[4]))
+        body = ["🟢 %s %s%%" % (_short_name(r[0]), r[4]) for r in ups] + ["🔴 %s %s%%" % (_short_name(r[0]), r[4]) for r in downs]
+        ask = "Saw any of these coming? 👇"
+        for n in range(len(body), -1, -1):
+            text = "%s\n\nMore %s moves today:\n%s\n\n%s\n\n%s" % (hook, game, "\n".join(body[:n]), ask, tags) if n else "%s\n\n%s\n\n%s" % (hook, ask, tags)
+            if _x_size(text) <= 280:
+                return text
+        return _fit_text(caption, 280, 2, _x_size)
+    clean = [l for l in lines if l.strip() and not l.startswith("#") and not re.search(r"©|not affiliated|Prices:|Counts:|via TCGCSV", l)]
+    hook = re.sub(r"\s*\|.*$", "", title).strip() if title else (clean[0] if clean else "")
+    rest = [l for l in clean if l != hook]
+    end = ("🎥 Full list in the video. Would you run it? 👇" if video else "What do you think? 👇")
+    for n in range(len(rest), -1, -1):
+        parts = [hook] + (["\n".join(rest[:n])] if n else []) + [end, tags]
+        text = "\n\n".join(p for p in parts if p)
+        if _x_size(text) <= 280:
+            return text
+    return _fit_text(caption, 280, 2, _x_size)
+
+
+def youtube_post_text(caption):
+    """For a YouTube community (picture) post: no title or tag box there, so a hook line, the post,
+    a question for comments and 3 hashtags (YouTube shows them above the post)."""
+    rows = re.findall(MOVE, caption, re.M)
+    game = "Yu-Gi-Oh!" if "yu-gi-oh" in caption.lower() or "yugioh" in caption.lower() else "One Piece TCG"
+    body = "\n".join(l for l in caption.split("\n") if not l.startswith("#")).strip()
+    if rows:
+        top = max(rows, key=lambda r: abs(int(r[4])))
+        hook = "%s %s %s%% today, now $%s %s" % (_short_name(top[0]), "JUMPED" if int(top[4]) > 0 else "CRASHED",
+                                                top[4], top[3], "📈" if int(top[4]) > 0 else "📉")
+        ask = "Which move surprised you most? Tell me in the comments 👇"
+    else:
+        hook, ask = "", "What do you think? Tell me in the comments 👇"
+    text = "\n\n".join(p for p in (hook, body, ask, _tags(caption, 3)) if p)
+    return text if len(text) <= 1900 else _fit_text(caption, 1900, 3)
 
 
 def tiktok_text(caption):

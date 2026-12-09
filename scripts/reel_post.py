@@ -213,9 +213,8 @@ def kit(url, title, caption, label=""):
     import bot
     channel = social._kit_id()
     say = lambda text: bot.call("POST", "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}})
-    say("🎬 **%sMarket Watch reel** · it's live on Instagram and Threads · download the video: %s\nThen copy each text below: 1) X  2) YouTube  3) TikTok" % (label, url))
-    say(social._fit_text(caption, 280, 2, social._x_size))
-    say(social.youtube_text(title, caption))
+    say("🎬 **%sMarket Watch reel** · it's live on Instagram and Threads · download the video: %s\nThen copy each text below: 1) X  2) TikTok (YouTube is automatic)" % (label, url))
+    say(social.x_text(caption, title, video=True))
     say(social.tiktok_text(caption))
 
 
