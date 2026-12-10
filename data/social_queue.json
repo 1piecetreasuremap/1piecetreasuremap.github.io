@@ -279,5 +279,47 @@
   "th": true,
   "kit": true,
   "tries": 1
+ },
+ {
+  "id": "20261210-201429-market",
+  "images": [
+   "posts/20261210-201429-market-1.jpg",
+   "posts/20261210-201429-market-2.jpg",
+   "posts/20261210-201429-market-3.jpg",
+   "posts/20261210-201429-market-4.jpg",
+   "posts/20261210-201429-market-5.jpg",
+   "posts/20261210-201429-market-6.jpg",
+   "posts/20261210-201429-market-7.jpg",
+   "posts/20261210-201429-market-8.jpg",
+   "posts/20261210-201429-market-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Market Watch \u00b7 Dec 10\n\nThe biggest One Piece TCG price moves since Dec 9:\n\n\ud83d\udfe2 Saint Gunko (060) (Super Leader Alternate Art) (OP18-060): $367.99 \u2192 $600.70 (+63%)\n\ud83d\udfe2 Mr.2.Bon.Kurei (Bentham) (OP14-091): $8.23 \u2192 $10.62 (+29%)\n\ud83d\udfe2 Don Marlon (OP17-052): $4.13 \u2192 $4.87 (+18%)\n\ud83d\udfe2 Mr. 1 (Daz.Bonez) (EB01-027): $14.41 \u2192 $16.76 (+16%)\n\ud83d\udd34 Saint Gunko (084) (OP18-084): $2.16 \u2192 $1.60 (-26%)\n\ud83d\udd34 Event Pack Vol. 9: $11.22 \u2192 $9.02 (-20%)\n\ud83d\udd34 Monkey.D.Luffy (061) (EB02-061): $23.96 \u2192 $19.87 (-17%)\n\ud83d\udd34 Miss Doublefinger(Zala) (Full Art) (OP05-073): $25.87 \u2192 $21.65 (-16%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "made": "20261210-201429",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
+ },
+ {
+  "id": "20261210-201559-market-ygo",
+  "images": [
+   "posts/20261210-201559-market-ygo-1.jpg",
+   "posts/20261210-201559-market-ygo-2.jpg",
+   "posts/20261210-201559-market-ygo-3.jpg",
+   "posts/20261210-201559-market-ygo-4.jpg",
+   "posts/20261210-201559-market-ygo-5.jpg",
+   "posts/20261210-201559-market-ygo-6.jpg",
+   "posts/20261210-201559-market-ygo-7.jpg",
+   "posts/20261210-201559-market-ygo-8.jpg",
+   "posts/20261210-201559-market-ygo-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 10\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 9:\n\n\ud83d\udfe2 Sengenjin (PP02-EN003): $120.00 \u2192 $349.99 (+192%)\n\ud83d\udfe2 Earthbound Immortal Uru (UTR) (SOVR-EN025): $9.41 \u2192 $24.45 (+160%)\n\ud83d\udfe2 Exodia the Forbidden One \u00b7 1st Edition (LOB-124): $673.33 \u2192 $1,369.00 (+103%)\n\ud83d\udfe2 Power of the Guardians \u00b7 1st Edition (MP18-EN208): $1.55 \u2192 $2.41 (+55%)\n\ud83d\udd34 Brain Jacker (DR3-EN154): $9.99 \u2192 $1.00 (-90%)\n\ud83d\udd34 Synchro Control \u00b7 1st Edition (ABPF-EN062): $10.98 \u2192 $4.23 (-61%)\n\ud83d\udd34 Dimensional Fissure (SDDE-EN028): $2.05 \u2192 $1.07 (-48%)\n\ud83d\udd34 Dark Magician Girl the Dragon Knight (DRLG-EN004): $17.79 \u2192 $9.80 (-45%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "made": "20261210-201559",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]

@@ -1,84 +1,84 @@
 {
- "made": "2026-12-09",
+ "made": "2026-12-10",
  "input": {
-  "then": "Dec 8",
-  "now": "Dec 9",
+  "then": "Dec 9",
+  "now": "Dec 10",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
     "name": "Saint Gunko (060) (Super Leader Alternate Art)",
     "number": "OP18-060",
-    "percent": 153.1228504608612,
-    "before": 145.38,
-    "now": 367.99,
+    "percent": 63.23813147096389,
+    "before": 367.99,
+    "now": 600.7,
     "pid": 731750,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/731750_in_1000x1000.jpg"
    },
    {
     "name": "Mr.2.Bon.Kurei (Bentham)",
     "number": "OP14-091",
-    "percent": 30.22151898734177,
-    "before": 6.32,
-    "now": 8.23,
+    "percent": 29.040097205346278,
+    "before": 8.23,
+    "now": 10.62,
     "pid": 670639,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/670639_in_1000x1000.jpg"
    },
    {
-    "name": "Charlotte Chiffon (Online Regional 2023) Participant",
-    "number": "OP03-109",
-    "percent": 15.52238805970148,
-    "before": 10.05,
-    "now": 11.61,
-    "pid": 514042,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/514042_in_1000x1000.jpg"
+    "name": "Don Marlon",
+    "number": "OP17-052",
+    "percent": 17.917675544794196,
+    "before": 4.13,
+    "now": 4.87,
+    "pid": 712697,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712697_in_1000x1000.jpg"
    },
    {
-    "name": "Donquixote Doflamingo - OP14-069 (Alternate Art)",
-    "number": "OP14-069",
-    "percent": 14.338235294117656,
-    "before": 13.6,
-    "now": 15.55,
-    "pid": 668639,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668639_in_1000x1000.jpg"
+    "name": "Mr. 1 (Daz.Bonez)",
+    "number": "EB01-027",
+    "percent": 16.308119361554485,
+    "before": 14.41,
+    "now": 16.76,
+    "pid": 544557,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/544557_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Buggy (Event Pack Vol. 8)",
-    "number": "P-098",
-    "percent": -27.77777777777778,
-    "before": 6.3,
-    "now": 4.55,
-    "pid": 675736,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/675736_in_1000x1000.jpg"
+    "name": "Saint Gunko (084)",
+    "number": "OP18-084",
+    "percent": -25.925925925925927,
+    "before": 2.16,
+    "now": 1.6,
+    "pid": 732996,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/732996_in_1000x1000.jpg"
    },
    {
-    "name": "Kaido (Winner Pack Vol. 5)",
-    "number": "ST04-003",
-    "percent": -22.53333333333334,
-    "before": 7.5,
-    "now": 5.81,
-    "pid": 519824,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/519824_in_1000x1000.jpg"
+    "name": "Event Pack Vol. 9",
+    "number": "",
+    "percent": -19.60784313725491,
+    "before": 11.22,
+    "now": 9.02,
+    "pid": 709534,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/709534_in_1000x1000.jpg"
    },
    {
-    "name": "Shanks - OP09-004 (SP) (Gold)",
-    "number": "OP09-004",
-    "percent": -22.30264879681538,
-    "before": 1451.98,
-    "now": 1128.15,
-    "pid": 657442,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657442_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (061)",
+    "number": "EB02-061",
+    "percent": -17.070116861435725,
+    "before": 23.96,
+    "now": 19.87,
+    "pid": 629165,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/629165_in_1000x1000.jpg"
    },
    {
-    "name": "Monkey.D.Luffy (001)",
-    "number": "ST21-001",
-    "percent": -20.000000000000004,
-    "before": 3.2,
-    "now": 2.56,
-    "pid": 615564,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/615564_in_1000x1000.jpg"
+    "name": "Miss Doublefinger(Zala) (Full Art)",
+    "number": "OP05-073",
+    "percent": -16.312330885195216,
+    "before": 25.87,
+    "now": 21.65,
+    "pid": 593465,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/593465_in_1000x1000.jpg"
    }
   ]
  },
@@ -102,86 +102,86 @@
  ],
  "posted": "2026-12-09",
  "ygo": {
-  "made": "2026-12-09",
+  "made": "2026-12-10",
   "input": {
-   "then": "Dec 8",
-   "now": "Dec 9",
+   "then": "Dec 9",
+   "now": "Dec 10",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Flamvell Commando (UTR) · 1st Edition",
-     "number": "ANPR-EN086",
-     "percent": 223.66071428571428,
-     "before": 4.48,
-     "now": 14.5,
-     "pid": 58482,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58482_in_1000x1000.jpg"
+     "name": "Sengenjin",
+     "number": "PP02-EN003",
+     "percent": 191.65833333333333,
+     "before": 120.0,
+     "now": 349.99,
+     "pid": 90821,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/90821_in_1000x1000.jpg"
     },
     {
-     "name": "XX-Saber Gardestrike · 1st Edition",
-     "number": "ANPR-EN000",
-     "percent": 219.70607882431528,
-     "before": 14.97,
-     "now": 47.86,
-     "pid": 33123,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33123_in_1000x1000.jpg"
+     "name": "Earthbound Immortal Uru (UTR)",
+     "number": "SOVR-EN025",
+     "percent": 159.8299681190223,
+     "before": 9.41,
+     "now": 24.45,
+     "pid": 58465,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58465_in_1000x1000.jpg"
     },
     {
-     "name": "Penguin Soldier",
-     "number": "RP01-EN089",
-     "percent": 153.37995337995335,
-     "before": 4.29,
-     "now": 10.87,
-     "pid": 78159,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78159_in_1000x1000.jpg"
+     "name": "Exodia the Forbidden One · 1st Edition",
+     "number": "LOB-124",
+     "percent": 103.31783820711983,
+     "before": 673.33,
+     "now": 1369.0,
+     "pid": 21954,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/21954_in_1000x1000.jpg"
     },
     {
-     "name": "Time Machine · 1st Edition",
-     "number": "CSOC-EN091",
-     "percent": 103.06062389640968,
-     "before": 16.99,
-     "now": 34.5,
-     "pid": 28484,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/28484_in_1000x1000.jpg"
+     "name": "Power of the Guardians · 1st Edition",
+     "number": "MP18-EN208",
+     "percent": 55.48387096774194,
+     "before": 1.55,
+     "now": 2.41,
+     "pid": 174871,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/174871_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Koa'ki Meiru Drago",
-     "number": "RGBT-EN024",
-     "percent": -75.02679528403002,
-     "before": 27.99,
-     "now": 6.99,
-     "pid": 31867,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/31867_in_1000x1000.jpg"
+     "name": "Brain Jacker",
+     "number": "DR3-EN154",
+     "percent": -89.98998998999,
+     "before": 9.99,
+     "now": 1.0,
+     "pid": 25949,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25949_in_1000x1000.jpg"
     },
     {
-     "name": "Serial Spell (UTR)",
-     "number": "RDS-EN037",
-     "percent": -65.60435289545279,
-     "before": 25.73,
-     "now": 8.85,
-     "pid": 58800,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58800_in_1000x1000.jpg"
+     "name": "Synchro Control · 1st Edition",
+     "number": "ABPF-EN062",
+     "percent": -61.47540983606557,
+     "before": 10.98,
+     "now": 4.23,
+     "pid": 34565,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/34565_in_1000x1000.jpg"
     },
     {
-     "name": "Dark Magician the Magician of Black Magic · 1st Edition",
-     "number": "INFO-EN006",
-     "percent": -42.74809160305344,
-     "before": 2.62,
-     "now": 1.5,
-     "pid": 559181,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/559181_in_1000x1000.jpg"
+     "name": "Dimensional Fissure",
+     "number": "SDDE-EN028",
+     "percent": -47.80487804878048,
+     "before": 2.05,
+     "now": 1.07,
+     "pid": 33015,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33015_in_1000x1000.jpg"
     },
     {
-     "name": "Saber Slash · 1st Edition",
-     "number": "ANPR-EN058",
-     "percent": -39.285714285714285,
-     "before": 11.76,
-     "now": 7.14,
-     "pid": 33181,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33181_in_1000x1000.jpg"
+     "name": "Dark Magician Girl the Dragon Knight",
+     "number": "DRLG-EN004",
+     "percent": -44.91287240022484,
+     "before": 17.79,
+     "now": 9.8,
+     "pid": 82556,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/82556_in_1000x1000.jpg"
     }
    ]
   },
