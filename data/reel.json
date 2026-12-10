@@ -83,9 +83,9 @@
   ]
  },
  "done": {
-  "ig": "2026-12-09",
-  "th": "2026-12-09",
-  "kit": "2026-12-09"
+  "ig": "2026-12-10",
+  "th": "2026-12-10",
+  "kit": "2026-12-10"
  },
  "assets": [
   "market-watch-2026-12-04.mp4",
@@ -98,9 +98,10 @@
   "market-watch-ygo-2026-12-08.mp4",
   "market-watch-2026-12-08.mp4",
   "market-watch-2026-12-09.mp4",
-  "market-watch-ygo-2026-12-09.mp4"
+  "market-watch-ygo-2026-12-09.mp4",
+  "market-watch-2026-12-10.mp4"
  ],
- "posted": "2026-12-09",
+ "posted": "2026-12-10",
  "ygo": {
   "made": "2026-12-10",
   "input": {
@@ -200,10 +201,10 @@
   }
  },
  "youtube": {
-  "day": "2026-12-09",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-09.mp4",
-  "title": "Saint Gunko SURGES +153% to $368 | One Piece TCG Market Watch",
-  "caption": "📈 Market Watch · Dec 9\n\nThe biggest One Piece TCG price moves since Dec 8:\n\n🟢 Saint Gunko (OP18-060): $145.38 → $367.99 (+153%)\n🟢 Mr.2.Bon.Kurei (OP14-091): $6.32 → $8.23 (+30%)\n🟢 Charlotte Chiffon Participant (OP03-109): $10.05 → $11.61 (+16%)\n🟢 Donquixote Doflamingo (OP14-069): $13.60 → $15.55 (+14%)\n🔴 Buggy (P-098): $6.30 → $4.55 (-28%)\n🔴 Kaido (ST04-003): $7.50 → $5.81 (-23%)\n🔴 Shanks (OP09-004): $1451.98 → $1128.15 (-22%)\n🔴 Monkey.D.Luffy (ST21-001): $3.20 → $2.56 (-20%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "day": "2026-12-10",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-10.mp4",
+  "title": "Saint Gunko SURGES +63% to $601 | One Piece TCG Market Watch",
+  "caption": "📈 Market Watch · Dec 10\n\nThe biggest One Piece TCG price moves since Dec 9:\n\n🟢 Saint Gunko (OP18-060): $367.99 → $600.70 (+63%)\n🟢 Mr.2.Bon.Kurei (OP14-091): $8.23 → $10.62 (+29%)\n🟢 Don Marlon (OP17-052): $4.13 → $4.87 (+18%)\n🟢 Mr. 1 (EB01-027): $14.41 → $16.76 (+16%)\n🔴 Saint Gunko (OP18-084): $2.16 → $1.60 (-26%)\n🔴 Event Pack Vol. 9: $11.22 → $9.02 (-20%)\n🔴 Monkey.D.Luffy (EB02-061): $23.96 → $19.87 (-17%)\n🔴 Miss Doublefinger (OP05-073): $25.87 → $21.65 (-16%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
   "label": "Market Watch reel"
  }
 }
