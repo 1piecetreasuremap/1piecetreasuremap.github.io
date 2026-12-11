@@ -47,6 +47,9 @@ def problems(now):
         found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today"))
     if landed_today and after >= 130 and reel.get("made") == today and reel.get("posted") != today:
         found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
+    cw = _read("card_watch.json")  # Card Watch alerts: should follow the prices within ~1 hour
+    if landed_today and after >= 60 and cw.get("watching") and cw.get("stamp") != stamp:
+        found.append(("card-watch", "Card Watch price alerts haven't gone out after today's prices"))
     for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
         if item.get("tries", 0) >= 5 and not item.get("ig"):
             found.append(("queue-" + item["id"], "a post (%s) failed 5 times on Instagram" % item["id"]))

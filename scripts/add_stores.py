@@ -263,6 +263,12 @@ def main():
         market_watch.ygo_maybe_post()
     except Exception as error:  # never stop the map
         print("Yu-Gi-Oh market watch will be tried again: %s" % type(error).__name__)
+    try:  # Card Watch (2026-12-11): members' private price alerts; before bounty so its taps never count
+        import card_watch
+        card_watch.run()
+        card_watch.alerts()
+    except Exception as error:  # never stop the map
+        print("Card Watch will be tried again: %s" % type(error).__name__)
     try:
         import bounty
         bounty.run()
