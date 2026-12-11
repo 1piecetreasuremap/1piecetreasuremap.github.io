@@ -677,9 +677,14 @@ def event(box=None):
             forget(tid, old)
         for m in siblings + [f.get("head")]:
             drop_message(tid, m)
-        if old:  # owner, 2026-12-11: say so, in case they deleted the thread and forgot
-            note = private(p, "👀 You're already watching %s. I moved it here; your alert settings stay the same.\n%s"
-                           % (short(card), limit_text(new["people"][uid]["cards"])))
+        if old:  # owner, 2026-12-11: say so (they may have deleted the thread and forgotten) and offer to rewatch it
+            note = private(p, "👀 You're already watching %s since %s (%s, pings %s). I moved it here.\n"
+                           "Tap **Rewatch** to start again from today's price, or leave it as it is.\n%s"
+                           % (short(card), card.get("since", "earlier"), money(card.get("last")), rule_text(card),
+                              limit_text(new["people"][uid]["cards"])),
+                           [{"type": 1, "components": [{"type": 2, "style": 1, "label": "Rewatch from today",
+                                                        "emoji": {"name": "🔁"}, "custom_id": "rewatch:" + key}]}])
+            return fade(p, [note.get("id")], 60)
         else:
             note = private(p, limit_text(new["people"][uid]["cards"]))
         return fade(p, [note.get("id")])
@@ -712,6 +717,31 @@ def event(box=None):
         new = commit(change, "changed an alert")
         card = find_card(new["people"][uid]["cards"], key)
         return respond(p, card_text(card), card_controls(card))
+
+    if kind == 3 and cid.startswith("rewatch:"):
+        key = cid[8:]
+        card = find_card(cards, key)
+        if not card:
+            return respond(p, "That card isn't on your list anymore. Search it again 👇", SEARCH)
+        try:
+            price = next((f["price"] for f in versions(card["number"]) if f["key"] == key), card.get("now"))
+        except (OSError, ValueError, KeyError):
+            price = card.get("now")
+        today = datetime.now(NY).strftime("%b %-d")
+
+        def restart(s):
+            c = find_card(s["people"].get(uid, {}).get("cards", []), key)
+            if c:
+                c.update(last=price, now=price, since=today, mode="pct", pct=DEFAULT_PCT, fired=False)
+        new = commit(restart, "rewatched a card")
+        card = find_card(new["people"][uid]["cards"], key)
+        try:
+            discord("PATCH", "/channels/%s/messages/%s" % (tid, card.get("msg")), {
+                "content": card_text(card), "components": card_controls(card), "allowed_mentions": {"parse": []}})
+        except bot.BotError:
+            pass
+        respond(p, "🔁 Watching %s again from today: %s, pings %s." % (short(card), money(price), rule_text(card)), [])
+        return fade(p, ["@original"], 15)
 
     if kind == 3 and cid.startswith("stop:"):
         key = cid[5:]
