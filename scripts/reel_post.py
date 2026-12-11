@@ -29,7 +29,7 @@ STATE = os.path.join(SITE, "data", "reel.json")
 TODAY_INPUT = os.path.join(SITE, "reel", "today.json")
 TODAY_GAME = os.path.join(SITE, "reel", "game.txt")  # which game today.json is for
 NY = ZoneInfo("America/New_York")
-POST_HOUR = {"op": 18, "ygo": 13}  # New York time
+POST_HOUR = {"ygo": 0, "op": 1}  # no clock wait: each reel follows its own carousel (owner 2026-12-11); order = Yu-Gi-Oh! first
 GAME = {"op": ("One Piece", "OP TCG MARKET", ""), "ygo": ("Yu-Gi-Oh!", "YGO TCG MARKET", "Yu-Gi-Oh! ")}
 RELEASE_TAG = "reels"
 # Music = ONLY the user's saved Instagram sounds, matched to the game, never the user's own (user, 2026-12-06,

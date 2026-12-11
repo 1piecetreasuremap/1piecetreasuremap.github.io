@@ -27,14 +27,23 @@ def problems(now):
     today, hm = now.strftime("%Y-%m-%d"), now.hour * 100 + now.minute
     found = []
     ygo, reel, market = _read("ygo_market.json"), _read("reel.json"), _read("market.json")
-    if hm >= 1645 and ygo.get("day") != today:
+    # Owner 2026-12-11: YGO carousel ~+10 min after prices, YGO reel ~+25, OP carousel ~+55, OP reel ~+70.
+    stamp = str(ygo.get("updated", ""))
+    try:
+        after = (now - datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")).total_seconds() / 60 if stamp else -1
+    except ValueError:
+        after = -1
+    landed_today = after >= 0 and after < 12 * 60
+    if hm >= 1730 and not landed_today:
+        found.append(("prices", "today's prices haven't come out yet, so no Market Watch posts so far"))
+    if landed_today and after >= 40 and ygo.get("pending") and ygo.get("day") != today:
         found.append(("ygo-carousel", "the Yu-Gi-Oh! Market Watch carousel hasn't posted today"))
-    if hm >= 1730 and not str(market.get("updated", "")).startswith(today):
-        found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today (no new prices yet)"))
     y = reel.get("ygo", {})
-    if hm >= 1900 and y.get("made") == today and y.get("posted") != today:
+    if landed_today and after >= 60 and y.get("made") == today and y.get("posted") != today:
         found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
-    if hm >= 2000 and reel.get("made") == today and reel.get("posted") != today:
+    if landed_today and after >= 110 and not str(market.get("updated", "")).startswith(today):
+        found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today"))
+    if landed_today and after >= 130 and reel.get("made") == today and reel.get("posted") != today:
         found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
     for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
         if item.get("tries", 0) >= 5 and not item.get("ig"):

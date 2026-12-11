@@ -8,7 +8,7 @@ import json
 import os
 import re
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import urllib.request
 
@@ -81,10 +81,37 @@ def card(m, names):
     return e
 
 
+def op_waits(stamp):
+    """Owner, 2026-12-11: each game's carousel and reel go out as a pair, Yu-Gi-Oh! first
+    (prices ~3:05 PM NY -> YGO carousel ~3:15, YGO reel ~3:30, OP carousel ~4:00, OP reel ~4:15).
+    One Piece waits until the Yu-Gi-Oh! reel is out (or there is no Yu-Gi-Oh! post today),
+    never earlier than 45 min and never later than 85 min after the prices land."""
+    try:
+        landed = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")
+    except ValueError:
+        return False
+    minutes = (datetime.now(timezone.utc) - landed).total_seconds() / 60
+    if minutes >= 85:
+        return False
+    if minutes < 45:
+        return True
+    today = datetime.now(NY).strftime("%Y-%m-%d")
+    read = lambda path: json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    if read(os.path.join(bot.DATA, "reel.json")).get("ygo", {}).get("posted") == today:
+        return False
+    ygo = read(YGO_FILE)
+    if ygo.get("updated") == stamp and not ygo.get("pending") and ygo.get("day") != today:
+        return False  # no Yu-Gi-Oh! moves today, so nothing to wait for
+    return True
+
+
 def maybe_post():
     state = load()
     stamp = get("https://tcgcsv.com/last-updated.txt").strip()
     if not state["channel"] or stamp == state["updated"]:
+        return
+    if op_waits(stamp):
+        print("Market watch: One Piece waits for the Yu-Gi-Oh! carousel + reel to go first.")
         return
     prices, names = today_prices()
     if len(prices) < 500:
@@ -160,7 +187,7 @@ def to_socials(up, down, names, then, day):
 
 YGO_FILE = os.path.join(bot.DATA, "ygo_market.json")
 YGO_BASE = "https://tcgcsv.com/tcgplayer/2"
-YGO_HOUR = 12
+YGO_HOUR = 0  # owner 2026-12-11: the Yu-Gi-Oh! carousel goes out as soon as the prices land (~3:15 PM NY)
 NY = ZoneInfo("America/New_York")
 EDITION = {"Unlimited": "", "Normal": "", "1st Edition": "e", "Limited": "l"}  # one price per printing
 
