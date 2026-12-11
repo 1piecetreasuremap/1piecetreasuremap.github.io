@@ -397,7 +397,7 @@ def offer(person, uid, tid, number):
     if not shown:
         return "I found **%s** but no exact picture of it yet. Try again tomorrow." % number
     extra = len(found) - len(shown)
-    say(tid, uid, "**%s** · %s · %d version%s. Tap %s under the one you want to watch.%s" % (
+    head = say(tid, uid, "**%s** · %s · %d version%s. Tap %s under the one you want to watch.%s" % (
         found[0]["name"], number, len(shown), "" if len(shown) == 1 else "s", OK,
         " (%d more without a picture yet.)" % extra if extra else ""))
     pages = [version_html(f, img, i + 1, len(shown)) for i, (f, img) in enumerate(shown)]
@@ -408,20 +408,33 @@ def offer(person, uid, tid, number):
         msg = send_pictures(tid, uid, [paths[i]], text, ping=False) if paths else discord(
             "POST", "/channels/%s/messages" % tid, {"content": text, "allowed_mentions": {"parse": []}})
         discord("PUT", "/channels/%s/messages/%s/reactions/%s/@me" % (tid, msg["id"], urllib.parse.quote(OK)))
-        offers[msg["id"]] = dict(f, t=int(time.time()))
+        offers[msg["id"]] = dict(f, t=int(time.time()), head=head.get("id", ""))
     return None
 
 
-def add_card(person, f):
+def add_card(person, f, msg=None):
+    """(added?, reply). msg = the version picture the member ticked; it stays as their card in the thread."""
     cards = person.setdefault("cards", [])
     if any(c["key"] == f["key"] for c in cards):
-        return "You're already watching %s." % short(f)
+        return False, "You're already watching %s." % short(f)
     if len(cards) >= MAX_CARDS:
-        return "You're watching %d cards, the most for now. Type `stop` and a card number to make room." % MAX_CARDS
-    card = dict({k: v for k, v in f.items() if k != "t"}, last=f["price"], now=f["price"],
-                since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT)
+        return False, ("You're watching %d cards, the most for now. Untick ✅ on a card you watch (or type `stop` "
+                       "and its number) to make room." % MAX_CARDS)
+    card = dict({k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"],
+                since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=msg)
     cards.append(card)
-    return "✅ Watching %s at %s.\nI'll ping you here %s.\n%s" % (short(card), money(card["now"]), rule_text(card), OPTIONS)
+    return True, ("✅ Watching %s at %s.\nI'll ping you here %s.\n%s\nUntick ✅ on its picture anytime to stop watching it."
+                  % (short(card), money(card["now"]), rule_text(card), OPTIONS))
+
+
+def drop_message(tid, mid):
+    """Deletes one of the bot's messages in the thread (quietly, if it's already gone)."""
+    if not mid:
+        return
+    try:
+        discord("DELETE", "/channels/%s/messages/%s" % (tid, mid))
+    except bot.BotError:
+        pass
 
 
 def handle(person, uid, tid, text):
@@ -459,16 +472,23 @@ def handle(person, uid, tid, text):
     if m:
         what = m.group(1).strip()
         if what == "all":
+            for c in cards:
+                drop_message(tid, c.get("msg"))
             gone, cards[:] = len(cards), []
             return "Stopped all %d card(s)." % gone
         if re.fullmatch(r"\d{1,2}", what):
             i = int(what) - 1
             if 0 <= i < len(cards):
-                return "Stopped %s." % short(cards.pop(i))
+                c = cards.pop(i)
+                drop_message(tid, c.get("msg"))
+                return "Stopped %s." % short(c)
             return "Type `list` to see the numbers."
         keep = [c for c in cards if c["number"] != what.upper()]
         if len(keep) == len(cards):
             return "You're not watching %s. Type `list` to see your cards." % what.upper()
+        for c in cards:
+            if c not in keep:
+                drop_message(tid, c.get("msg"))
         gone, cards[:] = len(cards) - len(keep), keep
         return "Stopped %s (%d version%s)." % (what.upper(), gone, "" if gone == 1 else "s")
     return "I didn't get that. " + HELP
@@ -538,21 +558,50 @@ def taps(state):
             return
 
 
+def ticked(m):
+    return any(r["emoji"].get("name") == OK and r.get("count", 0) >= 2 for r in m.get("reactions", []))
+
+
 def picks(person, uid, tid):
-    """✅ taps under the version pictures (the bot's own ✅ counts 1, the member's makes 2)."""
-    offers = person.get("offers") or {}
-    if not offers:
+    """✅ under the pictures (the bot's own ✅ counts 1, the member's makes 2). Owner, 2026-12-11: ticking a version
+    deletes the other versions; unticking a watched card stops it and deletes its picture."""
+    offers = person.setdefault("offers", {})
+    cards = person.setdefault("cards", [])
+    if not offers and not any(c.get("msg") for c in cards):
         return
     old = time.time() - OFFER_DAYS * 86400
     for mid in [m for m, f in offers.items() if f.get("t", 0) < old]:
         offers.pop(mid)
-    for m in bot.call("GET", "/channels/%s/messages?limit=100" % tid):
-        f = offers.get(m["id"])
-        if not f:
+    recent = {m["id"]: m for m in bot.call("GET", "/channels/%s/messages?limit=100" % tid)}
+    for card in [c for c in cards if c.get("msg")]:
+        m = recent.get(card["msg"])
+        if m is None:
+            try:
+                m = bot.call("GET", "/channels/%s/messages/%s" % (tid, card["msg"]))
+            except bot.BotError:
+                m = {}  # the picture is gone: treat it as unticked
+        if not ticked(m):
+            cards.remove(card)
+            drop_message(tid, card["msg"])
+            say(tid, uid, "Stopped watching %s. You can watch %d more." % (short(card), MAX_CARDS - len(cards)))
+    for mid in list(offers):
+        f = offers.get(mid)
+        if not f or not ticked(recent.get(mid, {})):
             continue
-        if any(r["emoji"].get("name") == OK and r.get("count", 0) >= 2 for r in m.get("reactions", [])):
-            offers.pop(m["id"])
-            say(tid, uid, add_card(person, f))
+        offers.pop(mid)
+        added, reply = add_card(person, f, mid)
+        if added:
+            for other in [k for k, o in offers.items() if o.get("head") == f.get("head")]:
+                offers.pop(other)
+                drop_message(tid, other)
+            drop_message(tid, f.get("head"))
+        else:
+            offers[mid] = f  # stays on offer: they can tick it again once there's room
+            try:
+                discord("DELETE", "/channels/%s/messages/%s/reactions/%s/%s" % (tid, mid, urllib.parse.quote(OK), uid))
+            except bot.BotError:
+                pass
+        say(tid, uid, reply)
 
 
 def read_threads(state):
@@ -575,7 +624,7 @@ def read_threads(state):
                 reply = handle(person, uid, tid, m.get("content", ""))
                 if reply:
                     say(tid, uid, reply)
-        if person.get("offers"):
+        if person.get("offers") or any(c.get("msg") for c in person.get("cards", [])):
             busy = True
             picks(person, uid, tid)
         done += busy
