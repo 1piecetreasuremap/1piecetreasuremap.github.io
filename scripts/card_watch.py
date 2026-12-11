@@ -719,7 +719,7 @@ def pictures(cards):
         return list(pool.map(picture_url, cards))
 
 
-def set_page(code, items, page, watched):
+def set_page(code, items, page, watched, owned=()):
     """(picture html, text, components) for one page of a set."""
     pages = max(1, -(-len(items) // PAGE))
     page = min(max(page, 0), pages - 1)
@@ -730,12 +730,14 @@ def set_page(code, items, page, watched):
         tiles.append(_tile(i + 1, f, img, [
             (f["number"], "400 20px/1.1 Anton", "#fff"),
             (f.get("style") or "Regular", "700 15px/1.15 Kreon", "#f2bb45"),
-            (money(f["price"]) + (" ✅" if f["key"] in watched else ""), "400 20px/1.1 Anton", "#fff")]))
+            (money(f["price"]) + (" ✅" if f["key"] in watched else " 🎉" if f["key"] in owned else ""),
+             "400 20px/1.1 Anton", "#fff")]))
     game = chunk[0]["game"] if chunk else "op"
     html_page = sheet_html(code, "Page %d of %d · %d versions" % (page + 1, pages, len(items)), tiles, [game], art)
     options = [{"label": clean("%d · %s %s" % (i + 1, f["number"], f["name"]), 100),
                 "description": clean("%s · %s" % (f.get("style") or "Regular", money(f["price"])), 100),
-                "value": f["key"], **({"emoji": {"name": "✅"}} if f["key"] in watched else {})}
+                "value": f["key"], **({"emoji": {"name": "✅"}} if f["key"] in watched else
+                                      {"emoji": {"name": "🎉"}} if f["key"] in owned else {})}
                for i, f in enumerate(chunk)]
     comps = [{"type": 1, "components": [{"type": 3, "custom_id": "setpick:%s:%d" % (code, page), "placeholder": "Tick the cards you want to watch",
                                          "min_values": 1, "max_values": len(options), "options": options}]},
@@ -787,13 +789,15 @@ def mine_sheet(cards, owned=False):
         for i, (c, img) in enumerate(zip(chunk, pictures(chunk))):
             art = art or img
             base = c.get("paid") if owned else c.get("start", c.get("last"))
-            change = gain(c.get("now"), base)
+            now = (c.get("now") or 0) * copies(c) if owned and c.get("now") is not None else c.get("now")
+            change = gain(now, base)
             color = "#3ddc84" if change.startswith("+") and change != "+0%" else ("#ff5c5c" if change.startswith("-") else "#fff")
             tiles.append(_tile(start + i + 1, c, img, [
                 (c["number"], "400 20px/1.1 Anton", "#fff"),
-                (("paid " + money(c["paid"])) if owned and c.get("paid") is not None else (c.get("style") or "Regular"),
+                ((("×%d · " % copies(c)) if owned and copies(c) > 1 else "") +
+                 (("paid " + money(c["paid"])) if owned and c.get("paid") is not None else (c.get("style") or "Regular")),
                  "700 15px/1.15 Kreon", "#f2bb45"),
-                ("%s %s" % (money(c.get("now")), change), "400 20px/1.1 Anton", color)]))
+                ("%s %s" % (money(now), change), "400 20px/1.1 Anton", color)]))
         games = sorted({c["game"] for c in chunk})
         pages.append(sheet_html("My collection" if owned else "My cards",
                                 "%d card%s · today's prices" % (len(cards), "" if len(cards) == 1 else "s"),
@@ -801,9 +805,27 @@ def mine_sheet(cards, owned=False):
     return draw(pages)
 
 
+def copies(o):
+    return max(int(o.get("copies") or 1), 1)
+
+
 def owned_text(o):
+    n = copies(o)
     paid = (" · paid %s" % money(o["paid"])) if o.get("paid") is not None else ""
-    return "🎉 **In your collection** %s%s · worth %s today" % (short(o), paid, money(o.get("now")))
+    worth = (o.get("now") or 0) * n if o.get("now") is not None else None
+    return "🎉 **In your collection** %s%s%s · worth %s today" % (short(o), " · **×%d**" % n if n > 1 else "", paid,
+                                                               money(worth))
+
+
+def owned_ask(o, key, more=""):
+    """Owner, 2026-12-11: picking a card that's already in the collection asks first (another copy? watch it too?)."""
+    n = copies(o)
+    text = ("🎉 You already have %s in your collection (%d cop%s%s).%s\nWhat would you like to do?"
+            % (short(o), n, "y" if n == 1 else "ies", ", paid %s" % money(o["paid"]) if o.get("paid") is not None else "", more))
+    return text, [{"type": 1, "components": [
+        {"type": 2, "style": 3, "label": "Add another copy", "emoji": {"name": "➕"}, "custom_id": "got:" + key},
+        {"type": 2, "style": 1, "label": "Watch its price too", "emoji": {"name": "👀"}, "custom_id": "watchown:" + key},
+        {"type": 2, "style": 2, "label": "Never mind", "custom_id": "cancel"}]}]
 
 
 def owned_controls(key):
@@ -842,9 +864,9 @@ def shop_links(cards):
 
 # ---------- one button, menu, form or /command, handed over by the Worker ----------
 
-def event(box=None):
+def event(box=None, p=None):
     state = load()
-    p = open_box(box or os.environ.get("CW_BOX", ""), state)
+    p = p or open_box(box or os.environ.get("CW_BOX", ""), state)
     if not str(p.get("custom_id", "")).startswith("setpage:"):
         state = newest()
     uid, kind, cid, mid = str(p["user"]), p["kind"], p.get("custom_id", ""), str(p.get("message", ""))
@@ -882,7 +904,8 @@ def event(box=None):
             if not items:
                 return answer(p, "I couldn't find set **%s**. Try the code printed on the card, like `ST13` or `RA01`."
                                % number, SEARCH)
-            html_page, text, comps, page = set_page(number, items, 0, {c["key"] for c in cards})
+            html_page, text, comps, page = set_page(number, items, 0, {c["key"] for c in cards},
+                                                    {o["key"] for o in person.get("owned", [])})
             paths = draw([html_page])
             sheet = post(tid, text, paths[0] if paths else None, comps)
 
@@ -927,9 +950,10 @@ def event(box=None):
             text = limit_text(cards)
         else:
             paid = sum(o.get("paid") or 0 for o in owned)
-            worth = sum(o.get("now") or 0 for o in owned)
+            worth = sum((o.get("now") or 0) * copies(o) for o in owned)
+            n = sum(copies(o) for o in owned)
             text = "📦 **My collection** · %d card%s · worth **%s** today%s" % (
-                len(owned), "" if len(owned) == 1 else "s", money(worth),
+                n, "" if n == 1 else "s", money(worth),
                 (" · paid %s (%+.2f)" % (money(paid), worth - paid)) if paid else "")
         paths = mine_sheet(mine, owned=cid == "mycollection")
         if paths:
@@ -959,7 +983,8 @@ def event(box=None):
         items = set_versions(sheet["code"])
         chosen = [f for f in items[sheet["page"] * PAGE:(sheet["page"] + 1) * PAGE] if f["key"] in (p.get("values") or [])]
         already = [f for f in chosen if find_card(cards, f["key"])]
-        fresh = [f for f in chosen if not find_card(cards, f["key"])]
+        have_it = [f for f in chosen if not find_card(cards, f["key"]) and find_card(owned, f["key"])]
+        fresh = [f for f in chosen if not find_card(cards, f["key"]) and not find_card(owned, f["key"])]
         room = MAX_CARDS - len(cards)
         fits, left_out = fresh[:max(room, 0)], fresh[max(room, 0):]
         shown = [(f, picture_url(f)) for f in fits]
@@ -982,7 +1007,7 @@ def event(box=None):
                     mine_cards.append(card)
         new = commit(add, "added cards from a set")
         watched = {c["key"] for c in new["people"][uid]["cards"]}
-        _, text, comps, _ = set_page(sheet["code"], items, sheet["page"], watched)
+        _, text, comps, _ = set_page(sheet["code"], items, sheet["page"], watched, {o["key"] for o in owned})
         respond(p, text, comps)
         lines = []
         if added:
@@ -991,15 +1016,21 @@ def event(box=None):
             lines.append("👀 Already watching %s." % ", ".join(short(f) for f in already))
         if left_out:
             lines.append("⚠️ No room for %s. Tap **Stop watching** under a card to make room." % ", ".join(short(f) for f in left_out))
-        note = private(p, "\n".join(lines + [limit_text(new["people"][uid]["cards"])]))
-        return fade(p, [note.get("id")], 30)
+        notes = []
+        if lines or not have_it:
+            notes.append(private(p, "\n".join(lines + [limit_text(new["people"][uid]["cards"])])).get("id"))
+        for f in have_it[:5]:  # owner, 2026-12-11: ask before watching a card they already have
+            text, comps = owned_ask(find_card(owned, f["key"]), f["key"])
+            notes.append(private(p, text, comps).get("id"))
+        return fade(p, notes, 90 if have_it else 30)
 
     if kind == 3 and cid.startswith("setpage:"):
         parts = cid.split(":")
         if len(parts) != 3 or not SET_CODE.fullmatch(parts[1]) or not parts[2].lstrip("-").isdigit():
             return note(p, "That set list is old. Search the set again 👇", SEARCH)
         items = set_versions(parts[1])
-        html_page, text, comps, page = set_page(parts[1], items, int(parts[2]), {c["key"] for c in cards})
+        html_page, text, comps, page = set_page(parts[1], items, int(parts[2]), {c["key"] for c in cards},
+                                                {o["key"] for o in owned})
         paths = draw([html_page])
         if paths:
             edit_picture(tid, mid, text, paths[0], comps)
@@ -1014,13 +1045,32 @@ def event(box=None):
 
     if kind == 5 and cid.startswith("gotform:"):
         key = cid[8:]
-        card = find_card(cards, key)
-        if not card:
+        card, have = find_card(cards, key), find_card(owned, key)
+        if not card and not have:
             return note(p, "That card isn't on your list anymore.")
-        if len(owned) >= MAX_OWNED:
+        if not have and len(owned) >= MAX_OWNED:
             return note(p, "Your collection is full (%d cards)." % MAX_OWNED)
         typed = dict(p.get("fields") or []).get("paid", "").strip().replace(",", "").replace("$", "")
         paid = float(typed) if re.fullmatch(r"\d{1,7}(?:\.\d{1,2})?", typed) else None
+        if have:  # owner, 2026-12-11: "would you like to add another copy"
+            more = dict(have, copies=copies(have) + 1,
+                        paid=(have.get("paid") or 0) + paid if paid is not None else have.get("paid"))
+
+            def add_copy(s):
+                who = s["people"].get(uid)
+                if who:
+                    who["cards"] = [c for c in who.get("cards", []) if c["key"] != key]
+                    who["owned"] = [more if o["key"] == key else o for o in who.get("owned", [])]
+            new = commit(add_copy, "another copy")
+            if have.get("msg"):
+                discord("PATCH", "/channels/%s/messages/%s" % (tid, have["msg"]),
+                        {"content": owned_text(more), "components": owned_controls(key), "allowed_mentions": {"parse": []}})
+            if card:
+                forget(tid, card)  # it was watched too: that picture, its alerts and notes go
+            else:
+                fade(p, ["@original"], 0)  # the question note
+            return note(p, "➕ Now **×%d** of %s in your collection. %s"
+                        % (copies(more), short(more), limit_text(new["people"][uid]["cards"])), seconds=20)
         got = dict({k: v for k, v in card.items() if k not in ("msgs", "notes", "mode", "pct", "target", "fired")},
                    paid=paid, got=datetime.now(NY).strftime("%b %-d"))
 
@@ -1032,8 +1082,8 @@ def event(box=None):
         new = commit(own, "got a card")
         respond(p, owned_text(got), owned_controls(key))
         forget(tid, dict(card, msg=None))  # its alerts and notes go; the picture stays as the collection card
-        note = private(p, "🎉 Added to your collection. %s" % limit_text(new["people"][uid]["cards"]))
-        return fade(p, [note.get("id")], 20)
+        msg = private(p, "🎉 Added to your collection. %s" % limit_text(new["people"][uid]["cards"]))
+        return fade(p, [msg.get("id")], 20)
 
     if kind == 3 and cid.startswith("unown:"):
         key = cid[6:]
@@ -1041,11 +1091,45 @@ def event(box=None):
             owned=[o for o in s["people"].get(uid, {}).get("owned", []) if o["key"] != key]), "removed from collection")
         return drop_message(tid, mid)
 
+    if kind == 3 and cid == "cancel":
+        return fade(p, ["@original"], 0)
+
+    if kind == 3 and cid.startswith("watchown:"):
+        key = cid[9:]
+        have = find_card(owned, key)
+        fade(p, ["@original"], 0)
+        if find_card(cards, key):
+            return note(p, "👀 You're already watching %s." % short(find_card(cards, key)))
+        if not have:
+            return note(p, "That card isn't in your collection anymore. Search it again 👇", SEARCH)
+        if len(cards) >= MAX_CARDS:
+            return note(p, "Your list is full (%d of %d). Tap **Stop watching** under a card to make room." % (MAX_CARDS, MAX_CARDS))
+        offer = next((m for m, o in person.get("offers", {}).items() if o.get("key") == key), None)
+        if offer:  # the card's version pictures are still up: pick it there, like tapping ✅
+            return event(p=dict(p, custom_id="pick:" + key, message=offer, force=True))
+        f = {k: v for k, v in have.items() if k not in ("msg", "msgs", "notes", "paid", "got", "copies", "now", "last",
+                                                         "start", "since")}
+        f["price"] = have.get("now") if have.get("now") is not None else have.get("price")
+        img = picture_url(f)
+        paths = draw([version_html(f, img, 1, 1)]) if img else []
+        card = new_card(f, None)
+        card["msg"] = post(tid, card_text(card), paths[0] if paths else None, card_controls(card)).get("id")
+
+        def add(s):
+            mine_cards = s["people"].setdefault(uid, {"cards": []}).setdefault("cards", [])
+            if not find_card(mine_cards, key) and len(mine_cards) < MAX_CARDS:
+                mine_cards.append(card)
+        new = commit(add, "watching a card from the collection")
+        return note(p, "👀 Watching %s too. %s" % (short(card), limit_text(new["people"][uid]["cards"])))
+
     if kind == 3 and cid.startswith("pick:"):
         key, f = cid[5:], person.get("offers", {}).get(mid)
         if not f or f.get("key") != key:
             return note(p, "That list is old. Search the card again 👇", SEARCH)
         old = find_card(cards, key)  # already watched (say, from an old thread): move it to this picture
+        if not old and not p.get("force") and find_card(owned, key):
+            text, comps = owned_ask(find_card(owned, key), key)
+            return fade(p, [private(p, text, comps).get("id")], 90)
         if not old and len(cards) >= MAX_CARDS:
             return note(p, "Your list is full (%d of %d). Tap **Stop watching** under a card to make room." % (MAX_CARDS, MAX_CARDS))
         card = dict(old, msg=mid, msgs=[]) if old else dict(
@@ -1065,22 +1149,26 @@ def event(box=None):
             elif len(mine_cards) < MAX_CARDS:
                 mine_cards.append(card)
         new = commit(add, "added a card")
-        respond(p, card_text(card), card_controls(card))
+        if p.get("force"):  # came from the "already in your collection" note: edit the version picture itself
+            discord("PATCH", "/channels/%s/messages/%s" % (tid, mid),
+                    {"content": card_text(card), "components": card_controls(card), "allowed_mentions": {"parse": []}})
+        else:
+            respond(p, card_text(card), card_controls(card))
         if old:
             forget(tid, old)
         for m in siblings + [f.get("head")]:
             drop_message(tid, m)
         if old:  # owner, 2026-12-11: say so (they may have deleted the thread and forgotten) and offer to rewatch it
-            note = private(p, "👀 You're already watching %s since %s (%s, pings %s). I moved it here.\n"
+            msg = private(p, "👀 You're already watching %s since %s (%s, pings %s). I moved it here.\n"
                            "Tap **Rewatch** to start again from today's price, or leave it as it is.\n%s"
                            % (short(card), card.get("since", "earlier"), money(card.get("last")), rule_text(card),
                               limit_text(new["people"][uid]["cards"])),
                            [{"type": 1, "components": [{"type": 2, "style": 1, "label": "Rewatch from today",
                                                         "emoji": {"name": "🔁"}, "custom_id": "rewatch:" + key}]}])
         else:
-            note = private(p, limit_text(new["people"][uid]["cards"]))
-        remember_note(uid, key, p, note)
-        return fade(p, [note.get("id")], 60 if old else 20)
+            msg = private(p, limit_text(new["people"][uid]["cards"]))
+        remember_note(uid, key, p, msg)
+        return fade(p, [msg.get("id")], 60 if old else 20)
 
     if kind in (3, 5) and (cid.startswith("set:") or cid.startswith("target:")):
         if cid.startswith("set:"):
@@ -1151,8 +1239,8 @@ def event(box=None):
                 who["cards"] = [c for c in who.get("cards", []) if c["key"] != key]
         new = commit(drop, "stopped a card")
         forget(tid, card)
-        note = private(p, "Stopped watching %s. %s" % (short(card), limit_text(new["people"].get(uid, {}).get("cards", []))))
-        return fade(p, [note.get("id")])
+        msg = private(p, "Stopped watching %s. %s" % (short(card), limit_text(new["people"].get(uid, {}).get("cards", []))))
+        return fade(p, [msg.get("id")])
 
 
 # ---------- daily alerts (after every bot run) ----------
