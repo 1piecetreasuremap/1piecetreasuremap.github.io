@@ -548,6 +548,9 @@ def ensure_thread(state, uid):
     hello = say(thread["id"], uid, WELCOME, SEARCH)
     try:
         discord("PUT", "/channels/%s/pins/%s" % (thread["id"], hello["id"]))
+        for m in bot.call("GET", "/channels/%s/messages?limit=5" % thread["id"]):
+            if m.get("type") == 6:  # Discord's "pinned a message" line: not needed
+                drop_message(thread["id"], m["id"])
     except bot.BotError:
         pass
     return thread["id"], True
