@@ -652,13 +652,12 @@ def event(box=None):
         key, f = cid[5:], person.get("offers", {}).get(mid)
         if not f or f.get("key") != key:
             return private(p, "That list is old. Search the card again 👇", SEARCH)
-        if find_card(cards, key):
-            return private(p, "You're already watching %s." % short(f))
-        if len(cards) >= MAX_CARDS:
+        old = find_card(cards, key)  # already watched (say, from an old thread): move it to this picture
+        if not old and len(cards) >= MAX_CARDS:
             return private(p, "Your list is full (%d of %d). Tap **Stop watching** under a card to make room." % (MAX_CARDS, MAX_CARDS))
-        card = dict({k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"],
-                    since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=mid,
-                    msgs=[])
+        card = dict(old, msg=mid, msgs=[]) if old else dict(
+            {k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"],
+            since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=mid, msgs=[])
         siblings = [m for m, o in person.get("offers", {}).items() if o.get("head") == f.get("head") and m != mid]
 
         def add(s):
@@ -666,10 +665,16 @@ def event(box=None):
             mine = who.setdefault("offers", {})
             for m in siblings + [mid]:
                 mine.pop(m, None)
-            if not find_card(who.setdefault("cards", []), key) and len(who["cards"]) < MAX_CARDS:
-                who["cards"].append(card)
+            mine_cards = who.setdefault("cards", [])
+            there = find_card(mine_cards, key)
+            if there:
+                there.update(msg=mid, msgs=[])
+            elif len(mine_cards) < MAX_CARDS:
+                mine_cards.append(card)
         new = commit(add, "added a card")
         respond(p, card_text(card), card_controls(card))
+        if old:
+            forget(tid, old)
         for m in siblings + [f.get("head")]:
             drop_message(tid, m)
         note = private(p, limit_text(new["people"][uid]["cards"]))
