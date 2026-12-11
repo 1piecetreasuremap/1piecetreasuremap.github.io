@@ -423,8 +423,14 @@ def add_card(person, f, msg=None):
     card = dict({k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"],
                 since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=msg)
     cards.append(card)
-    return True, ("✅ Watching %s at %s.\nI'll ping you here %s.\n%s\nUntick ✅ on its picture anytime to stop watching it."
-                  % (short(card), money(card["now"]), rule_text(card), OPTIONS))
+    return True, ("✅ Watching %s at %s.\nI'll ping you here %s.\n%s\n%s"
+                  % (short(card), money(card["now"]), rule_text(card), OPTIONS, limit_text(cards)))
+
+
+def limit_text(cards):
+    left = MAX_CARDS - len(cards)
+    return "📋 You're watching **%d of %d** cards (%s). Untick ✅ on a card's picture to stop watching it." % (
+        len(cards), MAX_CARDS, "%d left" % left if left else "your list is full")
 
 
 def drop_message(tid, mid):
@@ -467,7 +473,7 @@ def handle(person, uid, tid, text):
         if not cards:
             return "You're not watching any cards yet. " + HELP
         lines = ["`%d` %s · %s · %s" % (i + 1, short(c), money(c.get("now")), rule_text(c)) for i, c in enumerate(cards)]
-        return "Your cards (%d/%d):\n%s\nType `stop 2` to stop one." % (len(cards), MAX_CARDS, "\n".join(lines))
+        return "Your cards:\n%s\n%s" % ("\n".join(lines), limit_text(cards))
     m = re.fullmatch(r"(?:stop|remove|unwatch) (.+)", low)
     if m:
         what = m.group(1).strip()
@@ -583,7 +589,7 @@ def picks(person, uid, tid):
         if not ticked(m):
             cards.remove(card)
             drop_message(tid, card["msg"])
-            say(tid, uid, "Stopped watching %s. You can watch %d more." % (short(card), MAX_CARDS - len(cards)))
+            say(tid, uid, "Stopped watching %s.\n%s" % (short(card), limit_text(cards)))
     for mid in list(offers):
         f = offers.get(mid)
         if not f or not ticked(recent.get(mid, {})):
