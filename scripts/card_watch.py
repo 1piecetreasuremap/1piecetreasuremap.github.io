@@ -650,7 +650,7 @@ def newest():
 # ---------- a whole set at once, and the member's own lists (owner, 2026-12-11) ----------
 
 SET_CODE = re.compile(r"[A-Z]{1,5}-?\d{0,3}")
-PAGE = 25
+PAGE = 9  # owner, 2026-12-11: bigger pictures, even if it takes more pages
 MAX_OWNED = 100
 TOOLS = [{"type": 1, "components": [
     {"type": 2, "style": 1, "label": "Search a card", "emoji": {"name": "🔎"}, "custom_id": "search"},
@@ -681,16 +681,16 @@ def set_versions(code):
 
 
 def _tile(i, f, img, lines, color="#fff"):
-    pic = ("<img src='%s' style='height:136px;width:97px;object-fit:cover;border-radius:6px;border:2px solid #000;"
-           "box-shadow:4px 4px 0 #000'>" % render_esc(img)) if img else (
-        "<div style='height:136px;width:97px;border-radius:6px;border:2px dashed rgba(255,255,255,.4);display:flex;"
-        "align-items:center;justify-content:center;font:400 20px Anton;color:#fff'>%s</div>" % render_esc(f["number"]))
+    pic = ("<img src='%s' style='height:240px;width:172px;object-fit:cover;border-radius:10px;border:3px solid #000;"
+           "box-shadow:6px 6px 0 #000'>" % render_esc(img)) if img else (
+        "<div style='height:240px;width:172px;border-radius:10px;border:3px dashed rgba(255,255,255,.4);display:flex;"
+        "align-items:center;justify-content:center;font:400 30px Anton;color:#fff'>%s</div>" % render_esc(f["number"]))
     text = "".join("<div style='font:%s;color:%s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>%s</div>"
                    % (font, c, render_esc(t)) for t, font, c in lines)
-    return ("<div style='position:relative;width:200px;height:206px;text-align:center;display:flex;flex-direction:column;"
-            "align-items:center'><div style='position:absolute;left:4px;top:-4px;z-index:2;background:var(--c);color:#000;"
-            "font:400 24px/1 Anton;padding:5px 9px 3px;border:3px solid #000;border-radius:8px'>%d</div>%s"
-            "<div style='width:196px;margin-top:4px'>%s</div></div>" % (i, pic, text))
+    return ("<div style='position:relative;width:330px;height:345px;text-align:center;display:flex;flex-direction:column;"
+            "align-items:center'><div style='position:absolute;left:30px;top:-6px;z-index:2;background:var(--c);color:#000;"
+            "font:400 32px/1 Anton;padding:6px 12px 4px;border:3px solid #000;border-radius:8px'>%d</div>%s"
+            "<div style='width:320px;margin-top:6px'>%s</div></div>" % (i, pic, text))
 
 
 def render_esc(text):
@@ -699,15 +699,15 @@ def render_esc(text):
 
 
 def sheet_html(title, kicker, tiles, games, art):
-    """Up to 25 small cards on one picture, in the approved hype look."""
+    """Up to 9 cards on one picture (big enough to read), in the approved hype look."""
     import render
     body = """
 <div class='top'><span class='chip'>Card Watch</span><span class='kicker'>%s</span></div>
 <div class='mega' style='top:100px;font-size:%dpx'>%s</div>
-<div style='position:absolute;left:40px;right:40px;top:232px;display:grid;grid-template-columns:repeat(5,200px);
+<div style='position:absolute;left:40px;right:40px;top:222px;display:grid;grid-template-columns:repeat(3,330px);
   gap:0;justify-content:space-between'>%s</div>
 <div class='legal'>Card images © %s · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
-""" % (render_esc(kicker), _fit(title, 100, 14), render_esc(title), "".join(tiles),
+""" % (render_esc(kicker), _fit(title, 84, 14), render_esc(title), "".join(tiles),
        " · ".join(render.GAME_ART[g] for g in games))
     return render._hype(body, "#f2bb45", art)
 
@@ -728,10 +728,10 @@ def set_page(code, items, page, watched, owned=()):
     for i, (f, img) in enumerate(zip(chunk, pictures(chunk))):
         art = art or img
         tiles.append(_tile(i + 1, f, img, [
-            (f["number"], "400 20px/1.1 Anton", "#fff"),
-            (f.get("style") or "Regular", "700 15px/1.15 Kreon", "#f2bb45"),
+            (f["number"], "400 30px/1.1 Anton", "#fff"),
+            (f.get("style") or "Regular", "700 21px/1.15 Kreon", "#f2bb45"),
             (money(f["price"]) + (" ✅" if f["key"] in watched else " 🎉" if f["key"] in owned else ""),
-             "400 20px/1.1 Anton", "#fff")]))
+             "400 30px/1.1 Anton", "#fff")]))
     game = chunk[0]["game"] if chunk else "op"
     html_page = sheet_html(code, "Page %d of %d · %d versions" % (page + 1, pages, len(items)), tiles, [game], art)
     options = [{"label": clean("%d · %s %s" % (i + 1, f["number"], f["name"]), 100),
@@ -768,9 +768,9 @@ def edit_picture(tid, mid, text, path, components):
     return _multipart("PATCH", "%s/channels/%s/messages/%s" % (API, tid, mid), payload, [path], bot_auth=True)
 
 
-def hook_pictures(p, content, paths):
+def hook_pictures(p, content, paths, components=None):
     """Fill the member's private "thinking..." reply with pictures (My cards, My collection)."""
-    payload = {"content": content, "allowed_mentions": {"parse": []},
+    payload = {"content": content, "allowed_mentions": {"parse": []}, "components": components or [],
                "attachments": [{"id": i, "filename": os.path.basename(x)} for i, x in enumerate(paths)]}
     return _multipart("PATCH", "%s/webhooks/%s/%s/messages/@original" % (API, p["app"], p["token"]), payload, paths)
 
@@ -793,11 +793,11 @@ def mine_sheet(cards, owned=False):
             change = gain(now, base)
             color = "#3ddc84" if change.startswith("+") and change != "+0%" else ("#ff5c5c" if change.startswith("-") else "#fff")
             tiles.append(_tile(start + i + 1, c, img, [
-                (c["number"], "400 20px/1.1 Anton", "#fff"),
+                (c["number"], "400 30px/1.1 Anton", "#fff"),
                 ((("×%d · " % copies(c)) if owned and copies(c) > 1 else "") +
                  (("paid " + money(c["paid"])) if owned and c.get("paid") is not None else (c.get("style") or "Regular")),
-                 "700 15px/1.15 Kreon", "#f2bb45"),
-                ("%s %s" % (money(now), change), "400 20px/1.1 Anton", color)]))
+                 "700 21px/1.15 Kreon", "#f2bb45"),
+                ("%s %s" % (money(now), change), "400 30px/1.1 Anton", color)]))
         games = sorted({c["game"] for c in chunk})
         pages.append(sheet_html("My collection" if owned else "My cards",
                                 "%d card%s · today's prices" % (len(cards), "" if len(cards) == 1 else "s"),
@@ -826,6 +826,21 @@ def owned_ask(o, key, more=""):
         {"type": 2, "style": 3, "label": "Add another copy", "emoji": {"name": "➕"}, "custom_id": "got:" + key},
         {"type": 2, "style": 1, "label": "Watch its price too", "emoji": {"name": "👀"}, "custom_id": "watchown:" + key},
         {"type": 2, "style": 2, "label": "Never mind", "custom_id": "cancel"}]}]
+
+
+def remove_menus(owned):
+    """Menus under My collection to take cards out (the numbers match the picture)."""
+    rows = []
+    for start in range(0, min(len(owned), 125), 25):
+        rows.append({"type": 1, "components": [{
+            "type": 3, "custom_id": "unownpick:%d" % start, "min_values": 1,
+            "placeholder": "Remove from collection%s" % (" (%d-%d)" % (start + 1, min(start + 25, len(owned)))
+                                                         if len(owned) > 25 else ""),
+            "max_values": len(owned[start:start + 25]),
+            "options": [{"label": clean("%d · %s %s · %s%s" % (start + i + 1, o["number"], o["name"], o.get("style") or "Regular",
+                                                              " ×%d" % copies(o) if copies(o) > 1 else ""), 100),
+                         "value": o["key"]} for i, o in enumerate(owned[start:start + 25])]}]})
+    return rows
 
 
 def owned_controls(key):
@@ -956,11 +971,34 @@ def event(box=None, p=None):
                 n, "" if n == 1 else "s", money(worth),
                 (" · paid %s (%+.2f)" % (money(paid), worth - paid)) if paid else "")
         paths = mine_sheet(mine, owned=cid == "mycollection")
+        menus = remove_menus(mine) if cid == "mycollection" else []
         if paths:
-            hook_pictures(p, text, paths[:10])
+            hook_pictures(p, text, paths[:10], menus)
         else:
-            respond(p, text + "\n" + "\n".join("• %s · %s" % (short(c), money(c.get("now"))) for c in mine))
-        return fade(p, ["@original"], 90)
+            respond(p, text + "\n" + "\n".join("• %s · %s" % (short(c), money(c.get("now"))) for c in mine), menus)
+        return fade(p, ["@original"], 150 if menus else 90)
+
+    if kind == 3 and cid.startswith("unownpick:"):  # one copy of each ticked card comes out of the collection
+        gone = set(p.get("values") or [])
+
+        def take_out(s):
+            who = s["people"].get(uid, {})
+            keep = []
+            for o in who.get("owned", []):
+                if o["key"] in gone and copies(o) > 1:
+                    keep.append(dict(o, copies=copies(o) - 1,
+                                     paid=round(o["paid"] * (copies(o) - 1) / copies(o), 2) if o.get("paid") is not None else None))
+                elif o["key"] not in gone:
+                    keep.append(o)
+            who["owned"] = keep
+        commit(take_out, "removed from collection")
+        for o in owned:
+            if o["key"] in gone and copies(o) == 1 and o.get("msg"):
+                drop_message(person.get("thread", ""), o["msg"])
+        _hook(p, "PATCH", "/messages/@original", {"content": "🗑️ Removed %s from your collection." % ", ".join(
+            ("one copy of %s (×%d left)" % (short(o), copies(o) - 1)) if copies(o) > 1 else short(o)
+            for o in owned if o["key"] in gone), "components": [], "attachments": []})
+        return fade(p, ["@original"], 12)
 
     if kind == 3 and cid == "shop":
         links = shop_links(cards)
@@ -1071,7 +1109,7 @@ def event(box=None, p=None):
                 fade(p, ["@original"], 0)  # the question note
             return note(p, "➕ Now **×%d** of %s in your collection. %s"
                         % (copies(more), short(more), limit_text(new["people"][uid]["cards"])), seconds=20)
-        got = dict({k: v for k, v in card.items() if k not in ("msgs", "notes", "mode", "pct", "target", "fired")},
+        got = dict({k: v for k, v in card.items() if k not in ("msg", "msgs", "notes", "mode", "pct", "target", "fired")},
                    paid=paid, got=datetime.now(NY).strftime("%b %-d"))
 
         def own(s):
@@ -1080,9 +1118,9 @@ def event(box=None, p=None):
                 who["cards"] = [c for c in who.get("cards", []) if c["key"] != key]
                 who["owned"] = [o for o in who.get("owned", []) if o["key"] != key] + [got]
         new = commit(own, "got a card")
-        respond(p, owned_text(got), owned_controls(key))
-        forget(tid, dict(card, msg=None))  # its alerts and notes go; the picture stays as the collection card
-        msg = private(p, "🎉 Added to your collection. %s" % limit_text(new["people"][uid]["cards"]))
+        forget(tid, card)  # owner, 2026-12-11: it leaves the thread (picture, alerts, notes); see it in 📦 My collection
+        msg = private(p, "🎉 Added to your collection. Tap **📦 My collection** to see it. %s"
+                      % limit_text(new["people"][uid]["cards"]))
         return fade(p, [msg.get("id")], 20)
 
     if kind == 3 and cid.startswith("unown:"):
