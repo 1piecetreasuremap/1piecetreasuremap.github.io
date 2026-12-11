@@ -334,5 +334,28 @@
   "th": true,
   "kit": true,
   "tries": 0
+ },
+ {
+  "id": "20261211-001125-product",
+  "images": [
+   "posts/20261211-001125-product.jpg",
+   "posts/20261211-001125-product-2.jpg",
+   "posts/20261211-001125-product-3.jpg"
+  ],
+  "caption": "\ud83d\udcc5 Out this week:\nOFFICIAL CARD SLEEVES 17\n\ud83d\udcc5 Release: December 18, 2026\n\nSTARTER DECK -Baroque Works- [ST-38]\n\ud83d\udcc5 Release: December 18, 2026\n\nSTARTER DECK -The Desert Princess and the Pirates- [ST-37]\n\ud83d\udcc5 Release: December 18, 2026\n\nProduct image \u00a9 Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg",
+  "made": "20261211-001125",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "run": "20261211-001113",
+  "head": "\ud83d\udcc5 Out this week:",
+  "lines": [
+   "OFFICIAL CARD SLEEVES 17\n\ud83d\udcc5 Release: December 18, 2026",
+   "STARTER DECK -Baroque Works- [ST-38]\n\ud83d\udcc5 Release: December 18, 2026",
+   "STARTER DECK -The Desert Princess and the Pirates- [ST-37]\n\ud83d\udcc5 Release: December 18, 2026"
+  ],
+  "foot": "Product image \u00a9 Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg"
  }
 ]
