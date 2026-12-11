@@ -269,6 +269,11 @@ def main():
     except Exception as error:  # never stop the map
         print("Bounty will be tried again: %s" % error)
     try:
+        import kit_cleanup
+        kit_cleanup.run()
+    except Exception as error:  # never stop the map
+        print("✅ cleanup will be tried again: %s" % type(error).__name__)
+    try:
         social.publish()
     except Exception as error:  # never stop the map
         print("Social will be tried again: %s" % type(error).__name__)
