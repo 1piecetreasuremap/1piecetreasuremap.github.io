@@ -113,6 +113,17 @@ def fade(p, mids, seconds=20):
         _hook(p, "DELETE", "/messages/%s" % m, None)
 
 
+def answer(p, *args, seconds=25):
+    """A reply only that member sees, which then goes away (keeps the thread clean)."""
+    respond(p, *args)
+    fade(p, ["@original"], seconds)
+
+
+def note(p, *args, seconds=25):
+    """A short extra note only that member sees, which then goes away."""
+    fade(p, [(private(p, *args) or {}).get("id")], seconds)
+
+
 def say(thread, user, text, components=None):
     """Post in a member's private thread, with a ping for that member only."""
     body = {"content": "<@%s> %s" % (user, text), "allowed_mentions": {"users": [user]}}
@@ -401,7 +412,7 @@ def versions(number):
                 found.append({"key": k, "game": game, "gid": g["groupId"], "pid": p["productId"], "number": number,
                               "set": clean(g.get("abbreviation") or "", 20),
                               "name": clean(re.sub(r"\s*\(.*$", "", name).strip(), 60),
-                              "full": clean(re.sub(r"\s*\((\d+|[A-Z]+\d*-\d{3})\)", "", name).strip(), 90),
+                              "tcgname": name[:120],  # TCGplayer's exact product name (the shop link needs it)
                               "label": clean(" · ".join(b for b in [g.get("abbreviation") or ""] + style if b), 80),
                               "style": clean(" · ".join(b for b in style if b), 60), "price": v})
     found.sort(key=lambda f: (f["price"] is None, f["price"] or 0))
@@ -800,6 +811,19 @@ def owned_controls(key):
                                         "custom_id": "unown:" + key}]}]
 
 
+def full_name(c):
+    """TCGplayer's own product name, exactly (e.g. "Monkey.D.Luffy (119) (Alternate Art)"), as Mass Entry needs it."""
+    if c.get("tcgname"):
+        return c["tcgname"]
+    try:
+        for f in versions(c["number"]):
+            if f["key"] == c["key"]:
+                return f["tcgname"]
+    except (OSError, ValueError, KeyError):
+        pass
+    return c["name"]
+
+
 def shop_links(cards):
     """TCGplayer Mass Entry links: they put the cards in a cart, where TCGplayer's own Optimize finds the fewest
     sellers and the lowest total with shipping. Nothing is bought here."""
@@ -808,7 +832,7 @@ def shop_links(cards):
         mine = [c for c in cards if c["game"] == game]
         if not mine:
             continue
-        items = "||".join("1 %s [%s]" % (c.get("full") or c["name"], (c.get("set") or "").replace("-", "")) for c in mine)
+        items = "||".join("1 %s [%s]" % (full_name(c), c.get("set") or "") for c in mine)
         url = "https://www.tcgplayer.com/massentry?productline=%s&c=%s" % (
             urllib.parse.quote(line), urllib.parse.quote(items, safe="[]|"))
         out.append("[%s · %d card%s](<%s>)" % ("One Piece" if game == "op" else "Yu-Gi-Oh!", len(mine),
@@ -844,7 +868,7 @@ def event(box=None):
         number = re.sub(r"\s+", "", typed).upper()[:20]
         is_set = not ANY_NUMBER.fullmatch(number) and SET_CODE.fullmatch(number)
         if not ANY_NUMBER.fullmatch(number) and not is_set:
-            return respond(p, "Type a card number like `OP05-119`, or a set like `ST13`.", SEARCH)
+            return answer(p, "Type a card number like `OP05-119`, or a set like `ST13`.", SEARCH)
         tid, new = ensure_thread(state, uid)
         for old_sheet in list(person.get("browse", {})):  # a new search clears the last set sheet
             drop_message(tid, old_sheet)
@@ -854,9 +878,9 @@ def event(box=None):
             try:
                 items = set_versions(number)
             except (OSError, ValueError, KeyError):
-                return respond(p, "The price site isn't answering right now. Please try again in a few minutes.", SEARCH)
+                return answer(p, "The price site isn't answering right now. Please try again in a few minutes.", SEARCH)
             if not items:
-                return respond(p, "I couldn't find set **%s**. Try the code printed on the card, like `ST13` or `RA01`."
+                return answer(p, "I couldn't find set **%s**. Try the code printed on the card, like `ST13` or `RA01`."
                                % number, SEARCH)
             html_page, text, comps, page = set_page(number, items, 0, {c["key"] for c in cards})
             paths = draw([html_page])
@@ -872,7 +896,7 @@ def event(box=None):
             respond(p, "Sending **%s** to your Card Watch <#%s> 👈" % (number, tid))
         offers, problem = show_versions(tid, uid, number)
         if problem:
-            return respond(p, problem, SEARCH)
+            return answer(p, problem, SEARCH)
         old = time.time() - OFFER_DAYS * 86400
 
         def add(s):
@@ -888,16 +912,17 @@ def event(box=None):
 
     if kind == 2 and p.get("name") == "watchlist":
         if not cards:
-            return respond(p, "You're not watching any cards yet. Tap **🔎 Search a card** in your thread to add one.")
+            return answer(p, "You're not watching any cards yet. Tap **🔎 Search a card** in your thread to add one.")
         lines = ["`%d` %s · %s · %s" % (i + 1, short(c), money(c.get("now")), rule_text(c)) for i, c in enumerate(cards)]
-        return respond(p, "Your cards:\n%s\n%s" % ("\n".join(lines), limit_text(cards)))
+        return answer(p, "Your cards:\n%s\n%s" % ("\n".join(lines), limit_text(cards)))
 
     owned = person.get("owned", [])
     if kind == 3 and cid in ("mycards", "mycollection"):
         mine = cards if cid == "mycards" else owned
         if not mine:
-            return respond(p, "Nothing here yet. Tap **🔎 Search a card** to watch one." if cid == "mycards" else
-                           "Your collection is empty. Tap **🎉 Got it** under a card you own to add it.")
+            respond(p, "Nothing here yet. Tap **🔎 Search a card** to watch one." if cid == "mycards" else
+                    "Your collection is empty. Tap **🎉 Got it** under a card you own to add it.")
+            return fade(p, ["@original"], 12)
         if cid == "mycards":
             text = limit_text(cards)
         else:
@@ -911,16 +936,17 @@ def event(box=None):
             hook_pictures(p, text, paths[:10])
         else:
             respond(p, text + "\n" + "\n".join("• %s · %s" % (short(c), money(c.get("now"))) for c in mine))
-        return fade(p, ["@original"], 180)
+        return fade(p, ["@original"], 90)
 
     if kind == 3 and cid == "shop":
         links = shop_links(cards)
         if not links:
-            return respond(p, "Watch some cards first, then this puts them all in one TCGplayer cart.")
+            respond(p, "Watch some cards first, then this puts them all in one TCGplayer cart.")
+            return fade(p, ["@original"], 12)
         respond(p, "🛒 **Shop my list** · %s\nOpen it, tap **Add to Cart**, then **Optimize** in the cart: TCGplayer finds "
                    "the fewest sellers and the lowest total with shipping. Check each version in the cart before you buy."
                 % " · ".join(links))
-        return fade(p, ["@original"], 600)
+        return fade(p, ["@original"], 120)
 
     tid = person.get("thread", "")
     if kind == 3 and (cid == "setpick" or cid.startswith("setpick:")):
@@ -929,7 +955,7 @@ def event(box=None):
         if len(parts) == 3 and SET_CODE.fullmatch(parts[1]) and parts[2].isdigit():
             sheet = {"code": parts[1], "page": int(parts[2])}
         if not sheet:
-            return private(p, "That set list is old. Search the set again 👇", SEARCH)
+            return note(p, "That set list is old. Search the set again 👇", SEARCH)
         items = set_versions(sheet["code"])
         chosen = [f for f in items[sheet["page"] * PAGE:(sheet["page"] + 1) * PAGE] if f["key"] in (p.get("values") or [])]
         already = [f for f in chosen if find_card(cards, f["key"])]
@@ -971,7 +997,7 @@ def event(box=None):
     if kind == 3 and cid.startswith("setpage:"):
         parts = cid.split(":")
         if len(parts) != 3 or not SET_CODE.fullmatch(parts[1]) or not parts[2].lstrip("-").isdigit():
-            return private(p, "That set list is old. Search the set again 👇", SEARCH)
+            return note(p, "That set list is old. Search the set again 👇", SEARCH)
         items = set_versions(parts[1])
         html_page, text, comps, page = set_page(parts[1], items, int(parts[2]), {c["key"] for c in cards})
         paths = draw([html_page])
@@ -990,9 +1016,9 @@ def event(box=None):
         key = cid[8:]
         card = find_card(cards, key)
         if not card:
-            return private(p, "That card isn't on your list anymore.")
+            return note(p, "That card isn't on your list anymore.")
         if len(owned) >= MAX_OWNED:
-            return private(p, "Your collection is full (%d cards)." % MAX_OWNED)
+            return note(p, "Your collection is full (%d cards)." % MAX_OWNED)
         typed = dict(p.get("fields") or []).get("paid", "").strip().replace(",", "").replace("$", "")
         paid = float(typed) if re.fullmatch(r"\d{1,7}(?:\.\d{1,2})?", typed) else None
         got = dict({k: v for k, v in card.items() if k not in ("msgs", "notes", "mode", "pct", "target", "fired")},
@@ -1018,10 +1044,10 @@ def event(box=None):
     if kind == 3 and cid.startswith("pick:"):
         key, f = cid[5:], person.get("offers", {}).get(mid)
         if not f or f.get("key") != key:
-            return private(p, "That list is old. Search the card again 👇", SEARCH)
+            return note(p, "That list is old. Search the card again 👇", SEARCH)
         old = find_card(cards, key)  # already watched (say, from an old thread): move it to this picture
         if not old and len(cards) >= MAX_CARDS:
-            return private(p, "Your list is full (%d of %d). Tap **Stop watching** under a card to make room." % (MAX_CARDS, MAX_CARDS))
+            return note(p, "Your list is full (%d of %d). Tap **Stop watching** under a card to make room." % (MAX_CARDS, MAX_CARDS))
         card = dict(old, msg=mid, msgs=[]) if old else dict(
             {k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"], start=f["price"],
             since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=mid, msgs=[])
@@ -1064,12 +1090,12 @@ def event(box=None):
             _, choice, key = cid.split(":", 2)
             typed = dict(p.get("fields") or []).get("value", "").strip().replace(",", "").replace("$", "").rstrip("%").strip()
             if not re.fullmatch(r"\d{1,7}(?:\.\d{1,2})?", typed):
-                return private(p, "Please type just a number, like `8` or `40`.")
+                return note(p, "Please type just a number, like `8` or `40`.")
             value = float(typed)
             if choice == "pct" and not 1 <= value <= 100:
-                return private(p, "Pick a number from 1 to 100.")
+                return note(p, "Pick a number from 1 to 100.")
         if not find_card(cards, key) or choice not in ("pct5", "pct10", "pct20", "any", "pct", "under", "over"):
-            return private(p, "That card isn't on your list anymore. Search it again 👇", SEARCH)
+            return note(p, "That card isn't on your list anymore. Search it again 👇", SEARCH)
 
         def change(s):
             card = find_card(s["people"].get(uid, {}).get("cards", []), key)
