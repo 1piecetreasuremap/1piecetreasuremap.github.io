@@ -701,14 +701,20 @@ def sheet_html(title, kicker, tiles, games, art):
     return render._hype(body, "#f2bb45", art)
 
 
+def pictures(cards):
+    """Exact pictures for many cards at once (checked side by side, so a page takes ~1 s, not ~10 s)."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        return list(pool.map(picture_url, cards))
+
+
 def set_page(code, items, page, watched):
     """(picture html, text, components) for one page of a set."""
     pages = max(1, -(-len(items) // PAGE))
     page = min(max(page, 0), pages - 1)
     chunk = items[page * PAGE:(page + 1) * PAGE]
     tiles, art = [], None
-    for i, f in enumerate(chunk):
-        img = picture_url(f)
+    for i, (f, img) in enumerate(zip(chunk, pictures(chunk))):
         art = art or img
         tiles.append(_tile(i + 1, f, img, [
             (f["number"], "400 20px/1.1 Anton", "#fff"),
@@ -720,14 +726,14 @@ def set_page(code, items, page, watched):
                 "description": clean("%s · %s" % (f.get("style") or "Regular", money(f["price"])), 100),
                 "value": f["key"], **({"emoji": {"name": "✅"}} if f["key"] in watched else {})}
                for i, f in enumerate(chunk)]
-    comps = [{"type": 1, "components": [{"type": 3, "custom_id": "setpick", "placeholder": "Tick the cards you want to watch",
+    comps = [{"type": 1, "components": [{"type": 3, "custom_id": "setpick:%s:%d" % (code, page), "placeholder": "Tick the cards you want to watch",
                                          "min_values": 1, "max_values": len(options), "options": options}]},
              {"type": 1, "components": [
-                 {"type": 2, "style": 2, "label": "Prev", "emoji": {"name": "◀️"}, "custom_id": "setpage:%d" % (page - 1),
+                 {"type": 2, "style": 2, "label": "Prev", "emoji": {"name": "◀️"}, "custom_id": "setpage:%s:%d" % (code, page - 1),
                   "disabled": page == 0},
-                 {"type": 2, "style": 2, "label": "Page %d of %d" % (page + 1, pages), "custom_id": "setpage:x",
+                 {"type": 2, "style": 2, "label": "Page %d of %d" % (page + 1, pages), "custom_id": "setpage:x:x",
                   "disabled": True},
-                 {"type": 2, "style": 2, "label": "Next", "emoji": {"name": "▶️"}, "custom_id": "setpage:%d" % (page + 1),
+                 {"type": 2, "style": 2, "label": "Next", "emoji": {"name": "▶️"}, "custom_id": "setpage:%s:%d" % (code, page + 1),
                   "disabled": page >= pages - 1}]},
              {"type": 1, "components": [{"type": 2, "style": 3, "label": "I'm done with this set", "emoji": {"name": "✅"},
                                          "custom_id": "setdone"}]}]
@@ -767,8 +773,7 @@ def mine_sheet(cards, owned=False):
     pages = []
     for start in range(0, len(cards), PAGE):
         chunk, tiles, art = cards[start:start + PAGE], [], None
-        for i, c in enumerate(chunk):
-            img = picture_url(c)
+        for i, (c, img) in enumerate(zip(chunk, pictures(chunk))):
             art = art or img
             base = c.get("paid") if owned else c.get("start", c.get("last"))
             change = gain(c.get("now"), base)
@@ -814,8 +819,10 @@ def shop_links(cards):
 # ---------- one button, menu, form or /command, handed over by the Worker ----------
 
 def event(box=None):
-    state = newest()
+    state = load()
     p = open_box(box or os.environ.get("CW_BOX", ""), state)
+    if not str(p.get("custom_id", "")).startswith("setpage:"):
+        state = newest()
     uid, kind, cid, mid = str(p["user"]), p["kind"], p.get("custom_id", ""), str(p.get("message", ""))
     if not re.fullmatch(r"\d{5,25}", uid) or not state.get("channel"):
         return
@@ -916,8 +923,11 @@ def event(box=None):
         return fade(p, ["@original"], 600)
 
     tid = person.get("thread", "")
-    if kind == 3 and cid == "setpick":
+    if kind == 3 and (cid == "setpick" or cid.startswith("setpick:")):
         sheet = person.get("browse", {}).get(mid)
+        parts = cid.split(":")
+        if len(parts) == 3 and SET_CODE.fullmatch(parts[1]) and parts[2].isdigit():
+            sheet = {"code": parts[1], "page": int(parts[2])}
         if not sheet:
             return private(p, "That set list is old. Search the set again 👇", SEARCH)
         items = set_versions(sheet["code"])
@@ -959,17 +969,16 @@ def event(box=None):
         return fade(p, [note.get("id")], 30)
 
     if kind == 3 and cid.startswith("setpage:"):
-        sheet = person.get("browse", {}).get(mid)
-        if not sheet or not cid[8:].lstrip("-").isdigit():
+        parts = cid.split(":")
+        if len(parts) != 3 or not SET_CODE.fullmatch(parts[1]) or not parts[2].lstrip("-").isdigit():
             return private(p, "That set list is old. Search the set again 👇", SEARCH)
-        items = set_versions(sheet["code"])
-        html_page, text, comps, page = set_page(sheet["code"], items, int(cid[8:]), {c["key"] for c in cards})
+        items = set_versions(parts[1])
+        html_page, text, comps, page = set_page(parts[1], items, int(parts[2]), {c["key"] for c in cards})
         paths = draw([html_page])
         if paths:
             edit_picture(tid, mid, text, paths[0], comps)
         else:
             respond(p, text, comps)
-        commit(lambda s: s["people"].get(uid, {}).get("browse", {}).get(mid, {}).update(page=page), "turned a page")
         return
 
     if kind == 3 and cid == "setdone":
