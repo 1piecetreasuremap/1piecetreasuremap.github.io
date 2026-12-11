@@ -11,8 +11,7 @@ Sources (free, matched by card number, never by name):
   Yu-Gi-Oh!: YGOPRODeck's free card database, cards whose TCG or OCG release date is still ahead
              (TCG only once an English set is listed). Named by card, never by a printing number.
 
-Posts go out only when the owner has said "go" (state "live": true). Until then new reveals wait
-in "pending" and nothing is posted. One carousel per set per run (10 cards at most), and at most
+Always on (LIVE, owner 2026-12-11): new reveals post by themselves. One carousel per set per run (10 cards at most), and at most
 MAX_POSTS_PER_DAY spoiler posts a day, so a big reveal drip-feeds instead of flooding the feed.
 """
 import argparse
@@ -37,6 +36,7 @@ TCGCSV = "https://tcgcsv.com/tcgplayer/68"
 YGO_API = "https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&startdate=%s&enddate=2099-12-31&dateregion=%s"
 YGO_IMG = re.compile(r"https://images\.ygoprodeck\.com/images/cards/\d+\.jpg\Z")
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"}
+LIVE = True  # owner, 2026-12-11: "i want the scan to be alway on" (posts go out by themselves)
 MAX_SLIDES = 10          # Instagram's carousel limit
 MAX_POSTS_PER_RUN = 2
 MAX_POSTS_PER_DAY = 6    # leaves room under Instagram's daily limit for Market Watch, reels and pulls
@@ -305,7 +305,7 @@ def check(yes):
     state["pending"] = [c for c in pending.values() if still_ahead(c)]
     state["posted"] = [d for d in state.get("posted", []) if d >= (today - timedelta(days=3)).isoformat()]
     save(state)
-    if not state.get("live"):
+    if not (LIVE or state.get("live")):
         print("Spoilers: not live yet (waiting for the owner's go). %d waiting." % len(state["pending"]))
         return
     made = 0
