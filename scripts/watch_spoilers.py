@@ -321,11 +321,53 @@ def draw(cards, paths):
         raise RuntimeError("the picture tool is missing")
 
 
+YGO_CHANNEL = "1577815594995023932"  # ygo-product-line (same channels as new products)
+
+
+def discord_text(cards):
+    first = cards[0]
+    game = ("Yu-Gi-Oh! %s" % first["region"]) if first["game"] == "ygo" else "One Piece"
+    head = "👀 **New %s card%s revealed** · %s%s" % (game, "s" if len(cards) > 1 else "", first.get("set", ""),
+                                                   " (release %s)" % first["date"] if first.get("date") else "")
+    body = "\n".join("• " + c["name"] + (" (%s)" % c["number"] if c.get("number") and c["number"] != c["name"] else "")
+                     + (" · " + (c.get("art") or "Parallel art") if c.get("art") or c.get("parallel") else "") for c in cards)
+    return (head + "\n" + body)[:1900]
+
+
 def queue(cards):
+    """Instagram + Threads + post kit through the social queue (like every picture post), and Discord."""
     import social
-    _ = social._add("spoiler", caption(cards), lambda paths: draw(cards, paths), count=len(cards))
-    if _ is None:
+    paths = social._add("spoiler", caption(cards), lambda paths: draw(cards, paths), count=len(cards))
+    if paths is None:
         raise RuntimeError("nothing was queued")
+    state = load()  # Discord goes out from send_discord(), retried each run until it works
+    state.setdefault("discord_todo", []).append({"game": cards[0]["game"], "text": discord_text(cards),
+                                                 "images": [os.path.relpath(p, os.path.join(bot.DATA, "..")) for p in paths]})
+    save(state)
+
+
+def send_discord():
+    """Spoiler pictures to the game's Discord product channel, once each."""
+    state = load()
+    todo = state.get("discord_todo", [])
+    if not todo or not os.environ.get("DISCORD_TOKEN", "").strip():
+        return
+    site = os.path.join(bot.DATA, "..")
+    for job in list(todo):
+        try:
+            if job["game"] == "ygo":
+                channel = YGO_CHANNEL
+            else:
+                with open(os.path.join(bot.DATA, "products.json"), encoding="utf-8") as h:
+                    channel = json.load(h)["channel"]
+            bot.send_files(channel, [os.path.join(site, r) for r in job["images"]], job["text"])
+        except Exception as error:  # tried again next run
+            print("Spoilers: Discord will be tried again (%s)." % error)
+            continue
+        state = load()
+        state["discord_todo"] = [j for j in state.get("discord_todo", []) if j != job]
+        save(state)  # saved at once: never sent twice
+        print("Spoilers: sent to Discord (%d picture(s))." % len(job["images"]))
 
 
 def posted_today(state):
@@ -403,6 +445,7 @@ def check(yes):
         made += 1
         print("Spoilers: queued %d card(s) from %s." % (len(cards), cards[0].get("set", "")))
     print("Spoilers: %d post(s) queued, %d card(s) still waiting." % (made, len(state["pending"])))
+    send_discord()
 
 
 def sample(folder):
