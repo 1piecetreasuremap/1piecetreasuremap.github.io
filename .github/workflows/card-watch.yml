@@ -1,0 +1,48 @@
+name: Card Watch
+on:
+  repository_dispatch:
+    types: [card-watch]
+  workflow_run:
+    workflows: ["Treasure Map bot"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  reply:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            scripts
+            data
+            assets/fonts
+      - name: Picture tool (uses the Chrome already on GitHub)
+        run: pip install --quiet playwright==1.48.0
+      - name: Answer the member
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          CW_BOX: ${{ github.event.client_payload.box }}
+        run: python3 scripts/card_watch.py event
+  alerts:
+    if: github.event_name != 'repository_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            scripts
+            data
+            assets/fonts
+      - name: Picture tool (uses the Chrome already on GitHub)
+        run: pip install --quiet playwright==1.48.0
+      - name: Price alerts
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+        run: python3 scripts/card_watch.py
