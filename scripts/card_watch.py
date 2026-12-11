@@ -487,8 +487,14 @@ def pinned_message():
         "allowed_mentions": {"parse": []}}
 
 
-WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it's yours for good: come back here anytime.\n"
-           + HELP)
+WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it stays yours: come back anytime.\n\n"
+           "**How to search a card**\n"
+           "1. Type the number from the bottom of the card, like `ST13-012`, `OP05-119` or `RA01-EN001` (no `/` needed).\n"
+           "2. You'll get a picture of every version with today's price.\n"
+           "3. Tap ✅ under the one you want to watch.\n\n"
+           "Then you'll get a ping here when its price moves 5% or more. To change that, reply `10%`, `every change`, "
+           "`under 40` or `over 100`. `list` shows your cards, `stop ST13-012` stops one.\n"
+           "Answers take up to 20 minutes.")
 
 
 def open_thread(state, uid):
