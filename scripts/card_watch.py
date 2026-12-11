@@ -5,7 +5,7 @@ stays private for the one person").
 How it works (owner's notes, 2026-12-11)
 - #card-watch holds one pinned message with a "🔎 Open my Card Watch" button. It opens the member's own private
   thread, for good ("when I open it once, I don't need to keep opening more threads").
-- In that thread they type `/watch` and any card number (`/watch OP05-119`). The bot sends a picture of every
+- In that thread they tap "🔎 Search a card" and type any card number (or `/watch OP05-119`). The bot sends a picture of every
   version (alt arts too) with today's price, in the approved Market Watch "hype" look, each with a
   "✅ Watch this" button. Picking one deletes the other versions; the picked picture stays as their card, with
   a menu for the alert (any %, every change, under / over a price) and a "Stop watching" button. Stopping
@@ -94,9 +94,12 @@ def respond(p, content, components=None):
     return _hook(p, "PATCH", "/messages/@original", body)
 
 
-def private(p, content):
+def private(p, content, components=None):
     """A short note only that member sees (Discord lets them dismiss it)."""
-    return _hook(p, "POST", "", {"content": content, "flags": 64, "allowed_mentions": {"parse": []}})
+    body = {"content": content, "flags": 64, "allowed_mentions": {"parse": []}}
+    if components:
+        body["components"] = components
+    return _hook(p, "POST", "", body)
 
 
 def say(thread, user, text, components=None):
@@ -507,15 +510,18 @@ def card_text(card):
     return "✅ **Watching** %s · %s\n🔔 I'll ping you here %s." % (short(card), money(card.get("now")), rule_text(card))
 
 
+SEARCH = [{"type": 1, "components": [{"type": 2, "style": 1, "label": "Search a card", "emoji": {"name": "🔎"},
+                                      "custom_id": "search"}]}]
+
 WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it stays yours: come back anytime.\n\n"
            "**How to search a card**\n"
-           "1. Type `/watch` and the number from the bottom of any **One Piece** or **Yu-Gi-Oh!** card, "
-           "like `/watch ST13-012`, `/watch OP05-119` or `/watch RA01-EN001`\n"
+           "1. Tap **🔎 Search a card** below and type the number from the bottom of any **One Piece** or **Yu-Gi-Oh!** "
+           "card, like `ST13-012`, `OP05-119` or `RA01-EN001`\n"
            "2. You'll get a picture of every version with today's price.\n"
            "3. Tap **✅ Watch this** under the version you want.\n\n"
            "Then you'll get a ping here when its price moves 5% or more. To change that, use the menu under your card "
            "(any % you like, every change, under or over a price).\n\n"
-           "You can watch up to 10 cards. To stop one, tap **Stop watching** under it. `/watchlist` shows your cards.")
+           "You can watch up to 10 cards. To stop one, tap **Stop watching** under it.")
 
 
 # ---------- the member's thread ----------
@@ -532,7 +538,7 @@ def ensure_thread(state, uid):
     thread = discord("POST", "/channels/%s/threads" % state["channel"], {
         "name": "🔎 Card Watch", "type": 12, "invitable": False, "auto_archive_duration": 10080})
     discord("PUT", "/channels/%s/thread-members/%s" % (thread["id"], uid))
-    say(thread["id"], uid, WELCOME)
+    say(thread["id"], uid, WELCOME, SEARCH)
     return thread["id"], True
 
 
@@ -594,17 +600,22 @@ def event(box=None):
             commit(lambda s: s["people"].setdefault(uid, {"cards": []}).update(thread=tid), "opened a thread")
         return respond(p, "Your private Card Watch thread is here: <#%s> 👈" % tid)
 
-    if kind == 2 and p.get("name") == "watch":
-        typed = next((str(o.get("value", "")) for o in p.get("options", []) if o.get("name") == "card"), "")
+    if (kind == 2 and p.get("name") == "watch") or (kind == 5 and cid == "search_form"):
+        if kind == 5:
+            typed = str(dict(p.get("fields") or []).get("number", ""))
+        else:
+            typed = next((str(o.get("value", "")) for o in p.get("options", []) if o.get("name") == "card"), "")
         number = re.sub(r"\s+", "", typed).upper()[:20]
         if not ANY_NUMBER.fullmatch(number):
-            return respond(p, "Type the number at the bottom of the card, like `/watch OP05-119` or `/watch RA01-EN001`.")
+            respond(p, "Type the number at the bottom of the card, like `OP05-119` or `RA01-EN001`.")
+            return private(p, "Try again 👇", SEARCH)
         tid, new = ensure_thread(state, uid)
         if str(p.get("channel", "")) != tid:
             respond(p, "Sending **%s** to your private thread <#%s> 👈" % (number, tid))
         offers, problem = show_versions(tid, uid, number)
         if problem:
-            return respond(p, problem)
+            respond(p, problem)
+            return private(p, "Try another 👇", SEARCH)
         old = time.time() - OFFER_DAYS * 86400
 
         def add(s):
@@ -621,7 +632,7 @@ def event(box=None):
 
     if kind == 2 and p.get("name") == "watchlist":
         if not cards:
-            return respond(p, "You're not watching any cards yet. Type `/watch` and a card number, like `/watch OP05-119`.")
+            return respond(p, "You're not watching any cards yet. Tap **🔎 Search a card** in your thread to add one.")
         lines = ["`%d` %s · %s · %s" % (i + 1, short(c), money(c.get("now")), rule_text(c)) for i, c in enumerate(cards)]
         return respond(p, "Your cards:\n%s\n%s" % ("\n".join(lines), limit_text(cards)))
 
@@ -629,7 +640,7 @@ def event(box=None):
     if kind == 3 and cid.startswith("pick:"):
         key, f = cid[5:], person.get("offers", {}).get(mid)
         if not f or f.get("key") != key:
-            return private(p, "That list is old. Type `/watch` and the card number again.")
+            return private(p, "That list is old. Search the card again 👇", SEARCH)
         if find_card(cards, key):
             return private(p, "You're already watching %s." % short(f))
         if len(cards) >= MAX_CARDS:
@@ -650,7 +661,7 @@ def event(box=None):
         respond(p, card_text(card), card_controls(card))
         for m in siblings + [f.get("head")]:
             drop_message(tid, m)
-        return private(p, "✅ Watching %s.\n%s" % (short(card), limit_text(new["people"][uid]["cards"])))
+        return private(p, "✅ Watching %s.\n%s" % (short(card), limit_text(new["people"][uid]["cards"])), SEARCH)
 
     if kind in (3, 5) and (cid.startswith("set:") or cid.startswith("target:")):
         if cid.startswith("set:"):
@@ -665,7 +676,7 @@ def event(box=None):
             if choice == "pct" and not 1 <= value <= 100:
                 return private(p, "Pick a number from 1 to 100.")
         if not find_card(cards, key) or choice not in ("pct5", "pct10", "pct20", "any", "pct", "under", "over"):
-            return private(p, "That card isn't on your list anymore. Type `/watch` to add it again.")
+            return private(p, "That card isn't on your list anymore. Search it again 👇", SEARCH)
 
         def change(s):
             card = find_card(s["people"].get(uid, {}).get("cards", []), key)
@@ -693,7 +704,7 @@ def event(box=None):
                 who["cards"] = [c for c in who.get("cards", []) if c["key"] != key]
         new = commit(drop, "stopped a card")
         forget(tid, card)
-        return private(p, "Stopped watching %s.\n%s" % (short(card), limit_text(new["people"].get(uid, {}).get("cards", []))))
+        return private(p, "Stopped watching %s.\n%s" % (short(card), limit_text(new["people"].get(uid, {}).get("cards", []))), SEARCH)
 
 
 # ---------- daily alerts (after every bot run) ----------
@@ -813,7 +824,7 @@ def pinned_message():
         "title": "🔎 Card Watch", "color": COLOR,
         "description": ("Watch the price of any **One Piece** or **Yu-Gi-Oh!** card. Only you can see it.\n\n"
                         "**1.** Tap **Open my Card Watch** below. Your own private thread opens (just once, it stays yours).\n"
-                        "**2.** Type `/watch` and a card number there, like `/watch OP05-119`, "
+                        "**2.** Tap **🔎 Search a card** there, type the number from the bottom of the card, "
                         "and tap **✅ Watch this** under the version you want.\n\n"
                         "You'll get a ping with the card's picture when its price moves."),
         "footer": {"text": "One Piece & Yu-Gi-Oh! · prices update once a day"}}],
