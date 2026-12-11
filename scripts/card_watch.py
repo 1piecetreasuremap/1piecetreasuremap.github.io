@@ -2,17 +2,22 @@
 inside the Discord server, when it moves. No DMs ("i want it to happen within the discord server ...
 stays private for the one person").
 
-How it works
-- #card-watch holds one pinned message with a 🔎 reaction. A member taps 🔎 and the bot opens a
-  private thread that only that member (plus the owner and mods) can see.
-- In that thread the member types a card number (OP05-119, RA01-EN001), picks a version, and can set
-  how they want to be told: moves of 5% or more (default), any %, every change, under/over a price.
-- Prices come from TCGCSV (TCGplayer market prices), which updates once a day (~3:05 PM NY). Alerts go
-  out on the first bot run after that.
+How it works (owner's test notes, 2026-12-11)
+- #card-watch holds one pinned message. A member taps 🔎 once and gets their own private thread, for good
+  ("when I open it once, I don't need to keep opening more threads").
+- In that thread they type any card number (OP05-119, RA01-EN001), anytime. The bot sends a picture of
+  every version of that card (alt arts too) with today's price, in the approved Market Watch "hype" look,
+  each with a ✅ under it. Tapping ✅ under a version puts it on their watchlist.
+- When a watched card's price moves, they get a ping in the thread with the card's picture, THEN and NOW.
+  Default: moves of 5% or more. They can reply `10%`, `every change`, `under 40` or `over 100` (for the
+  last card added), `list`, `stop OP05-119`.
+- Runs inside the bot every ~20 minutes. Prices come from TCGCSV, which updates once a day (~3:05 PM NY).
 
 Privacy: the public repo only holds data/card_watch.json, whose member list is encrypted with a key made
-from the DISCORD_TOKEN secret. Member text is untrusted data: it is only matched against a few plain
-words and card numbers, never followed. DRY_RUN=1 prints what it would send and sends nothing.
+from the DISCORD_TOKEN secret. Member text is untrusted data: only card numbers and a few plain words are
+read from it, never followed. Pictures are exact (that printing's own TCGplayer picture; a One Piece
+regular print may use its Limitless picture); a version with no exact picture gets no picture.
+DRY_RUN=1 prints what it would send and sends nothing.
 """
 import base64
 import hashlib
@@ -22,31 +27,40 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 import zlib
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import bot
 
 STATE = os.path.join(bot.DATA, "card_watch.json")
-EMOJI = "🔎"
+INDEX = os.path.join(bot.DATA, "card_index.json")
+EMOJI, OK = "🔎", "✅"
 COLOR = 0xF2BB45
 DEFAULT_PCT = 5
 MAX_CARDS = 10
+MAX_VERSIONS = 10
+OFFER_DAYS = 7
 MAX_THREADS_PER_RUN = 25
-TCG = "https://tcgcsv.com/tcgplayer/%d"
 GAMES = {"op": 68, "ygo": 2}
 EDITION = {"Unlimited": "", "Normal": "", "1st Edition": "e", "Limited": "l"}  # same keys as market_watch
 DRY = os.environ.get("DRY_RUN") == "1"
 OP_NUMBER = re.compile(r"(?:OP|ST|EB|PRB|P)\d*-\d{3}")
+NY = ZoneInfo("America/New_York")
+API = "https://discord.com/api/v10"
 
 
 # ---------- Discord (writes are only printed in DRY_RUN) ----------
 
 def discord(method, path, body=None):
     if DRY and method != "GET":
-        print("DRY_RUN would %s %s %s" % (method, path, json.dumps(body, ensure_ascii=False) if body else ""))
+        print("DRY_RUN would %s %s %s" % (method, path, json.dumps(body, ensure_ascii=False)[:300] if body else ""))
         return {"id": "dry-%d" % int(time.time() * 1000)}
     return bot.call(method, path, body)
 
@@ -55,6 +69,40 @@ def say(thread, user, text):
     """Post in a member's private thread, with a ping for that member only."""
     return discord("POST", "/channels/%s/messages" % thread, {
         "content": "<@%s> %s" % (user, text), "allowed_mentions": {"users": [user]}})
+
+
+def send_pictures(thread, user, paths, text, ping=True):
+    """Pictures (up to 10) plus text in the thread; pings only that member."""
+    if DRY:
+        print("DRY_RUN would post %d picture(s): %s" % (len(paths), text.replace("\n", " | ")))
+        return {"id": "dry-%d" % int(time.time() * 1000)}
+    token = os.environ.get("DISCORD_TOKEN", "").strip()
+    edge = uuid.uuid4().hex
+    names = [os.path.basename(p) for p in paths]
+    payload = {"content": ("<@%s> " % user if ping else "") + text, "allowed_mentions": {"users": [user] if ping else []},
+               "attachments": [{"id": i, "filename": n} for i, n in enumerate(names)]}
+    body = ("--%s\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n%s\r\n"
+            % (edge, json.dumps(payload))).encode()
+    for i, (path, name) in enumerate(zip(paths, names)):
+        with open(path, "rb") as h:
+            body += ("--%s\r\nContent-Disposition: form-data; name=\"files[%d]\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n"
+                     % (edge, i, name)).encode() + h.read() + b"\r\n"
+    body += ("--%s--\r\n" % edge).encode()
+    request = urllib.request.Request("%s/channels/%s/messages" % (API, thread), data=body, method="POST", headers={
+        "Authorization": "Bot " + token, "Content-Type": "multipart/form-data; boundary=" + edge,
+        "User-Agent": "DiscordBot (https://1piecetreasuremap.github.io, 1.0)"})
+    for _ in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as error:
+            if error.code == 429:
+                time.sleep(min(float(json.loads(error.read() or b"{}").get("retry_after", 2)), 30))
+                continue
+            raise bot.BotError("Discord error %s" % error.code)
+        except urllib.error.URLError:
+            raise bot.BotError("Could not reach Discord.")
+    raise bot.BotError("Discord is rate limiting the bot.")
 
 
 # ---------- encrypted member data ----------
@@ -75,13 +123,12 @@ def _stream(key, nonce, size):
     return out[:size]
 
 
-def seal(people):
+def seal(obj):
     enc, mac = _keys()
     nonce = os.urandom(16)
-    plain = zlib.compress(json.dumps(people, separators=(",", ":")).encode())
+    plain = zlib.compress(json.dumps(obj, separators=(",", ":")).encode())
     box = bytes(a ^ b for a, b in zip(plain, _stream(enc, nonce, len(plain))))
-    tag = hmac.new(mac, nonce + box, hashlib.sha256).digest()
-    return base64.b64encode(nonce + tag + box).decode()
+    return base64.b64encode(nonce + hmac.new(mac, nonce + box, hashlib.sha256).digest() + box).decode()
 
 
 def unseal(text):
@@ -127,14 +174,14 @@ def save(state):
 _cache = {}
 
 
-def tcg(path):
+def tcg(path, raw=False):
     if path not in _cache:
-        time.sleep(0.1)
         request = urllib.request.Request("https://tcgcsv.com" + path, headers={"User-Agent": "TreasureMapCardWatch/1.0"})
         for attempt in range(3):
             try:
                 with urllib.request.urlopen(request, timeout=60) as r:
-                    _cache[path] = json.loads(r.read())
+                    data = r.read().decode()
+                _cache[path] = data if raw else json.loads(data)
                 break
             except OSError:
                 if attempt == 2:
@@ -160,61 +207,163 @@ def group_prices(game, gid):
     return out, kind
 
 
-def which_game(number):
-    return "op" if OP_NUMBER.fullmatch(number) else "ygo"
+def number_of(product):
+    return next((str(e["value"]).upper() for e in product.get("extendedData", []) if e["name"] == "Number"), "")
+
+
+def build_index():
+    """One Piece reprints keep their number in other sets, so a number can live in many sets. This maps each
+    number to its sets (rebuilt only when a new set appears), so a lookup reads 1-5 sets, not 90."""
+    groups = sorted(g["groupId"] for g in tcg("/tcgplayer/68/groups")["results"])
+    try:
+        with open(INDEX, encoding="utf-8") as h:
+            old = json.load(h)
+    except (FileNotFoundError, ValueError):
+        old = {}
+    if old.get("groups") == groups:
+        return old
+    numbers = {}
+    for gid in groups:
+        time.sleep(0.1)
+        for p in tcg("/tcgplayer/68/%d/products" % gid)["results"]:
+            n = number_of(p)
+            if OP_NUMBER.fullmatch(n) and gid not in numbers.setdefault(n, []):
+                numbers[n].append(gid)
+    if len(numbers) < 1000:
+        print("Card Watch: the One Piece index looked too small, kept the old one.")
+        return old
+    index = {"groups": groups, "op": numbers}
+    if not DRY:
+        with open(INDEX + ".tmp", "w", encoding="utf-8") as h:
+            json.dump(index, h, separators=(",", ":"))
+        os.replace(INDEX + ".tmp", INDEX)
+    print("Card Watch: indexed %d One Piece numbers." % len(numbers))
+    return index
 
 
 def groups_for(game, number):
     groups = tcg("/tcgplayer/%d/groups" % GAMES[game])["results"]
-    if game == "op":
-        return groups  # One Piece reprints keep their number in other sets, so every set is checked
-    prefix = number.split("-")[0]
-    return [g for g in groups if (g.get("abbreviation") or "").upper() == prefix]
+    if game == "ygo":
+        prefix = number.split("-")[0]
+        return [g for g in groups if (g.get("abbreviation") or "").upper() == prefix]
+    try:
+        with open(INDEX, encoding="utf-8") as h:
+            index = json.load(h)
+    except (FileNotFoundError, ValueError):
+        index = {}
+    if index.get("groups") == sorted(g["groupId"] for g in groups):
+        wanted = set(index["op"].get(number, []))
+        return [g for g in groups if g["groupId"] in wanted]
+    return groups  # no up-to-date index yet: check every set (slower)
 
 
 def money(value):
     return "no price yet" if value is None else "$" + format(value, ",.2f")
 
 
+def clean(text, size):
+    return re.sub(r"[*_`~|<>@]", "", text)[:size]
+
+
 def versions(number):
-    """Every printing of a card number, with today's price."""
-    game = which_game(number)
+    """Every printing of a card number, with today's price (cheapest first)."""
+    game = "op" if OP_NUMBER.fullmatch(number) else "ygo"
     found = []
     for g in groups_for(game, number):
         products = [p for p in tcg("/tcgplayer/%d/%d/products" % (GAMES[game], g["groupId"]))["results"]
-                    if any(e["name"] == "Number" and str(e["value"]).upper() == number for e in p.get("extendedData", []))]
+                    if number_of(p) == number]
         if not products:
             continue
         prices, kind = group_prices(game, g["groupId"])
         for p in products:
             extra = {e["name"]: str(e["value"]) for e in p["extendedData"]}
             name = html.unescape(p["name"])
-            base = re.sub(r"\s*\(.*$", "", name).strip()
+            tags = [t for t in re.findall(r"\(([^)]*)\)", name) if not re.fullmatch(r"\d+|[A-Z]+\d*-\d{3}", t)]
             for k, v in prices.items():
                 if not re.fullmatch(r"%d\D*" % p["productId"], k):
                     continue
-                bits = [g.get("abbreviation") or ""]
-                tags = re.findall(r"\(([^)]*)\)", name)
-                tags = [t for t in tags if not re.fullmatch(r"\d+|[A-Z]+\d*-\d{3}", t)]  # names carry the number, e.g. (119)
                 if game == "ygo":
-                    bits.append(extra.get("Rarity", ""))
-                    if kind[k] not in ("Normal", "Unlimited"):
-                        bits.append(kind[k])
+                    style = [extra.get("Rarity", "")] + ([kind[k]] if kind[k] not in ("Normal", "Unlimited") else [])
                 else:
-                    bits += tags or ["Normal"]
-                found.append({"key": k, "game": game, "gid": g["groupId"], "number": number,
-                              "name": re.sub(r"[*_`~|<>@]", "", base)[:60],
-                              "label": re.sub(r"[*_`~|<>@]", "", " · ".join(b for b in bits if b))[:80], "price": v})
+                    style = tags or ["Regular"]
+                found.append({"key": k, "game": game, "gid": g["groupId"], "pid": p["productId"], "number": number,
+                              "set": clean(g.get("abbreviation") or "", 20),
+                              "name": clean(re.sub(r"\s*\(.*$", "", name).strip(), 60),
+                              "label": clean(" · ".join(b for b in [g.get("abbreviation") or ""] + style if b), 80),
+                              "style": clean(" · ".join(b for b in style if b), 60), "price": v})
     found.sort(key=lambda f: (f["price"] is None, f["price"] or 0))
-    return found[:15]
+    return found
 
 
-# ---------- what members type ----------
+# ---------- pictures (the approved Market Watch "hype" look) ----------
+
+def picture_url(card):
+    """The exact picture of this printing, or None. TCGplayer's own product picture first; a One Piece
+    regular print may use Limitless (same art). Never a different version's picture."""
+    import social
+    url = social.card_url(card.get("pid"), "in_1000x1000")
+    if url and social._loads(url):
+        return url
+    if card["game"] == "op" and card.get("style") == "Regular":
+        url = "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/%s/%s_EN.webp" % (card["number"].split("-")[0], card["number"])
+        if social._loads(url):
+            return url
+    return None
+
+
+def _fit(text, size, room):
+    return size if len(text) <= room else max(int(size * 0.45), int(size * room / len(text)))
+
+
+def version_html(card, img, i, n):
+    import render
+    esc = render.esc
+    price = money(card["price"]).upper()
+    style = card["style"] or "Regular"
+    title = "%s %s" % (card["name"], card["number"])
+    body = """
+<div class='top'><span class='chip'>Card Watch</span><span class='kicker'>Version %d of %d</span></div>
+<div class='mega' style='top:120px;font-size:120px'>Price Check</div>
+<div class='cardwrap' style='top:290px;margin-left:-245px;--h:680px;--ry:-10deg;--rz:2deg'><div class='card'><img src='%s'></div></div>
+<div class='price' style='left:40px;top:640px'><div class='l' style='background:#5b6270'>SET</div><div class='v' style='font-size:%dpx'>%s</div><div class='d'>%s</div></div>
+<div class='price' style='right:40px;top:640px'><div class='l' style='background:var(--c);color:#000'>TODAY</div><div class='v' style='font-size:%dpx'>%s</div><div class='d'>%s</div></div>
+<div class='name' style='top:1000px;font-size:%dpx;white-space:nowrap'>%s</div>
+<div class='pct' style='top:1070px'><span style='font-size:%dpx;color:#000'>%s</span></div>
+<div class='legal'>Card image © %s · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
+""" % (i, n, esc(img), _fit(card["set"], 58, 7), esc(card["set"]), "One Piece" if card["game"] == "op" else "Yu-Gi-Oh!",
+       _fit(price, 58, 8), esc(price), datetime.now(NY).strftime("%b %-d"),
+       _fit(title, 44, 40), esc(title), _fit(style, 96, 14), esc(style.upper()), render.GAME_ART[card["game"]])
+    return render._hype(body, "#f2bb45", img)
+
+
+def alert_html(card, img, then, now, then_day, now_day, word):
+    import render
+    pct = (now - then) / then * 100 if then else 0
+    r = {"name": card["name"], "number": card["number"] + " · " + (card.get("style") or "Regular"),
+         "before": then, "now": now, "percent": pct if pct else 0.0001}
+    page = render.hype_card_html(r, 0, then_day, now_day, img, card["game"])
+    page = re.sub(r"<span class='kicker'>#0 (RISER|DROP)</span>", "<span class='kicker'>%s</span>" % word, page)
+    return page.replace(render.GAME_CHIP[card["game"]], "Card Watch")
+
+
+def draw(pages):
+    """HTML pages -> JPEG paths (None if the picture tool is missing or a picture didn't load)."""
+    import render
+    folder = tempfile.mkdtemp(prefix="cardwatch-")
+    paths = [os.path.join(folder, "card-%d.jpg" % i) for i in range(len(pages))]
+    try:
+        return paths if render.render(pages, paths) else None
+    except Exception as error:
+        print("Card Watch: pictures failed (%s)." % str(error)[:120])
+        return None
+
+
+# ---------- what members type in their thread ----------
 
 def rule_text(card):
     mode = card.get("mode", "pct")
     if mode == "any":
-        return "every change"
+        return "every time it changes"
     if mode == "under":
         return "when it's under %s" % money(card["target"])
     if mode == "over":
@@ -223,43 +372,66 @@ def rule_text(card):
 
 
 def short(card):
-    return "**%s** (%s, %s)" % (card["name"], card["number"], card["label"])
+    return "**%s** (%s, %s)" % (card["name"], card["number"], card.get("style") or card["label"])
 
 
-OPTIONS = "Want it different? Reply `under 40`, `over 100`, `10%` or `every change`."
-HELP = ("Type a card number, like `OP05-119` or `RA01-EN001`.\n"
-        "`list` shows your cards · `stop OP05-119` stops one.")
+HELP = "Type any card number here, like `OP05-119` or `RA01-EN001`. `list` shows your cards."
+OPTIONS = "Want it different? Reply `10%`, `every change`, `under 40` or `over 100`."
 
 
-def handle(person, user, text):
-    """One message from a member, in their own thread. Returns the reply."""
+def offer(person, uid, tid, number):
+    """Sends a picture of every version, each with a ✅ to tap. Returns the text reply (or None if done)."""
+    try:
+        found = versions(number)
+    except (OSError, ValueError, KeyError):
+        return "The price site isn't answering right now. Try again in a little while."
+    if not found:
+        return "I couldn't find **%s**. Check the number at the bottom of the card." % number
+    shown = []
+    for f in found:
+        if len(shown) == MAX_VERSIONS:
+            break
+        img = picture_url(f)
+        if img:
+            shown.append((f, img))
+    if not shown:
+        return "I found **%s** but no exact picture of it yet. Try again tomorrow." % number
+    extra = len(found) - len(shown)
+    say(tid, uid, "**%s** · %s · %d version%s. Tap %s under the one you want to watch.%s" % (
+        found[0]["name"], number, len(shown), "" if len(shown) == 1 else "s", OK,
+        " (%d more without a picture yet.)" % extra if extra else ""))
+    pages = [version_html(f, img, i + 1, len(shown)) for i, (f, img) in enumerate(shown)]
+    paths = draw(pages)
+    offers = person.setdefault("offers", {})
+    for i, (f, img) in enumerate(shown):
+        text = "`%d` %s · **%s**" % (i + 1, f["label"], money(f["price"]))
+        msg = send_pictures(tid, uid, [paths[i]], text, ping=False) if paths else discord(
+            "POST", "/channels/%s/messages" % tid, {"content": text, "allowed_mentions": {"parse": []}})
+        discord("PUT", "/channels/%s/messages/%s/reactions/%s/@me" % (tid, msg["id"], urllib.parse.quote(OK)))
+        offers[msg["id"]] = dict(f, t=int(time.time()))
+    return None
+
+
+def add_card(person, f):
+    cards = person.setdefault("cards", [])
+    if any(c["key"] == f["key"] for c in cards):
+        return "You're already watching %s." % short(f)
+    if len(cards) >= MAX_CARDS:
+        return "You're watching %d cards, the most for now. Type `stop` and a card number to make room." % MAX_CARDS
+    card = dict({k: v for k, v in f.items() if k != "t"}, last=f["price"], now=f["price"],
+                since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT)
+    cards.append(card)
+    return "✅ Watching %s at %s.\nI'll ping you here %s.\n%s" % (short(card), money(card["now"]), rule_text(card), OPTIONS)
+
+
+def handle(person, uid, tid, text):
+    """One message from a member, in their own thread. Returns the text reply (None if already answered)."""
     words = re.sub(r"\s+", " ", "".join(c for c in text if c.isprintable())).strip()[:60]
     low = words.lower().strip(" .!?")
     cards = person.setdefault("cards", [])
-    m = re.fullmatch(r"([a-z0-9]{1,6}-[a-z]{0,2}\d{3}[a-z]?)", low)
+    m = re.fullmatch(r"([a-z0-9]{1,6}-[a-z]{0,2}\d{3}[a-z]?)", low.replace(" ", ""))
     if m:
-        number = m.group(1).upper()
-        try:
-            found = versions(number)
-        except (OSError, ValueError, KeyError):
-            return "The price site isn't answering right now. Try again in a little while."
-        if not found:
-            return "I couldn't find **%s**. Check the number at the bottom of the card." % number
-        person["pending"] = found
-        lines = ["`%d` %s · %s" % (i + 1, f["label"], money(f["price"])) for i, f in enumerate(found)]
-        return "**%s** · %s\n%s\nReply with the number of the one to watch." % (found[0]["name"], number, "\n".join(lines))
-    if re.fullmatch(r"\d{1,2}", low) and person.get("pending"):
-        pick = int(low) - 1
-        if not 0 <= pick < len(person["pending"]):
-            return "Pick a number from the list (1 to %d)." % len(person["pending"])
-        f = person.pop("pending")[pick]
-        if any(c["key"] == f["key"] for c in cards):
-            return "You're already watching %s." % short(f)
-        if len(cards) >= MAX_CARDS:
-            return "You're watching %d cards, the most for now. Type `stop` and a card number to make room." % MAX_CARDS
-        card = dict(f, last=f["price"], now=f["price"], mode="pct", pct=DEFAULT_PCT)
-        cards.append(card)
-        return "✅ Watching %s at %s.\nI'll ping you here %s.\n%s" % (short(card), money(card["now"]), rule_text(card), OPTIONS)
+        return offer(person, uid, tid, m.group(1).upper())
     m = re.fullmatch(r"(under|below|over|above) \$?(\d+(?:\.\d{1,2})?)", low)
     p = re.fullmatch(r"(\d+(?:\.\d+)?) ?%", low)
     if m or p or low in ("every change", "every", "any", "all changes"):
@@ -282,7 +454,7 @@ def handle(person, user, text):
         if not cards:
             return "You're not watching any cards yet. " + HELP
         lines = ["`%d` %s · %s · %s" % (i + 1, short(c), money(c.get("now")), rule_text(c)) for i, c in enumerate(cards)]
-        return "Your cards (%d/%d):\n%s" % (len(cards), MAX_CARDS, "\n".join(lines))
+        return "Your cards (%d/%d):\n%s\nType `stop 2` to stop one." % (len(cards), MAX_CARDS, "\n".join(lines))
     m = re.fullmatch(r"(?:stop|remove|unwatch) (.+)", low)
     if m:
         what = m.group(1).strip()
@@ -308,15 +480,15 @@ def pinned_message():
     return {"embeds": [{
         "title": "🔎 Card Watch", "color": COLOR,
         "description": ("Watch any card's price. Only you can see it.\n\n"
-                        "**1.** Tap 🔎 below.\n"
-                        "**2.** In your private thread, type a card number, like `OP05-119` or `RA01-EN001`.\n\n"
-                        "You'll get a ping when the price moves."),
+                        "**1.** Tap 🔎 below. Your own private thread opens (just once, it stays yours).\n"
+                        "**2.** Type a card number there anytime, like `OP05-119`, and tap ✅ under the version you want.\n\n"
+                        "You'll get a ping with the card's picture when its price moves."),
         "footer": {"text": "One Piece & Yu-Gi-Oh! · prices update once a day"}}],
         "allowed_mentions": {"parse": []}}
 
 
-WELCOME = ("welcome to your **Card Watch** 🔎 Only you can see this thread.\n"
-           "Type a card number to start, like `OP05-119` or `RA01-EN001`.")
+WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it's yours for good: come back here anytime.\n"
+           + HELP)
 
 
 def open_thread(state, uid):
@@ -339,8 +511,7 @@ def open_thread(state, uid):
 
 def taps(state):
     """Members who tapped 🔎 since the last run."""
-    emoji = urllib.parse.quote(EMOJI)
-    base = "/channels/%s/messages/%s/reactions/%s" % (state["channel"], state["message"], emoji)
+    base = "/channels/%s/messages/%s/reactions/%s" % (state["channel"], state["message"], urllib.parse.quote(EMOJI))
     users, after = [], "0"
     for _ in range(10):
         batch = bot.call("GET", base + "?limit=100&after=%s" % after)
@@ -349,40 +520,59 @@ def taps(state):
             break
         after = batch[-1]["id"]
     for u in users:
-        uid = u["id"]
         try:
-            discord("DELETE", base + "/" + uid)  # so they can tap again later
-        except bot.BotError:  # can't remove taps (no Manage Messages): a tap that stays is handled once
-            if state["people"].get(uid, {}).get("thread"):
+            discord("DELETE", base + "/" + u["id"])  # so they can tap again later
+        except bot.BotError:
+            if state["people"].get(u["id"], {}).get("thread"):
                 continue
         try:
-            open_thread(state, uid)
+            open_thread(state, u["id"])
         except bot.BotError as error:
             print("Card Watch: could not open a thread (%s)." % error)
             return
 
 
+def picks(person, uid, tid):
+    """✅ taps under the version pictures (the bot's own ✅ counts 1, the member's makes 2)."""
+    offers = person.get("offers") or {}
+    if not offers:
+        return
+    old = time.time() - OFFER_DAYS * 86400
+    for mid in [m for m, f in offers.items() if f.get("t", 0) < old]:
+        offers.pop(mid)
+    for m in bot.call("GET", "/channels/%s/messages?limit=100" % tid):
+        f = offers.get(m["id"])
+        if not f:
+            continue
+        if any(r["emoji"].get("name") == OK and r.get("count", 0) >= 2 for r in m.get("reactions", [])):
+            offers.pop(m["id"])
+            say(tid, uid, add_card(person, f))
+
+
 def read_threads(state):
-    """New messages in members' threads (threads with new activity only)."""
+    """New messages and ✅ taps in members' threads."""
     active = bot.call("GET", "/guilds/%s/threads/active" % bot.GUILD_ID).get("threads", [])
     latest = {t["id"]: t.get("last_message_id") or "0" for t in active if t.get("parent_id") == state["channel"]}
     done = 0
     for uid, person in state["people"].items():
         tid = person.get("thread")
-        if not tid or int(latest.get(tid, "0")) <= int(person.get("seen", "0")):
+        if not tid or done >= MAX_THREADS_PER_RUN:
             continue
-        if done >= MAX_THREADS_PER_RUN:
-            break
-        done += 1
-        msgs = bot.call("GET", "/channels/%s/messages?after=%s&limit=20" % (tid, person.get("seen", "0")))
-        for m in sorted(msgs, key=lambda m: int(m["id"])):
-            person["seen"] = m["id"]
-            if m["author"].get("bot") or m["author"]["id"] != uid or m.get("type") not in (0, 19):
-                continue
-            reply = handle(person, uid, m.get("content", ""))
-            sent = say(tid, uid, reply).get("id", "")
-            if sent.isdigit() and int(sent) > int(person["seen"]):
-                person["seen"] = sent  # our own reply is not read back as a new message
+        busy = False
+        if int(latest.get(tid, "0")) > int(person.get("seen", "0")):
+            busy = True
+            msgs = bot.call("GET", "/channels/%s/messages?after=%s&limit=20" % (tid, person.get("seen", "0")))
+            for m in sorted(msgs, key=lambda m: int(m["id"])):
+                person["seen"] = max(person["seen"], m["id"], key=int)
+                if m["author"].get("bot") or m["author"]["id"] != uid or m.get("type") not in (0, 19):
+                    continue
+                reply = handle(person, uid, tid, m.get("content", ""))
+                if reply:
+                    say(tid, uid, reply)
+        if person.get("offers"):
+            busy = True
+            picks(person, uid, tid)
+        done += busy
 
 
 def run():
@@ -399,55 +589,69 @@ def run():
 # ---------- daily alerts ----------
 
 def due(card, new):
+    """(kicker word, text line) when this member should hear about it, else None. Updates the card."""
     old = card.get("last")
     mode = card.get("mode", "pct")
     if new is None:
         return None
-    if mode == "under" or mode == "over":
+    if mode in ("under", "over"):
         hit = new <= card["target"] if mode == "under" else new >= card["target"]
         if hit and not card.get("fired"):
             card["fired"] = True
-            return "🎯 %s → **%s** (your target: %s %s)" % (short(card), money(new), mode, money(card["target"]))
+            return "Target hit", "🎯 %s is **%s** (your target: %s %s)" % (short(card), money(new), mode, money(card["target"]))
         if not hit:
             card["fired"] = False
         return None
     if old is None:
         card["last"] = new
-        return "🆕 %s now has a price: **%s**" % (short(card), money(new))
+        return "New price", "🆕 %s now has a price: **%s**" % (short(card), money(new))
     if new == old:
         return None
     change = (new - old) / old * 100 if old else 100
     if mode == "pct" and abs(change) < card.get("pct", DEFAULT_PCT):
         return None
-    card["last"] = new
-    return "%s %s: %s → **%s** (%+.1f%%)" % ("📈" if new > old else "📉", short(card), money(old), money(new), change)
+    return ("Price up" if new > old else "Price down",
+            "%s %s: %s → **%s** (%+.1f%%)" % ("📈" if new > old else "📉", short(card), money(old), money(new), change))
 
 
 def alerts(force=False):
     state = load()
-    people = {u: p for u, p in state["people"].items() if p.get("cards") and p.get("thread")}
-    if not people:
-        return
-    request = urllib.request.Request("https://tcgcsv.com/last-updated.txt", headers={"User-Agent": "TreasureMapCardWatch/1.0"})
-    with urllib.request.urlopen(request, timeout=30) as r:
-        stamp = r.read().decode().strip()
+    stamp = tcg("/last-updated.txt", raw=True).strip()
     if stamp == state.get("stamp") and not force:
         return
+    try:
+        build_index()
+    except (OSError, ValueError, KeyError) as error:
+        print("Card Watch: the index will be tried again (%s)." % type(error).__name__)
+    people = {u: p for u, p in state["people"].items() if p.get("cards") and p.get("thread")}
     prices = {}
     for game, gid in {(c["game"], c["gid"]) for p in people.values() for c in p["cards"]}:
         prices.update({(game, k): v for k, v in group_prices(game, gid)[0].items()})
+    today = datetime.now(NY).strftime("%b %-d")
     sent = 0
     for uid, person in people.items():
-        lines = []
+        lines, pages = [], []
         for card in person["cards"]:
             new = prices.get((card["game"], card["key"]), card.get("now"))
+            then, then_day = card.get("last"), card.get("since", "")
             card["now"] = new
-            line = due(card, new)
-            if line:
-                lines.append(line)
+            hit = due(card, new)
+            if not hit:
+                continue
+            lines.append(hit[1])
+            img = picture_url(card) if then is not None else None
+            if img:
+                pages.append(alert_html(card, img, then, new, then_day, today, hit[0]))
+            if hit[0].startswith("Price"):
+                card["last"], card["since"] = new, today
         if lines:
             try:
-                say(person["thread"], uid, "🔔 **Price update**\n" + "\n".join(lines))
+                paths = draw(pages[:10]) if pages else None
+                text = "🔔 **Price update**\n" + "\n".join(lines)
+                if paths:
+                    send_pictures(person["thread"], uid, paths, text)
+                else:
+                    say(person["thread"], uid, text)
                 sent += 1
             except bot.BotError as error:
                 print("Card Watch: an alert will be retried (%s)." % error)
@@ -458,69 +662,49 @@ def alerts(force=False):
     print("Card Watch: %d alert message(s) for %d member(s)." % (sent, len(people)))
 
 
-# ---------- one-time setup and going public ----------
+# ---------- one-time setup and going public (run on the Mac) ----------
 
 VIEW, SEND, HISTORY, REACT, EMBED = 1 << 10, 1 << 11, 1 << 16, 1 << 6, 1 << 14
-MANAGE_MESSAGES, MANAGE_THREADS, PUBLIC_THREADS, PRIVATE_THREADS, THREAD_SEND = 1 << 13, 1 << 34, 1 << 35, 1 << 36, 1 << 38
+THREAD_SEND = 1 << 38
 CATEGORY = "1575371549060370462"  # 💬 COMMUNITY
 
 
-def my_id():
-    # the path is split so publish_site.py's privacy check (which blocks local Mac paths) doesn't trip on it
-    return bot.call("GET", "/" + "users/@me")["id"]
+def app_id():
+    return bot.call("GET", "/applications/@me")["id"]
 
 
-def overwrites(public, bot_id):
+def overwrites(public, me):
     """Hidden: only the owner (and the bot) see it. Public: members see the 🔎 message and tap it, but can't
-    type or add other emoji there; they talk in their own private thread."""
+    type there; they talk in their own private thread."""
     everyone = {"id": bot.GUILD_ID, "type": 0, "allow": "0", "deny": str(VIEW | SEND)}
     if public:
-        everyone = {"id": bot.GUILD_ID, "type": 0, "allow": str(VIEW | HISTORY | THREAD_SEND), "deny": str(SEND | REACT)}
-    return [everyone, {"id": bot_id, "type": 1, "allow": str(VIEW | SEND | EMBED | HISTORY | THREAD_SEND), "deny": "0"}]
-
-
-NEEDS = {"Add Reactions": REACT, "Manage Messages": MANAGE_MESSAGES, "Create Private Threads": PRIVATE_THREADS,
-         "Manage Threads": MANAGE_THREADS}
-
-
-def missing():
-    """Server permissions the bot still needs for Card Watch."""
-    roles = {r["id"]: r for r in bot.call("GET", "/guilds/%s/roles" % bot.GUILD_ID)}
-    me = my_id()
-    have = int(roles[bot.GUILD_ID]["permissions"])
-    for r in bot.call("GET", "/guilds/%s/members/%s" % (bot.GUILD_ID, me))["roles"]:
-        have |= int(roles[r]["permissions"])
-    return [n for n, bit in NEEDS.items() if not have & bit]
+        everyone = {"id": bot.GUILD_ID, "type": 0, "allow": str(VIEW | HISTORY | THREAD_SEND), "deny": str(SEND)}
+    return [everyone, {"id": me, "type": 1, "allow": str(VIEW | SEND | EMBED | HISTORY | THREAD_SEND | REACT), "deny": "0"}]
 
 
 def setup():
-    """Makes #card-watch hidden (only the owner and the bot see it) with the 🔎 message. Safe to run again."""
+    """Hidden #card-watch with the pinned how-to and the 🔎 button. Safe to run again."""
     state = load()
-    me = my_id()
+    me = app_id()
     if not state.get("channel"):
-        channel = discord("POST", "/guilds/%s/channels" % bot.GUILD_ID, {
+        state["channel"] = discord("POST", "/guilds/%s/channels" % bot.GUILD_ID, {
             "name": "card-watch", "type": 0, "parent_id": CATEGORY,
             "topic": "Watch any card's price. Only you can see your watchlist.",
-            "permission_overwrites": overwrites(False, me)})
-        state["channel"] = channel["id"]
-        save(state)
+            "permission_overwrites": overwrites(False, me)})["id"]
+    path = "/channels/%s/messages" % state["channel"]
     if not state.get("message"):
-        msg = discord("POST", "/channels/%s/messages" % state["channel"], pinned_message())
-        state["message"] = msg["id"]
-        save(state)
-    lacking = missing()
-    if lacking:
-        print("Card Watch: the bot still needs: %s." % ", ".join(lacking))
-        return
-    path = "/channels/%s/messages/%s" % (state["channel"], state["message"])
-    discord("PUT", path.replace("/messages/", "/pins/"))
-    discord("PUT", path + "/reactions/%s/@me" % urllib.parse.quote(EMOJI))
-    print("Card Watch is ready (hidden) in channel %s." % state["channel"])
+        state["message"] = discord("POST", path, pinned_message())["id"]
+    else:
+        discord("PATCH", "%s/%s" % (path, state["message"]), pinned_message())
+    discord("PUT", "/channels/%s/pins/%s" % (state["channel"], state["message"]))
+    discord("PUT", "%s/%s/reactions/%s/@me" % (path, state["message"], urllib.parse.quote(EMOJI)))
+    save(state)
+    print("Card Watch is set up (hidden) in channel %s." % state["channel"])
 
 
 def go_public():
     state = load()
-    me = my_id()
+    me = app_id()
     for o in overwrites(True, me):
         discord("PUT", "/channels/%s/permissions/%s" % (state["channel"], o.pop("id")), o)
     print("Card Watch is open to members.")
