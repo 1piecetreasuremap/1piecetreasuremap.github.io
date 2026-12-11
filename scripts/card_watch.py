@@ -376,7 +376,7 @@ def short(card):
 
 
 HELP = "Type any card number here, like `OP05-119` or `RA01-EN001`. `list` shows your cards."
-OPTIONS = "Want it different? Reply `10%`, `every change`, `under 40` or `over 100`."
+OPTIONS = "Want it different? Reply with any % you like (for example `8%`), `every change`, `under 40` or `over 100`."
 
 
 def offer(person, uid, tid, number):
@@ -489,11 +489,11 @@ def pinned_message():
 
 WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it stays yours: come back anytime.\n\n"
            "**How to search a card**\n"
-           "1. Type the number from the bottom of the card, like `ST13-012`, `OP05-119` or `RA01-EN001` (no `/` needed).\n"
+           "1. Type the number from the bottom of the card, like `ST13-012`, `OP05-119` or `RA01-EN001`\n"
            "2. You'll get a picture of every version with today's price.\n"
-           "3. Tap ✅ under the one you want to watch.\n\n"
-           "Then you'll get a ping here when its price moves 5% or more. To change that, reply `10%`, `every change`, "
-           "`under 40` or `over 100`. `list` shows your cards, `stop ST13-012` stops one.\n"
+           "3. Tap ✅ under the version you want to watch.\n\n"
+           "Then you'll get a ping here when its price moves 5% or more. To change that, reply with any % you like "
+           "(for example `8%`), `every change`, `under 40` or `over 100`. `list` shows your cards, `stop ST13-012` stops one.\n"
            "Answers take up to 20 minutes.")
 
 
