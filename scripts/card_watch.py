@@ -479,7 +479,7 @@ def handle(person, uid, tid, text):
 def pinned_message():
     return {"embeds": [{
         "title": "🔎 Card Watch", "color": COLOR,
-        "description": ("Watch any card's price. Only you can see it.\n\n"
+        "description": ("Watch the price of any **One Piece** or **Yu-Gi-Oh!** card. Only you can see it.\n\n"
                         "**1.** Tap 🔎 below. Your own private thread opens (just once, it stays yours).\n"
                         "**2.** Type a card number there anytime, like `OP05-119`, and tap ✅ under the version you want.\n\n"
                         "You'll get a ping with the card's picture when its price moves."),
@@ -489,7 +489,7 @@ def pinned_message():
 
 WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it stays yours: come back anytime.\n\n"
            "**How to search a card**\n"
-           "1. Type the number from the bottom of the card, like `ST13-012`, `OP05-119` or `RA01-EN001`\n"
+           "1. Type the number from the bottom of any **One Piece** or **Yu-Gi-Oh!** card, like `ST13-012`, `OP05-119` or `RA01-EN001`\n"
            "2. You'll get a picture of every version with today's price.\n"
            "3. Tap ✅ under the version you want to watch.\n\n"
            "Then you'll get a ping here when its price moves 5% or more. To change that, reply with any % you like "
