@@ -86,138 +86,6 @@
  ],
  "pending": [
   {
-   "game": "op",
-   "key": "op|ST38-001_p1",
-   "number": "ST38-001",
-   "name": "ST38-001",
-   "parallel": true,
-   "art": "Alt-Art Version",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/blPMVMSlVrRrypvW/ST38-001_p1.webp",
-   "set": "STARTER DECK -Baroque Works- [ST-38]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST38-001",
-   "number": "ST38-001",
-   "name": "ST38-001",
-   "parallel": false,
-   "art": "Normal Version",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/2rK7ulEf5Vkr8SFr/ST38-001.webp",
-   "set": "STARTER DECK -Baroque Works- [ST-38]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST38-008",
-   "number": "ST38-008",
-   "name": "ST38-008",
-   "parallel": false,
-   "art": "",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/PN0x42nUcFngt0Rm/ST38-008.webp",
-   "set": "STARTER DECK -Baroque Works- [ST-38]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST38-003",
-   "number": "ST38-003",
-   "name": "Ms. All Sunday",
-   "parallel": false,
-   "art": "",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/5SnEq78hkUFBfM0N/ST38-003.webp",
-   "set": "STARTER DECK -Baroque Works- [ST-38]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST38-005",
-   "number": "ST38-005",
-   "name": "Miss Doublefinger(Zala)",
-   "parallel": false,
-   "art": "",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/OMISZOv3M9m4s4u8/ST38-005.webp",
-   "set": "STARTER DECK -Baroque Works- [ST-38]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST38-015",
-   "number": "ST38-015",
-   "name": "Don't Be So Full of Yourself. Fish Bait.",
-   "parallel": false,
-   "art": "",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/BpvChOus6HPp5EBJ/ST38-015.webp",
-   "set": "STARTER DECK -Baroque Works- [ST-38]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST37-001_p1",
-   "number": "ST37-001",
-   "name": "ST37-001",
-   "parallel": true,
-   "art": "Alt-Art Version",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/suiPzYZCrGICYkMZ/ST37-001_p1.webp",
-   "set": "STARTER DECK -The Desert Princess and the Pirates- [ST-37]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST37-001",
-   "number": "ST37-001",
-   "name": "ST37-001",
-   "parallel": false,
-   "art": "Normal Version",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/24nBeQsoURhHGqKq/ST37-001.webp",
-   "set": "STARTER DECK -The Desert Princess and the Pirates- [ST-37]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST37-007",
-   "number": "ST37-007",
-   "name": "Monkey.D.Luffy",
-   "parallel": false,
-   "art": "",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/LqWU8aZMiernCZkL/ST37-007.webp",
-   "set": "STARTER DECK -The Desert Princess and the Pirates- [ST-37]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST37-013",
-   "number": "ST37-013",
-   "name": "Nefeltari Vivi & Karoo",
-   "parallel": false,
-   "art": "",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/w0hBT9VCRUvrCjos/ST37-013.webp",
-   "set": "STARTER DECK -The Desert Princess and the Pirates- [ST-37]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST37-012",
-   "number": "ST37-012",
-   "name": "Chaka & Pell",
-   "parallel": false,
-   "art": "",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/fwRliV2RufKLtKW1/ST37-012.webp",
-   "set": "STARTER DECK -The Desert Princess and the Pirates- [ST-37]",
-   "date": "December 18, 2026"
-  },
-  {
-   "game": "op",
-   "key": "op|ST37-015",
-   "number": "ST37-015",
-   "name": "You're the One Who's a Minnow!!!",
-   "parallel": false,
-   "art": "",
-   "img": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/products/2026/12/02/G542bsQTbpKAnyhT/ST37-015.webp",
-   "set": "STARTER DECK -The Desert Princess and the Pirates- [ST-37]",
-   "date": "December 18, 2026"
-  },
-  {
    "game": "ygo",
    "key": "ygo|63928793",
    "name": "Diabellze, Heiress of the Winter Raven's Forest",
@@ -306,6 +174,10 @@
    "date": "January 28, 2027"
   }
  ],
- "posted": [],
- "live": false
+ "posted": [
+  "2026-12-11",
+  "2026-12-11"
+ ],
+ "live": false,
+ "checked": "2026-12-11T06:52:30+00:00"
 }
