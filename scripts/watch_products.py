@@ -221,6 +221,13 @@ def main(argv=None):
             watch_yugioh.check(args.yes)
         except Exception as error:
             print("Yu-Gi-Oh! problem: %s" % error, file=sys.stderr)
+        import watch_spoilers  # newly revealed cards (owner, 2026-12-11)
+        try:
+            watch_spoilers.check(args.yes)
+        except Exception as error:
+            print("Spoilers problem: %s" % error, file=sys.stderr)
+        if args.yes:
+            watch_spoilers.mark_checked()
     return code
 
 

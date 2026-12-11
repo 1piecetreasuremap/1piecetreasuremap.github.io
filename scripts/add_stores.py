@@ -277,6 +277,14 @@ def main():
         social.publish()
     except Exception as error:  # never stop the map
         print("Social will be tried again: %s" % type(error).__name__)
+    try:  # "coming soon" products + new card reveals every run, not only at :11 (owner, 2026-12-11:
+        # "Scan for coming soon and post them as soon as possible"). Last, so it never delays a post.
+        import watch_spoilers
+        if watch_spoilers.minutes_since_check() >= 15:
+            import watch_products
+            watch_products.main(["check", "--yes"])
+    except (Exception, SystemExit) as error:  # never stop the map
+        print("Product/spoiler scan will be tried again: %s" % type(error).__name__)
 
 
 if __name__ == "__main__":

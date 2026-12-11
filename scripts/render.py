@@ -398,6 +398,38 @@ def _cutout(url):
         return url
 
 
+def hype_spoiler_html(card):
+    """A newly revealed card from a set that is not out yet (watch_spoilers.py)."""
+    ygo = card.get("game") == "ygo"
+    color = "#b388ff" if ygo else "#ffd23f"
+    chip = "<span class='chip' style='background:%s;color:#000;border-color:#000'>%s</span>"
+    chips = ""
+    if ygo:
+        chips += chip % ("#ff3b3b", "TCG" if card.get("region") == "TCG" else "OCG · Japan")
+    if card.get("rarity"):
+        chips += chip % (color, esc(card["rarity"]))
+    if card.get("art") or card.get("parallel"):
+        chips += chip % ("#fff", esc(card.get("art") or "Parallel art"))
+    if card.get("date"):
+        chips += chip % ("#fff", "Release · " + esc(card["date"]))
+    name = esc(card["name"]) + (" <span style='opacity:.6'>%s</span>" % esc(card["number"]) if card.get("number") and card["number"] != card["name"] else "")
+    n = len(card["name"]) + len(card.get("number") or "") + 1
+    size = 50 if n <= 40 else max(26, int(50 * 40 / n))
+    legal = ("Card image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Fan-made, not affiliated" if ygo
+             else "Card image from the official One Piece Card Game site · © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Fan-made, not affiliated")
+    body = """
+<div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>Just revealed</span></div>
+<div class='mega' style='top:120px;--c:%s'>NEW CARD</div>
+<div class='cardwrap' style='top:270px;margin-left:-235px;--h:660px;--ry:-10deg;--rz:2deg'><div class='card'><img src='%s'></div></div>
+<div class='name' style='top:965px;font-size:%dpx;white-space:nowrap'>%s</div>
+<div style='position:absolute;top:1040px;left:40px;right:40px;text-align:center;font:400 34px Anton;letter-spacing:1px;color:%s;text-transform:uppercase;text-shadow:0 3px 0 #000'>%s</div>
+<div style='position:absolute;top:1110px;left:0;right:0;display:flex;gap:14px;justify-content:center;flex-wrap:wrap'>%s</div>
+<div class='legal'>%s</div>
+""" % ("Yu-Gi-Oh! News" if ygo else "OP TCG News", color, color, esc(card["img"]), size, name, color,
+       esc(card.get("set") or ""), chips, legal)
+    return _hype(body, color, card["img"])
+
+
 def hype_product_html(product):
     img = product.get("img")
     if img:
