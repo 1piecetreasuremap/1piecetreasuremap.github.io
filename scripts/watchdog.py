@@ -33,7 +33,9 @@ def problems(now):
         after = (now - datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")).total_seconds() / 60 if stamp else -1
     except ValueError:
         after = -1
-    landed_today = after >= 0 and after < 12 * 60
+    # Today's prices only (New York date). Before 2026-12-11 this was "within 12 hours", so just after midnight
+    # yesterday's 3 PM prices counted as today's and the watchdog cried wolf about the One Piece carousel.
+    landed_today = after >= 0 and datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z").astimezone(NY).strftime("%Y-%m-%d") == today
     if hm >= 1730 and not landed_today:
         found.append(("prices", "today's prices haven't come out yet, so no Market Watch posts so far"))
     if landed_today and after >= 40 and ygo.get("pending") and ygo.get("day") != today:

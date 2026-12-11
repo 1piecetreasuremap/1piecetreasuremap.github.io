@@ -703,6 +703,7 @@ def refresh_threads():
 
 
 def publish():
+    import saveflag
     token, page, ig = (os.environ.get(k, "").strip() for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_ID"))
     th_user = os.environ.get("THREADS_ID", "").strip()
     th_token = refresh_threads() if th_user else ""
@@ -720,6 +721,7 @@ def publish():
             try:
                 send_kit(item)
                 item["kit"] = True
+                saveflag.mark_queue(item["id"], "kit", item)  # saved at once: never sent twice
                 changed = True
                 print("Post kit: sent (%s)." % item["id"])
             except (Exception) as error:  # the kit never blocks the real posts
@@ -738,6 +740,7 @@ def publish():
                 _wait(box, token)
                 pub = _graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
                 item["ig"] = True
+                saveflag.mark_queue(item["id"], "ig", item)  # saved at once: never posted twice
                 print("Social: posted to Instagram (%s)." % item["id"])
                 if kit and not FACEBOOK:
                     share_nudge(pub.get("id"), token)
@@ -749,10 +752,12 @@ def publish():
                     extra = {"attached_media[%d]" % i: json.dumps({"media_fbid": x}) for i, x in enumerate(ids)}
                     _graph("POST", "/%s/feed" % page, message=item["caption"], access_token=token, **extra)
                 item["fb"] = True
+                saveflag.mark_queue(item["id"], "fb", item)
                 print("Social: posted to Facebook (%s)." % item["id"])
             if th_token and item.get("th") is False:
                 _threads_post(urls, item["caption"], th_user, th_token)
                 item["th"] = True
+                saveflag.mark_queue(item["id"], "th", item)
                 print("Social: posted to Threads (%s)." % item["id"])
         except (RuntimeError, OSError, KeyError) as error:
             item["tries"] += 1

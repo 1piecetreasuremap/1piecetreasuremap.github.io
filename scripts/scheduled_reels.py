@@ -26,11 +26,13 @@ def run():
         if item["at"] > now or (done.get("ig") and done.get("th") and done.get("kit")) or item.get("tries", 0) >= 3:
             continue
         import reel_post
+        import saveflag
         errors = []
         if not done.get("ig"):
             try:
                 media, token = reel_post.instagram(item["ig_url"], item["caption"], reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]))
                 done["ig"] = True
+                saveflag.mark_reel(item["at"], item["label"], "ig", item)  # saved at once: never posted twice
                 social.share_nudge(media, token)
             except Exception as error:
                 errors.append("Instagram: %s" % error)
@@ -38,12 +40,14 @@ def run():
             try:
                 reel_post.threads(item["url"], item["caption"])
                 done["th"] = True
+                saveflag.mark_reel(item["at"], item["label"], "th", item)
             except Exception as error:
                 errors.append("Threads: %s" % error)
         if not done.get("kit"):
             try:
                 reel_post_kit(item)
                 done["kit"] = True
+                saveflag.mark_reel(item["at"], item["label"], "kit", item)
             except Exception as error:
                 errors.append("Post kit: %s" % error)
         if errors:
