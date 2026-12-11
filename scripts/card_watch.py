@@ -129,25 +129,32 @@ def post(thread, text, path=None, components=None, ping=None):
         payload["components"] = components
     if not path:
         return discord("POST", "/channels/%s/messages" % thread, payload)
+    payload["attachments"] = [{"id": 0, "filename": os.path.basename(path)}]
+    return _multipart("POST", "%s/channels/%s/messages" % (API, thread), payload, [path], bot_auth=True)
+
+
+def _multipart(method, url, payload, paths, bot_auth=False):
+    """Sends JSON plus JPEG pictures to Discord (a bot message, or an interaction reply when bot_auth is False)."""
     if DRY:
-        print("DRY_RUN would post a picture: %s" % text.replace("\n", " | "))
+        print("DRY_RUN would %s %d picture(s): %s" % (method, len(paths), str(payload.get("content", ""))[:120]))
         return {"id": "dry-%d" % int(time.time() * 1000)}
-    token = os.environ.get("DISCORD_TOKEN", "").strip()
     edge = uuid.uuid4().hex
-    name = os.path.basename(path)
-    payload["attachments"] = [{"id": 0, "filename": name}]
     body = ("--%s\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n%s\r\n"
             % (edge, json.dumps(payload))).encode()
-    with open(path, "rb") as h:
-        body += ("--%s\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n"
-                 % (edge, name)).encode() + h.read() + b"\r\n"
+    for i, path in enumerate(paths):
+        with open(path, "rb") as h:
+            body += ("--%s\r\nContent-Disposition: form-data; name=\"files[%d]\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n"
+                     % (edge, i, os.path.basename(path))).encode() + h.read() + b"\r\n"
     body += ("--%s--\r\n" % edge).encode()
-    request = urllib.request.Request("%s/channels/%s/messages" % (API, thread), data=body, method="POST", headers={
-        "Authorization": "Bot " + token, "Content-Type": "multipart/form-data; boundary=" + edge, "User-Agent": UA})
+    headers = {"Content-Type": "multipart/form-data; boundary=" + edge, "User-Agent": UA}
+    if bot_auth:
+        headers["Authorization"] = "Bot " + os.environ.get("DISCORD_TOKEN", "").strip()
+    request = urllib.request.Request(url, data=body, method=method, headers=headers)
     for _ in range(3):
         try:
             with urllib.request.urlopen(request, timeout=60) as r:
-                return json.loads(r.read())
+                raw = r.read()
+                return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as error:
             if error.code == 429:
                 time.sleep(min(float(json.loads(error.read() or b"{}").get("retry_after", 2)), 30))
@@ -394,6 +401,7 @@ def versions(number):
                 found.append({"key": k, "game": game, "gid": g["groupId"], "pid": p["productId"], "number": number,
                               "set": clean(g.get("abbreviation") or "", 20),
                               "name": clean(re.sub(r"\s*\(.*$", "", name).strip(), 60),
+                              "full": clean(re.sub(r"\s*\((\d+|[A-Z]+\d*-\d{3})\)", "", name).strip(), 90),
                               "label": clean(" · ".join(b for b in [g.get("abbreviation") or ""] + style if b), 80),
                               "style": clean(" · ".join(b for b in style if b), 60), "price": v})
     found.sort(key=lambda f: (f["price"] is None, f["price"] or 0))
@@ -514,7 +522,8 @@ def card_controls(card):
                 "value": v, "emoji": {"name": e}, "default": v == now} for v, label, e in choices]
     return [{"type": 1, "components": [{"type": 3, "custom_id": "set:" + k, "placeholder": "When should I ping you?",
                                         "options": options}]},
-            {"type": 1, "components": [{"type": 2, "style": 4, "label": "Stop watching", "custom_id": "stop:" + k}]}]
+            {"type": 1, "components": [{"type": 2, "style": 3, "label": "Got it", "emoji": {"name": "🎉"}, "custom_id": "got:" + k},
+                                       {"type": 2, "style": 4, "label": "Stop watching", "custom_id": "stop:" + k}]}]
 
 
 def card_text(card):
@@ -525,10 +534,11 @@ SEARCH = [{"type": 1, "components": [{"type": 2, "style": 1, "label": "Search a 
                                       "custom_id": "search"}]}]
 
 WELCOME = ("your private **Card Watch** 🔎 Only you can see this thread, and it stays yours.\n"
-           "**1.** Tap **Search a card** and type the number from the bottom of any **One Piece** or **Yu-Gi-Oh!** card, "
-           "like `OP05-119` or `RA01-EN001`.\n"
+           "**1.** Tap **Search a card** and type a card number like `OP05-119` or `RA01-EN001`, or a whole set like "
+           "`ST13` or `RA01` to pick several at once (**One Piece** and **Yu-Gi-Oh!**).\n"
            "**2.** Tap **✅ Watch this** under the version you want.\n"
-           "You'll get a ping here when its price moves. Change when under each card, or tap **Stop watching**. Up to 10 cards.")
+           "You'll get a ping here when its price moves. Change when under each card. **🎉 Got it** moves a card to your "
+           "collection, **Stop watching** removes it. Up to 10 watched cards.")
 
 
 # ---------- the member's thread ----------
@@ -545,7 +555,7 @@ def ensure_thread(state, uid):
     thread = discord("POST", "/channels/%s/threads" % state["channel"], {
         "name": "🔎 Card Watch", "type": 12, "invitable": False, "auto_archive_duration": 10080})
     discord("PUT", "/channels/%s/thread-members/%s" % (thread["id"], uid))
-    hello = say(thread["id"], uid, WELCOME, SEARCH)
+    hello = say(thread["id"], uid, WELCOME, TOOLS)
     try:
         discord("PUT", "/channels/%s/pins/%s" % (thread["id"], hello["id"]))
         for m in bot.call("GET", "/channels/%s/messages?limit=5" % thread["id"]):
@@ -626,6 +636,181 @@ def newest():
     return load()
 
 
+# ---------- a whole set at once, and the member's own lists (owner, 2026-12-11) ----------
+
+SET_CODE = re.compile(r"[A-Z]{1,5}-?\d{0,3}")
+PAGE = 25
+MAX_OWNED = 100
+TOOLS = [{"type": 1, "components": [
+    {"type": 2, "style": 1, "label": "Search a card", "emoji": {"name": "🔎"}, "custom_id": "search"},
+    {"type": 2, "style": 2, "label": "My cards", "emoji": {"name": "📋"}, "custom_id": "mycards"},
+    {"type": 2, "style": 2, "label": "My collection", "emoji": {"name": "📦"}, "custom_id": "mycollection"},
+    {"type": 2, "style": 2, "label": "Shop my list", "emoji": {"name": "🛒"}, "custom_id": "shop"}]}]
+
+
+def set_versions(code):
+    """Every version of every card in a set: One Piece by number prefix (reprints in other sets included),
+    Yu-Gi-Oh! by the set's own code. Sorted by card number, then price."""
+    code = code.replace("-", "").upper()
+    try:
+        with open(INDEX, encoding="utf-8") as h:
+            index = json.load(h).get("op", {})
+    except (FileNotFoundError, ValueError):
+        index = {}
+    numbers = sorted(n for n in index if n.split("-")[0] == code)
+    if not numbers:
+        groups = [g for g in tcg("/tcgplayer/2/groups")["results"] if (g.get("abbreviation") or "").upper() == code]
+        numbers = sorted({number_of(p) for g in groups
+                          for p in tcg("/tcgplayer/2/%d/products" % g["groupId"])["results"]} - {""})
+        numbers = [n for n in numbers if n.startswith(code + "-")]
+    found = []
+    for n in numbers:
+        found += sorted(versions(n), key=lambda f: (f["price"] is None, f["price"] or 0))
+    return found
+
+
+def _tile(i, f, img, lines, color="#fff"):
+    pic = ("<img src='%s' style='height:136px;width:97px;object-fit:cover;border-radius:6px;border:2px solid #000;"
+           "box-shadow:4px 4px 0 #000'>" % render_esc(img)) if img else (
+        "<div style='height:136px;width:97px;border-radius:6px;border:2px dashed rgba(255,255,255,.4);display:flex;"
+        "align-items:center;justify-content:center;font:400 20px Anton;color:#fff'>%s</div>" % render_esc(f["number"]))
+    text = "".join("<div style='font:%s;color:%s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis'>%s</div>"
+                   % (font, c, render_esc(t)) for t, font, c in lines)
+    return ("<div style='position:relative;width:200px;height:206px;text-align:center;display:flex;flex-direction:column;"
+            "align-items:center'><div style='position:absolute;left:4px;top:-4px;z-index:2;background:var(--c);color:#000;"
+            "font:400 24px/1 Anton;padding:5px 9px 3px;border:3px solid #000;border-radius:8px'>%d</div>%s"
+            "<div style='width:196px;margin-top:4px'>%s</div></div>" % (i, pic, text))
+
+
+def render_esc(text):
+    import render
+    return render.esc(str(text))
+
+
+def sheet_html(title, kicker, tiles, games, art):
+    """Up to 25 small cards on one picture, in the approved hype look."""
+    import render
+    body = """
+<div class='top'><span class='chip'>Card Watch</span><span class='kicker'>%s</span></div>
+<div class='mega' style='top:100px;font-size:%dpx'>%s</div>
+<div style='position:absolute;left:40px;right:40px;top:232px;display:grid;grid-template-columns:repeat(5,200px);
+  gap:0;justify-content:space-between'>%s</div>
+<div class='legal'>Card images © %s · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
+""" % (render_esc(kicker), _fit(title, 100, 14), render_esc(title), "".join(tiles),
+       " · ".join(render.GAME_ART[g] for g in games))
+    return render._hype(body, "#f2bb45", art)
+
+
+def set_page(code, items, page, watched):
+    """(picture html, text, components) for one page of a set."""
+    pages = max(1, -(-len(items) // PAGE))
+    page = min(max(page, 0), pages - 1)
+    chunk = items[page * PAGE:(page + 1) * PAGE]
+    tiles, art = [], None
+    for i, f in enumerate(chunk):
+        img = picture_url(f)
+        art = art or img
+        tiles.append(_tile(i + 1, f, img, [
+            (f["number"], "400 20px/1.1 Anton", "#fff"),
+            (f.get("style") or "Regular", "700 15px/1.15 Kreon", "#f2bb45"),
+            (money(f["price"]) + (" ✅" if f["key"] in watched else ""), "400 20px/1.1 Anton", "#fff")]))
+    game = chunk[0]["game"] if chunk else "op"
+    html_page = sheet_html(code, "Page %d of %d · %d versions" % (page + 1, pages, len(items)), tiles, [game], art)
+    options = [{"label": clean("%d · %s %s" % (i + 1, f["number"], f["name"]), 100),
+                "description": clean("%s · %s" % (f.get("style") or "Regular", money(f["price"])), 100),
+                "value": f["key"], **({"emoji": {"name": "✅"}} if f["key"] in watched else {})}
+               for i, f in enumerate(chunk)]
+    comps = [{"type": 1, "components": [{"type": 3, "custom_id": "setpick", "placeholder": "Tick the cards you want to watch",
+                                         "min_values": 1, "max_values": len(options), "options": options}]},
+             {"type": 1, "components": [
+                 {"type": 2, "style": 2, "label": "Prev", "emoji": {"name": "◀️"}, "custom_id": "setpage:%d" % (page - 1),
+                  "disabled": page == 0},
+                 {"type": 2, "style": 2, "label": "Page %d of %d" % (page + 1, pages), "custom_id": "setpage:x",
+                  "disabled": True},
+                 {"type": 2, "style": 2, "label": "Next", "emoji": {"name": "▶️"}, "custom_id": "setpage:%d" % (page + 1),
+                  "disabled": page >= pages - 1}]},
+             {"type": 1, "components": [{"type": 2, "style": 3, "label": "I'm done with this set", "emoji": {"name": "✅"},
+                                         "custom_id": "setdone"}]}]
+    text = ("**%s** · page %d of %d. Tick the cards you want in the menu (the numbers match the picture). "
+            "Tap **I'm done with this set** when you have them." % (code, page + 1, pages))
+    return html_page, text, comps, page
+
+
+def new_card(f, msg):
+    return dict({k: v for k, v in f.items() if k not in ("t", "head", "img")}, last=f["price"], now=f["price"],
+                start=f["price"], since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT,
+                msg=msg, msgs=[])
+
+
+def edit_picture(tid, mid, text, path, components):
+    """Replace a message's picture, text and buttons (the set sheet when turning a page)."""
+    payload = {"content": text, "components": components, "allowed_mentions": {"parse": []},
+               "attachments": [{"id": 0, "filename": os.path.basename(path)}]}
+    return _multipart("PATCH", "%s/channels/%s/messages/%s" % (API, tid, mid), payload, [path], bot_auth=True)
+
+
+def hook_pictures(p, content, paths):
+    """Fill the member's private "thinking..." reply with pictures (My cards, My collection)."""
+    payload = {"content": content, "allowed_mentions": {"parse": []},
+               "attachments": [{"id": i, "filename": os.path.basename(x)} for i, x in enumerate(paths)]}
+    return _multipart("PATCH", "%s/webhooks/%s/%s/messages/@original" % (API, p["app"], p["token"]), payload, paths)
+
+
+def gain(now, then):
+    if now is None or not then:
+        return ""
+    return "%+.0f%%" % ((now - then) / then * 100)
+
+
+def mine_sheet(cards, owned=False):
+    """Pictures (25 cards each) of the member's watched cards, or of their collection."""
+    pages = []
+    for start in range(0, len(cards), PAGE):
+        chunk, tiles, art = cards[start:start + PAGE], [], None
+        for i, c in enumerate(chunk):
+            img = picture_url(c)
+            art = art or img
+            base = c.get("paid") if owned else c.get("start", c.get("last"))
+            change = gain(c.get("now"), base)
+            color = "#3ddc84" if change.startswith("+") and change != "+0%" else ("#ff5c5c" if change.startswith("-") else "#fff")
+            tiles.append(_tile(start + i + 1, c, img, [
+                (c["number"], "400 20px/1.1 Anton", "#fff"),
+                (("paid " + money(c["paid"])) if owned and c.get("paid") is not None else (c.get("style") or "Regular"),
+                 "700 15px/1.15 Kreon", "#f2bb45"),
+                ("%s %s" % (money(c.get("now")), change), "400 20px/1.1 Anton", color)]))
+        games = sorted({c["game"] for c in chunk})
+        pages.append(sheet_html("My collection" if owned else "My cards",
+                                "%d card%s · today's prices" % (len(cards), "" if len(cards) == 1 else "s"),
+                                tiles, games, art))
+    return draw(pages)
+
+
+def owned_text(o):
+    paid = (" · paid %s" % money(o["paid"])) if o.get("paid") is not None else ""
+    return "🎉 **In your collection** %s%s · worth %s today" % (short(o), paid, money(o.get("now")))
+
+
+def owned_controls(key):
+    return [{"type": 1, "components": [{"type": 2, "style": 2, "label": "Remove from collection",
+                                        "custom_id": "unown:" + key}]}]
+
+
+def shop_links(cards):
+    """TCGplayer Mass Entry links: they put the cards in a cart, where TCGplayer's own Optimize finds the fewest
+    sellers and the lowest total with shipping. Nothing is bought here."""
+    out = []
+    for game, line in (("op", "One Piece Card Game"), ("ygo", "YuGiOh")):
+        mine = [c for c in cards if c["game"] == game]
+        if not mine:
+            continue
+        items = "||".join("1 %s [%s]" % (c.get("full") or c["name"], (c.get("set") or "").replace("-", "")) for c in mine)
+        url = "https://www.tcgplayer.com/massentry?productline=%s&c=%s" % (
+            urllib.parse.quote(line), urllib.parse.quote(items, safe="[]|"))
+        out.append("[%s · %d card%s](<%s>)" % ("One Piece" if game == "op" else "Yu-Gi-Oh!", len(mine),
+                                              "" if len(mine) == 1 else "s", url))
+    return out
+
+
 # ---------- one button, menu, form or /command, handed over by the Worker ----------
 
 def event(box=None):
@@ -650,9 +835,32 @@ def event(box=None):
         else:
             typed = next((str(o.get("value", "")) for o in p.get("options", []) if o.get("name") == "card"), "")
         number = re.sub(r"\s+", "", typed).upper()[:20]
-        if not ANY_NUMBER.fullmatch(number):
-            return respond(p, "Type the number at the bottom of the card, like `OP05-119` or `RA01-EN001`.", SEARCH)
+        is_set = not ANY_NUMBER.fullmatch(number) and SET_CODE.fullmatch(number)
+        if not ANY_NUMBER.fullmatch(number) and not is_set:
+            return respond(p, "Type a card number like `OP05-119`, or a set like `ST13`.", SEARCH)
         tid, new = ensure_thread(state, uid)
+        for old_sheet in list(person.get("browse", {})):  # a new search clears the last set sheet
+            drop_message(tid, old_sheet)
+        if is_set:
+            if str(p.get("channel", "")) != tid:
+                respond(p, "Sending set **%s** to your Card Watch <#%s> 👈" % (number, tid))
+            try:
+                items = set_versions(number)
+            except (OSError, ValueError, KeyError):
+                return respond(p, "The price site isn't answering right now. Please try again in a few minutes.", SEARCH)
+            if not items:
+                return respond(p, "I couldn't find set **%s**. Try the code printed on the card, like `ST13` or `RA01`."
+                               % number, SEARCH)
+            html_page, text, comps, page = set_page(number, items, 0, {c["key"] for c in cards})
+            paths = draw([html_page])
+            sheet = post(tid, text, paths[0] if paths else None, comps)
+
+            def remember(s):
+                who = s["people"].setdefault(uid, {"cards": []})
+                who["thread"] = tid
+                who["browse"] = {sheet["id"]: {"code": number, "page": 0, "t": int(time.time())}}
+            commit(remember, "showed a set")
+            return fade(p, ["@original"], 0)
         if str(p.get("channel", "")) != tid:
             respond(p, "Sending **%s** to your Card Watch <#%s> 👈" % (number, tid))
         offers, problem = show_versions(tid, uid, number)
@@ -663,6 +871,7 @@ def event(box=None):
         def add(s):
             who = s["people"].setdefault(uid, {"cards": []})
             who["thread"] = tid
+            who["browse"] = {}
             mine = who.setdefault("offers", {})
             for k in [k for k, o in mine.items() if o.get("t", 0) < old]:
                 mine.pop(k)
@@ -676,7 +885,127 @@ def event(box=None):
         lines = ["`%d` %s · %s · %s" % (i + 1, short(c), money(c.get("now")), rule_text(c)) for i, c in enumerate(cards)]
         return respond(p, "Your cards:\n%s\n%s" % ("\n".join(lines), limit_text(cards)))
 
+    owned = person.get("owned", [])
+    if kind == 3 and cid in ("mycards", "mycollection"):
+        mine = cards if cid == "mycards" else owned
+        if not mine:
+            return respond(p, "Nothing here yet. Tap **🔎 Search a card** to watch one." if cid == "mycards" else
+                           "Your collection is empty. Tap **🎉 Got it** under a card you own to add it.")
+        if cid == "mycards":
+            text = limit_text(cards)
+        else:
+            paid = sum(o.get("paid") or 0 for o in owned)
+            worth = sum(o.get("now") or 0 for o in owned)
+            text = "📦 **My collection** · %d card%s · worth **%s** today%s" % (
+                len(owned), "" if len(owned) == 1 else "s", money(worth),
+                (" · paid %s (%+.2f)" % (money(paid), worth - paid)) if paid else "")
+        paths = mine_sheet(mine, owned=cid == "mycollection")
+        if paths:
+            hook_pictures(p, text, paths[:10])
+        else:
+            respond(p, text + "\n" + "\n".join("• %s · %s" % (short(c), money(c.get("now"))) for c in mine))
+        return fade(p, ["@original"], 180)
+
+    if kind == 3 and cid == "shop":
+        links = shop_links(cards)
+        if not links:
+            return respond(p, "Watch some cards first, then this puts them all in one TCGplayer cart.")
+        respond(p, "🛒 **Shop my list** · %s\nOpen it, tap **Add to Cart**, then **Optimize** in the cart: TCGplayer finds "
+                   "the fewest sellers and the lowest total with shipping. Check each version in the cart before you buy."
+                % " · ".join(links))
+        return fade(p, ["@original"], 600)
+
     tid = person.get("thread", "")
+    if kind == 3 and cid == "setpick":
+        sheet = person.get("browse", {}).get(mid)
+        if not sheet:
+            return private(p, "That set list is old. Search the set again 👇", SEARCH)
+        items = set_versions(sheet["code"])
+        chosen = [f for f in items[sheet["page"] * PAGE:(sheet["page"] + 1) * PAGE] if f["key"] in (p.get("values") or [])]
+        already = [f for f in chosen if find_card(cards, f["key"])]
+        fresh = [f for f in chosen if not find_card(cards, f["key"])]
+        room = MAX_CARDS - len(cards)
+        fits, left_out = fresh[:max(room, 0)], fresh[max(room, 0):]
+        shown = [(f, picture_url(f)) for f in fits]
+        paths = draw([version_html(f, img, i + 1, len(shown)) for i, (f, img) in enumerate(shown) if img]) or []
+        added, at = [], 0
+        for f, img in shown:
+            card = new_card(f, None)
+            path = None
+            if img and at < len(paths):
+                path, at = paths[at], at + 1
+            msg = post(tid, card_text(card), path, card_controls(card))
+            card["msg"] = msg.get("id")
+            added.append(card)
+
+        def add(s):
+            who = s["people"].setdefault(uid, {"cards": []})
+            mine_cards = who.setdefault("cards", [])
+            for card in added:
+                if not find_card(mine_cards, card["key"]) and len(mine_cards) < MAX_CARDS:
+                    mine_cards.append(card)
+        new = commit(add, "added cards from a set")
+        watched = {c["key"] for c in new["people"][uid]["cards"]}
+        _, text, comps, _ = set_page(sheet["code"], items, sheet["page"], watched)
+        respond(p, text, comps)
+        lines = []
+        if added:
+            lines.append("✅ Watching %s." % ", ".join(short(c) for c in added))
+        if already:
+            lines.append("👀 Already watching %s." % ", ".join(short(f) for f in already))
+        if left_out:
+            lines.append("⚠️ No room for %s. Tap **Stop watching** under a card to make room." % ", ".join(short(f) for f in left_out))
+        note = private(p, "\n".join(lines + [limit_text(new["people"][uid]["cards"])]))
+        return fade(p, [note.get("id")], 30)
+
+    if kind == 3 and cid.startswith("setpage:"):
+        sheet = person.get("browse", {}).get(mid)
+        if not sheet or not cid[8:].lstrip("-").isdigit():
+            return private(p, "That set list is old. Search the set again 👇", SEARCH)
+        items = set_versions(sheet["code"])
+        html_page, text, comps, page = set_page(sheet["code"], items, int(cid[8:]), {c["key"] for c in cards})
+        paths = draw([html_page])
+        if paths:
+            edit_picture(tid, mid, text, paths[0], comps)
+        else:
+            respond(p, text, comps)
+        commit(lambda s: s["people"].get(uid, {}).get("browse", {}).get(mid, {}).update(page=page), "turned a page")
+        return
+
+    if kind == 3 and cid == "setdone":
+        drop_message(tid, mid)
+        commit(lambda s: s["people"].get(uid, {}).get("browse", {}).pop(mid, None), "closed a set")
+        return
+
+    if kind == 5 and cid.startswith("gotform:"):
+        key = cid[8:]
+        card = find_card(cards, key)
+        if not card:
+            return private(p, "That card isn't on your list anymore.")
+        if len(owned) >= MAX_OWNED:
+            return private(p, "Your collection is full (%d cards)." % MAX_OWNED)
+        typed = dict(p.get("fields") or []).get("paid", "").strip().replace(",", "").replace("$", "")
+        paid = float(typed) if re.fullmatch(r"\d{1,7}(?:\.\d{1,2})?", typed) else None
+        got = dict({k: v for k, v in card.items() if k not in ("msgs", "notes", "mode", "pct", "target", "fired")},
+                   paid=paid, got=datetime.now(NY).strftime("%b %-d"))
+
+        def own(s):
+            who = s["people"].get(uid)
+            if who:
+                who["cards"] = [c for c in who.get("cards", []) if c["key"] != key]
+                who["owned"] = [o for o in who.get("owned", []) if o["key"] != key] + [got]
+        new = commit(own, "got a card")
+        respond(p, owned_text(got), owned_controls(key))
+        forget(tid, dict(card, msg=None))  # its alerts and notes go; the picture stays as the collection card
+        note = private(p, "🎉 Added to your collection. %s" % limit_text(new["people"][uid]["cards"]))
+        return fade(p, [note.get("id")], 20)
+
+    if kind == 3 and cid.startswith("unown:"):
+        key = cid[6:]
+        commit(lambda s: s["people"].get(uid, {}).update(
+            owned=[o for o in s["people"].get(uid, {}).get("owned", []) if o["key"] != key]), "removed from collection")
+        return drop_message(tid, mid)
+
     if kind == 3 and cid.startswith("pick:"):
         key, f = cid[5:], person.get("offers", {}).get(mid)
         if not f or f.get("key") != key:
@@ -685,7 +1014,7 @@ def event(box=None):
         if not old and len(cards) >= MAX_CARDS:
             return private(p, "Your list is full (%d of %d). Tap **Stop watching** under a card to make room." % (MAX_CARDS, MAX_CARDS))
         card = dict(old, msg=mid, msgs=[]) if old else dict(
-            {k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"],
+            {k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"], start=f["price"],
             since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=mid, msgs=[])
         siblings = [m for m, o in person.get("offers", {}).items() if o.get("head") == f.get("head") and m != mid]
 
@@ -848,15 +1177,17 @@ def alerts(force=False):
         build_index()
     except (OSError, ValueError, KeyError) as error:
         print("Card Watch: the index will be tried again (%s)." % type(error).__name__)
-    people = {u: p for u, p in state["people"].items() if p.get("cards") and p.get("thread")}
+    people = {u: p for u, p in state["people"].items() if (p.get("cards") or p.get("owned")) and p.get("thread")}
     prices = {}
-    for game, gid in {(c["game"], c["gid"]) for p in people.values() for c in p["cards"]}:
+    for game, gid in {(c["game"], c["gid"]) for p in people.values() for c in p.get("cards", []) + p.get("owned", [])}:
         prices.update({(game, k): v for k, v in group_prices(game, gid)[0].items()})
     today = datetime.now(NY).strftime("%b %-d")
-    done, sent = {}, 0  # (uid, key) -> the card's new numbers and alert message
+    done, sent, owned_now = {}, 0, {}  # (uid, key) -> the card's new numbers and alert message
     for uid, person in people.items():
         hits, pages = [], []
-        for card in person["cards"]:
+        for o in person.get("owned", []):  # collection values follow the daily prices (no pings)
+            owned_now[(uid, o["key"])] = prices.get((o["game"], o["key"]), o.get("now"))
+        for card in person.get("cards", []):
             new = prices.get((card["game"], card["key"]), card.get("now"))
             then, then_day = card.get("last"), card.get("since", "")
             card["now"] = new
@@ -887,6 +1218,9 @@ def alerts(force=False):
                 card.update(new)
                 if alert:
                     card.setdefault("msgs", []).append(alert)
+            for o in person.get("owned", []):
+                if (uid, o["key"]) in owned_now:
+                    o["now"] = owned_now[(uid, o["key"])]
         s["stamp"] = stamp
     commit(update, "price alerts")
     print("Card Watch: %d alert message(s) for %d member(s)." % (sent, len(people)))
@@ -908,8 +1242,8 @@ def pinned_message():
         "title": "🔎 Card Watch", "color": COLOR,
         "description": ("Watch the price of any **One Piece** or **Yu-Gi-Oh!** card. Only you can see it.\n\n"
                         "**1.** Tap **Open my Card Watch** below. Your own private thread opens (just once, it stays yours).\n"
-                        "**2.** Tap **🔎 Search a card** there, type the number from the bottom of the card, "
-                        "and tap **✅ Watch this** under the version you want.\n\n"
+                        "**2.** Tap **🔎 Search a card** there and type a card number (`OP05-119`) or a whole set "
+                        "(`ST13`), then tick the cards you want.\n\n"
                         "You'll get a ping with the card's picture when its price moves."),
         "footer": {"text": "One Piece & Yu-Gi-Oh! · prices update once a day"}}],
         "components": [{"type": 1, "components": [{"type": 2, "style": 1, "label": "Open my Card Watch",
