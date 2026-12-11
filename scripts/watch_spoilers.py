@@ -41,7 +41,7 @@ OPLAY_UA = {"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot, rea
 YGO_API = "https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&startdate=%s&enddate=2099-12-31&dateregion=%s"
 YGO_IMG = re.compile(r"https://images\.ygoprodeck\.com/images/cards/\d+\.jpg\Z")
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"}
-HOLD = True  # owner, 2026-12-11 "before u post": queued spoiler posts wait (social.publish skips them) until the owner OKs
+HOLD = False  # owner, 2026-12-11: "u do the posting ... automatic like other functionalities" (True = spoiler posts wait)
 LIVE = True  # owner, 2026-12-11: "i want the scan to be alway on" (posts go out by themselves)
 MAX_SLIDES = 10          # Instagram's carousel limit
 MAX_POSTS_PER_RUN = 2
