@@ -76,7 +76,9 @@ def _latest():
     try:
         git = lambda *a: subprocess.run(["git", "-C", SITE] + list(a), check=True, timeout=120, capture_output=True)
         git("fetch", "-q", "--depth=1", "origin", "main")
-        git("reset", "-q", "--soft", "FETCH_HEAD")
+        # --hard (not --soft): the index must be the newest main, or the "Reel posted" commit would put back the older
+        # copies of every file the bot changed meanwhile (queue, prices). The reel files (reel/out, today.json) are untracked and stay.
+        git("reset", "-q", "--hard", "FETCH_HEAD")
         for f in ("data/reel.json", "data/threads.json"):
             try:
                 git("checkout", "FETCH_HEAD", "--", f)
