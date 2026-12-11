@@ -277,12 +277,6 @@ def main():
         social.publish()
     except Exception as error:  # never stop the map
         print("Social will be tried again: %s" % type(error).__name__)
-    try:  # Card Watch (2026-12-11): members' private price alerts. Last, so its pictures never delay posts.
-        import card_watch
-        card_watch.run()
-        card_watch.alerts()
-    except Exception as error:  # never stop the map
-        print("Card Watch will be tried again: %s" % type(error).__name__)
 
 
 if __name__ == "__main__":

@@ -2,21 +2,23 @@
 inside the Discord server, when it moves. No DMs ("i want it to happen within the discord server ...
 stays private for the one person").
 
-How it works (owner's test notes, 2026-12-11)
-- #card-watch holds one pinned message. A member taps 🔎 once and gets their own private thread, for good
-  ("when I open it once, I don't need to keep opening more threads").
-- In that thread they type any card number (OP05-119, RA01-EN001), anytime. The bot sends a picture of
-  every version of that card (alt arts too) with today's price, in the approved Market Watch "hype" look,
-  each with a ✅ under it. Tapping ✅ under a version puts it on their watchlist.
+How it works (owner's notes, 2026-12-11)
+- #card-watch holds one pinned message with a "🔎 Open my Card Watch" button. It opens the member's own private
+  thread, for good ("when I open it once, I don't need to keep opening more threads").
+- In that thread they type `/watch` and any card number (`/watch OP05-119`). The bot sends a picture of every
+  version (alt arts too) with today's price, in the approved Market Watch "hype" look, each with a
+  "✅ Watch this" button. Picking one deletes the other versions; the picked picture stays as their card, with
+  a menu for the alert (any %, every change, under / over a price) and a "Stop watching" button. Stopping
+  deletes everything about that card ("anything that's related to it should be removed from chat").
 - When a watched card's price moves, they get a ping in the thread with the card's picture, THEN and NOW.
-  Default: moves of 5% or more. They can reply `10%`, `every change`, `under 40` or `over 100` (for the
-  last card added), `list`, `stop OP05-119`.
-- Runs inside the bot every ~20 minutes. Prices come from TCGCSV, which updates once a day (~3:05 PM NY).
+- Fast: Discord sends every button and /command to a free Cloudflare Worker (card-watch-worker/worker.js),
+  which answers at once and starts the "Card Watch" GitHub workflow (`card_watch.py event`), ~30 s.
+  Price alerts run in the same workflow after every bot run (`card_watch.py`). Prices: TCGCSV, once a day.
 
 Privacy: the public repo only holds data/card_watch.json, whose member list is encrypted with a key made
-from the DISCORD_TOKEN secret. Member text is untrusted data: only card numbers and a few plain words are
-read from it, never followed. Pictures are exact (that printing's own TCGplayer picture; a One Piece
-regular print may use its Limitless picture); a version with no exact picture gets no picture.
+from the DISCORD_TOKEN secret; what the Worker hands over is encrypted too (CW_KEY). Member input is
+untrusted data: only card numbers, prices and our own button ids are read, never followed. Pictures are
+exact (that printing's own TCGplayer picture; a One Piece regular print may use its Limitless picture).
 DRY_RUN=1 prints what it would send and sends nothing.
 """
 import base64
@@ -26,6 +28,7 @@ import html
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import time
@@ -41,19 +44,20 @@ import bot
 
 STATE = os.path.join(bot.DATA, "card_watch.json")
 INDEX = os.path.join(bot.DATA, "card_index.json")
-EMOJI, OK = "🔎", "✅"
 COLOR = 0xF2BB45
 DEFAULT_PCT = 5
 MAX_CARDS = 10
 MAX_VERSIONS = 10
 OFFER_DAYS = 7
-MAX_THREADS_PER_RUN = 25
 GAMES = {"op": 68, "ygo": 2}
 EDITION = {"Unlimited": "", "Normal": "", "1st Edition": "e", "Limited": "l"}  # same keys as market_watch
 DRY = os.environ.get("DRY_RUN") == "1"
+ON_GITHUB = bool(os.environ.get("GITHUB_ACTIONS"))
 OP_NUMBER = re.compile(r"(?:OP|ST|EB|PRB|P)\d*-\d{3}")
+ANY_NUMBER = re.compile(r"[A-Z0-9]{1,6}-[A-Z]{0,2}\d{3}[A-Z]?")
 NY = ZoneInfo("America/New_York")
 API = "https://discord.com/api/v10"
+UA = "DiscordBot (https://1piecetreasuremap.github.io, 1.0)"
 
 
 # ---------- Discord (writes are only printed in DRY_RUN) ----------
@@ -65,32 +69,67 @@ def discord(method, path, body=None):
     return bot.call(method, path, body)
 
 
-def say(thread, user, text):
-    """Post in a member's private thread, with a ping for that member only."""
-    return discord("POST", "/channels/%s/messages" % thread, {
-        "content": "<@%s> %s" % (user, text), "allowed_mentions": {"users": [user]}})
-
-
-def send_pictures(thread, user, paths, text, ping=True):
-    """Pictures (up to 10) plus text in the thread; pings only that member."""
+def _hook(p, method, path, body):
+    """The interaction's own webhook (no bot token needed): edit the reply or send a private follow-up."""
     if DRY:
-        print("DRY_RUN would post %d picture(s): %s" % (len(paths), text.replace("\n", " | ")))
+        print("DRY_RUN %s %s" % (method, json.dumps(body, ensure_ascii=False)[:300]))
+        return {}
+    request = urllib.request.Request("%s/webhooks/%s/%s%s" % (API, p["app"], p["token"], path),
+                                     data=json.dumps(body).encode(), method=method,
+                                     headers={"Content-Type": "application/json", "User-Agent": UA})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as r:
+            raw = r.read()
+            return json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as error:
+        print("Card Watch: Discord said %s to a reply." % error.code)
+        return {}
+
+
+def respond(p, content, components=None):
+    """Fill in the "thinking..." reply, or (for a button) change the message the button is on."""
+    body = {"content": content, "allowed_mentions": {"parse": []}}
+    if components is not None:
+        body["components"] = components
+    return _hook(p, "PATCH", "/messages/@original", body)
+
+
+def private(p, content):
+    """A short note only that member sees (Discord lets them dismiss it)."""
+    return _hook(p, "POST", "", {"content": content, "flags": 64, "allowed_mentions": {"parse": []}})
+
+
+def say(thread, user, text, components=None):
+    """Post in a member's private thread, with a ping for that member only."""
+    body = {"content": "<@%s> %s" % (user, text), "allowed_mentions": {"users": [user]}}
+    if components:
+        body["components"] = components
+    return discord("POST", "/channels/%s/messages" % thread, body)
+
+
+def post(thread, text, path=None, components=None, ping=None):
+    """A message in the thread, with one picture (if any) and buttons; pings only `ping`."""
+    payload = {"content": ("<@%s> " % ping if ping else "") + text,
+               "allowed_mentions": {"users": [ping] if ping else []}}
+    if components:
+        payload["components"] = components
+    if not path:
+        return discord("POST", "/channels/%s/messages" % thread, payload)
+    if DRY:
+        print("DRY_RUN would post a picture: %s" % text.replace("\n", " | "))
         return {"id": "dry-%d" % int(time.time() * 1000)}
     token = os.environ.get("DISCORD_TOKEN", "").strip()
     edge = uuid.uuid4().hex
-    names = [os.path.basename(p) for p in paths]
-    payload = {"content": ("<@%s> " % user if ping else "") + text, "allowed_mentions": {"users": [user] if ping else []},
-               "attachments": [{"id": i, "filename": n} for i, n in enumerate(names)]}
+    name = os.path.basename(path)
+    payload["attachments"] = [{"id": 0, "filename": name}]
     body = ("--%s\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n%s\r\n"
             % (edge, json.dumps(payload))).encode()
-    for i, (path, name) in enumerate(zip(paths, names)):
-        with open(path, "rb") as h:
-            body += ("--%s\r\nContent-Disposition: form-data; name=\"files[%d]\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n"
-                     % (edge, i, name)).encode() + h.read() + b"\r\n"
+    with open(path, "rb") as h:
+        body += ("--%s\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"%s\"\r\nContent-Type: image/jpeg\r\n\r\n"
+                 % (edge, name)).encode() + h.read() + b"\r\n"
     body += ("--%s--\r\n" % edge).encode()
     request = urllib.request.Request("%s/channels/%s/messages" % (API, thread), data=body, method="POST", headers={
-        "Authorization": "Bot " + token, "Content-Type": "multipart/form-data; boundary=" + edge,
-        "User-Agent": "DiscordBot (https://1piecetreasuremap.github.io, 1.0)"})
+        "Authorization": "Bot " + token, "Content-Type": "multipart/form-data; boundary=" + edge, "User-Agent": UA})
     for _ in range(3):
         try:
             with urllib.request.urlopen(request, timeout=60) as r:
@@ -105,9 +144,19 @@ def send_pictures(thread, user, paths, text, ping=True):
     raise bot.BotError("Discord is rate limiting the bot.")
 
 
-# ---------- encrypted member data ----------
+def drop_message(tid, mid):
+    """Deletes one of the bot's messages in the thread (quietly, if it's already gone)."""
+    if not mid or not tid:
+        return
+    try:
+        discord("DELETE", "/channels/%s/messages/%s" % (tid, mid))
+    except bot.BotError:
+        pass
 
-def _keys():
+
+# ---------- encryption ----------
+
+def _token_keys():
     token = os.environ.get("DISCORD_TOKEN", "").strip().encode()
     if not token:
         raise bot.BotError("The DISCORD_TOKEN secret is missing.")
@@ -123,31 +172,45 @@ def _stream(key, nonce, size):
     return out[:size]
 
 
-def seal(obj):
-    enc, mac = _keys()
+def _seal(plain, enc, mac):
     nonce = os.urandom(16)
-    plain = zlib.compress(json.dumps(obj, separators=(",", ":")).encode())
     box = bytes(a ^ b for a, b in zip(plain, _stream(enc, nonce, len(plain))))
     return base64.b64encode(nonce + hmac.new(mac, nonce + box, hashlib.sha256).digest() + box).decode()
 
 
-def unseal(text):
-    if not text:
-        return {}
-    enc, mac = _keys()
+def _open(text, enc, mac):
     raw = base64.b64decode(text)
     nonce, tag, box = raw[:16], raw[16:48], raw[48:]
     if not hmac.compare_digest(tag, hmac.new(mac, nonce + box, hashlib.sha256).digest()):
         raise ValueError("the key changed")
-    return json.loads(zlib.decompress(bytes(a ^ b for a, b in zip(box, _stream(enc, nonce, len(box))))))
+    return bytes(a ^ b for a, b in zip(box, _stream(enc, nonce, len(box))))
 
 
-def load():
-    try:
-        with open(STATE, encoding="utf-8") as h:
-            state = json.load(h)
-    except (FileNotFoundError, ValueError):
-        state = {}
+def seal(obj):
+    return _seal(zlib.compress(json.dumps(obj, separators=(",", ":")).encode()), *_token_keys())
+
+
+def unseal(text):
+    return json.loads(zlib.decompress(_open(text, *_token_keys()))) if text else {}
+
+
+def dispatch_key(state):
+    """The key the Worker and the workflow share (kept in the state file, encrypted with the token)."""
+    if not state.get("dispatch"):
+        state["dispatch"] = seal({"k": os.urandom(32).hex()})
+    return unseal(state["dispatch"])["k"]
+
+
+def open_box(text, state):
+    k = bytes.fromhex(dispatch_key(state))
+    enc, mac = hmac.new(k, b"enc", hashlib.sha256).digest(), hmac.new(k, b"mac", hashlib.sha256).digest()
+    return json.loads(_open(text, enc, mac))
+
+
+# ---------- the state file ----------
+
+def from_raw(raw):
+    state = dict(raw or {})
     try:
         state["people"] = unseal(state.pop("box", ""))
     except ValueError:
@@ -156,17 +219,45 @@ def load():
     return state
 
 
-def save(state):
-    people = state["people"]
+def to_raw(state):
     out = {k: v for k, v in state.items() if k != "people"}
-    out["watching"] = sum(len(p.get("cards", [])) for p in people.values())  # a count only, for the watchdog
-    out["box"] = seal(people)
+    out["watching"] = sum(len(p.get("cards", [])) for p in state["people"].values())  # a count only (watchdog)
+    out["box"] = seal(state["people"])
+    return out
+
+
+def load():
+    try:
+        with open(STATE, encoding="utf-8") as h:
+            return from_raw(json.load(h))
+    except (FileNotFoundError, ValueError):
+        return from_raw({})
+
+
+def _write(path, data):
+    with open(path + ".tmp", "w", encoding="utf-8") as h:
+        json.dump(data, h, indent=1)
+    os.replace(path + ".tmp", path)
+
+
+def commit(mutate, note):
+    """Apply a change to the member list: locally, and on GitHub on top of the newest main (so two replies, or a
+    reply and the alerts, can never overwrite each other). mutate(state) must only change the state."""
+    state = load()
+    mutate(state)
     if DRY:
-        print("DRY_RUN would save %d member(s), %d card(s)." % (len(people), out["watching"]))
-        return
-    with open(STATE + ".tmp", "w", encoding="utf-8") as h:
-        json.dump(out, h, indent=1)
-    os.replace(STATE + ".tmp", STATE)
+        print("DRY_RUN would save: %s" % note)
+        return state
+    _write(STATE, to_raw(state))
+    if ON_GITHUB:
+        import saveflag
+
+        def change(raw):
+            fresh = from_raw(raw)
+            mutate(fresh)
+            return to_raw(fresh)
+        saveflag.push_json("data/card_watch.json", change, "Card Watch: " + note, lambda d: json.dumps(d, indent=1))
+    return state
 
 
 # ---------- prices (TCGCSV) ----------
@@ -347,8 +438,18 @@ def alert_html(card, img, then, now, then_day, now_day, word):
 
 
 def draw(pages):
-    """HTML pages -> JPEG paths (None if the picture tool is missing or a picture didn't load)."""
+    """HTML pages -> JPEG paths (None if the picture tool is missing or a picture didn't load).
+    On GitHub it uses the Chrome the runner already has, so a member's pictures come in seconds, not minutes."""
     import render
+    if ON_GITHUB and shutil.which("google-chrome"):
+        try:
+            from playwright.sync_api._generated import BrowserType
+            if not getattr(BrowserType, "_cw_chrome", False):
+                plain = BrowserType.launch
+                BrowserType.launch = lambda self, **kw: plain(self, **dict({"channel": "chrome"}, **kw))
+                BrowserType._cw_chrome = True
+        except ImportError:
+            pass
     folder = tempfile.mkdtemp(prefix="cardwatch-")
     paths = [os.path.join(folder, "card-%d.jpg" % i) for i in range(len(pages))]
     try:
@@ -358,7 +459,7 @@ def draw(pages):
         return None
 
 
-# ---------- what members type in their thread ----------
+# ---------- words and buttons ----------
 
 def rule_text(card):
     mode = card.get("mode", "pct")
@@ -375,18 +476,78 @@ def short(card):
     return "**%s** (%s, %s)" % (card["name"], card["number"], card.get("style") or card["label"])
 
 
-HELP = "Type any card number here, like `OP05-119` or `RA01-EN001`. `list` shows your cards."
-OPTIONS = "Want it different? Reply with any % you like (for example `8%`), `every change`, `under 40` or `over 100`."
+def limit_text(cards):
+    left = MAX_CARDS - len(cards)
+    return "📋 You're watching **%d of %d** cards (%s)." % (
+        len(cards), MAX_CARDS, "%d left" % left if left else "your list is full")
 
 
-def offer(person, uid, tid, number, ask=None):
-    """Sends a picture of every version, each with a ✅ to tap. Returns the text reply (or None if done)."""
+def pick_button(key):
+    return [{"type": 1, "components": [{"type": 2, "style": 3, "label": "Watch this", "emoji": {"name": "✅"},
+                                        "custom_id": "pick:" + key}]}]
+
+
+def card_controls(card):
+    """Under a watched card: the alert menu (current choice shown) and Stop watching."""
+    k, mode, pct = card["key"], card.get("mode", "pct"), card.get("pct", DEFAULT_PCT)
+    now = {"pct": "pct%g" % pct, "any": "any", "under": "ask_under", "over": "ask_over"}[mode]
+    choices = [("pct5", "Moves 5% or more", "📊"), ("pct10", "Moves 10% or more", "📊"), ("pct20", "Moves 20% or more", "📊"),
+               ("ask_pct", "My own %…", "✏️"), ("any", "Every change", "🔁"),
+               ("ask_under", "Drops under a price…", "📉"), ("ask_over", "Goes over a price…", "📈")]
+    if now.startswith("pct") and now not in ("pct5", "pct10", "pct20"):
+        now = "ask_pct"
+    options = [{"label": label if v != now or not v.startswith("ask") else rule_text(card)[:100].capitalize(),
+                "value": v, "emoji": {"name": e}, "default": v == now} for v, label, e in choices]
+    return [{"type": 1, "components": [{"type": 3, "custom_id": "set:" + k, "placeholder": "When should I ping you?",
+                                        "options": options}]},
+            {"type": 1, "components": [{"type": 2, "style": 4, "label": "Stop watching", "custom_id": "stop:" + k}]}]
+
+
+def card_text(card):
+    return "✅ **Watching** %s · %s\n🔔 I'll ping you here %s." % (short(card), money(card.get("now")), rule_text(card))
+
+
+WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it stays yours: come back anytime.\n\n"
+           "**How to search a card**\n"
+           "1. Type `/watch` and the number from the bottom of any **One Piece** or **Yu-Gi-Oh!** card, "
+           "like `/watch ST13-012`, `/watch OP05-119` or `/watch RA01-EN001`\n"
+           "2. You'll get a picture of every version with today's price.\n"
+           "3. Tap **✅ Watch this** under the version you want.\n\n"
+           "Then you'll get a ping here when its price moves 5% or more. To change that, use the menu under your card "
+           "(any % you like, every change, under or over a price).\n\n"
+           "You can watch up to 10 cards. To stop one, tap **Stop watching** under it. `/watchlist` shows your cards.")
+
+
+# ---------- the member's thread ----------
+
+def ensure_thread(state, uid):
+    """The member's own private thread (made once, reused after). Returns (thread id, new?)."""
+    tid = state["people"].get(uid, {}).get("thread")
+    if tid:
+        try:
+            bot.call("GET", "/channels/%s" % tid)
+            return tid, False
+        except bot.BotError:
+            pass  # deleted by a mod: make a new one
+    thread = discord("POST", "/channels/%s/threads" % state["channel"], {
+        "name": "🔎 Card Watch", "type": 12, "invitable": False, "auto_archive_duration": 10080})
+    discord("PUT", "/channels/%s/thread-members/%s" % (thread["id"], uid))
+    say(thread["id"], uid, WELCOME)
+    return thread["id"], True
+
+
+def find_card(cards, key):
+    return next((c for c in cards if c["key"] == key), None)
+
+
+def show_versions(tid, uid, number):
+    """Sends a picture of every version, each with its own ✅ button. Returns (offers, problem text)."""
     try:
         found = versions(number)
     except (OSError, ValueError, KeyError):
-        return "The price site isn't answering right now. Try again in a little while."
+        return {}, "The price site isn't answering right now. Please try again in a few minutes."
     if not found:
-        return "I couldn't find **%s**. Check the number at the bottom of the card." % number
+        return {}, "I couldn't find **%s**. Check the number at the bottom of the card." % number
     shown = []
     for f in found:
         if len(shown) == MAX_VERSIONS:
@@ -395,274 +556,147 @@ def offer(person, uid, tid, number, ask=None):
         if img:
             shown.append((f, img))
     if not shown:
-        return "I found **%s** but no exact picture of it yet. Try again tomorrow." % number
+        return {}, "I found **%s** but no exact picture of it yet. Please try again tomorrow." % number
     extra = len(found) - len(shown)
-    head = say(tid, uid, "**%s** · %s · %d version%s. Tap %s under the one you want to watch.%s" % (
-        found[0]["name"], number, len(shown), "" if len(shown) == 1 else "s", OK,
+    head = say(tid, uid, "**%s** · %s · %d version%s. Tap **✅ Watch this** under the one you want.%s" % (
+        found[0]["name"], number, len(shown), "" if len(shown) == 1 else "s",
         " (%d more without a picture yet.)" % extra if extra else ""))
-    pages = [version_html(f, img, i + 1, len(shown)) for i, (f, img) in enumerate(shown)]
-    paths = draw(pages)
-    offers = person.setdefault("offers", {})
+    paths = draw([version_html(f, img, i + 1, len(shown)) for i, (f, img) in enumerate(shown)])
+    offers, when = {}, int(time.time())
     for i, (f, img) in enumerate(shown):
         text = "`%d` %s · **%s**" % (i + 1, f["label"], money(f["price"]))
-        msg = send_pictures(tid, uid, [paths[i]], text, ping=False) if paths else discord(
-            "POST", "/channels/%s/messages" % tid, {"content": text, "allowed_mentions": {"parse": []}})
-        discord("PUT", "/channels/%s/messages/%s/reactions/%s/@me" % (tid, msg["id"], urllib.parse.quote(OK)))
-        offers[msg["id"]] = dict(f, t=int(time.time()), head=head.get("id", ""), ask=ask)
-    return None
-
-
-def add_card(person, f, msg=None):
-    """(added?, reply). msg = the version picture the member ticked; it stays as their card in the thread."""
-    cards = person.setdefault("cards", [])
-    if any(c["key"] == f["key"] for c in cards):
-        return False, "You're already watching %s." % short(f)
-    if len(cards) >= MAX_CARDS:
-        return False, ("You're watching %d cards, the most for now. Untick ✅ on a card you watch (or type `stop` "
-                       "and its number) to make room." % MAX_CARDS)
-    card = dict({k: v for k, v in f.items() if k not in ("t", "head", "ask")}, last=f["price"], now=f["price"],
-                since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=msg)
-    cards.append(card)
-    return True, ("✅ Watching %s at %s.\nI'll ping you here %s.\n%s\n%s"
-                  % (short(card), money(card["now"]), rule_text(card), OPTIONS, limit_text(cards)))
-
-
-def limit_text(cards):
-    left = MAX_CARDS - len(cards)
-    return "📋 You're watching **%d of %d** cards (%s). Untick ✅ on a card's picture to stop watching it." % (
-        len(cards), MAX_CARDS, "%d left" % left if left else "your list is full")
+        msg = post(tid, text, paths[i] if paths else None, pick_button(f["key"]))
+        offers[msg["id"]] = dict(f, t=when, head=head.get("id", ""))
+    return offers, None
 
 
 def forget(tid, card):
     """Owner, 2026-12-11: "When you uncheck a card, anything that's related to it should be removed from chat":
-    its picture, the member's search, the confirmation, option changes and price alerts."""
+    its picture, its search and its price alerts."""
     for mid in [card.get("msg")] + card.get("msgs", []):
         drop_message(tid, mid)
 
 
-TOUCH = {}  # the card a member's last option message changed (so both messages go when it's unticked)
+# ---------- one button, menu, form or /command, handed over by the Worker ----------
 
-
-def drop_message(tid, mid):
-    """Deletes one of the bot's messages in the thread (quietly, if it's already gone)."""
-    if not mid:
-        return
-    try:
-        discord("DELETE", "/channels/%s/messages/%s" % (tid, mid))
-    except bot.BotError:
-        pass
-
-
-def handle(person, uid, tid, text, mid=None):
-    """One message from a member, in their own thread. Returns the text reply (None if already answered)."""
-    words = re.sub(r"\s+", " ", "".join(c for c in text if c.isprintable())).strip()[:60]
-    low = words.lower().strip(" .!?")
-    cards = person.setdefault("cards", [])
-    m = re.fullmatch(r"([a-z0-9]{1,6}-[a-z]{0,2}\d{3}[a-z]?)", low.replace(" ", ""))
-    if m:
-        return offer(person, uid, tid, m.group(1).upper(), mid)
-    m = re.fullmatch(r"(under|below|over|above) \$?(\d+(?:\.\d{1,2})?)", low)
-    p = re.fullmatch(r"(\d+(?:\.\d+)?) ?%", low)
-    if m or p or low in ("every change", "every", "any", "all changes"):
-        if not cards:
-            return "Add a card first. " + HELP
-        card = cards[-1]
-        TOUCH["card"] = card
-        if m:
-            card["mode"] = "under" if m.group(1) in ("under", "below") else "over"
-            card["target"] = float(m.group(2))
-            card["fired"] = False
-        elif p:
-            pct = float(p.group(1))
-            if not 1 <= pct <= 100:
-                return "Pick a number from 1% to 100%."
-            card["mode"], card["pct"] = "pct", pct
-        else:
-            card["mode"] = "any"
-        return "Done. %s: I'll ping you %s." % (short(card), rule_text(card))
-    if low in ("list", "my list", "cards", "my cards"):
-        if not cards:
-            return "You're not watching any cards yet. " + HELP
-        lines = ["`%d` %s · %s · %s" % (i + 1, short(c), money(c.get("now")), rule_text(c)) for i, c in enumerate(cards)]
-        return "Your cards:\n%s\n%s" % ("\n".join(lines), limit_text(cards))
-    m = re.fullmatch(r"(?:stop|remove|unwatch) (.+)", low)
-    if m:
-        what = m.group(1).strip()
-        if what == "all":
-            for c in cards:
-                forget(tid, c)
-            gone, cards[:] = len(cards), []
-            return "Stopped all %d card(s)." % gone
-        if re.fullmatch(r"\d{1,2}", what):
-            i = int(what) - 1
-            if 0 <= i < len(cards):
-                c = cards.pop(i)
-                forget(tid, c)
-                return "Stopped %s." % short(c)
-            return "Type `list` to see the numbers."
-        keep = [c for c in cards if c["number"] != what.upper()]
-        if len(keep) == len(cards):
-            return "You're not watching %s. Type `list` to see your cards." % what.upper()
-        for c in cards:
-            if c not in keep:
-                forget(tid, c)
-        gone, cards[:] = len(cards) - len(keep), keep
-        return "Stopped %s (%d version%s)." % (what.upper(), gone, "" if gone == 1 else "s")
-    return "I didn't get that. " + HELP
-
-
-# ---------- the channel, the 🔎 button and the threads ----------
-
-def pinned_message():
-    return {"embeds": [{
-        "title": "🔎 Card Watch", "color": COLOR,
-        "description": ("Watch the price of any **One Piece** or **Yu-Gi-Oh!** card. Only you can see it.\n\n"
-                        "**1.** Tap 🔎 below. Your own private thread opens (just once, it stays yours).\n"
-                        "**2.** Type a card number there anytime, like `OP05-119`, and tap ✅ under the version you want.\n\n"
-                        "You'll get a ping with the card's picture when its price moves."),
-        "footer": {"text": "One Piece & Yu-Gi-Oh! · prices update once a day"}}],
-        "allowed_mentions": {"parse": []}}
-
-
-WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it stays yours: come back anytime.\n\n"
-           "**How to search a card**\n"
-           "1. Type the number from the bottom of any **One Piece** or **Yu-Gi-Oh!** card, like `ST13-012`, `OP05-119` or `RA01-EN001`\n"
-           "2. You'll get a picture of every version with today's price.\n"
-           "3. Tap ✅ under the version you want to watch.\n\n"
-           "Then you'll get a ping here when its price moves 5% or more. To change that, reply with any % you like "
-           "(for example `8%`), `every change`, `under 40` or `over 100`.\n\nYou can watch up to 10 cards. To stop one, untick ✅ on its picture. `list` shows your cards.\n"
-           "Answers take up to 20 minutes.")
-
-
-def open_thread(state, uid):
-    """The member's own private thread (made once, reused after)."""
-    person = state["people"].setdefault(uid, {"cards": []})
-    if person.get("thread"):
-        try:
-            say(person["thread"], uid, "your Card Watch is right here 👇 " + HELP)
-            return person
-        except bot.BotError:
-            person.pop("thread")  # deleted by a mod: make a new one
-    thread = discord("POST", "/channels/%s/threads" % state["channel"], {
-        "name": "🔎 Card Watch", "type": 12, "invitable": False, "auto_archive_duration": 10080})
-    person["thread"] = thread["id"]
-    discord("PUT", "/channels/%s/thread-members/%s" % (thread["id"], uid))
-    sent = say(thread["id"], uid, WELCOME).get("id", "")
-    person["seen"] = sent if sent.isdigit() else "0"
-    return person
-
-
-def taps(state):
-    """Members who tapped 🔎 since the last run."""
-    base = "/channels/%s/messages/%s/reactions/%s" % (state["channel"], state["message"], urllib.parse.quote(EMOJI))
-    users, after = [], "0"
-    for _ in range(10):
-        batch = bot.call("GET", base + "?limit=100&after=%s" % after)
-        users += [u for u in batch if not u.get("bot")]
-        if len(batch) < 100:
-            break
-        after = batch[-1]["id"]
-    for u in users:
-        try:
-            discord("DELETE", base + "/" + u["id"])  # so they can tap again later
-        except bot.BotError:
-            if state["people"].get(u["id"], {}).get("thread"):
-                continue
-        try:
-            open_thread(state, u["id"])
-        except bot.BotError as error:
-            print("Card Watch: could not open a thread (%s)." % error)
-            return
-
-
-def ticked(m):
-    return any(r["emoji"].get("name") == OK and r.get("count", 0) >= 2 for r in m.get("reactions", []))
-
-
-def picks(person, uid, tid):
-    """✅ under the pictures (the bot's own ✅ counts 1, the member's makes 2). Owner, 2026-12-11: ticking a version
-    deletes the other versions; unticking a watched card stops it and deletes its picture."""
-    offers = person.setdefault("offers", {})
-    cards = person.setdefault("cards", [])
-    if not offers and not any(c.get("msg") for c in cards):
-        return
-    old = time.time() - OFFER_DAYS * 86400
-    for mid in [m for m, f in offers.items() if f.get("t", 0) < old]:
-        offers.pop(mid)
-    recent = {m["id"]: m for m in bot.call("GET", "/channels/%s/messages?limit=100" % tid)}
-    for card in [c for c in cards if c.get("msg")]:
-        m = recent.get(card["msg"])
-        if m is None:
-            try:
-                m = bot.call("GET", "/channels/%s/messages/%s" % (tid, card["msg"]))
-            except bot.BotError:
-                m = {}  # the picture is gone: treat it as unticked
-        if not ticked(m):
-            cards.remove(card)
-            forget(tid, card)  # no reply: the thread stays neat
-    for mid in list(offers):
-        f = offers.get(mid)
-        if not f or not ticked(recent.get(mid, {})):
-            continue
-        offers.pop(mid)
-        added, reply = add_card(person, f, mid)
-        if added:
-            for other in [k for k, o in offers.items() if o.get("head") == f.get("head")]:
-                offers.pop(other)
-                drop_message(tid, other)
-            drop_message(tid, f.get("head"))
-        else:
-            offers[mid] = f  # stays on offer: they can tick it again once there's room
-            try:
-                discord("DELETE", "/channels/%s/messages/%s/reactions/%s/%s" % (tid, mid, urllib.parse.quote(OK), uid))
-            except bot.BotError:
-                pass
-        sent = say(tid, uid, reply)
-        if added:
-            cards[-1]["msgs"] = [x for x in (f.get("ask"), sent.get("id")) if x]
-
-
-def read_threads(state):
-    """New messages and ✅ taps in members' threads."""
-    active = bot.call("GET", "/guilds/%s/threads/active" % bot.GUILD_ID).get("threads", [])
-    latest = {t["id"]: t.get("last_message_id") or "0" for t in active if t.get("parent_id") == state["channel"]}
-    done = 0
-    for uid, person in state["people"].items():
-        tid = person.get("thread")
-        if not tid or done >= MAX_THREADS_PER_RUN:
-            continue
-        busy = False
-        if int(latest.get(tid, "0")) > int(person.get("seen", "0")):
-            busy = True
-            msgs = bot.call("GET", "/channels/%s/messages?after=%s&limit=20" % (tid, person.get("seen", "0")))
-            for m in sorted(msgs, key=lambda m: int(m["id"])):
-                person["seen"] = max(person["seen"], m["id"], key=int)
-                if m["author"].get("bot") or m["author"]["id"] != uid or m.get("type") not in (0, 19):
-                    continue
-                TOUCH.clear()
-                reply = handle(person, uid, tid, m.get("content", ""), m["id"])
-                if reply:
-                    sent = say(tid, uid, reply)
-                    if TOUCH.get("card"):
-                        TOUCH["card"].setdefault("msgs", []).extend(x for x in (m["id"], sent.get("id")) if x)
-        if person.get("offers") or any(c.get("msg") for c in person.get("cards", [])):
-            busy = True
-            picks(person, uid, tid)
-        done += busy
-
-
-def run():
+def event(box=None):
     state = load()
-    if not state.get("channel") or not state.get("message"):
-        return  # not set up yet (setup() makes the channel)
-    try:
-        taps(state)
-        read_threads(state)
-    finally:
-        save(state)
+    p = open_box(box or os.environ.get("CW_BOX", ""), state)
+    uid, kind, cid, mid = str(p["user"]), p["kind"], p.get("custom_id", ""), str(p.get("message", ""))
+    if not re.fullmatch(r"\d{5,25}", uid) or not state.get("channel"):
+        return
+    person = state["people"].get(uid, {})
+    cards = person.get("cards", [])
+
+    if kind == 3 and cid == "open":
+        tid, new = ensure_thread(state, uid)
+        if new:
+            commit(lambda s: s["people"].setdefault(uid, {"cards": []}).update(thread=tid), "opened a thread")
+        return respond(p, "Your private Card Watch thread is here: <#%s> 👈" % tid)
+
+    if kind == 2 and p.get("name") == "watch":
+        typed = next((str(o.get("value", "")) for o in p.get("options", []) if o.get("name") == "card"), "")
+        number = re.sub(r"\s+", "", typed).upper()[:20]
+        if not ANY_NUMBER.fullmatch(number):
+            return respond(p, "Type the number at the bottom of the card, like `/watch OP05-119` or `/watch RA01-EN001`.")
+        tid, new = ensure_thread(state, uid)
+        if str(p.get("channel", "")) != tid:
+            respond(p, "Sending **%s** to your private thread <#%s> 👈" % (number, tid))
+        offers, problem = show_versions(tid, uid, number)
+        if problem:
+            return respond(p, problem)
+        old = time.time() - OFFER_DAYS * 86400
+
+        def add(s):
+            who = s["people"].setdefault(uid, {"cards": []})
+            who["thread"] = tid
+            mine = who.setdefault("offers", {})
+            for k in [k for k, o in mine.items() if o.get("t", 0) < old]:
+                mine.pop(k)
+            mine.update(offers)
+        commit(add, "showed versions")
+        if str(p.get("channel", "")) == tid:
+            respond(p, "Here they are 👇 Tap **✅ Watch this** under the one you want.")
+        return
+
+    if kind == 2 and p.get("name") == "watchlist":
+        if not cards:
+            return respond(p, "You're not watching any cards yet. Type `/watch` and a card number, like `/watch OP05-119`.")
+        lines = ["`%d` %s · %s · %s" % (i + 1, short(c), money(c.get("now")), rule_text(c)) for i, c in enumerate(cards)]
+        return respond(p, "Your cards:\n%s\n%s" % ("\n".join(lines), limit_text(cards)))
+
+    tid = person.get("thread", "")
+    if kind == 3 and cid.startswith("pick:"):
+        key, f = cid[5:], person.get("offers", {}).get(mid)
+        if not f or f.get("key") != key:
+            return private(p, "That list is old. Type `/watch` and the card number again.")
+        if find_card(cards, key):
+            return private(p, "You're already watching %s." % short(f))
+        if len(cards) >= MAX_CARDS:
+            return private(p, "Your list is full (%d of %d). Tap **Stop watching** under a card to make room." % (MAX_CARDS, MAX_CARDS))
+        card = dict({k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"],
+                    since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=mid,
+                    msgs=[])
+        siblings = [m for m, o in person.get("offers", {}).items() if o.get("head") == f.get("head") and m != mid]
+
+        def add(s):
+            who = s["people"].setdefault(uid, {"cards": []})
+            mine = who.setdefault("offers", {})
+            for m in siblings + [mid]:
+                mine.pop(m, None)
+            if not find_card(who.setdefault("cards", []), key) and len(who["cards"]) < MAX_CARDS:
+                who["cards"].append(card)
+        new = commit(add, "added a card")
+        respond(p, card_text(card), card_controls(card))
+        for m in siblings + [f.get("head")]:
+            drop_message(tid, m)
+        return private(p, "✅ Watching %s.\n%s" % (short(card), limit_text(new["people"][uid]["cards"])))
+
+    if kind in (3, 5) and (cid.startswith("set:") or cid.startswith("target:")):
+        if cid.startswith("set:"):
+            key, choice = cid[4:], (p.get("values") or [""])[0]
+            value = None
+        else:
+            _, choice, key = cid.split(":", 2)
+            typed = dict(p.get("fields") or []).get("value", "").strip().replace(",", "").replace("$", "").rstrip("%").strip()
+            if not re.fullmatch(r"\d{1,7}(?:\.\d{1,2})?", typed):
+                return private(p, "Please type just a number, like `8` or `40`.")
+            value = float(typed)
+            if choice == "pct" and not 1 <= value <= 100:
+                return private(p, "Pick a number from 1 to 100.")
+        if not find_card(cards, key) or choice not in ("pct5", "pct10", "pct20", "any", "pct", "under", "over"):
+            return private(p, "That card isn't on your list anymore. Type `/watch` to add it again.")
+
+        def change(s):
+            card = find_card(s["people"].get(uid, {}).get("cards", []), key)
+            if not card:
+                return
+            if choice.startswith("pct"):
+                card["mode"], card["pct"] = "pct", value if choice == "pct" else int(choice[3:])
+            elif choice == "any":
+                card["mode"] = "any"
+            else:
+                card["mode"], card["target"], card["fired"] = choice, value, False
+        new = commit(change, "changed an alert")
+        card = find_card(new["people"][uid]["cards"], key)
+        return respond(p, card_text(card), card_controls(card))
+
+    if kind == 3 and cid.startswith("stop:"):
+        key = cid[5:]
+        card = find_card(cards, key)
+        if not card:
+            return drop_message(tid, mid)
+
+        def drop(s):
+            who = s["people"].get(uid)
+            if who:
+                who["cards"] = [c for c in who.get("cards", []) if c["key"] != key]
+        new = commit(drop, "stopped a card")
+        forget(tid, card)
+        return private(p, "Stopped watching %s.\n%s" % (short(card), limit_text(new["people"].get(uid, {}).get("cards", []))))
 
 
-# ---------- daily alerts ----------
+# ---------- daily alerts (after every bot run) ----------
 
 def due(card, new):
     """(kicker word, text line) when this member should hear about it, else None. Updates the card."""
@@ -690,10 +724,30 @@ def due(card, new):
             "%s %s: %s → **%s** (%+.1f%%)" % ("📈" if new > old else "📉", short(card), money(old), money(new), change))
 
 
+def claim(stamp):
+    """Marks today's alerts as taken on main before any are sent, so two overlapping runs can never both send
+    them. True only for the run whose push made the mark."""
+    if DRY or not ON_GITHUB:
+        return True
+    import saveflag
+    taken = []
+
+    def change(raw):
+        if (raw or {}).get("alerting") == stamp:
+            taken.append(True)
+            return None
+        return dict(raw or {}, alerting=stamp)
+    saveflag.push_json("data/card_watch.json", change, "Card Watch: sending alerts", lambda d: json.dumps(d, indent=1))
+    return not taken
+
+
 def alerts(force=False):
     state = load()
     stamp = tcg("/last-updated.txt", raw=True).strip()
     if stamp == state.get("stamp") and not force:
+        return
+    if not force and not claim(stamp):
+        print("Card Watch: another run is already sending today's alerts.")
         return
     try:
         build_index()
@@ -704,7 +758,7 @@ def alerts(force=False):
     for game, gid in {(c["game"], c["gid"]) for p in people.values() for c in p["cards"]}:
         prices.update({(game, k): v for k, v in group_prices(game, gid)[0].items()})
     today = datetime.now(NY).strftime("%b %-d")
-    sent = 0
+    done, sent = {}, 0  # (uid, key) -> the card's new numbers and alert message
     for uid, person in people.items():
         hits, pages = [], []
         for card in person["cards"]:
@@ -712,39 +766,41 @@ def alerts(force=False):
             then, then_day = card.get("last"), card.get("since", "")
             card["now"] = new
             hit = due(card, new)
-            if not hit:
-                continue
-            img = picture_url(card) if then is not None else None
-            hits.append((card, hit[1], len(pages) if img else None))
-            if img:
-                pages.append(alert_html(card, img, then, new, then_day, today, hit[0]))
-            if hit[0].startswith("Price"):
-                card["last"], card["since"] = new, today
-        if not hits:
-            continue
+            if hit:
+                img = picture_url(card) if then is not None else None
+                hits.append((card, hit[1], len(pages) if img else None))
+                if img:
+                    pages.append(alert_html(card, img, then, new, then_day, today, hit[0]))
+                if hit[0].startswith("Price"):
+                    card["last"], card["since"] = new, today
+            done[(uid, card["key"])] = {k: card.get(k) for k in ("now", "last", "since", "fired")}
         paths = draw(pages) if pages else None
-        try:
-            for card, line, page in hits:  # one message per card: unticking a card removes its own alerts
-                text = "🔔 **Price update**\n" + line
-                if paths and page is not None:
-                    msg = send_pictures(person["thread"], uid, [paths[page]], text)
-                else:
-                    msg = say(person["thread"], uid, text)
-                card.setdefault("msgs", []).append(msg.get("id"))
+        for card, line, page in hits:  # one message per card: stopping a card removes its own alerts
+            try:
+                msg = post(person["thread"], "🔔 **Price update**\n" + line,
+                           paths[page] if paths and page is not None else None, ping=uid)
+                done[(uid, card["key"])]["alert"] = msg.get("id")
                 sent += 1
-        except bot.BotError as error:
-            print("Card Watch: an alert will be retried (%s)." % error)
-            save(state)
-            return
-    state["stamp"] = stamp
-    save(state)
+            except bot.BotError as error:
+                print("Card Watch: an alert could not be sent (%s)." % error)
+
+    def update(s):
+        for uid, person in s["people"].items():
+            for card in person.get("cards", []):
+                new = dict(done.get((uid, card["key"]), {}))
+                alert = new.pop("alert", None)
+                card.update(new)
+                if alert:
+                    card.setdefault("msgs", []).append(alert)
+        s["stamp"] = stamp
+    commit(update, "price alerts")
     print("Card Watch: %d alert message(s) for %d member(s)." % (sent, len(people)))
 
 
-# ---------- one-time setup and going public (run on the Mac) ----------
+# ---------- setup, commands and going public (run on the Mac) ----------
 
 VIEW, SEND, HISTORY, REACT, EMBED = 1 << 10, 1 << 11, 1 << 16, 1 << 6, 1 << 14
-THREAD_SEND = 1 << 38
+THREAD_SEND, ADMIN = 1 << 38, 1 << 3
 CATEGORY = "1575371549060370462"  # 💬 COMMUNITY
 
 
@@ -752,17 +808,44 @@ def app_id():
     return bot.call("GET", "/applications/@me")["id"]
 
 
+def pinned_message():
+    return {"embeds": [{
+        "title": "🔎 Card Watch", "color": COLOR,
+        "description": ("Watch the price of any **One Piece** or **Yu-Gi-Oh!** card. Only you can see it.\n\n"
+                        "**1.** Tap **Open my Card Watch** below. Your own private thread opens (just once, it stays yours).\n"
+                        "**2.** Type `/watch` and a card number there, like `/watch OP05-119`, "
+                        "and tap **✅ Watch this** under the version you want.\n\n"
+                        "You'll get a ping with the card's picture when its price moves."),
+        "footer": {"text": "One Piece & Yu-Gi-Oh! · prices update once a day"}}],
+        "components": [{"type": 1, "components": [{"type": 2, "style": 1, "label": "Open my Card Watch",
+                                                   "emoji": {"name": "🔎"}, "custom_id": "open"}]}],
+        "allowed_mentions": {"parse": []}}
+
+
 def overwrites(public, me):
-    """Hidden: only the owner (and the bot) see it. Public: members see the 🔎 message and tap it, but can't
-    type there; they talk in their own private thread."""
+    """Hidden: only the owner (and the bot) see it. Public: members see the pinned message and use its button
+    and their own thread, but can't type in the channel."""
     everyone = {"id": bot.GUILD_ID, "type": 0, "allow": "0", "deny": str(VIEW | SEND)}
     if public:
-        everyone = {"id": bot.GUILD_ID, "type": 0, "allow": str(VIEW | HISTORY | THREAD_SEND), "deny": str(SEND)}
+        everyone = {"id": bot.GUILD_ID, "type": 0, "allow": str(VIEW | HISTORY | THREAD_SEND), "deny": str(SEND | REACT)}
     return [everyone, {"id": me, "type": 1, "allow": str(VIEW | SEND | EMBED | HISTORY | THREAD_SEND | REACT), "deny": "0"}]
 
 
+def register_commands(public):
+    """/watch and /watchlist in our server. Hidden test: only admins (the owner) see them."""
+    who = None if public else str(ADMIN)
+    commands = [
+        {"name": "watch", "type": 1, "description": "Watch a card's price. Only you see this.",
+         "default_member_permissions": who, "options": [{
+             "type": 3, "name": "card", "description": "The number at the bottom of the card, like OP05-119",
+             "required": True, "max_length": 20}]},
+        {"name": "watchlist", "type": 1, "description": "See the cards you watch. Only you see this.",
+         "default_member_permissions": who}]
+    discord("PUT", "/applications/%s/guilds/%s/commands" % (app_id(), bot.GUILD_ID), commands)
+
+
 def setup():
-    """Hidden #card-watch with the pinned how-to and the 🔎 button. Safe to run again."""
+    """Hidden #card-watch with the pinned how-to and its button; /watch for the owner only. Safe to run again."""
     state = load()
     me = app_id()
     if not state.get("channel"):
@@ -775,10 +858,16 @@ def setup():
         state["message"] = discord("POST", path, pinned_message())["id"]
     else:
         discord("PATCH", "%s/%s" % (path, state["message"]), pinned_message())
+        try:
+            discord("DELETE", "%s/%s/reactions" % (path, state["message"]))  # the old 🔎 reaction
+        except bot.BotError:
+            pass
     discord("PUT", "/channels/%s/pins/%s" % (state["channel"], state["message"]))
-    discord("PUT", "%s/%s/reactions/%s/@me" % (path, state["message"], urllib.parse.quote(EMOJI)))
-    save(state)
-    print("Card Watch is set up (hidden) in channel %s." % state["channel"])
+    dispatch_key(state)
+    register_commands(state.get("public", False))
+    keep = {k: state[k] for k in ("channel", "message", "dispatch", "public") if k in state}
+    commit(lambda s: s.update(keep), "setup")
+    print("Card Watch is set up (%s) in channel %s." % ("public" if state.get("public") else "hidden", state["channel"]))
 
 
 def go_public():
@@ -786,9 +875,11 @@ def go_public():
     me = app_id()
     for o in overwrites(True, me):
         discord("PUT", "/channels/%s/permissions/%s" % (state["channel"], o.pop("id")), o)
+    register_commands(True)
+    commit(lambda s: s.update(public=True), "public")
     print("Card Watch is open to members.")
 
 
 if __name__ == "__main__":
-    {"setup": setup, "public": go_public, "alerts": lambda: alerts(force=True)}.get(
-        sys.argv[1] if len(sys.argv) > 1 else "", run)()
+    {"setup": setup, "public": go_public, "event": event, "alerts": lambda: alerts(force=True)}.get(
+        sys.argv[1] if len(sys.argv) > 1 else "", alerts)()
