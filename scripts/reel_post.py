@@ -13,6 +13,7 @@ Run by .github/workflows/reel.yml:
 """
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -67,6 +68,24 @@ def _not_owners(sound, token, ig):
         return False
 
 
+def _latest():
+    """On GitHub: move to the newest main and its data/reel.json before deciding or posting, so a run that
+    waited behind another one never posts a part that run already posted (the Dec 10 double YGO reel)."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    try:
+        git = lambda *a: subprocess.run(["git", "-C", SITE] + list(a), check=True, timeout=120, capture_output=True)
+        git("fetch", "-q", "--depth=1", "origin", "main")
+        git("reset", "-q", "--soft", "FETCH_HEAD")
+        for f in ("data/reel.json", "data/threads.json"):
+            try:
+                git("checkout", "FETCH_HEAD", "--", f)
+            except subprocess.CalledProcessError:
+                pass
+    except Exception as error:
+        print("Reel: could not refresh from main: %s" % error)
+
+
 def _load():
     try:
         with open(STATE, encoding="utf-8") as h:
@@ -96,6 +115,7 @@ def remember(up, down, then_day, now_day, game="op"):
 
 def due(force=False):
     """Writes reel/today.json and reel/game.txt for the first reel that is due (one per run)."""
+    _latest()
     state, now = _load(), datetime.now(NY)
     today = now.strftime("%Y-%m-%d")
     for game in sorted(POST_HOUR, key=POST_HOUR.get):  # earliest slot first, so a late run never skips Yu-Gi-Oh!
@@ -230,9 +250,13 @@ def post(mp4):
     if text.startswith("YouTube title:"):
         first, _, rest = text.partition("\n")
         title, caption = first.split(":", 1)[1].strip(), rest.strip()
+    _latest()  # another run may have posted while this one was rendering
     state = _load()
     part = _part(state, game)
     today = datetime.now(NY).strftime("%Y-%m-%d")
+    if part.get("posted") == today:
+        print("Reel: already posted today, nothing to do.")
+        return True
     name = "market-watch-%s%s.mp4" % ("" if game == "op" else game + "-", today)
     url = host(mp4, name)
     done = part.setdefault("done", {})
