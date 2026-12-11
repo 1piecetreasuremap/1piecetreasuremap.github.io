@@ -592,15 +592,44 @@ def show_versions(tid, uid, number):
 
 def forget(tid, card):
     """Owner, 2026-12-11: "When you uncheck a card, anything that's related to it should be removed from chat":
-    its picture, its search and its price alerts."""
+    its picture, its price alerts and the private notes about it that are still showing."""
     for mid in [card.get("msg")] + card.get("msgs", []):
         drop_message(tid, mid)
+    for app, token, mid, when in card.get("notes", []):
+        if time.time() - when < 14 * 60:  # Discord lets us remove them for 15 minutes
+            _hook({"app": app, "token": token}, "DELETE", "/messages/%s" % mid, None)
+
+
+def remember_note(uid, key, p, note):
+    """Keeps a private note's address on its card (encrypted), so Stop watching can remove it too."""
+    if not note.get("id"):
+        return
+
+    def add(s):
+        card = find_card(s["people"].get(uid, {}).get("cards", []), key)
+        if card:
+            card["notes"] = [n for n in card.get("notes", []) if time.time() - n[3] < 15 * 60] + [
+                [p["app"], p["token"], note["id"], int(time.time())]]
+    commit(add, "note")
+
+
+def newest():
+    """The member list as it is on GitHub right now (another tap may have changed it since this run started)."""
+    if not ON_GITHUB or DRY:
+        return load()
+    import saveflag
+    try:
+        saveflag._git("fetch", "-q", "origin", "main")
+        _write(STATE, json.loads(saveflag._git("show", "FETCH_HEAD:data/card_watch.json")))
+    except Exception as error:
+        print("Card Watch: using the checked-out list (%s)." % type(error).__name__)
+    return load()
 
 
 # ---------- one button, menu, form or /command, handed over by the Worker ----------
 
 def event(box=None):
-    state = load()
+    state = newest()
     p = open_box(box or os.environ.get("CW_BOX", ""), state)
     uid, kind, cid, mid = str(p["user"]), p["kind"], p.get("custom_id", ""), str(p.get("message", ""))
     if not re.fullmatch(r"\d{5,25}", uid) or not state.get("channel"):
@@ -684,10 +713,10 @@ def event(box=None):
                               limit_text(new["people"][uid]["cards"])),
                            [{"type": 1, "components": [{"type": 2, "style": 1, "label": "Rewatch from today",
                                                         "emoji": {"name": "🔁"}, "custom_id": "rewatch:" + key}]}])
-            return fade(p, [note.get("id")], 60)
         else:
             note = private(p, limit_text(new["people"][uid]["cards"]))
-        return fade(p, [note.get("id")])
+        remember_note(uid, key, p, note)
+        return fade(p, [note.get("id")], 60 if old else 20)
 
     if kind in (3, 5) and (cid.startswith("set:") or cid.startswith("target:")):
         if cid.startswith("set:"):
@@ -746,6 +775,9 @@ def event(box=None):
     if kind == 3 and cid.startswith("stop:"):
         key = cid[5:]
         card = find_card(cards, key)
+        if not card:  # maybe the tap that added it is still saving: look again in a moment
+            time.sleep(8)
+            card = find_card(newest()["people"].get(uid, {}).get("cards", []), key)
         if not card:
             return drop_message(tid, mid)
 
