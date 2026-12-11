@@ -8,6 +8,9 @@
 Sources (free, matched by card number, never by name):
   One Piece: the official product pages of products not released yet. Each revealed card is shown
              there as <number>.webp with alt "Card image of <number> <name>".
+             Plus OPlay's spoiler page (oplaytcg.com/en/spoilers): every revealed card with name, rarity and
+             date. Its picture is used only when OPlay marks it "official"; placeholder pictures never post,
+             those cards wait (not remembered) until a real picture shows up on either site.
   Yu-Gi-Oh!: YGOPRODeck's free card database, cards whose TCG or OCG release date is still ahead
              (TCG only once an English set is listed). Named by card, never by a printing number.
 
@@ -33,6 +36,8 @@ OP_IMG = re.compile(r'<img[^>]*>')
 OP_SRC = re.compile(r'src="([^"]*/((?:OP|ST|EB|PRB|P)\d{2}-\d{3})(_p\d+)?\.webp)"')
 OP_ALT = re.compile(r'alt="([^"]*)"')
 TCGCSV = "https://tcgcsv.com/tcgplayer/68"
+OPLAY = "https://oplaytcg.com/en/spoilers"  # the owner's simulator site (owner, 2026-12-11); robots.txt allows "*" here, not /api/
+OPLAY_UA = {"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot, reads /en/spoilers about every 20 minutes)"}
 YGO_API = "https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&startdate=%s&enddate=2099-12-31&dateregion=%s"
 YGO_IMG = re.compile(r"https://images\.ygoprodeck\.com/images/cards/\d+\.jpg\Z")
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"}
@@ -41,7 +46,7 @@ MAX_SLIDES = 10          # Instagram's carousel limit
 MAX_POSTS_PER_RUN = 2
 MAX_POSTS_PER_DAY = 6    # leaves room under Instagram's daily limit for Market Watch, reels and pulls
 MAX_NEW_AT_ONCE = 150    # more than this at once probably means a source changed: wait for a look
-OP_CREDIT = "Card image from the official One Piece Card Game site. © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
+OP_CREDIT = "Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
 YGO_CREDIT = "Card image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."
 OP_TAGS = "#onepiecetcg #onepiececardgame #optcg #tcg"
 YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
@@ -73,7 +78,8 @@ def op_cards():
     """Cards shown on the official pages of One Piece products that are not out yet."""
     import watch_products
     today, cards = ny_today(), []
-    for product in watch_products.collect():
+    products = watch_products.collect()
+    for product in products:
         try:
             day = datetime.strptime(product["date"], "%B %d, %Y").date()
         except ValueError:
@@ -95,12 +101,82 @@ def op_cards():
             cards.append({"game": "op", "key": "op|" + number + (par or ""), "number": number, "name": name,
                           "parallel": bool(par), "art": art, "img": OP_SITE + src if src.startswith("/") else src,
                           "set": clean(product["title"]), "date": product["date"]})
+    try:
+        oplay_merge(cards, products, today)
+    except Exception as error:  # OPlay is extra: the official pages still work without it
+        print("Spoilers: OPlay not read (%s)." % error)
+    base = {c["number"]: c for c in cards if not c["parallel"] and c["name"]}
+    for c in cards:  # alt arts share their normal version's name
+        if c["parallel"] and not c["name"] and c["number"] in base:
+            c["name"], c["rarity"] = base[c["number"]]["name"], c.get("rarity") or base[c["number"]].get("rarity", "")
     unnamed = [c for c in cards if not c["name"]]
     if unnamed:
         names = tcgplayer_names()
         for c in unnamed:
             c["name"] = names.get(c["number"]) or c["number"]
     return cards
+
+
+def oplay_items(page):
+    """The card list inside OPlay's spoiler page (the data the page itself shows)."""
+    text = page.replace('\\"', '"').replace("\\\\", "\\")
+    start = text.find('"initialCards":{"items":[')
+    if start < 0:
+        raise bot.BotError("OPlay's spoiler page looks different")
+    i = start + len('"initialCards":{"items":')
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == "[":
+            depth += 1
+        elif text[j] == "]":
+            depth -= 1
+            if not depth:
+                return json.loads(text[i:j + 1])
+    raise bot.BotError("OPlay's spoiler page looks different")
+
+
+def oplay_merge(cards, products, today):
+    """Names, rarities and extra revealed cards from OPlay, matched by card number."""
+    request = urllib.request.Request(OPLAY, headers=OPLAY_UA)
+    with urllib.request.urlopen(request, timeout=30) as r:
+        items = oplay_items(r.read().decode("utf-8", "replace"))
+    by_key = {c["key"]: c for c in cards}
+    titles = {}
+    for p in products:
+        m = re.search(r"\[([A-Z]+)-?(\d+)\]", p["title"])
+        if m:
+            titles[m.group(1) + m.group(2)] = (clean(p["title"]), p["date"])
+    waiting = 0
+    for x in items:
+        code = str(x.get("code", ""))
+        if not re.fullmatch(r"(?:OP|ST|EB|PRB|P)\d{2}-\d{3}(?:_p\d+)?", code):
+            continue
+        name, rarity = clean(str(x.get("name") or "")), clean(str(x.get("rarity") or ""), 6)
+        try:
+            day = datetime.strptime(str(x.get("releaseDate") or ""), "%Y-%m-%d").date()
+        except ValueError:
+            day = None
+        if day and day < today:
+            continue
+        known = by_key.get("op|" + code)
+        if known:  # the official page has the picture; OPlay adds the name and rarity
+            known["name"] = known["name"] or name
+            known["rarity"] = known.get("rarity") or rarity
+            continue
+        img = str(x.get("image") or "")
+        if x.get("imageStatus") != "official" or not re.match(r"https://cards\.oplaytcg\.com/[\w/.-]+\.webp(\?v=\d+)?\Z", img):
+            waiting += 1  # placeholder picture: not posted, not remembered, checked again next run
+            continue
+        setcode = str(x.get("setCode") or code[:4])
+        title, date = titles.get(setcode, (setcode, day.strftime("%B %-d, %Y") if day else ""))
+        number, par = code.split("_")[0], "_" in code
+        card = {"game": "op", "key": "op|" + code, "number": number, "name": name, "rarity": rarity,
+                "parallel": par, "art": "", "img": img,
+                "set": title, "date": date or (day.strftime("%B %-d, %Y") if day else "")}
+        cards.append(card)
+        by_key[card["key"]] = card
+    if waiting:
+        print("Spoilers: %d OPlay card(s) still have a placeholder picture, waiting." % waiting)
 
 
 def tcgplayer_names():
@@ -292,7 +368,8 @@ def check(yes):
         for g in group(new):
             print("----\n" + caption(g))
         return
-    pending = {c["key"]: c for c in state.get("pending", [])}
+    fresh = {c["key"]: c for c in found}
+    pending = {c["key"]: fresh.get(c["key"], c) for c in state.get("pending", [])}  # newest names and pictures
     pending.update({c["key"]: c for c in new})
     state["seen"] = sorted(seen | {c["key"] for c in new})
     today = ny_today()

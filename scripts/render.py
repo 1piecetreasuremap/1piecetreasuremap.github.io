@@ -416,7 +416,7 @@ def hype_spoiler_html(card):
     n = len(card["name"]) + len(card.get("number") or "") + 1
     size = 50 if n <= 40 else max(26, int(50 * 40 / n))
     legal = ("Card image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Fan-made, not affiliated" if ygo
-             else "Card image from the official One Piece Card Game site · © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Fan-made, not affiliated")
+             else "Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Fan-made, not affiliated")
     body = """
 <div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>Just revealed</span></div>
 <div class='mega' style='top:120px;--c:%s'>NEW CARD</div>
