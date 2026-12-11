@@ -205,7 +205,7 @@ def upload(token, item, state):
 def run():
     state = _read("youtube.json", {})
     today = datetime.now(NY).strftime("%Y-%m-%d")
-    if state.get("checked") != today:  # once a day: are the YouTube keys still working? (shown by Boss/smoke)
+    if state.get("checked") != today:  # once a day: are the YouTube keys still working? (shown by Social Agent/smoke)
         try:
             token = _token()
             ok = bool(token) and bool(_api(token, "GET", "channels", part="id", mine="true").get("items"))
@@ -237,7 +237,7 @@ def run():
         if tries[item["key"]] >= 3:
             state.setdefault("uploaded", {})[item["key"]] = "failed"
             bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
-                "content": "⚠️ YouTube: \"%s\" failed 3 times (%s). Tell Boss in Claude." % (item.get("label", item["key"]), type(error).__name__),
+                "content": "⚠️ YouTube: \"%s\" failed 3 times (%s). Tell the Social Agent in Claude." % (item.get("label", item["key"]), type(error).__name__),
                 "allowed_mentions": {"parse": []}})
         print("YouTube: %s" % type(error).__name__)
     with open(STATE, "w", encoding="utf-8") as h:

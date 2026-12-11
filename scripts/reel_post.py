@@ -98,7 +98,7 @@ def due(force=False):
     """Writes reel/today.json and reel/game.txt for the first reel that is due (one per run)."""
     state, now = _load(), datetime.now(NY)
     today = now.strftime("%Y-%m-%d")
-    for game in ("op", "ygo"):
+    for game in sorted(POST_HOUR, key=POST_HOUR.get):  # earliest slot first, so a late run never skips Yu-Gi-Oh!
         part = _part(state, game)
         if not part.get("input") or part.get("made") != today or part.get("posted") == today:
             continue
