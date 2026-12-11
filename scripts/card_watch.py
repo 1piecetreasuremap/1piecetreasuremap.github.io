@@ -677,7 +677,11 @@ def event(box=None):
             forget(tid, old)
         for m in siblings + [f.get("head")]:
             drop_message(tid, m)
-        note = private(p, limit_text(new["people"][uid]["cards"]))
+        if old:  # owner, 2026-12-11: say so, in case they deleted the thread and forgot
+            note = private(p, "👀 You're already watching %s. I moved it here; your alert settings stay the same.\n%s"
+                           % (short(card), limit_text(new["people"][uid]["cards"])))
+        else:
+            note = private(p, limit_text(new["people"][uid]["cards"]))
         return fade(p, [note.get("id")])
 
     if kind in (3, 5) and (cid.startswith("set:") or cid.startswith("target:")):
