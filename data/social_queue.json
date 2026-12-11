@@ -393,5 +393,25 @@
   "th": true,
   "kit": true,
   "tries": 0
+ },
+ {
+  "id": "20261211-071537-spoiler",
+  "images": [
+   "posts/20261211-071537-spoiler-1.jpg",
+   "posts/20261211-071537-spoiler-2.jpg",
+   "posts/20261211-071537-spoiler-3.jpg",
+   "posts/20261211-071537-spoiler-4.jpg",
+   "posts/20261211-071537-spoiler-5.jpg",
+   "posts/20261211-071537-spoiler-6.jpg",
+   "posts/20261211-071537-spoiler-7.jpg",
+   "posts/20261211-071537-spoiler-8.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! TCG cards revealed!\n\u2022 Diabellze, Heiress of the Winter Raven's Forest\n\u2022 Helpoemer, Chanter of the Sun God\n\u2022 King of Beasts, Risen from the Valley of Flames\n\u2022 Lava Golem, Steelcage of the Sun God\n\u2022 Makyura, Destructor of the Sun God\n\u2022 Nahar-Dex, Driver of the Seven Swords\n\u2022 Power of the Duelist\n\u2022 The Winged Dragon of Ra, Sun God of Darkness\n\n\ud83d\udce6 Immortal Phoenix\n\ud83d\udcc5 Release: January 28, 2027\n\nCard image \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261211-071537",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]

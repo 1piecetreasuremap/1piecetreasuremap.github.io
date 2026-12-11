@@ -84,100 +84,12 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "game": "ygo",
-   "key": "ygo|63928793",
-   "name": "Diabellze, Heiress of the Winter Raven's Forest",
-   "img": "https://images.ygoprodeck.com/images/cards/63928793.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "TCG",
-   "set": "Immortal Phoenix",
-   "date": "January 28, 2027"
-  },
-  {
-   "game": "ygo",
-   "key": "ygo|82951145",
-   "name": "Helpoemer, Chanter of the Sun God",
-   "img": "https://images.ygoprodeck.com/images/cards/82951145.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "TCG",
-   "set": "Immortal Phoenix",
-   "date": "January 28, 2027"
-  },
-  {
-   "game": "ygo",
-   "key": "ygo|59128241",
-   "name": "King of Beasts, Risen from the Valley of Flames",
-   "img": "https://images.ygoprodeck.com/images/cards/59128241.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "TCG",
-   "set": "Immortal Phoenix",
-   "date": "January 28, 2027"
-  },
-  {
-   "game": "ygo",
-   "key": "ygo|64740385",
-   "name": "Lava Golem, Steelcage of the Sun God",
-   "img": "https://images.ygoprodeck.com/images/cards/64740385.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "TCG",
-   "set": "Immortal Phoenix",
-   "date": "January 28, 2027"
-  },
-  {
-   "game": "ygo",
-   "key": "ygo|18446859",
-   "name": "Makyura, Destructor of the Sun God",
-   "img": "https://images.ygoprodeck.com/images/cards/18446859.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "TCG",
-   "set": "Immortal Phoenix",
-   "date": "January 28, 2027"
-  },
-  {
-   "game": "ygo",
-   "key": "ygo|101403081",
-   "name": "Nahar-Dex, Driver of the Seven Swords",
-   "img": "https://images.ygoprodeck.com/images/cards/101403081.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "TCG",
-   "set": "Immortal Phoenix",
-   "date": "January 28, 2027"
-  },
-  {
-   "game": "ygo",
-   "key": "ygo|71599345",
-   "name": "Power of the Duelist",
-   "img": "https://images.ygoprodeck.com/images/cards/71599345.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "TCG",
-   "set": "Immortal Phoenix",
-   "date": "January 28, 2027"
-  },
-  {
-   "game": "ygo",
-   "key": "ygo|101403030",
-   "name": "The Winged Dragon of Ra, Sun God of Darkness",
-   "img": "https://images.ygoprodeck.com/images/cards/101403030.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "TCG",
-   "set": "Immortal Phoenix",
-   "date": "January 28, 2027"
-  }
- ],
+ "pending": [],
  "posted": [
+  "2026-12-11",
   "2026-12-11",
   "2026-12-11"
  ],
  "live": false,
- "checked": "2026-12-11T06:52:30+00:00"
+ "checked": "2026-12-11T07:16:08+00:00"
 }
