@@ -104,86 +104,86 @@
  ],
  "posted": "2026-12-10",
  "ygo": {
-  "made": "2026-12-10",
+  "made": "2026-12-11",
   "input": {
-   "then": "Dec 9",
-   "now": "Dec 10",
+   "then": "Dec 10",
+   "now": "Dec 11",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Sengenjin",
-     "number": "PP02-EN003",
-     "percent": 191.65833333333333,
-     "before": 120.0,
-     "now": 349.99,
-     "pid": 90821,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/90821_in_1000x1000.jpg"
+     "name": "Meltiel, Sage of the Sky",
+     "number": "STON-EN062",
+     "percent": 457.81250000000006,
+     "before": 7.04,
+     "now": 39.27,
+     "pid": 25716,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25716_in_1000x1000.jpg"
     },
     {
-     "name": "Earthbound Immortal Uru (UTR)",
-     "number": "SOVR-EN025",
-     "percent": 159.8299681190223,
-     "before": 9.41,
-     "now": 24.45,
-     "pid": 58465,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58465_in_1000x1000.jpg"
+     "name": "Giant Rat (Blue)",
+     "number": "DL09-EN005",
+     "percent": 171.91977077363896,
+     "before": 3.49,
+     "now": 9.49,
+     "pid": 77361,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77361_in_1000x1000.jpg"
     },
     {
-     "name": "Exodia the Forbidden One · 1st Edition",
-     "number": "LOB-124",
-     "percent": 103.31783820711983,
-     "before": 673.33,
-     "now": 1369.0,
-     "pid": 21954,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/21954_in_1000x1000.jpg"
+     "name": "Solemn Judgment",
+     "number": "BP01-EN047",
+     "percent": 62.04379562043796,
+     "before": 1.37,
+     "now": 2.22,
+     "pid": 59171,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/59171_in_1000x1000.jpg"
     },
     {
-     "name": "Power of the Guardians · 1st Edition",
-     "number": "MP18-EN208",
-     "percent": 55.48387096774194,
-     "before": 1.55,
-     "now": 2.41,
-     "pid": 174871,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/174871_in_1000x1000.jpg"
+     "name": "Crystal Counter · 1st Edition",
+     "number": "DP07-EN024",
+     "percent": 44.736842105263165,
+     "before": 4.56,
+     "now": 6.6,
+     "pid": 32264,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/32264_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Brain Jacker",
-     "number": "DR3-EN154",
-     "percent": -89.98998998999,
-     "before": 9.99,
-     "now": 1.0,
-     "pid": 25949,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25949_in_1000x1000.jpg"
+     "name": "Lord of D. (Green)",
+     "number": "DL17-EN001",
+     "percent": -47.5,
+     "before": 2.0,
+     "now": 1.05,
+     "pid": 80534,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/80534_in_1000x1000.jpg"
     },
     {
-     "name": "Synchro Control · 1st Edition",
-     "number": "ABPF-EN062",
-     "percent": -61.47540983606557,
-     "before": 10.98,
-     "now": 4.23,
-     "pid": 34565,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/34565_in_1000x1000.jpg"
+     "name": "Crystron Thystvern · 1st Edition",
+     "number": "MP17-EN139",
+     "percent": -46.504559270516715,
+     "before": 3.29,
+     "now": 1.76,
+     "pid": 141540,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/141540_in_1000x1000.jpg"
     },
     {
-     "name": "Dimensional Fissure",
-     "number": "SDDE-EN028",
-     "percent": -47.80487804878048,
-     "before": 2.05,
-     "now": 1.07,
-     "pid": 33015,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33015_in_1000x1000.jpg"
+     "name": "A Legendary Ocean",
+     "number": "HL1-EN003",
+     "percent": -42.120343839541555,
+     "before": 3.49,
+     "now": 2.02,
+     "pid": 25385,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25385_in_1000x1000.jpg"
     },
     {
-     "name": "Dark Magician Girl the Dragon Knight",
-     "number": "DRLG-EN004",
-     "percent": -44.91287240022484,
-     "before": 17.79,
-     "now": 9.8,
-     "pid": 82556,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/82556_in_1000x1000.jpg"
+     "name": "Dark Blade the Dragon Knight",
+     "number": "DR3-EN095",
+     "percent": -40.86859688195992,
+     "before": 8.98,
+     "now": 5.31,
+     "pid": 25890,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25890_in_1000x1000.jpg"
     }
    ]
   },

@@ -413,5 +413,26 @@
   "th": true,
   "kit": true,
   "tries": 0
+ },
+ {
+  "id": "20261211-201546-market-ygo",
+  "images": [
+   "posts/20261211-201546-market-ygo-1.jpg",
+   "posts/20261211-201546-market-ygo-2.jpg",
+   "posts/20261211-201546-market-ygo-3.jpg",
+   "posts/20261211-201546-market-ygo-4.jpg",
+   "posts/20261211-201546-market-ygo-5.jpg",
+   "posts/20261211-201546-market-ygo-6.jpg",
+   "posts/20261211-201546-market-ygo-7.jpg",
+   "posts/20261211-201546-market-ygo-8.jpg",
+   "posts/20261211-201546-market-ygo-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 11\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 10:\n\n\ud83d\udfe2 Meltiel, Sage of the Sky (STON-EN062): $7.04 \u2192 $39.27 (+458%)\n\ud83d\udfe2 Giant Rat (Blue) (DL09-EN005): $3.49 \u2192 $9.49 (+172%)\n\ud83d\udfe2 Solemn Judgment (BP01-EN047): $1.37 \u2192 $2.22 (+62%)\n\ud83d\udfe2 Crystal Counter \u00b7 1st Edition (DP07-EN024): $4.56 \u2192 $6.60 (+45%)\n\ud83d\udd34 Lord of D. (Green) (DL17-EN001): $2.00 \u2192 $1.05 (-48%)\n\ud83d\udd34 Crystron Thystvern \u00b7 1st Edition (MP17-EN139): $3.29 \u2192 $1.76 (-47%)\n\ud83d\udd34 A Legendary Ocean (HL1-EN003): $3.49 \u2192 $2.02 (-42%)\n\ud83d\udd34 Dark Blade the Dragon Knight (DR3-EN095): $8.98 \u2192 $5.31 (-41%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "made": "20261211-201546",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]
