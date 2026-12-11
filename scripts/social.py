@@ -710,7 +710,14 @@ def publish():
     meta = bool(token and page and ig)
     kit = bool(os.environ.get("DISCORD_TOKEN", "").strip())
     q, changed = _load(), False
+    try:
+        import watch_spoilers
+        hold = watch_spoilers.HOLD
+    except Exception:
+        hold = True
     for item in q:
+        if hold and "-spoiler" in item.get("id", ""):
+            continue  # spoiler posts wait for the owner's OK (owner, 2026-12-11: "before u post")
         social_done = not meta or (item["ig"] and (item["fb"] or not FACEBOOK) and (item.get("th", True) or not th_token)) or item["tries"] >= 5
         if social_done and (item.get("kit", True) or not kit):
             continue
