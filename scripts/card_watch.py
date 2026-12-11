@@ -379,7 +379,7 @@ HELP = "Type any card number here, like `OP05-119` or `RA01-EN001`. `list` shows
 OPTIONS = "Want it different? Reply with any % you like (for example `8%`), `every change`, `under 40` or `over 100`."
 
 
-def offer(person, uid, tid, number):
+def offer(person, uid, tid, number, ask=None):
     """Sends a picture of every version, each with a ✅ to tap. Returns the text reply (or None if done)."""
     try:
         found = versions(number)
@@ -408,7 +408,7 @@ def offer(person, uid, tid, number):
         msg = send_pictures(tid, uid, [paths[i]], text, ping=False) if paths else discord(
             "POST", "/channels/%s/messages" % tid, {"content": text, "allowed_mentions": {"parse": []}})
         discord("PUT", "/channels/%s/messages/%s/reactions/%s/@me" % (tid, msg["id"], urllib.parse.quote(OK)))
-        offers[msg["id"]] = dict(f, t=int(time.time()), head=head.get("id", ""))
+        offers[msg["id"]] = dict(f, t=int(time.time()), head=head.get("id", ""), ask=ask)
     return None
 
 
@@ -420,7 +420,7 @@ def add_card(person, f, msg=None):
     if len(cards) >= MAX_CARDS:
         return False, ("You're watching %d cards, the most for now. Untick ✅ on a card you watch (or type `stop` "
                        "and its number) to make room." % MAX_CARDS)
-    card = dict({k: v for k, v in f.items() if k not in ("t", "head")}, last=f["price"], now=f["price"],
+    card = dict({k: v for k, v in f.items() if k not in ("t", "head", "ask")}, last=f["price"], now=f["price"],
                 since=datetime.now(NY).strftime("%b %-d"), mode="pct", pct=DEFAULT_PCT, msg=msg)
     cards.append(card)
     return True, ("✅ Watching %s at %s.\nI'll ping you here %s.\n%s\n%s"
@@ -433,6 +433,16 @@ def limit_text(cards):
         len(cards), MAX_CARDS, "%d left" % left if left else "your list is full")
 
 
+def forget(tid, card):
+    """Owner, 2026-12-11: "When you uncheck a card, anything that's related to it should be removed from chat":
+    its picture, the member's search, the confirmation, option changes and price alerts."""
+    for mid in [card.get("msg")] + card.get("msgs", []):
+        drop_message(tid, mid)
+
+
+TOUCH = {}  # the card a member's last option message changed (so both messages go when it's unticked)
+
+
 def drop_message(tid, mid):
     """Deletes one of the bot's messages in the thread (quietly, if it's already gone)."""
     if not mid:
@@ -443,20 +453,21 @@ def drop_message(tid, mid):
         pass
 
 
-def handle(person, uid, tid, text):
+def handle(person, uid, tid, text, mid=None):
     """One message from a member, in their own thread. Returns the text reply (None if already answered)."""
     words = re.sub(r"\s+", " ", "".join(c for c in text if c.isprintable())).strip()[:60]
     low = words.lower().strip(" .!?")
     cards = person.setdefault("cards", [])
     m = re.fullmatch(r"([a-z0-9]{1,6}-[a-z]{0,2}\d{3}[a-z]?)", low.replace(" ", ""))
     if m:
-        return offer(person, uid, tid, m.group(1).upper())
+        return offer(person, uid, tid, m.group(1).upper(), mid)
     m = re.fullmatch(r"(under|below|over|above) \$?(\d+(?:\.\d{1,2})?)", low)
     p = re.fullmatch(r"(\d+(?:\.\d+)?) ?%", low)
     if m or p or low in ("every change", "every", "any", "all changes"):
         if not cards:
             return "Add a card first. " + HELP
         card = cards[-1]
+        TOUCH["card"] = card
         if m:
             card["mode"] = "under" if m.group(1) in ("under", "below") else "over"
             card["target"] = float(m.group(2))
@@ -479,14 +490,14 @@ def handle(person, uid, tid, text):
         what = m.group(1).strip()
         if what == "all":
             for c in cards:
-                drop_message(tid, c.get("msg"))
+                forget(tid, c)
             gone, cards[:] = len(cards), []
             return "Stopped all %d card(s)." % gone
         if re.fullmatch(r"\d{1,2}", what):
             i = int(what) - 1
             if 0 <= i < len(cards):
                 c = cards.pop(i)
-                drop_message(tid, c.get("msg"))
+                forget(tid, c)
                 return "Stopped %s." % short(c)
             return "Type `list` to see the numbers."
         keep = [c for c in cards if c["number"] != what.upper()]
@@ -494,7 +505,7 @@ def handle(person, uid, tid, text):
             return "You're not watching %s. Type `list` to see your cards." % what.upper()
         for c in cards:
             if c not in keep:
-                drop_message(tid, c.get("msg"))
+                forget(tid, c)
         gone, cards[:] = len(cards) - len(keep), keep
         return "Stopped %s (%d version%s)." % (what.upper(), gone, "" if gone == 1 else "s")
     return "I didn't get that. " + HELP
@@ -588,8 +599,7 @@ def picks(person, uid, tid):
                 m = {}  # the picture is gone: treat it as unticked
         if not ticked(m):
             cards.remove(card)
-            drop_message(tid, card["msg"])
-            say(tid, uid, "Stopped watching %s.\n%s" % (short(card), limit_text(cards)))
+            forget(tid, card)  # no reply: the thread stays neat
     for mid in list(offers):
         f = offers.get(mid)
         if not f or not ticked(recent.get(mid, {})):
@@ -607,7 +617,9 @@ def picks(person, uid, tid):
                 discord("DELETE", "/channels/%s/messages/%s/reactions/%s/%s" % (tid, mid, urllib.parse.quote(OK), uid))
             except bot.BotError:
                 pass
-        say(tid, uid, reply)
+        sent = say(tid, uid, reply)
+        if added:
+            cards[-1]["msgs"] = [x for x in (f.get("ask"), sent.get("id")) if x]
 
 
 def read_threads(state):
@@ -627,9 +639,12 @@ def read_threads(state):
                 person["seen"] = max(person["seen"], m["id"], key=int)
                 if m["author"].get("bot") or m["author"]["id"] != uid or m.get("type") not in (0, 19):
                     continue
-                reply = handle(person, uid, tid, m.get("content", ""))
+                TOUCH.clear()
+                reply = handle(person, uid, tid, m.get("content", ""), m["id"])
                 if reply:
-                    say(tid, uid, reply)
+                    sent = say(tid, uid, reply)
+                    if TOUCH.get("card"):
+                        TOUCH["card"].setdefault("msgs", []).extend(x for x in (m["id"], sent.get("id")) if x)
         if person.get("offers") or any(c.get("msg") for c in person.get("cards", [])):
             busy = True
             picks(person, uid, tid)
@@ -691,7 +706,7 @@ def alerts(force=False):
     today = datetime.now(NY).strftime("%b %-d")
     sent = 0
     for uid, person in people.items():
-        lines, pages = [], []
+        hits, pages = [], []
         for card in person["cards"]:
             new = prices.get((card["game"], card["key"]), card.get("now"))
             then, then_day = card.get("last"), card.get("since", "")
@@ -699,25 +714,28 @@ def alerts(force=False):
             hit = due(card, new)
             if not hit:
                 continue
-            lines.append(hit[1])
             img = picture_url(card) if then is not None else None
+            hits.append((card, hit[1], len(pages) if img else None))
             if img:
                 pages.append(alert_html(card, img, then, new, then_day, today, hit[0]))
             if hit[0].startswith("Price"):
                 card["last"], card["since"] = new, today
-        if lines:
-            try:
-                paths = draw(pages[:10]) if pages else None
-                text = "🔔 **Price update**\n" + "\n".join(lines)
-                if paths:
-                    send_pictures(person["thread"], uid, paths, text)
+        if not hits:
+            continue
+        paths = draw(pages) if pages else None
+        try:
+            for card, line, page in hits:  # one message per card: unticking a card removes its own alerts
+                text = "🔔 **Price update**\n" + line
+                if paths and page is not None:
+                    msg = send_pictures(person["thread"], uid, [paths[page]], text)
                 else:
-                    say(person["thread"], uid, text)
+                    msg = say(person["thread"], uid, text)
+                card.setdefault("msgs", []).append(msg.get("id"))
                 sent += 1
-            except bot.BotError as error:
-                print("Card Watch: an alert will be retried (%s)." % error)
-                save(state)
-                return
+        except bot.BotError as error:
+            print("Card Watch: an alert will be retried (%s)." % error)
+            save(state)
+            return
     state["stamp"] = stamp
     save(state)
     print("Card Watch: %d alert message(s) for %d member(s)." % (sent, len(people)))
