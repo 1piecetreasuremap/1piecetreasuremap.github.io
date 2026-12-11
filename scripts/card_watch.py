@@ -513,7 +513,7 @@ WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it,
            "2. You'll get a picture of every version with today's price.\n"
            "3. Tap ✅ under the version you want to watch.\n\n"
            "Then you'll get a ping here when its price moves 5% or more. To change that, reply with any % you like "
-           "(for example `8%`), `every change`, `under 40` or `over 100`. `list` shows your cards, `stop ST13-012` stops one.\n"
+           "(for example `8%`), `every change`, `under 40` or `over 100`.\n\nYou can watch up to 10 cards. To stop one, untick ✅ on its picture. `list` shows your cards.\n"
            "Answers take up to 20 minutes.")
 
 
