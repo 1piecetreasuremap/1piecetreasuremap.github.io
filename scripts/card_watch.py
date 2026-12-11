@@ -75,7 +75,7 @@ def _hook(p, method, path, body):
         print("DRY_RUN %s %s" % (method, json.dumps(body, ensure_ascii=False)[:300]))
         return {}
     request = urllib.request.Request("%s/webhooks/%s/%s%s" % (API, p["app"], p["token"], path),
-                                     data=json.dumps(body).encode(), method=method,
+                                     data=None if body is None else json.dumps(body).encode(), method=method,
                                      headers={"Content-Type": "application/json", "User-Agent": UA})
     try:
         with urllib.request.urlopen(request, timeout=30) as r:
@@ -100,6 +100,17 @@ def private(p, content, components=None):
     if components:
         body["components"] = components
     return _hook(p, "POST", "", body)
+
+
+def fade(p, mids, seconds=20):
+    """Owner, 2026-12-11: "it feels repetitive ... less crowded". Short notes only that member sees go away by
+    themselves after a few seconds ("@original" = the reply to the button)."""
+    mids = [m for m in mids if m]
+    if not mids or DRY:
+        return
+    time.sleep(seconds)
+    for m in mids:
+        _hook(p, "DELETE", "/messages/%s" % m, None)
 
 
 def say(thread, user, text, components=None):
@@ -513,15 +524,11 @@ def card_text(card):
 SEARCH = [{"type": 1, "components": [{"type": 2, "style": 1, "label": "Search a card", "emoji": {"name": "🔎"},
                                       "custom_id": "search"}]}]
 
-WELCOME = ("this is your private **Card Watch** thread 🔎 Only you can see it, and it stays yours: come back anytime.\n\n"
-           "**How to search a card**\n"
-           "1. Tap **🔎 Search a card** below and type the number from the bottom of any **One Piece** or **Yu-Gi-Oh!** "
-           "card, like `ST13-012`, `OP05-119` or `RA01-EN001`\n"
-           "2. You'll get a picture of every version with today's price.\n"
-           "3. Tap **✅ Watch this** under the version you want.\n\n"
-           "Then you'll get a ping here when its price moves 5% or more. To change that, use the menu under your card "
-           "(any % you like, every change, under or over a price).\n\n"
-           "You can watch up to 10 cards. To stop one, tap **Stop watching** under it.")
+WELCOME = ("your private **Card Watch** 🔎 Only you can see this thread, and it stays yours.\n"
+           "**1.** Tap **Search a card** and type the number from the bottom of any **One Piece** or **Yu-Gi-Oh!** card, "
+           "like `OP05-119` or `RA01-EN001`.\n"
+           "**2.** Tap **✅ Watch this** under the version you want.\n"
+           "You'll get a ping here when its price moves. Change when under each card, or tap **Stop watching**. Up to 10 cards.")
 
 
 # ---------- the member's thread ----------
@@ -538,7 +545,11 @@ def ensure_thread(state, uid):
     thread = discord("POST", "/channels/%s/threads" % state["channel"], {
         "name": "🔎 Card Watch", "type": 12, "invitable": False, "auto_archive_duration": 10080})
     discord("PUT", "/channels/%s/thread-members/%s" % (thread["id"], uid))
-    say(thread["id"], uid, WELCOME, SEARCH)
+    hello = say(thread["id"], uid, WELCOME, SEARCH)
+    try:
+        discord("PUT", "/channels/%s/pins/%s" % (thread["id"], hello["id"]))
+    except bot.BotError:
+        pass
     return thread["id"], True
 
 
@@ -564,7 +575,7 @@ def show_versions(tid, uid, number):
     if not shown:
         return {}, "I found **%s** but no exact picture of it yet. Please try again tomorrow." % number
     extra = len(found) - len(shown)
-    head = say(tid, uid, "**%s** · %s · %d version%s. Tap **✅ Watch this** under the one you want.%s" % (
+    head = post(tid, "**%s** · %s · %d version%s. Tap **✅ Watch this** under the one you want.%s" % (
         found[0]["name"], number, len(shown), "" if len(shown) == 1 else "s",
         " (%d more without a picture yet.)" % extra if extra else ""))
     paths = draw([version_html(f, img, i + 1, len(shown)) for i, (f, img) in enumerate(shown)])
@@ -598,7 +609,8 @@ def event(box=None):
         tid, new = ensure_thread(state, uid)
         if new:
             commit(lambda s: s["people"].setdefault(uid, {"cards": []}).update(thread=tid), "opened a thread")
-        return respond(p, "Your private Card Watch thread is here: <#%s> 👈" % tid)
+        respond(p, "Your Card Watch: <#%s> 👈" % tid)
+        return fade(p, ["@original"], 15)
 
     if (kind == 2 and p.get("name") == "watch") or (kind == 5 and cid == "search_form"):
         if kind == 5:
@@ -607,15 +619,13 @@ def event(box=None):
             typed = next((str(o.get("value", "")) for o in p.get("options", []) if o.get("name") == "card"), "")
         number = re.sub(r"\s+", "", typed).upper()[:20]
         if not ANY_NUMBER.fullmatch(number):
-            respond(p, "Type the number at the bottom of the card, like `OP05-119` or `RA01-EN001`.")
-            return private(p, "Try again 👇", SEARCH)
+            return respond(p, "Type the number at the bottom of the card, like `OP05-119` or `RA01-EN001`.", SEARCH)
         tid, new = ensure_thread(state, uid)
         if str(p.get("channel", "")) != tid:
-            respond(p, "Sending **%s** to your private thread <#%s> 👈" % (number, tid))
+            respond(p, "Sending **%s** to your Card Watch <#%s> 👈" % (number, tid))
         offers, problem = show_versions(tid, uid, number)
         if problem:
-            respond(p, problem)
-            return private(p, "Try another 👇", SEARCH)
+            return respond(p, problem, SEARCH)
         old = time.time() - OFFER_DAYS * 86400
 
         def add(s):
@@ -626,9 +636,7 @@ def event(box=None):
                 mine.pop(k)
             mine.update(offers)
         commit(add, "showed versions")
-        if str(p.get("channel", "")) == tid:
-            respond(p, "Here they are 👇 Tap **✅ Watch this** under the one you want.")
-        return
+        return fade(p, ["@original"], 0)  # the pictures speak for themselves
 
     if kind == 2 and p.get("name") == "watchlist":
         if not cards:
@@ -661,7 +669,8 @@ def event(box=None):
         respond(p, card_text(card), card_controls(card))
         for m in siblings + [f.get("head")]:
             drop_message(tid, m)
-        return private(p, "✅ Watching %s.\n%s" % (short(card), limit_text(new["people"][uid]["cards"])), SEARCH)
+        note = private(p, limit_text(new["people"][uid]["cards"]))
+        return fade(p, [note.get("id")])
 
     if kind in (3, 5) and (cid.startswith("set:") or cid.startswith("target:")):
         if cid.startswith("set:"):
@@ -704,7 +713,8 @@ def event(box=None):
                 who["cards"] = [c for c in who.get("cards", []) if c["key"] != key]
         new = commit(drop, "stopped a card")
         forget(tid, card)
-        return private(p, "Stopped watching %s.\n%s" % (short(card), limit_text(new["people"].get(uid, {}).get("cards", []))), SEARCH)
+        note = private(p, "Stopped watching %s. %s" % (short(card), limit_text(new["people"].get(uid, {}).get("cards", []))))
+        return fade(p, [note.get("id")])
 
 
 # ---------- daily alerts (after every bot run) ----------
