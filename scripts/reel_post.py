@@ -240,6 +240,34 @@ def kit(url, title, caption, label=""):
     say(social.tiktok_text(caption))
 
 
+def _commit(change, note):
+    """Saves one change to data/reel.json on GitHub RIGHT AWAY (on top of the newest main), so a part that was
+    posted is never forgotten. Before, the state was saved once at the end and a push conflict (the bot also
+    writes reel.json) silently lost it, and the next run posted the same reel again (Dec 10, IG + Threads)."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        state = _load()
+        change(state)
+        _save(state)
+        return
+    git = lambda *a: subprocess.run(["git", "-C", SITE, "-c", "user.name=Treasure Map",
+                                     "-c", "user.email=1piecetreasuremap@users.noreply.github.com"] + list(a),
+                                    check=True, timeout=120, capture_output=True)
+    for attempt in range(6):
+        _latest()
+        state = _load()
+        change(state)
+        _save(state)
+        try:
+            if subprocess.run(["git", "-C", SITE, "diff", "--quiet", "--", "data/reel.json"]).returncode == 0:
+                return  # already saved by someone else
+            git("commit", "-q", "-m", "Reel: " + note, "--", "data/reel.json")
+            git("push", "-q", "origin", "HEAD:main")
+            return
+        except subprocess.CalledProcessError:
+            time.sleep(5 + 5 * attempt)
+    raise RuntimeError("could not save to GitHub that the reel was posted (%s)" % note)
+
+
 def post(mp4):
     try:
         with open(TODAY_GAME) as h:
@@ -253,47 +281,61 @@ def post(mp4):
         first, _, rest = text.partition("\n")
         title, caption = first.split(":", 1)[1].strip(), rest.strip()
     _latest()  # another run may have posted while this one was rendering
-    state = _load()
-    part = _part(state, game)
     today = datetime.now(NY).strftime("%Y-%m-%d")
+    part = _part(_load(), game)
     if part.get("posted") == today:
         print("Reel: already posted today, nothing to do.")
         return True
     name = "market-watch-%s%s.mp4" % ("" if game == "op" else game + "-", today)
     url = host(mp4, name)
-    done = part.setdefault("done", {})
-    part["youtube"] = {"day": today, "url": url, "title": title or social.youtube_title(caption), "caption": caption,
-                       "label": "%sMarket Watch reel" % GAME[game][2]}  # youtube.py uploads it from the bot
+    youtube = {"day": today, "url": url, "title": title or social.youtube_title(caption), "caption": caption,
+               "label": "%sMarket Watch reel" % GAME[game][2]}  # youtube.py uploads it from the bot
+
+    def mark(key):
+        def change(state):
+            p = _part(state, game)
+            p.setdefault("done", {})[key] = today
+            p["youtube"] = youtube
+            state.setdefault("assets", [])
+            if name not in state["assets"]:
+                state["assets"].append(name)
+            if all(p["done"].get(k) == today for k in ("ig", "th", "kit")):
+                p["posted"] = today
+        _commit(change, "%s %s posted" % (game, key))
+
+    def done(key):
+        _latest()
+        return _part(_load(), game).get("done", {}).get(key) == today
+
     errors = []
-    if not done.get("ig") == today:
+    if not done("ig"):
         try:
             media, token = instagram(url, caption, pick_sound(game, name))
-            done["ig"] = today
-            social.share_nudge(media, token)
         except Exception as error:
             errors.append("Instagram: %s" % error)
-    if not done.get("th") == today:
+        else:
+            mark("ig")  # saved before anything else can fail
+            try:
+                social.share_nudge(media, token)
+            except Exception as error:
+                print("Reel: share nudge: %s" % error)
+    if not done("th"):
         try:
             threads(url, caption)
-            done["th"] = today
         except Exception as error:
             errors.append("Threads: %s" % error)
-    if not done.get("kit") == today:
+        else:
+            mark("th")
+    if not done("kit"):
         try:
             kit(url, title or social.youtube_title(caption), caption, GAME[game][2])
-            done["kit"] = today
         except Exception as error:
             errors.append("Post kit: %s" % error)
-    state.setdefault("assets", [])
-    if name not in state["assets"]:
-        state["assets"].append(name)
-    if not errors:
-        part["posted"] = today
-    _save(state)
+        else:
+            mark("kit")
     for e in errors:
         print("Reel: %s" % e)
     return not errors
-
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["due"]:
