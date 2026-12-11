@@ -1,0 +1,72 @@
+name: Market Watch reels (backup)
+# Runs after every Treasure Map bot run (every 20 min, reliable) so a reel is never skipped
+# when GitHub drops the scheduled runs. Posts nothing if no reel is due or it already posted.
+on:
+  workflow_run:
+    workflows: ["Treasure Map bot"]
+    types: [completed]
+permissions:
+  contents: write
+concurrency: reel
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Is a reel due?
+        id: due
+        run: echo "go=$(python3 scripts/reel_post.py due ${{ inputs.test && '--force' || '' }})" >> "$GITHUB_OUTPUT"
+      - if: steps.due.outputs.go == 'yes'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - if: steps.due.outputs.go == 'yes'
+        uses: actions/cache@v4
+        with:
+          path: reel/voices
+          key: voices-kokoro-v1.0-piper-ryan
+      - name: Install video tools
+        if: steps.due.outputs.go == 'yes'
+        working-directory: reel
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-color-emoji libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          npm ci --no-audit --no-fund
+          python3 -m pip install --quiet -r requirements.txt
+      - name: Make the reel
+        if: steps.due.outputs.go == 'yes'
+        working-directory: reel
+        env:
+          PYTHON: python3
+        run: node render.mjs today.json out/reel.mp4
+      - name: Keep the test video
+        if: steps.due.outputs.go == 'yes' && inputs.test
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reel
+          path: reel/out/
+          retention-days: 3
+      - name: Post the reel
+        if: steps.due.outputs.go == 'yes' && !inputs.test
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_IG_ID: ${{ secrets.META_IG_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_ID: ${{ secrets.THREADS_ID }}
+          SECRET_KEEPER: ${{ secrets.SECRET_KEEPER }}
+        run: python3 scripts/reel_post.py post reel/out/reel.mp4
+      - name: Save
+        if: always() && steps.due.outputs.go == 'yes' && !inputs.test
+        run: |
+          git add data/reel.json data/threads.json
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git config user.name "Treasure Map"
+          git config user.email "1piecetreasuremap@users.noreply.github.com"
+          git commit -m "Reel posted"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
