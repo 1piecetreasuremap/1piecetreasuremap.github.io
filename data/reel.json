@@ -1,84 +1,66 @@
 {
- "made": "2026-12-10",
+ "made": "2026-12-11",
  "input": {
-  "then": "Dec 9",
-  "now": "Dec 10",
+  "then": "Dec 10",
+  "now": "Dec 11",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Saint Gunko (060) (Super Leader Alternate Art)",
-    "number": "OP18-060",
-    "percent": 63.23813147096389,
-    "before": 367.99,
-    "now": 600.7,
-    "pid": 731750,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/731750_in_1000x1000.jpg"
+    "name": "Charlotte Pudding (Online Regional 2023) Participant",
+    "number": "ST07-008",
+    "percent": 60.239784683141664,
+    "before": 40.87,
+    "now": 65.49,
+    "pid": 482233,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/482233_in_1000x1000.jpg"
    },
    {
-    "name": "Mr.2.Bon.Kurei (Bentham)",
-    "number": "OP14-091",
-    "percent": 29.040097205346278,
-    "before": 8.23,
-    "now": 10.62,
-    "pid": 670639,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/670639_in_1000x1000.jpg"
-   },
-   {
-    "name": "Don Marlon",
-    "number": "OP17-052",
-    "percent": 17.917675544794196,
-    "before": 4.13,
-    "now": 4.87,
-    "pid": 712697,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712697_in_1000x1000.jpg"
-   },
-   {
-    "name": "Mr. 1 (Daz.Bonez)",
-    "number": "EB01-027",
-    "percent": 16.308119361554485,
-    "before": 14.41,
-    "now": 16.76,
-    "pid": 544557,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/544557_in_1000x1000.jpg"
+    "name": "Gamma Knife (Pirate Foil)",
+    "number": "OP05-077",
+    "percent": 14.016172506738556,
+    "before": 3.71,
+    "now": 4.23,
+    "pid": 656075,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656075_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Saint Gunko (084)",
-    "number": "OP18-084",
-    "percent": -25.925925925925927,
-    "before": 2.16,
-    "now": 1.6,
-    "pid": 732996,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/732996_in_1000x1000.jpg"
+    "name": "Dracule Mihawk (Regionals Finalist Card Set 26-27)",
+    "number": "ST12-003",
+    "percent": -20.908096280087527,
+    "before": 91.4,
+    "now": 72.29,
+    "pid": 683986,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/683986_in_1000x1000.jpg"
    },
    {
-    "name": "Event Pack Vol. 9",
+    "name": "Miss.Goldenweek (Marianne) - P-146 (Premium Card Collection -Live Action Edition",
+    "number": "P-146",
+    "percent": -17.154811715481177,
+    "before": 4.78,
+    "now": 3.96,
+    "pid": 690667,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/690667_in_1000x1000.jpg"
+   },
+   {
+    "name": "Charlotte Pudding (Regionals Finalist Card Set 26-27)",
+    "number": "OP12-071",
+    "percent": -16.59271489010422,
+    "before": 96.91,
+    "now": 80.83,
+    "pid": 683984,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/683984_in_1000x1000.jpg"
+   },
+   {
+    "name": "One Piece Card Game Illustration Box Vol. 9",
     "number": "",
-    "percent": -19.60784313725491,
-    "before": 11.22,
-    "now": 9.02,
-    "pid": 709534,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/709534_in_1000x1000.jpg"
-   },
-   {
-    "name": "Monkey.D.Luffy (061)",
-    "number": "EB02-061",
-    "percent": -17.070116861435725,
-    "before": 23.96,
-    "now": 19.87,
-    "pid": 629165,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/629165_in_1000x1000.jpg"
-   },
-   {
-    "name": "Miss Doublefinger(Zala) (Full Art)",
-    "number": "OP05-073",
-    "percent": -16.312330885195216,
-    "before": 25.87,
-    "now": 21.65,
-    "pid": 593465,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/593465_in_1000x1000.jpg"
+    "percent": -15.770148705709559,
+    "before": 54.47,
+    "now": 45.88,
+    "pid": 733411,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733411_in_1000x1000.jpg"
    }
   ]
  },
