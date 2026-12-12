@@ -27,7 +27,8 @@ def problems(now):
     today, hm = now.strftime("%Y-%m-%d"), now.hour * 100 + now.minute
     found = []
     ygo, reel, market = _read("ygo_market.json"), _read("reel.json"), _read("market.json")
-    # Owner 2026-12-11: YGO carousel ~+10 min after prices, YGO reel ~+25, OP carousel ~+55, OP reel ~+70.
+    # Owner 2026-12-11: YGO carousel ~+30 min after prices, YGO reel ~+40, OP carousel ~+70, OP reel ~+80
+    # (a reel waits up to 35 min for its own carousel, so the reel alarms allow for that).
     stamp = str(ygo.get("updated", ""))
     try:
         after = (now - datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")).total_seconds() / 60 if stamp else -1
@@ -41,11 +42,11 @@ def problems(now):
     if landed_today and after >= 40 and ygo.get("pending") and ygo.get("day") != today:
         found.append(("ygo-carousel", "the Yu-Gi-Oh! Market Watch carousel hasn't posted today"))
     y = reel.get("ygo", {})
-    if landed_today and after >= 60 and y.get("made") == today and y.get("posted") != today:
+    if landed_today and after >= 80 and y.get("made") == today and y.get("posted") != today:
         found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
     if landed_today and after >= 110 and not str(market.get("updated", "")).startswith(today):
         found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today"))
-    if landed_today and after >= 130 and reel.get("made") == today and reel.get("posted") != today:
+    if landed_today and after >= 140 and reel.get("made") == today and reel.get("posted") != today:
         found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
     cw = _read("card_watch.json")  # Card Watch alerts: should follow the prices within ~1 hour
     if landed_today and after >= 60 and cw.get("watching") and cw.get("stamp") != stamp:

@@ -82,27 +82,13 @@ def card(m, names):
 
 
 def op_waits(stamp):
-    """Owner, 2026-12-11: each game's carousel and reel go out as a pair, Yu-Gi-Oh! first
-    (prices ~3:05 PM NY -> YGO carousel ~3:15, YGO reel ~3:30, OP carousel ~4:00, OP reel ~4:15).
-    One Piece waits until the Yu-Gi-Oh! reel is out (or there is no Yu-Gi-Oh! post today),
-    never earlier than 45 min and never later than 85 min after the prices land."""
+    """Owner, 2026-12-11: each game's carousel and reel are a pair, but One Piece never waits for Yu-Gi-Oh! posts.
+    One Piece simply starts 45 min after the prices land, so the two pairs do not mix. Only the clock decides."""
     try:
         landed = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")
     except ValueError:
         return False
-    minutes = (datetime.now(timezone.utc) - landed).total_seconds() / 60
-    if minutes >= 85:
-        return False
-    if minutes < 45:
-        return True
-    today = datetime.now(NY).strftime("%Y-%m-%d")
-    read = lambda path: json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
-    if read(os.path.join(bot.DATA, "reel.json")).get("ygo", {}).get("posted") == today:
-        return False
-    ygo = read(YGO_FILE)
-    if ygo.get("updated") == stamp and not ygo.get("pending") and ygo.get("day") != today:
-        return False  # no Yu-Gi-Oh! moves today, so nothing to wait for
-    return True
+    return (datetime.now(timezone.utc) - landed).total_seconds() / 60 < 45
 
 
 def maybe_post():
@@ -111,7 +97,7 @@ def maybe_post():
     if not state["channel"] or stamp == state["updated"]:
         return
     if op_waits(stamp):
-        print("Market watch: One Piece waits for the Yu-Gi-Oh! carousel + reel to go first.")
+        print("Market watch: One Piece starts 45 min after the prices land.")
         return
     prices, names = today_prices()
     if len(prices) < 500:

@@ -18,7 +18,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 import social
@@ -115,6 +115,27 @@ def remember(up, down, then_day, now_day, game="op"):
     _save(state)
 
 
+CAROUSEL_WAIT = 35  # minutes: the longest a reel ever waits for its own carousel
+
+
+def _carousel_first(game):
+    """True while this game's carousel was queued under 35 min ago and is not on Instagram yet (owner, 2026-12-11:
+    carousel and its reel stay a pair, with a little time between them). Making the video then takes ~10 min, which
+    is the gap. A late or failed carousel never blocks the reel: after 35 min, or on any doubt, the reel goes."""
+    try:
+        with open(os.path.join(SITE, "data", "social_queue.json"), encoding="utf-8") as h:
+            queue = json.load(h)
+        for item in queue:
+            if not item["id"].endswith("-market" if game == "op" else "-market-" + game) or item.get("ig"):
+                continue
+            queued = datetime.strptime(item["id"][:15], "%Y%m%d-%H%M%S").replace(tzinfo=timezone.utc)
+            if 0 <= (datetime.now(timezone.utc) - queued).total_seconds() / 60 < CAROUSEL_WAIT:
+                return True
+    except Exception as error:
+        print("Reel: could not check the carousel (%s), so the reel goes." % type(error).__name__, file=sys.stderr)
+    return False
+
+
 def due(force=False):
     """Writes reel/today.json and reel/game.txt for the first reel that is due (one per run)."""
     _latest()
@@ -126,6 +147,8 @@ def due(force=False):
             continue
         if now.hour < POST_HOUR[game] and not force:
             continue
+        if not force and _carousel_first(game):
+            continue  # checked again after the next bot run (every ~20 min)
         os.makedirs(os.path.dirname(TODAY_INPUT), exist_ok=True)
         with open(TODAY_INPUT, "w", encoding="utf-8") as h:
             json.dump(part["input"], h, ensure_ascii=False)
