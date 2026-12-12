@@ -1,66 +1,84 @@
 {
- "made": "2026-12-11",
+ "made": "2026-12-12",
  "input": {
-  "then": "Dec 10",
-  "now": "Dec 11",
+  "then": "Dec 11",
+  "now": "Dec 12",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Charlotte Pudding (Online Regional 2023) Participant",
-    "number": "ST07-008",
-    "percent": 60.239784683141664,
-    "before": 40.87,
-    "now": 65.49,
-    "pid": 482233,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/482233_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (033)",
+    "number": "OP07-033",
+    "percent": 26.52616998120115,
+    "before": 101.07,
+    "now": 127.88,
+    "pid": 552107,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/552107_in_1000x1000.jpg"
    },
    {
-    "name": "Gamma Knife (Pirate Foil)",
-    "number": "OP05-077",
-    "percent": 14.016172506738556,
-    "before": 3.71,
-    "now": 4.23,
-    "pid": 656075,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656075_in_1000x1000.jpg"
+    "name": "Sanji",
+    "number": "OP06-119",
+    "percent": 18.678160919540225,
+    "before": 3.48,
+    "now": 4.13,
+    "pid": 541662,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/541662_in_1000x1000.jpg"
+   },
+   {
+    "name": "Brook (Round 1 Promo)",
+    "number": "OP11-056",
+    "percent": 15.296198054818731,
+    "before": 11.31,
+    "now": 13.04,
+    "pid": 707251,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/707251_in_1000x1000.jpg"
+   },
+   {
+    "name": "Impel Down",
+    "number": "OP02-092",
+    "percent": 12.897526501766777,
+    "before": 11.32,
+    "now": 12.78,
+    "pid": 486648,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/486648_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Dracule Mihawk (Regionals Finalist Card Set 26-27)",
-    "number": "ST12-003",
-    "percent": -20.908096280087527,
-    "before": 91.4,
-    "now": 72.29,
-    "pid": 683986,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/683986_in_1000x1000.jpg"
+    "name": "Shanks (Illustration Box Vol.10)",
+    "number": "OP16-006",
+    "percent": -61.53846153846154,
+    "before": 10.53,
+    "now": 4.05,
+    "pid": 733600,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733600_in_1000x1000.jpg"
    },
    {
-    "name": "Miss.Goldenweek (Marianne) - P-146 (Premium Card Collection -Live Action Edition",
-    "number": "P-146",
-    "percent": -17.154811715481177,
-    "before": 4.78,
-    "now": 3.96,
-    "pid": 690667,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/690667_in_1000x1000.jpg"
+    "name": "Charlotte Pudding (Illustration Box Vol.9)",
+    "number": "EB04-034",
+    "percent": -51.52317880794701,
+    "before": 7.55,
+    "now": 3.66,
+    "pid": 733586,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733586_in_1000x1000.jpg"
    },
    {
-    "name": "Charlotte Pudding (Regionals Finalist Card Set 26-27)",
-    "number": "OP12-071",
-    "percent": -16.59271489010422,
-    "before": 96.91,
-    "now": 80.83,
-    "pid": 683984,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/683984_in_1000x1000.jpg"
+    "name": "Vinsmoke Sanji (Illustration Box Vol.9)",
+    "number": "OP10-063",
+    "percent": -48.229342327150086,
+    "before": 11.86,
+    "now": 6.14,
+    "pid": 733594,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733594_in_1000x1000.jpg"
    },
    {
-    "name": "One Piece Card Game Illustration Box Vol. 9",
-    "number": "",
-    "percent": -15.770148705709559,
-    "before": 54.47,
-    "now": 45.88,
-    "pid": 733411,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733411_in_1000x1000.jpg"
+    "name": "Benn.Beckman (Illustration Box Vol.10)",
+    "number": "OP16-012",
+    "percent": -34.98622589531681,
+    "before": 3.63,
+    "now": 2.36,
+    "pid": 733599,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733599_in_1000x1000.jpg"
    }
   ]
  },
