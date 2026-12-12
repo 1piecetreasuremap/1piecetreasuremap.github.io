@@ -88,86 +88,86 @@
  ],
  "posted": "2026-12-11",
  "ygo": {
-  "made": "2026-12-11",
+  "made": "2026-12-12",
   "input": {
-   "then": "Dec 10",
-   "now": "Dec 11",
+   "then": "Dec 11",
+   "now": "Dec 12",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Meltiel, Sage of the Sky",
-     "number": "STON-EN062",
-     "percent": 457.81250000000006,
-     "before": 7.04,
-     "now": 39.27,
-     "pid": 25716,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25716_in_1000x1000.jpg"
+     "name": "Dark Magician Girl the Dragon Knight",
+     "number": "DRLG-EN004",
+     "percent": 237.34693877551018,
+     "before": 9.8,
+     "now": 33.06,
+     "pid": 82556,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/82556_in_1000x1000.jpg"
     },
     {
-     "name": "Giant Rat (Blue)",
-     "number": "DL09-EN005",
-     "percent": 171.91977077363896,
-     "before": 3.49,
-     "now": 9.49,
-     "pid": 77361,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77361_in_1000x1000.jpg"
+     "name": "Infernity Mirage",
+     "number": "TSHD-EN012",
+     "percent": 52.17391304347825,
+     "before": 4.83,
+     "now": 7.35,
+     "pid": 34959,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/34959_in_1000x1000.jpg"
     },
     {
-     "name": "Solemn Judgment",
-     "number": "BP01-EN047",
-     "percent": 62.04379562043796,
-     "before": 1.37,
-     "now": 2.22,
-     "pid": 59171,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/59171_in_1000x1000.jpg"
+     "name": "Evilswarm Mandragora",
+     "number": "DT07-EN028",
+     "percent": 51.14401076716017,
+     "before": 7.43,
+     "now": 11.23,
+     "pid": 81559,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/81559_in_1000x1000.jpg"
     },
     {
-     "name": "Crystal Counter · 1st Edition",
-     "number": "DP07-EN024",
-     "percent": 44.736842105263165,
-     "before": 4.56,
-     "now": 6.6,
-     "pid": 32264,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/32264_in_1000x1000.jpg"
+     "name": "Reload · 1st Edition",
+     "number": "IOC-045",
+     "percent": 46.76724137931035,
+     "before": 4.64,
+     "now": 6.81,
+     "pid": 23132,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/23132_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Lord of D. (Green)",
-     "number": "DL17-EN001",
-     "percent": -47.5,
-     "before": 2.0,
-     "now": 1.05,
-     "pid": 80534,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/80534_in_1000x1000.jpg"
+     "name": "Time Machine · 1st Edition",
+     "number": "CSOC-EN091",
+     "percent": -50.753623188405804,
+     "before": 34.5,
+     "now": 16.99,
+     "pid": 28484,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/28484_in_1000x1000.jpg"
     },
     {
-     "name": "Crystron Thystvern · 1st Edition",
-     "number": "MP17-EN139",
-     "percent": -46.504559270516715,
-     "before": 3.29,
-     "now": 1.76,
-     "pid": 141540,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/141540_in_1000x1000.jpg"
+     "name": "Raigeki",
+     "number": "RP01-EN005",
+     "percent": -38.43416370106761,
+     "before": 8.43,
+     "now": 5.19,
+     "pid": 78075,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78075_in_1000x1000.jpg"
     },
     {
-     "name": "A Legendary Ocean",
-     "number": "HL1-EN003",
-     "percent": -42.120343839541555,
-     "before": 3.49,
+     "name": "Griffoh · 1st Edition",
+     "number": "CORI-EN004",
+     "percent": -37.84615384615385,
+     "before": 3.25,
      "now": 2.02,
-     "pid": 25385,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25385_in_1000x1000.jpg"
+     "pid": 702354,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/702354_in_1000x1000.jpg"
     },
     {
-     "name": "Dark Blade the Dragon Knight",
-     "number": "DR3-EN095",
-     "percent": -40.86859688195992,
-     "before": 8.98,
-     "now": 5.31,
-     "pid": 25890,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25890_in_1000x1000.jpg"
+     "name": "Destiny Hero - Dreadmaster (EOJ-EN004K)",
+     "number": "EOJ-EN004K",
+     "percent": -37.64906303236797,
+     "before": 23.48,
+     "now": 14.64,
+     "pid": 246234,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/246234_in_1000x1000.jpg"
     }
    ]
   },
