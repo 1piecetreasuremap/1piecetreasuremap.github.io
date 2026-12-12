@@ -46,7 +46,7 @@ STATE = os.path.join(bot.DATA, "card_watch.json")
 INDEX = os.path.join(bot.DATA, "card_index.json")
 COLOR = 0xF2BB45
 DEFAULT_PCT = 5
-MAX_CARDS = 10
+MAX_CARDS = 25  # owner, 2026-12-12: "raise to 25" (cards in My collection never count)
 MAX_VERSIONS = 10
 OFFER_DAYS = 7
 GAMES = {"op": 68, "ygo": 2}
@@ -86,9 +86,14 @@ def _hook(p, method, path, body):
         return {}
 
 
+def words(text):
+    """Discord allows 2000 characters in a message but 4096 in an embed, so a long list (25 cards) goes in one."""
+    return {"content": text} if len(text) <= 1900 else {"content": "", "embeds": [{"description": text[:4096], "color": COLOR}]}
+
+
 def respond(p, content, components=None):
     """Fill in the "thinking..." reply, or (for a button) change the message the button is on."""
-    body = {"content": content, "allowed_mentions": {"parse": []}}
+    body = dict(words(content), allowed_mentions={"parse": []})
     if components is not None:
         body["components"] = components
     return _hook(p, "PATCH", "/messages/@original", body)
@@ -96,7 +101,7 @@ def respond(p, content, components=None):
 
 def private(p, content, components=None):
     """A short note only that member sees (Discord lets them dismiss it)."""
-    body = {"content": content, "flags": 64, "allowed_mentions": {"parse": []}}
+    body = dict(words(content), flags=64, allowed_mentions={"parse": []})
     if components:
         body["components"] = components
     return _hook(p, "POST", "", body)
@@ -549,7 +554,7 @@ WELCOME = ("your private **Card Watch** 🔎 Only you can see this thread, and i
            "`ST13` or `RA01` to pick several at once (**One Piece** and **Yu-Gi-Oh!**).\n"
            "**2.** Tap **✅ Watch this** under the version you want.\n"
            "You'll get a ping here when its price moves. Change when under each card. **🎉 Got it** moves a card to your "
-           "collection, **Stop watching** removes it. Up to 10 watched cards.")
+           "collection, **Stop watching** removes it. Up to %d watched cards." % MAX_CARDS)
 
 
 # ---------- the member's thread ----------
@@ -782,7 +787,7 @@ def gain(now, then):
 
 
 def mine_sheet(cards, owned=False):
-    """Pictures (25 cards each) of the member's watched cards, or of their collection."""
+    """Pictures (PAGE cards each) of the member's watched cards, or of their collection."""
     pages = []
     for start in range(0, len(cards), PAGE):
         chunk, tiles, art = cards[start:start + PAGE], [], None
