@@ -1,84 +1,75 @@
 {
- "made": "2026-12-12",
+ "made": "2026-12-13",
  "input": {
-  "then": "Dec 11",
-  "now": "Dec 12",
+  "then": "Dec 12",
+  "now": "Dec 13",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Monkey.D.Luffy (033)",
-    "number": "OP07-033",
-    "percent": 26.52616998120115,
-    "before": 101.07,
-    "now": 127.88,
-    "pid": 552107,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/552107_in_1000x1000.jpg"
+    "name": "Gamma Knife (Pirate Foil)",
+    "number": "OP05-077",
+    "percent": 16.844349680170573,
+    "before": 4.69,
+    "now": 5.48,
+    "pid": 656075,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656075_in_1000x1000.jpg"
    },
    {
-    "name": "Sanji",
-    "number": "OP06-119",
-    "percent": 18.678160919540225,
-    "before": 3.48,
-    "now": 4.13,
-    "pid": 541662,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/541662_in_1000x1000.jpg"
+    "name": "Charlotte Pudding (Championship 2024)",
+    "number": "OP03-112",
+    "percent": 16.659707724425886,
+    "before": 598.75,
+    "now": 698.5,
+    "pid": 561184,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/561184_in_1000x1000.jpg"
    },
    {
-    "name": "Brook (Round 1 Promo)",
-    "number": "OP11-056",
-    "percent": 15.296198054818731,
-    "before": 11.31,
-    "now": 13.04,
-    "pid": 707251,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/707251_in_1000x1000.jpg"
-   },
-   {
-    "name": "Impel Down",
-    "number": "OP02-092",
-    "percent": 12.897526501766777,
-    "before": 11.32,
-    "now": 12.78,
-    "pid": 486648,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/486648_in_1000x1000.jpg"
+    "name": "Starter Deck EX: Luffy & Ace",
+    "number": "",
+    "percent": 10.422812192723702,
+    "before": 20.34,
+    "now": 22.46,
+    "pid": 692138,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/692138_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
+    "name": "Benn.Beckman (Illustration Box Vol.10)",
+    "number": "OP16-012",
+    "percent": -28.389830508474578,
+    "before": 2.36,
+    "now": 1.69,
+    "pid": 733599,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733599_in_1000x1000.jpg"
+   },
+   {
+    "name": "Usopp - P-136 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat Crew",
+    "number": "P-136",
+    "percent": -20.428336079077432,
+    "before": 6.07,
+    "now": 4.83,
+    "pid": 690672,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/690672_in_1000x1000.jpg"
+   },
+   {
     "name": "Shanks (Illustration Box Vol.10)",
     "number": "OP16-006",
-    "percent": -61.53846153846154,
-    "before": 10.53,
-    "now": 4.05,
+    "percent": -20.24691358024691,
+    "before": 4.05,
+    "now": 3.23,
     "pid": 733600,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/733600_in_1000x1000.jpg"
    },
    {
-    "name": "Charlotte Pudding (Illustration Box Vol.9)",
-    "number": "EB04-034",
-    "percent": -51.52317880794701,
-    "before": 7.55,
-    "now": 3.66,
-    "pid": 733586,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733586_in_1000x1000.jpg"
-   },
-   {
-    "name": "Vinsmoke Sanji (Illustration Box Vol.9)",
-    "number": "OP10-063",
-    "percent": -48.229342327150086,
-    "before": 11.86,
-    "now": 6.14,
-    "pid": 733594,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733594_in_1000x1000.jpg"
-   },
-   {
-    "name": "Benn.Beckman (Illustration Box Vol.10)",
-    "number": "OP16-012",
-    "percent": -34.98622589531681,
-    "before": 3.63,
-    "now": 2.36,
-    "pid": 733599,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733599_in_1000x1000.jpg"
+    "name": "Miss.Valentine (Mikita) - P-147 (Premium Card Collection -Live Action Edition Vo",
+    "number": "P-147",
+    "percent": -18.977119784656796,
+    "before": 7.43,
+    "now": 6.02,
+    "pid": 690668,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/690668_in_1000x1000.jpg"
    }
   ]
  },
