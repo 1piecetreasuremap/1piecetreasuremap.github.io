@@ -508,5 +508,26 @@
   "th": true,
   "kit": true,
   "tries": 0
+ },
+ {
+  "id": "20261213-201517-market-ygo",
+  "images": [
+   "posts/20261213-201517-market-ygo-1.jpg",
+   "posts/20261213-201517-market-ygo-2.jpg",
+   "posts/20261213-201517-market-ygo-3.jpg",
+   "posts/20261213-201517-market-ygo-4.jpg",
+   "posts/20261213-201517-market-ygo-5.jpg",
+   "posts/20261213-201517-market-ygo-6.jpg",
+   "posts/20261213-201517-market-ygo-7.jpg",
+   "posts/20261213-201517-market-ygo-8.jpg",
+   "posts/20261213-201517-market-ygo-9.jpg"
+  ],
+  "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 13\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 12:\n\n\ud83d\udfe2 Valkyrion the Magna Warrior (YGLD-ENB01): $2.51 \u2192 $4.99 (+99%)\n\ud83d\udfe2 Ash Blossom & Joyous Spring \u00b7 1st Edition (SDSB-EN019): $1.26 \u2192 $2.04 (+62%)\n\ud83d\udfe2 Messenger of Peace (RP01-EN082): $8.84 \u2192 $12.92 (+46%)\n\ud83d\udfe2 Kuriboh (Green) (DL09-EN003): $4.99 \u2192 $7.28 (+46%)\n\ud83d\udd34 Great Shogun Shien (CP08-EN008): $2.99 \u2192 $1.37 (-54%)\n\ud83d\udd34 Exodia the Forbidden One \u00b7 1st Edition (LOB-124): $1,369.00 \u2192 $673.33 (-51%)\n\ud83d\udd34 Rampaging Rhynos (UTR) (CDIP-EN031): $5.75 \u2192 $2.99 (-48%)\n\ud83d\udd34 Ally of Justice Light Gazer (DT01-EN090): $2.34 \u2192 $1.45 (-38%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "made": "20261213-201517",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]

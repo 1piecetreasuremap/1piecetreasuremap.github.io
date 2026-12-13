@@ -108,86 +108,86 @@
  ],
  "posted": "2026-12-12",
  "ygo": {
-  "made": "2026-12-12",
+  "made": "2026-12-13",
   "input": {
-   "then": "Dec 11",
-   "now": "Dec 12",
+   "then": "Dec 12",
+   "now": "Dec 13",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Dark Magician Girl the Dragon Knight",
-     "number": "DRLG-EN004",
-     "percent": 237.34693877551018,
-     "before": 9.8,
-     "now": 33.06,
-     "pid": 82556,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/82556_in_1000x1000.jpg"
+     "name": "Valkyrion the Magna Warrior",
+     "number": "YGLD-ENB01",
+     "percent": 98.80478087649405,
+     "before": 2.51,
+     "now": 4.99,
+     "pid": 615957,
+     "image": "https://images.ygoprodeck.com/images/cards/75347539.jpg"
     },
     {
-     "name": "Infernity Mirage",
-     "number": "TSHD-EN012",
-     "percent": 52.17391304347825,
-     "before": 4.83,
-     "now": 7.35,
-     "pid": 34959,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/34959_in_1000x1000.jpg"
+     "name": "Ash Blossom & Joyous Spring · 1st Edition",
+     "number": "SDSB-EN019",
+     "percent": 61.904761904761905,
+     "before": 1.26,
+     "now": 2.04,
+     "pid": 184763,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/184763_in_1000x1000.jpg"
     },
     {
-     "name": "Evilswarm Mandragora",
-     "number": "DT07-EN028",
-     "percent": 51.14401076716017,
-     "before": 7.43,
-     "now": 11.23,
-     "pid": 81559,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/81559_in_1000x1000.jpg"
+     "name": "Messenger of Peace",
+     "number": "RP01-EN082",
+     "percent": 46.15384615384615,
+     "before": 8.84,
+     "now": 12.92,
+     "pid": 78152,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78152_in_1000x1000.jpg"
     },
     {
-     "name": "Reload · 1st Edition",
-     "number": "IOC-045",
-     "percent": 46.76724137931035,
-     "before": 4.64,
-     "now": 6.81,
-     "pid": 23132,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/23132_in_1000x1000.jpg"
+     "name": "Kuriboh (Green)",
+     "number": "DL09-EN003",
+     "percent": 45.89178356713427,
+     "before": 4.99,
+     "now": 7.28,
+     "pid": 77684,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77684_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Time Machine · 1st Edition",
-     "number": "CSOC-EN091",
-     "percent": -50.753623188405804,
-     "before": 34.5,
-     "now": 16.99,
-     "pid": 28484,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/28484_in_1000x1000.jpg"
+     "name": "Great Shogun Shien",
+     "number": "CP08-EN008",
+     "percent": -54.18060200668896,
+     "before": 2.99,
+     "now": 1.37,
+     "pid": 33100,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33100_in_1000x1000.jpg"
     },
     {
-     "name": "Raigeki",
-     "number": "RP01-EN005",
-     "percent": -38.43416370106761,
-     "before": 8.43,
-     "now": 5.19,
-     "pid": 78075,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78075_in_1000x1000.jpg"
+     "name": "Exodia the Forbidden One · 1st Edition",
+     "number": "LOB-124",
+     "percent": -50.815924032140245,
+     "before": 1369.0,
+     "now": 673.33,
+     "pid": 21954,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/21954_in_1000x1000.jpg"
     },
     {
-     "name": "Griffoh · 1st Edition",
-     "number": "CORI-EN004",
-     "percent": -37.84615384615385,
-     "before": 3.25,
-     "now": 2.02,
-     "pid": 702354,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/702354_in_1000x1000.jpg"
+     "name": "Rampaging Rhynos (UTR)",
+     "number": "CDIP-EN031",
+     "percent": -48.0,
+     "before": 5.75,
+     "now": 2.99,
+     "pid": 58584,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58584_in_1000x1000.jpg"
     },
     {
-     "name": "Destiny Hero - Dreadmaster (EOJ-EN004K)",
-     "number": "EOJ-EN004K",
-     "percent": -37.64906303236797,
-     "before": 23.48,
-     "now": 14.64,
-     "pid": 246234,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/246234_in_1000x1000.jpg"
+     "name": "Ally of Justice Light Gazer",
+     "number": "DT01-EN090",
+     "percent": -38.03418803418803,
+     "before": 2.34,
+     "now": 1.45,
+     "pid": 80992,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/80992_in_1000x1000.jpg"
     }
    ]
   },
