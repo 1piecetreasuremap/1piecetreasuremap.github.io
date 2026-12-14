@@ -137,7 +137,8 @@
    "th": "skipped: over the 5-min Threads video limit",
    "kit": true,
    "ig": true
-  }
+  },
+  "no_youtube": true
  },
  {
   "at": "2026-12-14 07:00",
@@ -210,6 +211,7 @@
   "no_sound": true,
   "done": {
    "th": "skipped: over the 5-min Threads video limit"
-  }
+  },
+  "no_youtube": true
  }
 ]

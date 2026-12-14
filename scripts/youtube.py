@@ -158,6 +158,9 @@ def pending():
         if y and y["day"] >= START and part.get("done", {}).get("ig") == y["day"]:
             out.append(dict(y, key=y["url"].rsplit("/", 1)[-1]))
     for item in _read("scheduled_reels.json", []):
+        # duels never go to YouTube (owner, 2026-12-14, after Part 1 was blocked for the anime's audio: "never do it again")
+        if item.get("no_youtube") or item.get("label", "").startswith("Duel"):
+            continue
         if item["at"][:10] >= START and item.get("done", {}).get("ig"):
             out.append(dict(item, key=item["url"].rsplit("/", 1)[-1]))
     return [i for i in out if i["key"] not in done]
