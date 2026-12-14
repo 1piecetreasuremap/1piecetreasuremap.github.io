@@ -16,9 +16,9 @@ DECK_SLOTS = {0: "7 AM Yu-Gi-Oh! starter deck", 1: "2 PM Yu-Gi-Oh! meta deck", 2
 # Weekly idea reels in the open slots (owner, 2026-12-14: "Find an opening per day, per week for each of the ideas and
 # schedule them accordingly and include them in the routine"). Games alternate by week (see schedule/Schedule.md).
 # (time, label word the queued reel must contain, what). Checked from IDEAS_FROM on.
+# Underdog Deck + How It Wins removed 2026-12-14: they repeat the Deck List meta reels (owner: no duplicate ideas).
 IDEAS_FROM = "2026-12-21"
 IDEA_SLOTS = {0: ("14", "top 10", "2 PM Top 10 Decks"), 1: ("07", "read it again", "7 AM Read It Again ruling"),
-              2: ("14", "underdog", "2 PM Underdog Deck"), 3: ("07", "how it wins", "7 AM How It Wins"),
               4: ("14", "weekend", "2 PM Weekend Events"), 5: ("14", "4 rules", "2 PM 4 Rules You're Playing Wrong"),
               6: [("07", "holos under", "7 AM Holos Under $5"), ("14", "after launch", "2 PM Starter Cards After Launch")]}
 
