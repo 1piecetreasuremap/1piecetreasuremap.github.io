@@ -549,5 +549,27 @@
   "th": true,
   "kit": true,
   "tries": 0
+ },
+ {
+  "id": "20261214-063205-spoiler",
+  "images": [
+   "posts/20261214-063205-spoiler-1.jpg",
+   "posts/20261214-063205-spoiler-2.jpg",
+   "posts/20261214-063205-spoiler-3.jpg",
+   "posts/20261214-063205-spoiler-4.jpg",
+   "posts/20261214-063205-spoiler-5.jpg",
+   "posts/20261214-063205-spoiler-6.jpg",
+   "posts/20261214-063205-spoiler-7.jpg",
+   "posts/20261214-063205-spoiler-8.jpg",
+   "posts/20261214-063205-spoiler-9.jpg",
+   "posts/20261214-063205-spoiler-10.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG cards revealed!\n\u2022 Happi\u00f1a! Papaparade!!\n\u2022 Happi\u00f1a! Papaparty!!\n\u2022 Happi\u00f1a! Pupupunicore!!\n\u2022 Pi\u00f1a Circle\n\u2022 Pi\u00f1a Dive\n\u2022 Pi\u00f1a Peroro\n\u2022 Pi\u00f1a Planet\n\u2022 Pi\u00f1a Poppom\n\u2022 Pi\u00f1a Punicore\n\u2022 Pi\u00f1a Rapapan\n\n\ud83d\udce6 Yu-Gi-Oh! OCG (Japan)\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\nCard image \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261214-063205",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]
