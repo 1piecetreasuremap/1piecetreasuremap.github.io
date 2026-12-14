@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TikTok connect · One Piece Treasure Map</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;background:#0f1420;color:#e8ecf3}
+button{font:inherit;padding:12px 22px;border:0;border-radius:8px;background:#ffcf4a;color:#111;font-weight:700;cursor:pointer}
+.box{background:#1a2233;padding:16px;border-radius:8px;word-break:break-all;margin:14px 0}</style>
+</head><body>
+<h1>TikTok connect</h1>
+<div id="out">Waiting for TikTok…</div>
+<script>
+const q = new URLSearchParams(location.search);
+const out = document.getElementById('out');
+const code = q.get('code');
+if (code) {
+  out.innerHTML = '<p>TikTok said yes. Click the button, then tell the Social Agent "I copied it".</p>' +
+    '<button id="b">Copy code</button><p id="m"></p>';
+  document.getElementById('b').onclick = async () => {
+    await navigator.clipboard.writeText(code);
+    document.getElementById('m').textContent = 'Copied. Nothing was saved on this page.';
+  };
+} else if (q.get('error')) {
+  out.textContent = 'TikTok returned an error: ' + (q.get('error_description') || q.get('error'));
+} else {
+  out.textContent = 'Nothing to do here. This page is used only to connect our own TikTok account.';
+}
+</script>
+</body></html>
