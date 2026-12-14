@@ -494,12 +494,21 @@ def send_kit(item):
     import bot
     channel = _kit_id()
     paths = [os.path.join(SITE, r) for r in item.get("images") or [item["image"]]]
+    # TikTok gets these pictures as a draft with its caption, so no TikTok text here (owner, 2026-12-14:
+    # "for caraousel no need for tt discription")
+    tt = bool(os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()) and _tt_pending(item)
     for i in range(0, len(paths), 10):
-        note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok" if i == 0 else ""
+        if i:
+            note = ""
+        elif tt:
+            note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube · TikTok: it's in your TikTok drafts"
+        else:
+            note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok"
         bot.send_files(channel, paths[i:i + 10], note)
     bot.call("POST", "/channels/%s/messages" % channel, {"content": x_text(item["caption"]), "allowed_mentions": {"parse": []}})
     bot.call("POST", "/channels/%s/messages" % channel, {"content": youtube_post_text(item["caption"]), "allowed_mentions": {"parse": []}})
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
+    if not tt:
+        bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
 
 
 def share_nudge(media_id, token):
@@ -824,6 +833,14 @@ def publish():
             except (RuntimeError, OSError, KeyError, ValueError) as error:
                 item["tt_tries"] = item.get("tt_tries", 0) + 1
                 print("TikTok: will try again later: %s" % error)
+                if item["tt_tries"] >= 5 and kit:  # gave up: the owner still gets the TikTok text in the kit
+                    try:
+                        import bot
+                        channel = _kit_id()
+                        bot.call("POST", "/channels/%s/messages" % channel, {"content": "⚠️ TikTok draft failed (%s), so here is the TikTok text. Tell the Social Agent." % item["id"], "allowed_mentions": {"parse": []}})
+                        bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
+                    except Exception as kit_error:
+                        print("Post kit: TikTok text not sent: %s" % type(kit_error).__name__)
             changed = True
     if changed:
         _save(q)
