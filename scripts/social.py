@@ -812,8 +812,10 @@ def tiktok_draft(urls, caption, token):
         if st.get("status") == "FAILED":
             raise RuntimeError("TikTok draft failed: %s" % st.get("fail_reason"))
         if st.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+            print("TikTok: %s (publish_id %s)." % (st["status"], pid))
             return
     # still processing: TikTok finishes it by itself; counted as sent so it is never sent twice
+    print("TikTok: still %s after 60 s (publish_id %s)." % (st.get("status"), pid))
 
 
 def publish():
