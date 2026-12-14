@@ -735,7 +735,7 @@ def refresh_threads():
 
 
 TIKTOK = "https://open.tiktokapis.com"
-TT_START = "20261214-07"  # TikTok photo drafts for every picture post made from here on (owner, 2026-12-14)
+TT_START = "20261214-06"  # TikTok photo drafts for EVERY picture post (all kinds: Market Watch, spoilers, products, pulls) from here on (owner, 2026-12-14: "generalize that to everything"; was -07, which missed the 1:32 AM spoiler post)
 
 
 def _tt_pending(item):
