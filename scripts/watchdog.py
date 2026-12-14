@@ -59,9 +59,23 @@ def problems(now):
     cw = _read("card_watch.json")  # Card Watch alerts: should follow the prices within ~1 hour
     if landed_today and after >= 60 and cw.get("watching") and cw.get("stamp") != stamp:
         found.append(("card-watch", "Card Watch price alerts haven't gone out after today's prices"))
+    try:
+        from social import TT_START
+    except Exception:
+        TT_START = "99999999"
     for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
         if item.get("tries", 0) >= 5 and not item.get("ig"):
             found.append(("queue-" + item["id"], "a post (%s) failed 5 times on Instagram" % item["id"]))
+        # TikTok photo draft (owner, 2026-12-14: "make sure everything is working for the future"): every picture post
+        # that is live on Instagram must have its TikTok draft sent within an hour, or the watchdog says so.
+        made = str(item.get("made", ""))
+        try:
+            age = (now - datetime.strptime(made[:13], "%Y%m%d-%H%M").replace(tzinfo=ZoneInfo("UTC"))).total_seconds() / 60
+        except ValueError:
+            age = -1
+        if (os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip() and made >= TT_START and item.get("ig")
+                and item.get("tt", False) is False and age >= 60):
+            found.append(("tiktok-" + item["id"], "the TikTok draft for %s hasn't gone out" % item["id"]))
     for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:
         if item.get("tries", 0) >= 3:
             found.append(("timed-" + item["at"], "the timed reel \"%s\" failed 3 times" % item["label"]))
