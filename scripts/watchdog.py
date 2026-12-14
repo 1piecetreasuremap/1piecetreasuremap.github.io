@@ -13,6 +13,14 @@ STATE = os.path.join(DATA, "watchdog.json")
 # "Please do not ignore the schedule from now on and take it seriously."
 DECK_SLOTS = {0: "7 AM Yu-Gi-Oh! starter deck", 1: "2 PM Yu-Gi-Oh! meta deck", 2: "7 AM One Piece starter deck",
               3: "2 PM One Piece meta deck", 4: "7 AM Yu-Gi-Oh! starter deck", 5: "7 AM One Piece starter deck"}
+# Weekly idea reels in the open slots (owner, 2026-12-14: "Find an opening per day, per week for each of the ideas and
+# schedule them accordingly and include them in the routine"). Games alternate by week (see schedule/Schedule.md).
+# (time, label word the queued reel must contain, what). Checked from IDEAS_FROM on.
+IDEAS_FROM = "2026-12-21"
+IDEA_SLOTS = {0: ("14", "top 10", "2 PM Top 10 Decks"), 1: ("07", "read it again", "7 AM Read It Again ruling"),
+              2: ("14", "underdog", "2 PM Underdog Deck"), 3: ("07", "how it wins", "7 AM How It Wins"),
+              4: ("14", "weekend", "2 PM Weekend Events"), 5: ("14", "4 rules", "2 PM 4 Rules You're Playing Wrong"),
+              6: [("07", "holos under", "7 AM Holos Under $5"), ("14", "after launch", "2 PM Starter Cards After Launch")]}
 
 
 def _read(name):
@@ -61,8 +69,12 @@ def problems(now):
     for ahead in range(3):  # today and the next 2 days: warns early so there is time to make it
         day = now + timedelta(days=ahead)
         slot, date = DECK_SLOTS.get(day.weekday()), day.strftime("%Y-%m-%d")
-        if slot and not any(r.get("at", "").startswith(date) and "deck" in r.get("label", "").lower() for r in reels):
+        if slot and not any(r.get("at", "").startswith(date) and "deck list" in r.get("label", "").lower() for r in reels):
             found.append(("deck-" + date, "no Deck List reel is queued for %s %s (%s)" % (day.strftime("%a %b %-d"), slot.split(" ", 2)[0] + " " + slot.split(" ", 2)[1], slot.split(" ", 2)[2])))
+        ideas = IDEA_SLOTS.get(day.weekday(), [])
+        for hour, word, what in ([ideas] if isinstance(ideas, tuple) else ideas):
+            if date >= IDEAS_FROM and not any(r.get("at", "").startswith(date) and word in r.get("label", "").lower() for r in reels):
+                found.append(("idea-%s-%s" % (date, hour), "no %s reel is queued for %s" % (what, day.strftime("%a %b %-d"))))
     return found
 
 
