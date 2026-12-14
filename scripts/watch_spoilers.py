@@ -264,9 +264,13 @@ def save(state):
     os.replace(STATE + ".tmp", STATE)
 
 
-def mark_checked():
+def mark_checked(ok=()):
+    """ok: the scanners that worked this run (products, yugioh, spoilers); the watchdog alerts when one goes quiet."""
     state = load()
-    state["checked"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    state["checked"] = stamp
+    for name in ok:
+        state.setdefault("ok", {})[name] = stamp
     save(state)
 
 

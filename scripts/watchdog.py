@@ -80,6 +80,9 @@ def problems(now):
         if item.get("tries", 0) >= 3:
             found.append(("timed-" + item["at"], "the timed reel \"%s\" failed 3 times" % item["label"]))
     reels = _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []
+    # Owner, 2026-12-14: "from now on, anything we do will be under watchdog watch" -> Threads, YouTube, scanners,
+    # late timed reels.
+    found += _more(now, today, hm, reels, TT_START)
     for ahead in range(3):  # today and the next 2 days: warns early so there is time to make it
         day = now + timedelta(days=ahead)
         slot, date = DECK_SLOTS.get(day.weekday()), day.strftime("%Y-%m-%d")
@@ -89,6 +92,83 @@ def problems(now):
         for hour, word, what in ([ideas] if isinstance(ideas, tuple) else ideas):
             if date >= IDEAS_FROM and not any(r.get("at", "").startswith(date) and word in r.get("label", "").lower() for r in reels):
                 found.append(("idea-%s-%s" % (date, hour), "no %s reel is queued for %s" % (what, day.strftime("%a %b %-d"))))
+    return found
+
+
+def _ago(stamp, now):
+    """Minutes since an ISO time (UTC or with offset); a huge number when missing or unreadable."""
+    try:
+        t = datetime.fromisoformat(str(stamp))
+        return (now - (t if t.tzinfo else t.replace(tzinfo=ZoneInfo("UTC")))).total_seconds() / 60
+    except ValueError:
+        return 10 ** 6
+
+
+def _more(now, today, hm, reels, tt_start):
+    found = []
+    threads_on = bool(os.environ.get("THREADS_ID", "").strip())
+    # 1. Threads: every picture post and reel that is live on Instagram must be on Threads too
+    if threads_on:
+        for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
+            made = str(item.get("made", ""))
+            try:
+                age = (now - datetime.strptime(made[:13], "%Y%m%d-%H%M").replace(tzinfo=ZoneInfo("UTC"))).total_seconds() / 60
+            except ValueError:
+                continue
+            if made >= tt_start and item.get("ig") and item.get("th") is False and age >= 60:
+                found.append(("threads-" + item["id"], "the post %s is on Instagram but not on Threads" % item["id"]))
+        reel = _read("reel.json")
+        for name, part in (("One Piece", reel), ("Yu-Gi-Oh!", reel.get("ygo", {}))):
+            d = part.get("done", {}) if isinstance(part, dict) else {}
+            if d.get("ig") and d.get("th") != d["ig"] and (d["ig"] < today or hm >= 1900):
+                found.append(("threads-reel-%s-%s" % (name, d["ig"]), "the %s Market Watch reel (%s) isn't on Threads" % (name, d["ig"])))
+        for item in reels:
+            d = item.get("done", {})
+            try:
+                late = (now - datetime.strptime(item["at"], "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
+            except (KeyError, ValueError):
+                continue
+            if d.get("ig") and not d.get("th") and late >= 60:
+                found.append(("threads-timed-" + item["at"], "the timed reel \"%s\" isn't on Threads" % item.get("label", "")))
+    # 2. YouTube: every reel live on Instagram (not duels) must be uploaded within a few hours
+    if all(os.environ.get(k, "").strip() for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
+        try:
+            import youtube
+            waiting = youtube.pending()
+        except Exception as error:
+            waiting = []
+            found.append(("youtube-check", "the YouTube check couldn't run (%s)" % type(error).__name__))
+        for item in waiting:
+            if "at" in item:
+                try:
+                    late = (now - datetime.strptime(item["at"], "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
+                except ValueError:
+                    continue
+                overdue = late >= 180
+            else:
+                overdue = item.get("day", today) < today or hm >= 2000
+            if overdue:
+                found.append(("youtube-" + item["key"], "the reel \"%s\" is on Instagram but not on YouTube yet" % item.get("label", item["key"])))
+    # 3. Scanners: official One Piece site, Yu-Gi-Oh! site and card reveals each must work at least every 3 hours
+    spoil = _read("spoilers.json")
+    if not spoil:
+        found.append(("scan-file", "the spoiler scanner's saved list is missing or damaged"))
+    else:
+        if _ago(spoil.get("checked"), now) >= 180:
+            found.append(("scan-all", "the news and spoiler scanners haven't run for 3+ hours"))
+        ok = spoil.get("ok", {})
+        for key, what in (("products", "official One Piece site scanner"), ("yugioh", "Yu-Gi-Oh! site scanner"),
+                          ("spoilers", "new card reveal scanner")):
+            if ok and _ago(ok.get(key), now) >= 180:
+                found.append(("scan-" + key, "the %s hasn't worked for 3+ hours" % what))
+    # 4. Timed reels: anything past its time by 30+ minutes and still not on Instagram
+    for item in reels:
+        try:
+            late = (now - datetime.strptime(item["at"], "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
+        except (KeyError, ValueError):
+            continue
+        if 30 <= late <= 3 * 24 * 60 and not item.get("done", {}).get("ig"):
+            found.append(("late-" + item["at"], "the timed reel \"%s\" (%s) is late and not on Instagram yet" % (item.get("label", ""), item["at"])))
     return found
 
 

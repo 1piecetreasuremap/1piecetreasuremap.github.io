@@ -201,11 +201,13 @@ def main(argv=None):
     parser.add_argument("command", choices=["baseline", "check"])
     parser.add_argument("--yes", action="store_true")
     args = parser.parse_args(argv)
+    ok = []  # scanners that worked this run, saved for the watchdog
     try:
         if args.command == "baseline":
             baseline()
         else:
             check(args.yes)
+            ok.append("products")
         code = 0
     except bot.BotError as error:
         print("Problem: %s" % error, file=sys.stderr)
@@ -219,15 +221,17 @@ def main(argv=None):
         import watch_yugioh
         try:
             watch_yugioh.check(args.yes)
+            ok.append("yugioh")
         except Exception as error:
             print("Yu-Gi-Oh! problem: %s" % error, file=sys.stderr)
         import watch_spoilers  # newly revealed cards (owner, 2026-12-11)
         try:
             watch_spoilers.check(args.yes)
+            ok.append("spoilers")
         except Exception as error:
             print("Spoilers problem: %s" % error, file=sys.stderr)
         if args.yes:
-            watch_spoilers.mark_checked()
+            watch_spoilers.mark_checked(ok)
     return code
 
 
