@@ -101,86 +101,86 @@
  ],
  "posted": "2026-12-13",
  "ygo": {
-  "made": "2026-12-13",
+  "made": "2026-12-14",
   "input": {
-   "then": "Dec 12",
-   "now": "Dec 13",
+   "then": "Dec 13",
+   "now": "Dec 14",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Valkyrion the Magna Warrior",
-     "number": "YGLD-ENB01",
-     "percent": 98.80478087649405,
-     "before": 2.51,
-     "now": 4.99,
-     "pid": 615957,
-     "image": "https://images.ygoprodeck.com/images/cards/75347539.jpg"
+     "name": "Puppet King · 1st Edition",
+     "number": "CRMS-EN093",
+     "percent": 206.47382920110192,
+     "before": 7.26,
+     "now": 22.25,
+     "pid": 29061,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/29061_in_1000x1000.jpg"
     },
     {
-     "name": "Ash Blossom & Joyous Spring · 1st Edition",
-     "number": "SDSB-EN019",
-     "percent": 61.904761904761905,
-     "before": 1.26,
-     "now": 2.04,
-     "pid": 184763,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/184763_in_1000x1000.jpg"
+     "name": "Chaos King Archfiend",
+     "number": "TSHD-EN041",
+     "percent": 101.92307692307692,
+     "before": 1.56,
+     "now": 3.15,
+     "pid": 34988,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/34988_in_1000x1000.jpg"
     },
     {
-     "name": "Messenger of Peace",
-     "number": "RP01-EN082",
-     "percent": 46.15384615384615,
-     "before": 8.84,
-     "now": 12.92,
-     "pid": 78152,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78152_in_1000x1000.jpg"
-    },
-    {
-     "name": "Kuriboh (Green)",
-     "number": "DL09-EN003",
-     "percent": 45.89178356713427,
+     "name": "Overmind Archfiend (UTR)",
+     "number": "EXVC-EN044",
+     "percent": 80.16032064128257,
      "before": 4.99,
-     "now": 7.28,
-     "pid": 77684,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77684_in_1000x1000.jpg"
+     "now": 8.99,
+     "pid": 58410,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58410_in_1000x1000.jpg"
+    },
+    {
+     "name": "Manga Ryu-Ran",
+     "number": "SRL-EN071",
+     "percent": 42.70134228187921,
+     "before": 11.92,
+     "now": 17.01,
+     "pid": 478891,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/478891_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Great Shogun Shien",
-     "number": "CP08-EN008",
-     "percent": -54.18060200668896,
-     "before": 2.99,
-     "now": 1.37,
-     "pid": 33100,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33100_in_1000x1000.jpg"
+     "name": "Nephe Shaddoll Fusion · 1st Edition",
+     "number": "SECE-EN059",
+     "percent": -64.43850267379679,
+     "before": 11.22,
+     "now": 3.99,
+     "pid": 95553,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/95553_in_1000x1000.jpg"
     },
     {
-     "name": "Exodia the Forbidden One · 1st Edition",
-     "number": "LOB-124",
-     "percent": -50.815924032140245,
-     "before": 1369.0,
-     "now": 673.33,
-     "pid": 21954,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/21954_in_1000x1000.jpg"
+     "name": "Earthbound Immortal Wiraqocha Rasca · 1st Edition",
+     "number": "SOVR-EN026",
+     "percent": -59.12408759124087,
+     "before": 5.48,
+     "now": 2.24,
+     "pid": 33663,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33663_in_1000x1000.jpg"
     },
     {
-     "name": "Rampaging Rhynos (UTR)",
-     "number": "CDIP-EN031",
-     "percent": -48.0,
-     "before": 5.75,
-     "now": 2.99,
-     "pid": 58584,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58584_in_1000x1000.jpg"
+     "name": "Dried Winds · 1st Edition",
+     "number": "CORE-EN075",
+     "percent": -41.666666666666664,
+     "before": 5.64,
+     "now": 3.29,
+     "pid": 102494,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/102494_in_1000x1000.jpg"
     },
     {
-     "name": "Ally of Justice Light Gazer",
-     "number": "DT01-EN090",
-     "percent": -38.03418803418803,
-     "before": 2.34,
+     "name": "Obelisk the Tormentor",
+     "number": "EGO1-EN001",
+     "percent": -35.84070796460177,
+     "before": 2.26,
      "now": 1.45,
-     "pid": 80992,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/80992_in_1000x1000.jpg"
+     "pid": 241960,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/241960_in_1000x1000.jpg"
     }
    ]
   },
