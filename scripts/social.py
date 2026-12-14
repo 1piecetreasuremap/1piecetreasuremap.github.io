@@ -28,6 +28,7 @@ UP, DOWN = (45, 138, 75), (179, 32, 28)
 TAGS = "#onepiecetcg #onepiececardgame #optcg #tcg"
 NOTE = "Prices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice."
 CREDIT = "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
+DRY = os.environ.get("DRY_RUN") == "1"
 IMAGE_HOSTS = ("tcgplayer-cdn.tcgplayer.com", "en.onepiece-cardgame.com")
 
 
@@ -702,6 +703,75 @@ def refresh_threads():
     return new
 
 
+TIKTOK = "https://open.tiktokapis.com"
+TT_START = "20261214-07"  # TikTok photo drafts for every picture post made from here on (owner, 2026-12-14)
+
+
+def _tt_pending(item):
+    """True while this picture post still has to go to the TikTok drafts. Older posts never do."""
+    flag = item.get("tt", False if item.get("made", "") >= TT_START else True)
+    return flag is False and item.get("tt_tries", 0) < 5
+
+
+def _tt_call(path, body=None, token=None, form=None):
+    data = urllib.parse.urlencode(form).encode() if form else json.dumps(body or {}).encode()
+    head = {"Content-Type": "application/x-www-form-urlencoded" if form else "application/json; charset=UTF-8"}
+    if token:
+        head["Authorization"] = "Bearer " + token
+    q = urllib.request.Request(TIKTOK + path, data=data, headers=head, method="POST")
+    try:
+        with urllib.request.urlopen(q, timeout=60) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read() or b"{}")
+
+
+def tiktok_token():
+    """A fresh 24-hour TikTok key from the TIKTOK_REFRESH_TOKEN secret. If TikTok hands back a new
+    refresh key, it is saved back as the secret with SECRET_KEEPER. Nothing is printed."""
+    key, secret, refresh = (os.environ.get(k, "").strip() for k in ("TIKTOK_CLIENT_KEY", "TIKTOK_CLIENT_SECRET", "TIKTOK_REFRESH_TOKEN"))
+    if not (key and secret and refresh):
+        return ""
+    r = _tt_call("/v2/oauth/token/", form={"client_key": key, "client_secret": secret,
+                                           "grant_type": "refresh_token", "refresh_token": refresh})
+    if "access_token" not in r:
+        print("TikTok: could not get a key (%s). Tell the Social Agent." % r.get("error"))
+        return ""
+    new = r.get("refresh_token", refresh)
+    keeper, repo = os.environ.get("SECRET_KEEPER", "").strip(), os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if new != refresh and keeper and repo:
+        try:
+            import subprocess
+            subprocess.run(["gh", "secret", "set", "TIKTOK_REFRESH_TOKEN", "--repo", repo], input=new, text=True,
+                           check=True, capture_output=True, env=dict(os.environ, GH_TOKEN=keeper))
+            print("TikTok: refresh key renewed.")
+        except Exception as error:
+            print("TikTok: could not save the new refresh key: %s" % type(error).__name__)
+    return r["access_token"]
+
+
+def tiktok_draft(urls, caption, token):
+    """Sends the pictures to the TikTok inbox as a photo draft WITH title + caption; the owner taps Post
+    (owner, 2026-12-14: "only post the cariusels and i will post the video")."""
+    first = next((l.strip() for l in caption.splitlines() if l.strip()), "Treasure Map")
+    title = first if len(first) <= 90 else first[:89] + "…"
+    r = _tt_call("/v2/post/publish/content/init/", {
+        "post_info": {"title": title, "description": tiktok_text(caption)},
+        "source_info": {"source": "PULL_FROM_URL", "photo_cover_index": 0, "photo_images": urls[:35]},
+        "post_mode": "MEDIA_UPLOAD", "media_type": "PHOTO"}, token=token)
+    if r.get("error", {}).get("code") != "ok":
+        raise RuntimeError("TikTok said %s" % r.get("error", {}).get("code"))
+    pid = r["data"]["publish_id"]
+    for _ in range(12):
+        time.sleep(5)
+        st = _tt_call("/v2/post/publish/status/fetch/", {"publish_id": pid}, token=token).get("data", {})
+        if st.get("status") == "FAILED":
+            raise RuntimeError("TikTok draft failed: %s" % st.get("fail_reason"))
+        if st.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+            return
+    # still processing: TikTok finishes it by itself; counted as sent so it is never sent twice
+
+
 def publish():
     import saveflag
     token, page, ig = (os.environ.get(k, "").strip() for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_ID"))
@@ -709,6 +779,8 @@ def publish():
     th_token = refresh_threads() if th_user else ""
     meta = bool(token and page and ig)
     kit = bool(os.environ.get("DISCORD_TOKEN", "").strip())
+    tt_on = bool(os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip())
+    tt_token = None  # fetched only when a draft is due
     q, changed = _load(), False
     try:
         import watch_spoilers
@@ -719,7 +791,8 @@ def publish():
         if hold and "-spoiler" in item.get("id", ""):
             continue  # spoiler posts wait for the owner's OK (owner, 2026-12-11: "before u post")
         social_done = not meta or (item["ig"] and (item["fb"] or not FACEBOOK) and (item.get("th", True) or not th_token)) or item["tries"] >= 5
-        if social_done and (item.get("kit", True) or not kit):
+        tt_wait = tt_on and _tt_pending(item)
+        if social_done and (item.get("kit", True) or not kit) and not tt_wait:
             continue
         urls = [BASE_URL + r for r in item.get("images") or [item["image"]]]
         if not all(_live(u) for u in urls):
@@ -733,8 +806,32 @@ def publish():
                 print("Post kit: sent (%s)." % item["id"])
             except (Exception) as error:  # the kit never blocks the real posts
                 print("Post kit: will try again later: %s" % error)
-        if social_done:
-            continue
+        if not social_done:
+            changed = _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, saveflag) or changed
+        if tt_wait and (item["ig"] or not meta or item["tries"] >= 5):
+            try:
+                if tt_token is None:
+                    tt_token = tiktok_token()
+                if not tt_token:
+                    raise RuntimeError("no TikTok key")
+                if DRY:
+                    print("DRY_RUN would send a TikTok photo draft (%s): %d pictures, title %r" % (item["id"], len(urls), item["caption"].splitlines()[0][:90]))
+                else:
+                    tiktok_draft(urls, item["caption"], tt_token)
+                    item["tt"] = True
+                    saveflag.mark_queue(item["id"], "tt", item)  # saved at once: never sent twice
+                    print("TikTok: photo draft sent (%s)." % item["id"])
+            except (RuntimeError, OSError, KeyError, ValueError) as error:
+                item["tt_tries"] = item.get("tt_tries", 0) + 1
+                print("TikTok: will try again later: %s" % error)
+            changed = True
+    if changed:
+        _save(q)
+
+
+def _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, saveflag):
+    """Instagram, Facebook and Threads for one queue item (unchanged; moved out of publish() 2026-12-14)."""
+    if True:
         try:
             if not item["ig"]:
                 if len(urls) == 1:
@@ -769,6 +866,4 @@ def publish():
         except (RuntimeError, OSError, KeyError) as error:
             item["tries"] += 1
             print("Social: will try again later: %s" % error)
-        changed = True
-    if changed:
-        _save(q)
+        return True
