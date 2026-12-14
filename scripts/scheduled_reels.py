@@ -43,7 +43,7 @@ def run():
                 saveflag.mark_reel(item["at"], item["label"], "th", item)
             except Exception as error:
                 errors.append("Threads: %s" % error)
-        if not done.get("kit"):
+        if not done.get("kit") and done.get("ig"):  # the kit says "it's live": only after Instagram has it
             try:
                 reel_post_kit(item)
                 done["kit"] = True

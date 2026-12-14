@@ -199,7 +199,14 @@ def fresh():
     run("fetch", "-q", "origin", "main")
     run("reset", "-q", "--hard", "origin/main")
     if stashed and run("stash", "pop").returncode:
-        print("Fresh start: could not re-apply this run's earlier changes.")
+        # A clash left conflict marks in a file (spoilers.json got committed broken, 2026-12-12 to 12-14).
+        # Keep the saved (newest) version of any clashing file, never the marks; keep the rest of this run's changes.
+        clashed = [f for f in run("diff", "--name-only", "--diff-filter=U").stdout.split() if f]
+        for f in clashed:
+            run("checkout", "HEAD", "--", f)
+        run("reset", "-q")
+        run("stash", "drop")
+        print("Fresh start: kept the saved version of %s; this run's other changes kept." % (", ".join(clashed) or "nothing"))
 
 
 def main():
