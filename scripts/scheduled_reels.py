@@ -30,7 +30,7 @@ def run():
         errors = []
         if not done.get("ig"):
             try:
-                media, token = reel_post.instagram(item["ig_url"], item["caption"], reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]))
+                media, token = reel_post.instagram(item["ig_url"], item["caption"], None if item.get("no_sound") else reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]))
                 done["ig"] = True
                 saveflag.mark_reel(item["at"], item["label"], "ig", item)  # saved at once: never posted twice
                 social.share_nudge(media, token)
