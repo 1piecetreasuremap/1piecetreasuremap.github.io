@@ -1,0 +1,11 @@
+# Voice log (rotate: female, male, female...; voices: af_heart, af_bella, am_puck, am_michael)
+Owner 2026-12-13: rotate voices "just testing to see which one goes better"; track which voice each reel used so results can be compared.
+Pick the next voice from the other gender than the last line here, at random. Add a line for every voiced reel.
+
+| Date | Reel | Voice |
+|---|---|---|
+| 2026-12-14 | Discord promo TEST (rejected, not posted) | af_heart (F) |
+| 2026-12-14 | Top 10 Decks - One Piece (sample) | am_michael (M) |
+| 2026-12-22 | Read It Again - Ashed Prosperity Still Locks Your Draws | af_heart (F) |
+| 2026-12-26 | 4 Rules - Yu-Gi-Oh! Tokens, Links, Damage Step, Costs | am_puck (M) |
+| 2026-12-25 | Weekend Events - One Piece Dec 26-27 | af_heart (F) |

@@ -1,0 +1,55 @@
+{
+ "note": "How leaders are named. 'short' = what players call the leader (screen tags + captions). 'say' = what the voice line uses (Kokoro phoneme markup [Word](/phonemes/), voices af_heart/af_bella/am_puck/am_michael); add every whisper fix to accounts/treasure-map/pronunciation.md too. Leaders sharing a short name get their set code in front (OP11 Luffy / OP13 Luffy). 'lead_in' = names said after \"it's\" (\"At ten, it's Enel\"). 'heard' = whisper spellings accepted as the right name, sound-alikes only (Enel said EN-el is written 'NL' by whisper: the letters N-L are the same sound; 2026-12-14).",
+ "short": {
+  "Monkey.D.Luffy": "Luffy",
+  "Rocks.D.Xebec": "Rocks",
+  "Trafalgar Law": "Law",
+  "Nico Robin": "Robin",
+  "Marshall.D.Teach": "Blackbeard",
+  "Edward.Newgate": "Whitebeard",
+  "Donquixote Rosinante": "Rosinante",
+  "Donquixote Doflamingo": "Doflamingo",
+  "Boa Hancock": "Hancock",
+  "Gol.D.Roger": "Roger",
+  "Portgas.D.Ace": "Ace",
+  "Roronoa Zoro": "Zoro",
+  "Charlotte Katakuri": "Katakuri",
+  "Charlotte Linlin": "Big Mom",
+  "Sakazuki": "Akainu",
+  "Kouzuki Oden": "Oden",
+  "Vinsmoke Sanji": "Sanji",
+  "Eustass\"Captain\"Kid": "Kid",
+  "Crocodile": "Crocodile"
+ },
+ "say": {
+  "Luffy": "[Luffy](/lˈufi/)",
+  "Enel": "[Enel](/ˈɛnɛl/)",
+  "Xebec": "[Xebec](/zˈɛbɛk/)",
+  "Imu": "[Imu](/ˈimu/)"
+ },
+ "heard": {
+  "Saint Gunko": [
+   "gunco",
+   "gun co",
+   "gunko",
+   "gunn ko",
+   "guncoe"
+  ],
+  "Franky": [
+   "frankie"
+  ],
+  "Luffy": [
+   "luffy"
+  ],
+  "Buggy": [
+   "buggie"
+  ],
+  "Enel": [
+   "nl",
+   "n l"
+  ]
+ },
+ "lead_in": [
+  "Enel"
+ ]
+}

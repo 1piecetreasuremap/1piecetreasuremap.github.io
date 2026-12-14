@@ -1,0 +1,53 @@
+{
+ "note": "Hook bank for the weekly Top Decks reel. build.py picks the least recently used hook whose condition fits this week's data and logs it in hook_log.json. No questions, no calls to action (owner rules). Scores from ig-reel hookscore.py (2026-12-14). Add new hooks at the end; keep each under ~4 s spoken.",
+ "hooks": [
+  {
+   "id": "locals",
+   "if": "always",
+   "score": 83,
+   "say": "Before your next locals, here's who took the {game} top eights.",
+   "screen": "WHO TOOK THE TOP 8s",
+   "caption": "Before your next locals: the {game} leaders that took this week's top 8s."
+  },
+  {
+   "id": "most",
+   "if": "clear_top",
+   "score": 82,
+   "say": "{top_count_w} top eights in {events_w} events. Nobody did more, and you'll see who.",
+   "screen": "{top_count} TOP 8s IN {events} EVENTS",
+   "caption": "{top_name} made top 8 {top_count} times in {events} events this week. Nobody did more."
+  },
+  {
+   "id": "sleeve",
+   "if": "always",
+   "score": 73,
+   "say": "Before you sleeve up for locals, here are this week's {n_w} best {game} decks.",
+   "screen": "THIS WEEK'S {n} BEST DECKS",
+   "caption": "Before you sleeve up for locals: this week's {n} best {game} decks, ranked by top 8s."
+  },
+  {
+   "id": "fallen",
+   "if": "fallen",
+   "score": 70,
+   "say": "If you're still testing against last week's top deck, it just fell to number {fallen_rank_w}.",
+   "screen": "LAST WEEK'S #1 FELL TO #{fallen_rank}",
+   "caption": "Last week's top {game} deck just fell to #{fallen_rank}."
+  },
+  {
+   "id": "fallen_out",
+   "if": "fallen_out",
+   "score": 70,
+   "say": "If you're still testing against last week's top deck, it's not even in the top {n_w} now.",
+   "screen": "LAST WEEK'S #1 IS OUT",
+   "caption": "Last week's top {game} deck dropped out of the top {n}."
+  },
+  {
+   "id": "riser",
+   "if": "big_riser",
+   "score": 51,
+   "say": "{riser_say} jumped from {riser_prev_w} to {riser_now_w} top eights this week. Here's what you'll face.",
+   "screen": "{riser_screen}: {riser_prev} → {riser_now} TOP 8s",
+   "caption": "{riser_screen_c} went from {riser_prev} top 8s to {riser_now} in one week."
+  }
+ ]
+}
