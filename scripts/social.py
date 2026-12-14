@@ -318,15 +318,43 @@ def with_images(rows, n=4, game="op"):
     return out
 
 
+def clean_name(name, number=""):
+    """Card names from the price list can be long or cut off; keep them readable in captions."""
+    name = re.sub(r"\s+-\s+%s\b" % re.escape(number), "", name) if number else name
+    if name.count("(") > name.count(")"):  # cut off mid-bracket in the source: close it
+        name = name.rstrip(" -") + ")"
+    if len(name) > 48:
+        name = re.sub(r"\s*\(([^)]{0,200})\)", lambda m: " (%s…)" % m.group(1)[:24].rstrip() if len(m.group(1)) > 26 else m.group(0), name)
+    return name.strip()
+
+
+HOOKS_UP = ("{name} JUMPED {pct}% today, now ${now} 📈", "Biggest move today: {name} up {pct}% to ${now} 📈",
+            "{name} went from ${before} to ${now} in one day 📈", "Up {pct}% overnight: {name}, now ${now} 📈")
+HOOKS_DOWN = ("{name} CRASHED {pct}% today, now ${now} 📉", "Biggest drop today: {name} down {pct}% to ${now} 📉",
+              "{name} fell from ${before} to ${now} in one day 📉", "Down {pct}% overnight: {name}, now ${now} 📉")
+
+
+def market_hook(rows, day=""):
+    """The biggest move as a hook line; the wording rotates by day so it never reads auto-generated
+    (owner, 2026-12-13: "have variety of script"). rows: MOVE matches."""
+    top = max(rows, key=lambda r: abs(int(r[4])))
+    up = int(top[4]) > 0
+    pool = HOOKS_UP if up else HOOKS_DOWN
+    pick = pool[sum(map(ord, day or datetime.now(timezone.utc).strftime("%Y-%m-%d"))) % len(pool)]
+    return pick.format(name=_short_name(top[0]), pct=top[4].lstrip("+-"), now=top[3], before=top[2])
+
+
 def queue_market(up, down, then_day, now_day, game="op"):
     """The daily carousel: a cover, then one slide per card (at most 8). game "ygo" is the noon Yu-Gi-Oh! one."""
     up, down = up[:4], down[:4]
     rows = up + down
-    line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", r["name"],
+    line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", clean_name(r["name"], r["number"]),
                                                    " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
     ygo = game == "ygo"
-    caption = ("📈 %sMarket Watch · %s\n\nThe biggest %s price moves since %s:\n\n" % ("Yu-Gi-Oh! " if ygo else "", now_day, "Yu-Gi-Oh! TCG" if ygo else "One Piece TCG", then_day)
-               + "\n".join(line(r) for r in rows) + "\n\n" + NOTE + "\n"
+    moves = "\n".join(line(r) for r in rows)
+    hook = market_hook(re.findall(MOVE, moves, re.M), now_day) + "\n\n" if rows else ""
+    caption = (hook + "📈 %sMarket Watch · %s\nThe biggest %s price moves since %s:\n\n" % ("Yu-Gi-Oh! " if ygo else "", now_day, "Yu-Gi-Oh! TCG" if ygo else "One Piece TCG", then_day)
+               + moves + "\n\n" + NOTE + "\n"
                + ("Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated." if ygo else CREDIT)
                + "\n\n" + (YGO_TAGS if ygo else TAGS) + " #cardprices")
 
@@ -619,8 +647,7 @@ def x_text(caption, title="", video=False):
     rows = re.findall(MOVE, caption, re.M)
     if rows:  # Market Watch: the biggest move as the hook, then the top risers and fallers
         top = max(rows, key=lambda r: abs(int(r[4])))
-        verb = "JUMPED" if int(top[4]) > 0 else "CRASHED"
-        hook = "%s %s %s%% in a day (now $%s) %s" % (_short_name(top[0]), verb, top[4], top[3], "📈" if int(top[4]) > 0 else "📉")
+        hook = lines[0] if not caption.startswith("📈") and lines[0].strip() else market_hook(rows)
         ups = sorted([r for r in rows if int(r[4]) > 0 and r is not top], key=lambda r: -int(r[4]))
         downs = sorted([r for r in rows if int(r[4]) < 0 and r is not top], key=lambda r: int(r[4]))
         body = ["🟢 %s %s%%" % (_short_name(r[0]), r[4]) for r in ups] + ["🔴 %s %s%%" % (_short_name(r[0]), r[4]) for r in downs]
@@ -647,12 +674,7 @@ def youtube_post_text(caption):
     rows = re.findall(MOVE, caption, re.M)
     game = "Yu-Gi-Oh!" if "yu-gi-oh" in caption.lower() or "yugioh" in caption.lower() else "One Piece TCG"
     body = "\n".join(l for l in caption.split("\n") if not l.startswith("#")).strip()
-    if rows:
-        top = max(rows, key=lambda r: abs(int(r[4])))
-        hook = "%s %s %s%% today, now $%s %s" % (_short_name(top[0]), "JUMPED" if int(top[4]) > 0 else "CRASHED",
-                                                top[4], top[3], "📈" if int(top[4]) > 0 else "📉")
-    else:
-        hook = ""
+    hook = market_hook(rows) if rows and caption.startswith("📈") else ""  # newer captions already open with the hook
     text = "\n\n".join(p for p in (hook, body, _tags(caption, 3)) if p)
     return text if len(text) <= 1900 else _fit_text(caption, 1900, 3)
 
@@ -759,13 +781,26 @@ def tiktok_token():
     return r["access_token"]
 
 
+def tiktok_parts(caption):
+    """TikTok photo post: the hook as the bold title (max 90), the rest as the caption, nothing said twice."""
+    lines = caption.strip().split("\n")
+    rows = re.findall(MOVE, caption, re.M)
+    first = lines[0].strip()
+    if rows and first.startswith("📈"):  # older Market Watch caption without a hook line
+        title, rest = market_hook(rows), caption
+    else:
+        title, rest = first, "\n".join(lines[1:]).strip()
+    if len(title) > 90:
+        title = title[:89].rstrip() + "…"
+    return title, tiktok_text(rest)
+
+
 def tiktok_draft(urls, caption, token):
     """Sends the pictures to the TikTok inbox as a photo draft WITH title + caption; the owner taps Post
     (owner, 2026-12-14: "only post the cariusels and i will post the video")."""
-    first = next((l.strip() for l in caption.splitlines() if l.strip()), "Treasure Map")
-    title = first if len(first) <= 90 else first[:89] + "…"
+    title, desc = tiktok_parts(caption)
     r = _tt_call("/v2/post/publish/content/init/", {
-        "post_info": {"title": title, "description": tiktok_text(caption)},
+        "post_info": {"title": title, "description": desc},
         "source_info": {"source": "PULL_FROM_URL", "photo_cover_index": 0, "photo_images": urls[:35]},
         "post_mode": "MEDIA_UPLOAD", "media_type": "PHOTO"}, token=token)
     if r.get("error", {}).get("code") != "ok":
@@ -824,7 +859,7 @@ def publish():
                 if not tt_token:
                     raise RuntimeError("no TikTok key")
                 if DRY:
-                    print("DRY_RUN would send a TikTok photo draft (%s): %d pictures, title %r" % (item["id"], len(urls), item["caption"].splitlines()[0][:90]))
+                    print("DRY_RUN would send a TikTok photo draft (%s): %d pictures, title %r" % (item["id"], len(urls), tiktok_parts(item["caption"])[0]))
                 else:
                     tiktok_draft(urls, item["caption"], tt_token)
                     item["tt"] = True
