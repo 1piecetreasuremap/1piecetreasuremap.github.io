@@ -180,5 +180,24 @@
    "asset": "deck-list-sd6-spellcaster-s-judgment-2026-12-25.mp4",
    "voice": "am_michael"
   }
- ]
+ ],
+ "ideas": {
+  "holos_used": {
+   "op": [
+    "OP06-118",
+    "OP01-120",
+    "OP16-118",
+    "EB05-061",
+    "OP11-118"
+   ],
+   "ygo": []
+  },
+  "after_launch_done": {
+   "ygo": [
+    23768
+   ],
+   "op": []
+  },
+  "rulings_used": []
+ }
 }
