@@ -30,7 +30,7 @@ G = a.game
 CAT = {"op": 68, "ygo": 2}[G]
 today = dt.date.today()
 done = set(json.load(open(a.done)) if a.done and os.path.exists(a.done) else [])
-TMP = os.path.join(ROOT, "data", "raw", "after-launch"); os.makedirs(TMP, exist_ok=True)
+TMP = os.path.join(ROOT, "out", "raw", "after-launch"); os.makedirs(TMP, exist_ok=True)
 
 
 def fetch(url, path, binary=False):

@@ -25,7 +25,7 @@ ap.add_argument("--dry", action="store_true")
 a = ap.parse_args()
 G = a.game
 today = dt.date.today()
-RAW = os.path.join(ROOT, "data", "raw", "holos", today.isoformat() + "-" + G); os.makedirs(RAW, exist_ok=True)
+RAW = os.path.join(ROOT, "out", "raw", "holos", today.isoformat() + "-" + G); os.makedirs(RAW, exist_ok=True)
 used = set(json.load(open(a.used)) if a.used and os.path.exists(a.used) else [])
 CAT = {"op": 68, "ygo": 2}[G]
 
