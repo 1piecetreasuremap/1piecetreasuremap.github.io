@@ -24,7 +24,8 @@
   "deck-list-sd3-2026-12-14.mp4": "jenqEChoEkY",
   "market-watch-ygo-2026-12-14.mp4": "TqA_fqVt5gE",
   "market-watch-2026-12-14.mp4": "zrKyMF3GWtA",
-  "top10-op-2026-12-14.mp4": "4Q05-ftrdHM"
+  "top10-op-2026-12-14.mp4": "4Q05-ftrdHM",
+  "mail-day-shining-flare-2026-12-15.mp4": "r76P1jPLpWY"
  },
  "log": [
   {
@@ -648,6 +649,30 @@
     "deck",
     "list",
     "crashes"
+   ]
+  },
+  {
+   "at": "2026-12-15 13:14",
+   "video": "r76P1jPLpWY",
+   "title": "Japanese Yu-Gi-Oh! Mail Day: Shining Flare Wingman",
+   "playlist": null,
+   "privacy": "public",
+   "searched": "yugioh mail day",
+   "niche_words": [
+    "mail",
+    "yugioh",
+    "yu-gi-oh",
+    "opening"
+   ],
+   "own_words": [
+    "tcg",
+    "surges",
+    "one",
+    "piece",
+    "yu-gi-oh",
+    "crashes",
+    "deck",
+    "list"
    ]
   }
  ]
