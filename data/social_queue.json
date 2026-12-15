@@ -642,6 +642,7 @@
   "fb": false,
   "th": false,
   "kit": true,
-  "tries": 0
+  "tries": 0,
+  "tt": true
  }
 ]
