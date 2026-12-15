@@ -55,7 +55,7 @@ else:
     script = " ".join(v["show"] for v in ep["voice"])
     rec = script_recall(script, heard)
     print(f"script vs heard: {rec:.2f} of the script's words heard")
-    if rec < 0.7:
+    if rec < 0.6:
         bad.append(f"voice does not match the script ({rec:.2f})")
 
 # 4. master

@@ -219,6 +219,8 @@ def build(job):
         if kind.endswith("meta"):
             cmd += ["--avoid", ",".join(state.get("meta_used", {}).get(GAME[kind], [])[-4:])]
         if sh(cmd, folder) != 0:
+            if kind == "op-starter" and job.get("code") and job["code"] not in state.get("op_counts", {}):
+                return {"ok": False, "why": f"{job['code']}: Limitless has no decklist; add checked counts to weekly/state.json op_counts"}
             return {"ok": False, "why": f"{kind} build failed (data, counts or texts){' for ' + job['code'] if job.get('code') else ''}"}
         info = json.load(open(os.path.join(folder, "out", "info.json"), encoding="utf-8"))
         ep = os.path.join(folder, "episodes", "episode.json")
