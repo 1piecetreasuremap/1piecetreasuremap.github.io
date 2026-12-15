@@ -9,3 +9,5 @@ Pick the next voice from the other gender than the last line here, at random. Ad
 | 2026-12-22 | Read It Again - Ashed Prosperity Still Locks Your Draws | af_heart (F) |
 | 2026-12-26 | 4 Rules - Yu-Gi-Oh! Tokens, Links, Damage Step, Costs | am_puck (M) |
 | 2026-12-25 | Weekend Events - One Piece Dec 26-27 | af_heart (F) |
+| 2026-12-27 | Holos Under $5 - One Piece Zoro, Shanks, Ace | am_michael (M) |
+| 2026-12-27 | After Launch - Yu-Gi-Oh! Blue-Eyes White Destiny | af_heart (F) |
