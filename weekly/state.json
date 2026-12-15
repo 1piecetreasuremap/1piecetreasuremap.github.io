@@ -17,7 +17,8 @@
     "ST-02",
     "ST-03",
     "ST-04",
-    "ST-05"
+    "ST-05",
+    "ST-15"
    ]
   }
  },
@@ -63,12 +64,14 @@
   "cost-intro": [
    0,
    2,
-   0
+   0,
+   1
   ],
   "starter-total": [
    1,
    1,
-   0
+   0,
+   2
   ],
   "ygo-starter-end": [
    0,
@@ -118,32 +121,41 @@
    1
   ],
   "op-starter-screen": [
-   0
+   0,
+   2
   ],
   "op-starter-hook": [
-   4
+   4,
+   0
   ],
   "op-starter-result": [
-   0
+   0,
+   2
   ],
   "op-starter-engine": [
-   0
+   0,
+   2
   ],
   "op-list": [
    0,
-   0
+   0,
+   1
   ],
   "op-starter-cost0": [
-   0
+   0,
+   1
   ],
   "op-starter-end": [
-   0
+   0,
+   2
   ],
   "op-starter-title": [
-   2
+   2,
+   1
   ],
   "op-starter-caption": [
-   2
+   2,
+   1
   ],
   "op-meta-engine": [
    2
@@ -179,6 +191,12 @@
    "label": "Deck List: SD6 Spellcaster's Judgment (Yu-Gi-Oh! starter)",
    "asset": "deck-list-sd6-spellcaster-s-judgment-2026-12-25.mp4",
    "voice": "am_michael"
+  },
+  {
+   "at": "2026-12-26 07:00",
+   "label": "Deck List: ST-15 RED Edward.Newgate (One Piece starter)",
+   "asset": "deck-list-op-st-15-red-edward-newgate-2026-12-26.mp4",
+   "voice": "text-only"
   }
  ],
  "ideas": {
