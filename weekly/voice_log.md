@@ -11,3 +11,7 @@ Pick the next voice from the other gender than the last line here, at random. Ad
 | 2026-12-25 | Weekend Events - One Piece Dec 26-27 | af_heart (F) |
 | 2026-12-27 | Holos Under $5 - One Piece Zoro, Shanks, Ace | am_michael (M) |
 | 2026-12-27 | After Launch - Yu-Gi-Oh! Blue-Eyes White Destiny | af_heart (F) |
+| 2026-12-21 | Deck List - SD5 Warrior's Triumph | am_puck (M) |
+| 2026-12-22 | Deck List - Fiendsmith Zenet Pumpking Aracaju WCQ Regional 1st | af_heart (F) |
+| 2026-12-23 | Deck List - ST-05 ONE PIECE FILM edition | am_puck (M) |
+| 2026-12-25 | Deck List - SD6 Spellcaster's Judgment | am_michael (M) |

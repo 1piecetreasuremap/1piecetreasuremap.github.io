@@ -1,11 +1,184 @@
 {
  "note": "Weekly build state (GitHub workflow weekly-build, 2026-12-14). starters.*.done = starter decks already made (release order: the next one is the first code not listed). op_counts = hand-checked counts (two sources) for One Piece starters that have no Limitless decklist (ST-06 to ST-14, ST-23 to ST-29, ST-31 to ST-36). meta_used = deck names used lately (not repeated for 4 weeks). wording = last wording variants per beat (so no reel opens the same way twice in a row). built = what the build queued.",
  "starters": {
-  "ygo": {"done": ["SD1", "SD2", "SD3", "SD4"]},
-  "op": {"done": ["ST-01", "ST-02", "ST-03", "ST-04"]}
+  "ygo": {
+   "done": [
+    "SD1",
+    "SD2",
+    "SD3",
+    "SD4",
+    "SD5",
+    "SD6"
+   ]
+  },
+  "op": {
+   "done": [
+    "ST-01",
+    "ST-02",
+    "ST-03",
+    "ST-04",
+    "ST-05"
+   ]
+  }
  },
  "op_counts": {},
- "meta_used": {"ygo": ["Ars Magna Elfnote"], "op": ["Blue Buggy", "Y Spandam", "Spandam"]},
- "wording": {},
- "built": []
+ "meta_used": {
+  "ygo": [
+   "Ars Magna Elfnote",
+   "Fiendsmith Zenet Pumpking"
+  ],
+  "op": [
+   "Blue Buggy",
+   "Y Spandam",
+   "Spandam",
+   "Franky"
+  ]
+ },
+ "wording": {
+  "ygo-starter-screen": [
+   0,
+   1
+  ],
+  "ygo-starter-hook": [
+   4,
+   3
+  ],
+  "ygo-starter-result": [
+   1,
+   1
+  ],
+  "ygo-starter-engine": [
+   0,
+   0
+  ],
+  "ygo-starter-engine2": [
+   0,
+   0
+  ],
+  "ygo-list": [
+   0,
+   0,
+   2
+  ],
+  "cost-intro": [
+   0,
+   2,
+   0
+  ],
+  "starter-total": [
+   1,
+   1,
+   0
+  ],
+  "ygo-starter-end": [
+   0,
+   2
+  ],
+  "ygo-starter-title": [
+   2,
+   0
+  ],
+  "ygo-starter-caption": [
+   1,
+   1
+  ],
+  "meta-screen": [
+   2,
+   0
+  ],
+  "meta-hook": [
+   3,
+   0
+  ],
+  "meta-result": [
+   0,
+   0
+  ],
+  "ygo-extra": [
+   0
+  ],
+  "meta-cost-intro": [
+   2,
+   1
+  ],
+  "meta-total": [
+   1,
+   2
+  ],
+  "meta-end": [
+   1,
+   0
+  ],
+  "meta-title": [
+   0,
+   0
+  ],
+  "meta-caption": [
+   2,
+   1
+  ],
+  "op-starter-screen": [
+   0
+  ],
+  "op-starter-hook": [
+   4
+  ],
+  "op-starter-result": [
+   0
+  ],
+  "op-starter-engine": [
+   0
+  ],
+  "op-list": [
+   0,
+   0
+  ],
+  "op-starter-cost0": [
+   0
+  ],
+  "op-starter-end": [
+   0
+  ],
+  "op-starter-title": [
+   2
+  ],
+  "op-starter-caption": [
+   2
+  ],
+  "op-meta-engine": [
+   2
+  ]
+ },
+ "built": [
+  {
+   "at": "2026-12-21 07:00",
+   "label": "Deck List: SD5 Warrior's Triumph (Yu-Gi-Oh! starter)",
+   "asset": "deck-list-sd5-warrior-s-triumph-2026-12-21.mp4",
+   "voice": "am_puck"
+  },
+  {
+   "at": "2026-12-22 14:00",
+   "label": "Deck List: Fiendsmith Zenet Pumpking Aracaju WCQ Regional 1st (Yu-Gi-Oh! meta)",
+   "asset": "deck-list-ygo-meta-fiendsmith-zenet-pumpking-2026-12-22.mp4",
+   "voice": "af_heart"
+  },
+  {
+   "at": "2026-12-23 07:00",
+   "label": "Deck List: ST-05 ONE PIECE FILM edition (One Piece starter)",
+   "asset": "deck-list-op-st-05-one-piece-film-edition-2026-12-23.mp4",
+   "voice": "am_puck"
+  },
+  {
+   "at": "2026-12-24 14:00",
+   "label": "Deck List: Franky Regional Canada 1st (One Piece meta)",
+   "asset": "deck-list-op-meta-franky-2026-12-24.mp4",
+   "voice": "text-only"
+  },
+  {
+   "at": "2026-12-25 07:00",
+   "label": "Deck List: SD6 Spellcaster's Judgment (Yu-Gi-Oh! starter)",
+   "asset": "deck-list-sd6-spellcaster-s-judgment-2026-12-25.mp4",
+   "voice": "am_michael"
+  }
+ ]
 }
