@@ -1,45 +1,20 @@
 {
- "last_run": "2026-12-15T00:04-05:00",
+ "last_run": "2026-12-15T01:25-05:00",
  "week": "2026-12-21",
- "missing": [
-  "2026-12-26 07:00 op-starter ST-06"
- ],
+ "missing": [],
  "results": [
   {
-   "id": "2026-12-21-ygo-starter",
+   "id": "2026-12-26-op-starter",
    "ok": true,
-   "label": "Deck List: SD5 Warrior's Triumph (Yu-Gi-Oh! starter)",
-   "why": null,
-   "voice": "am_puck"
-  },
-  {
-   "id": "2026-12-22-ygo-meta",
-   "ok": true,
-   "label": "Deck List: Fiendsmith Zenet Pumpking Aracaju WCQ Regional 1st (Yu-Gi-Oh! meta)",
-   "why": null,
-   "voice": "af_heart"
-  },
-  {
-   "id": "2026-12-23-op-starter",
-   "ok": true,
-   "label": "Deck List: ST-05 ONE PIECE FILM edition (One Piece starter)",
-   "why": null,
-   "voice": "am_puck"
-  },
-  {
-   "id": "2026-12-24-op-meta",
-   "ok": true,
-   "label": "Deck List: Franky Regional Canada 1st (One Piece meta)",
+   "label": "Deck List: ST-15 RED Edward.Newgate (One Piece starter)",
    "why": null,
    "voice": null
-  },
-  {
-   "id": "2026-12-25-ygo-starter",
-   "ok": true,
-   "label": "Deck List: SD6 Spellcaster's Judgment (Yu-Gi-Oh! starter)",
-   "why": null,
-   "voice": "am_michael"
   }
  ],
- "last_start": "2026-12-15T01:23-05:00"
+ "last_start": "2026-12-15T01:23-05:00",
+ "last_ok": "2026-12-15T01:25-05:00",
+ "rulings_bank": {
+  "weeks_left": 6,
+  "detail": "op read-it-again: 3, op four-rules: 3, ygo read-it-again: 3, ygo four-rules: 3"
+ }
 }
