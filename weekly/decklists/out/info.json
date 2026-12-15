@@ -1,0 +1,28 @@
+{
+ "kind": "ygo-starter",
+ "date": "2026-12-21",
+ "label": "Deck List: SD5 Warrior's Triumph (Yu-Gi-Oh! starter)",
+ "slug": "sd5-warrior-s-triumph",
+ "game": "ygo",
+ "code": "SD5",
+ "deck": "Warrior's Triumph",
+ "title": "Warrior's Triumph SD5 Deck List: All 40 Cards",
+ "total": 28.06,
+ "safe": [],
+ "text": [],
+ "variants": {
+  "ygo-starter-screen": 0,
+  "ygo-starter-hook": 4,
+  "ygo-starter-result": 1,
+  "ygo-starter-engine": 1,
+  "ygo-starter-engine2": 2,
+  "ygo-list": 1,
+  "cost-intro": 2,
+  "starter-total": 0,
+  "ygo-starter-end": 1,
+  "ygo-starter-title": 0,
+  "ygo-starter-caption": 0
+ },
+ "asset": "deck-list-sd5-warrior-s-triumph-2026-12-21.mp4",
+ "episode": "episodes/episode.json"
+}

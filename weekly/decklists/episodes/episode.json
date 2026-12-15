@@ -1,0 +1,701 @@
+{
+ "title": "Structure Deck: Warrior's Triumph Deck List",
+ "chip": "YU-GI-OH STRUCTURE DECK",
+ "credit": "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Counts: Yugipedia · Prices: TCGplayer · Fan-made, not affiliated",
+ "deckName": "Warrior's Triumph",
+ "aspect": 0.686,
+ "sfx": {
+  "whoosh": "run/whoosh.wav",
+  "hit": "run/hit.wav",
+  "pop": "run/pop.wav",
+  "stamp": "run/stamp.wav",
+  "ding": "run/ding.wav",
+  "buzz": "run/buzz.wav",
+  "cash": {
+   "small": "run/cash-small.wav",
+   "mid": "run/cash-mid.wav",
+   "big": "run/cash-big.wav"
+  }
+ },
+ "voiceNames": [],
+ "voice": [
+  {
+   "scene": "hook",
+   "say": "Card by card, structure deck five.",
+   "show": "Card by card, structure deck five.",
+   "at": "start",
+   "cue": "hookSlam"
+  },
+  {
+   "scene": "hook",
+   "say": "Warrior's Triumph.",
+   "show": "Warrior's Triumph.",
+   "at": "start",
+   "cue": "hookWon"
+  },
+  {
+   "scene": "result",
+   "say": "The fifth structure deck ever. Forty cards.",
+   "show": "The fifth structure deck ever. Forty cards.",
+   "at": "start",
+   "cue": "resStamp"
+  },
+  {
+   "scene": "engine",
+   "say": "Gilford the Legend first,",
+   "show": "Gilford the Legend first,",
+   "at": "start",
+   "cue": "engine0",
+   "need": [
+    [
+     "Gilford the Legend",
+     []
+    ]
+   ]
+  },
+  {
+   "scene": "engine",
+   "say": "And Gearfried the Swordmaster.",
+   "show": "And Gearfried the Swordmaster.",
+   "at": "start",
+   "cue": "engine1",
+   "need": [
+    [
+     "Gearfried the Swordmaster",
+     []
+    ]
+   ]
+  },
+  {
+   "scene": "list",
+   "say": "All forty cards in the deck.",
+   "show": "All forty cards in the deck.",
+   "at": "start",
+   "cue": "listMain"
+  },
+  {
+   "scene": "cost",
+   "say": "Here's what it's worth.",
+   "show": "Here's what it's worth.",
+   "at": "start"
+  },
+  {
+   "scene": "cost",
+   "say": "Gilford the Legend, seventy-one cents.",
+   "show": "Gilford the Legend, seventy-one cents.",
+   "at": "start",
+   "cue": "cost0",
+   "need": [
+    [
+     "Gilford the Legend",
+     []
+    ]
+   ],
+   "alts": [
+    "Gilford the Legend, seventy one cents."
+   ]
+  },
+  {
+   "scene": "cost",
+   "say": "Gearfried the Swordmaster, seventy-nine cents.",
+   "show": "Gearfried the Swordmaster, seventy-nine cents.",
+   "at": "start",
+   "cue": "cost1",
+   "need": [
+    [
+     "Gearfried the Swordmaster",
+     []
+    ]
+   ],
+   "alts": [
+    "Gearfried the Swordmaster, seventy nine cents."
+   ]
+  },
+  {
+   "scene": "cost",
+   "say": "Mystic Swordsman LV2, the priciest card, about six bucks.",
+   "show": "Mystic Swordsman LV2, the priciest card, about six bucks.",
+   "at": "start",
+   "cue": "cost2",
+   "need": [
+    [
+     "Mystic Swordsman LV2",
+     []
+    ]
+   ]
+  },
+  {
+   "scene": "cost",
+   "say": "Every card inside, about twenty-eight bucks!",
+   "show": "Every card inside, about twenty-eight bucks!",
+   "at": "start",
+   "cue": "costTotal"
+  },
+  {
+   "scene": "end",
+   "say": "Warrior's Triumph. That's the whole box.",
+   "show": "Warrior's Triumph. That's the whole box.",
+   "at": "start",
+   "cue": "endSlam"
+  }
+ ],
+ "hook": {
+  "small": "STRUCTURE DECK",
+  "big": "SD5",
+  "after": "Warrior's Triumph",
+  "card": {
+   "img": "cards/69933858.jpg",
+   "art": "cards/69933858-art.jpg",
+   "name": "Gilford the Legend"
+  }
+ },
+ "result": {
+  "stamp": "STRUCTURE",
+  "event": "WARRIOR'S TRIUMPH",
+  "players": 0,
+  "when": "40 CARDS · 2005"
+ },
+ "engine": {
+  "title": "THE KEY CARDS",
+  "label": "",
+  "cards": [
+   {
+    "card": {
+     "img": "cards/69933858.jpg",
+     "art": "cards/69933858-art.jpg",
+     "name": "Gilford the Legend"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/57046845.jpg",
+     "art": "cards/57046845-art.jpg",
+     "name": "Gearfried the Swordmaster"
+    },
+    "n": 1
+   }
+  ]
+ },
+ "list": {
+  "main": [
+   {
+    "card": {
+     "img": "cards/423705.jpg",
+     "art": "cards/423705-art.jpg",
+     "name": "Gearfried the Iron Knight"
+    },
+    "n": 2
+   },
+   {
+    "card": {
+     "img": "cards/2460565.jpg",
+     "art": "cards/2460565-art.jpg",
+     "name": "Marauding Captain"
+    },
+    "n": 2
+   },
+   {
+    "card": {
+     "img": "cards/84430950.jpg",
+     "art": "cards/84430950-art.jpg",
+     "name": "Armed Samurai - Ben Kei"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/10375182.jpg",
+     "art": "cards/10375182-art.jpg",
+     "name": "Command Knight"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/7572887.jpg",
+     "art": "cards/7572887-art.jpg",
+     "name": "D.D. Warrior Lady"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/11321183.jpg",
+     "art": "cards/11321183-art.jpg",
+     "name": "Dark Blade"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/74131780.jpg",
+     "art": "cards/74131780-art.jpg",
+     "name": "Exiled Force"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/57046845.jpg",
+     "art": "cards/57046845-art.jpg",
+     "name": "Gearfried the Swordmaster"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/69933858.jpg",
+     "art": "cards/69933858-art.jpg",
+     "name": "Gilford the Legend"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/78658564.jpg",
+     "art": "cards/78658564-art.jpg",
+     "name": "Goblin Attack Force"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/22609617.jpg",
+     "art": "cards/22609617-art.jpg",
+     "name": "Mataza the Zapper"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/47507260.jpg",
+     "art": "cards/47507260-art.jpg",
+     "name": "Mystic Swordsman LV2"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/74591968.jpg",
+     "art": "cards/74591968-art.jpg",
+     "name": "Mystic Swordsman LV4"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/4041838.jpg",
+     "art": "cards/4041838-art.jpg",
+     "name": "Ninja Grandmaster Sasuke"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/52077741.jpg",
+     "art": "cards/52077741-art.jpg",
+     "name": "Obnoxious Celtic Guard"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/16589042.jpg",
+     "art": "cards/16589042-art.jpg",
+     "name": "Swift Gaia the Fierce Knight"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/5438492.jpg",
+     "art": "cards/5438492-art.jpg",
+     "name": "Warrior Lady of the Wasteland"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/32807846.jpg",
+     "art": "cards/32807846-art.jpg",
+     "name": "Reinforcement of the Army"
+    },
+    "n": 2
+   },
+   {
+    "card": {
+     "img": "cards/22589918.jpg",
+     "art": "cards/22589918-art.jpg",
+     "name": "Reload"
+    },
+    "n": 2
+   },
+   {
+    "card": {
+     "img": "cards/31423101.jpg",
+     "art": "cards/31423101-art.jpg",
+     "name": "Divine Sword - Phoenix Blade"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/20188127.jpg",
+     "art": "cards/20188127-art.jpg",
+     "name": "Fairy of the Spring"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/37684215.jpg",
+     "art": "cards/37684215-art.jpg",
+     "name": "Fusion Sword Murasame Blade"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/42703248.jpg",
+     "art": "cards/42703248-art.jpg",
+     "name": "Giant Trunade"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/19613556.jpg",
+     "art": "cards/19613556-art.jpg",
+     "name": "Heavy Storm"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/55226821.jpg",
+     "art": "cards/55226821-art.jpg",
+     "name": "Lightning Blade"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/69162969.jpg",
+     "art": "cards/69162969-art.jpg",
+     "name": "Lightning Vortex"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/5318639.jpg",
+     "art": "cards/5318639-art.jpg",
+     "name": "Mystical Space Typhoon"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/75417459.jpg",
+     "art": "cards/75417459-art.jpg",
+     "name": "Release Restraint"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/45986603.jpg",
+     "art": "cards/45986603-art.jpg",
+     "name": "Snatch Steal"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/12923641.jpg",
+     "art": "cards/12923641-art.jpg",
+     "name": "Swords of Concealing Light"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/95281259.jpg",
+     "art": "cards/95281259-art.jpg",
+     "name": "The Warrior Returning Alive"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/68427465.jpg",
+     "art": "cards/68427465-art.jpg",
+     "name": "Wicked-Breaking Flamberge - Baou"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/98239899.jpg",
+     "art": "cards/98239899-art.jpg",
+     "name": "Blast with Chain"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/97077563.jpg",
+     "art": "cards/97077563-art.jpg",
+     "name": "Call of the Haunted"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/77414722.jpg",
+     "art": "cards/77414722-art.jpg",
+     "name": "Magic Jammer"
+    },
+    "n": 1
+   },
+   {
+    "card": {
+     "img": "cards/51452091.jpg",
+     "art": "cards/51452091-art.jpg",
+     "name": "Royal Decree"
+    },
+    "n": 1
+   }
+  ],
+  "extra": [],
+  "mainCount": 40,
+  "extraCount": 0
+ },
+ "cost": {
+  "title": "WHAT IT'S WORTH",
+  "rows": [
+   {
+    "card": {
+     "img": "cards/69933858.jpg",
+     "art": "cards/69933858-art.jpg",
+     "name": "Gilford the Legend"
+    },
+    "n": 1,
+    "each": 0.71
+   },
+   {
+    "card": {
+     "img": "cards/57046845.jpg",
+     "art": "cards/57046845-art.jpg",
+     "name": "Gearfried the Swordmaster"
+    },
+    "n": 1,
+    "each": 0.79
+   },
+   {
+    "card": {
+     "img": "cards/47507260.jpg",
+     "art": "cards/47507260-art.jpg",
+     "name": "Mystic Swordsman LV2"
+    },
+    "n": 1,
+    "each": 5.86
+   }
+  ],
+  "total": 28.06,
+  "note": "Singles, market price · TCGplayer · Dec 14, 2026"
+ },
+ "end": {
+  "name": "WARRIOR'S TRIUMPH",
+  "line": "SD5 · YU-GI-OH STRUCTURE DECK"
+ },
+ "source": {
+  "code": "SD5",
+  "counts": "Yugipedia Set Card Lists:Structure Deck: Warrior's Triumph (TCG-EN)",
+  "tcgcsv_group": 314,
+  "sealed_market": 89.96,
+  "rows": [
+   {
+    "code": "SD5-EN001",
+    "name": "Gilford the Legend",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN002",
+    "name": "Warrior Lady of the Wasteland",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN003",
+    "name": "Dark Blade",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN004",
+    "name": "Goblin Attack Force",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN005",
+    "name": "Gearfried the Iron Knight",
+    "n": 2
+   },
+   {
+    "code": "SD5-EN006",
+    "name": "Swift Gaia the Fierce Knight",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN007",
+    "name": "Obnoxious Celtic Guard",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN008",
+    "name": "Command Knight",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN009",
+    "name": "Marauding Captain",
+    "n": 2
+   },
+   {
+    "code": "SD5-EN010",
+    "name": "Exiled Force",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN011",
+    "name": "D.D. Warrior Lady",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN012",
+    "name": "Mataza the Zapper",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN013",
+    "name": "Mystic Swordsman LV2",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN014",
+    "name": "Mystic Swordsman LV4",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN015",
+    "name": "Ninja Grandmaster Sasuke",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN016",
+    "name": "Gearfried the Swordmaster",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN017",
+    "name": "Armed Samurai - Ben Kei",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN018",
+    "name": "Divine Sword - Phoenix Blade",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN019",
+    "name": "Snatch Steal",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN020",
+    "name": "Mystical Space Typhoon",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN021",
+    "name": "Giant Trunade",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN022",
+    "name": "Lightning Blade",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN023",
+    "name": "Heavy Storm",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN024",
+    "name": "Reinforcement of the Army",
+    "n": 2
+   },
+   {
+    "code": "SD5-EN025",
+    "name": "The Warrior Returning Alive",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN026",
+    "name": "Fusion Sword Murasame Blade",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN027",
+    "name": "Wicked-Breaking Flamberge - Baou",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN028",
+    "name": "Fairy of the Spring",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN029",
+    "name": "Reload",
+    "n": 2
+   },
+   {
+    "code": "SD5-EN030",
+    "name": "Lightning Vortex",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN031",
+    "name": "Swords of Concealing Light",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN032",
+    "name": "Release Restraint",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN033",
+    "name": "Call of the Haunted",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN034",
+    "name": "Magic Jammer",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN035",
+    "name": "Royal Decree",
+    "n": 1
+   },
+   {
+    "code": "SD5-EN036",
+    "name": "Blast with Chain",
+    "n": 1
+   }
+  ]
+ }
+}

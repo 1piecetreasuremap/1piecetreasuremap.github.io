@@ -1,0 +1,11 @@
+{
+ "note": "Weekly build state (GitHub workflow weekly-build, 2026-12-14). starters.*.done = starter decks already made (release order: the next one is the first code not listed). op_counts = hand-checked counts (two sources) for One Piece starters that have no Limitless decklist (ST-06 to ST-14, ST-23 to ST-29, ST-31 to ST-36). meta_used = deck names used lately (not repeated for 4 weeks). wording = last wording variants per beat (so no reel opens the same way twice in a row). built = what the build queued.",
+ "starters": {
+  "ygo": {"done": ["SD1", "SD2", "SD3", "SD4"]},
+  "op": {"done": ["ST-01", "ST-02", "ST-03", "ST-04"]}
+ },
+ "op_counts": {},
+ "meta_used": {"ygo": ["Ars Magna Elfnote"], "op": ["Blue Buggy", "Y Spandam", "Spandam"]},
+ "wording": {},
+ "built": []
+}

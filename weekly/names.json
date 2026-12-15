@@ -1,0 +1,29 @@
+{
+ "note": "How the voice says hard names in the weekly Deck List reels (same fixes as accounts/treasure-map/pronunciation.md; add new ones to both). 'say' = spoken spelling or Kokoro phonemes [Word](/phonemes/), used only in the voice; captions and the screen keep the real name. 'heard' = whisper spellings accepted as the right name (sound-alikes only).",
+ "say": {
+  "Luffy": "[Luffy](/lˈufi/)",
+  "Enel": "[Enel](/ˈɛnɛl/)",
+  "Xebec": "[Xebec](/zˈɛbɛk/)",
+  "Imu": "[Imu](/ˈimu/)",
+  "Kaido": "Kai-doh",
+  "Fuwalos": "Foo-wallows",
+  "Elfnote": "Elf Note",
+  "Artmage": "Art Mage",
+  "Diactorus": "Dee-ack-torus",
+  "Neo-Daedalus": "Neo Dedalus",
+  "Daedalus": "Dedalus",
+  "DON!!": "DON",
+  "Yu-Gi-Oh!": "Yoo-ghee-oh!"
+ },
+ "heard": {
+  "Saint Gunko": ["gunco", "gun co", "gunko", "guncoe"],
+  "Franky": ["frankie"],
+  "Buggy": ["buggie"],
+  "Enel": ["nl", "n l"],
+  "Kaido": ["kaido", "kaidoh", "kydo", "kaito"],
+  "Elfnote": ["elf note", "elfnote"],
+  "Ocean Dragon Lord - Neo-Daedalus": ["dedalus", "daedalus", "dadalus"],
+  "Levia-Dragon - Daedalus": ["dedalus", "daedalus", "detalus"],
+  "Mulcharmy Fuwalos": ["fuwallows", "foo wallows", "fuwalos"]
+ }
+}
