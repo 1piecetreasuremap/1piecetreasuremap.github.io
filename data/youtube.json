@@ -27,7 +27,8 @@
   "top10-op-2026-12-14.mp4": "4Q05-ftrdHM",
   "mail-day-shining-flare-2026-12-15.mp4": "r76P1jPLpWY",
   "deck-list-ygo-meta-2026-12-15.mp4": "VaxZtTQeBx8",
-  "market-watch-ygo-2026-12-15.mp4": "3duvGqDN870"
+  "market-watch-ygo-2026-12-15.mp4": "3duvGqDN870",
+  "market-watch-2026-12-15.mp4": "iOz1DwyunL0"
  },
  "log": [
   {
@@ -727,6 +728,36 @@
     "piece",
     "one",
     "surges",
+    "list",
+    "deck",
+    "crashes"
+   ]
+  },
+  {
+   "at": "2026-12-15 16:44",
+   "video": "iOz1DwyunL0",
+   "title": "Hody Jones SURGES +57% to $569.99 | One Piece TCG",
+   "playlist": "One Piece Market Moves",
+   "privacy": "public",
+   "searched": "one piece tcg card prices",
+   "niche_words": [
+    "onepiece",
+    "onepiecetcg",
+    "cards",
+    "one",
+    "onepiececardgame",
+    "tcg",
+    "piece",
+    "op18",
+    "optcg",
+    "buy"
+   ],
+   "own_words": [
+    "tcg",
+    "yu-gi-oh",
+    "surges",
+    "piece",
+    "one",
     "list",
     "deck",
     "crashes"
