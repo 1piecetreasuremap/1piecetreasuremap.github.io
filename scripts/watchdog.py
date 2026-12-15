@@ -107,7 +107,7 @@ def _weekly_build(now, reels):
     bank = _read("weekly_build.json").get("rulings_bank") or {}
     if bank and bank.get("weeks_left", 99) < 4:
         found.append(("rulings-bank-" + now.strftime("%Y-%m-%d"), "the rulings bank (Read It Again + 4 Rules) has only %s week(s) left (%s): "
-                      "Tell the Social Agent: \"fill the rulings bank\" (owner's choice 2026-12-15: a reminder, no timer)" % (bank.get("weeks_left"), bank.get("detail", ""))))
+                      "the weekly Claude cloud timer 'Treasure Map: refill rulings bank' (Mon 3 AM) did not refill it: tell the Social Agent \"fill the rulings bank\"" % (bank.get("weeks_left"), bank.get("detail", ""))))
     if not ((wd == 5 and hm >= 1200) or wd == 6):
         return found
     monday = (now + timedelta(days=7 - wd)).date()
