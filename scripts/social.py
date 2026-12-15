@@ -232,9 +232,26 @@ def product_picture(product, path):
 def _load():
     try:
         with open(QUEUE, encoding="utf-8") as h:
-            return json.load(h)
+            q = json.load(h)
     except FileNotFoundError:
         return []
+    return _merge_doubles(q)
+
+
+def _merge_doubles(q):
+    """One entry per post id. Two entries with the same id (the Dec 15 Yamato pull went out 3 times: a lost
+    end-of-run save let it be queued again) are merged, keeping every part already posted, so nothing re-posts."""
+    out, seen = [], {}
+    for item in q:
+        first = seen.get(item.get("id"))
+        if first is None:
+            seen[item.get("id")] = item
+            out.append(item)
+            continue
+        for k, v in item.items():
+            if v is True or k not in first:
+                first[k] = v
+    return out
 
 
 def _save(q):

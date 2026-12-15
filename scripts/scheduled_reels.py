@@ -85,12 +85,29 @@ def run_photos():
     due = [i for i in items if not i.get("queued") and i["at"] <= now]
     if not due:
         return
+    import saveflag
     q = social._load()
+    have = {x.get("id") for x in q}
     for i in due:
+        i["queued"] = True
+        if i["id"] in have:   # already in the post queue (a lost save, Dec 15): never queue it twice
+            print("Scheduled post already queued: %s" % i["id"])
+            continue
         q.append({"id": i["id"], "images": i["images"], "caption": i["caption"][:2000], "made": i["id"],
                   "ig": False, "fb": False, "th": False, "kit": False, "tries": 0})
-        i["queued"] = True
+        have.add(i["id"])
         print("Scheduled post queued: %s" % i["id"])
     social._save(q)
     with open(PHOTOS, "w", encoding="utf-8") as h:
         json.dump(items, h, indent=1, ensure_ascii=False)
+    # saved to GitHub at once, like the "posted" flags: a failed end-of-run save can't bring the post back (Dec 15)
+    ids = {i["id"] for i in due}
+
+    def mark(data):
+        data = data if isinstance(data, list) else []
+        hit = [x for x in data if x.get("id") in ids and not x.get("queued")]
+        for x in hit:
+            x["queued"] = True
+        return data if hit else None
+    saveflag.push_json("data/scheduled_posts.json", mark, "Queued: " + ", ".join(sorted(ids)),
+                       lambda d: json.dumps(d, indent=1, ensure_ascii=False))

@@ -299,3 +299,9 @@ if __name__ == "__main__":
         main()
     except bot.BotError as error:
         sys.exit("Problem: %s" % error)
+    finally:  # the run's save can't be lost to a push conflict (Dec 15 triple pull post)
+        try:
+            import safe_save
+            safe_save.save()
+        except Exception as error:
+            print("Safe save: %s" % error)
