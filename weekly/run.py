@@ -64,7 +64,8 @@ def load(rel, default):
 
 
 def next_monday(today):
-    return today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7)
+    """Fri-Sun: next week. Monday: this week (catch-up for anything still empty)."""
+    return today if today.weekday() == 0 else today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7)
 
 
 def filled(queue, at, kind):
@@ -104,6 +105,10 @@ def plan(week=None):
             continue
         job = {"id": f"{day.isoformat()}-{kind}", "at": at, "date": day.isoformat(), "kind": kind, "game": GAME[kind]}
         if kind == "top10":
+            # the ranking counts the 7 days up to Monday: build it from Sunday (NY) on, so the weekend's events count
+            if now_ny().date() < day - dt.timedelta(days=1) and os.environ.get("ONLY", "").find("top10") < 0:
+                print(f"{at} Top 10 waits for Sunday (fresh weekend results)", file=sys.stderr)
+                continue
             if (monday - WEEK_A).days % 14:
                 print(f"TODO: {at} is a Yu-Gi-Oh! Top 10 week: YGO branch of topdecks/build.py not built yet, slot skipped", file=sys.stderr)
                 continue
@@ -131,7 +136,7 @@ def due():
     if os.environ.get("FORCE") == "1":
         return True
     now = now_ny()
-    if now.weekday() not in (4, 5, 6):
+    if now.weekday() not in (4, 5, 6, 0):
         return False
     status = load(STATUS_REL, {})
     last = status.get("last_start")
@@ -233,7 +238,10 @@ def build(job):
     shutil.copy2(mp4, keep)
     open(keep[:-4] + ".txt", "w", encoding="utf-8").write("\n".join(txt) + "\n")
     used_voice = voice if voiced else None
-    result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": used_voice, "title": title}
+    result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": used_voice, "title": title,
+              "kind": kind, "game": job["game"], "code": job.get("code"), "deck": info.get("deck"), "variants": info.get("variants") or {},
+              "log_row": (f"| {job['date']} | {series} | {used_voice} ({gender(used_voice)}) |" if used_voice else None),
+              "hook_log": [e for e in extra_state.get("hook_log", []) if e.get("week") == job["date"]]}
     if DRY:
         print(f"DRY RUN: would upload {asset} and queue '{label}' at {job['at']} ({'voice ' + voice if voiced else 'text-only'})")
         print("title:", title)
@@ -243,51 +251,69 @@ def build(job):
     if filled(load(QUEUE_REL, []), job["at"], kind):
         return {"ok": True, "label": label, "why": "slot was filled meanwhile, nothing queued"}
     url = upload(mp4, asset)
-    item = {"at": job["at"], "label": label, "game": job["game"], "ig_url": url, "url": url, "title": title, "caption": caption, "done": {}}
+    result["item"] = {"at": job["at"], "label": label, "game": job["game"], "ig_url": url, "url": url, "title": title,
+                      "caption": caption, "done": {}}
+    print(f"BUILT + UPLOADED: {label} for {job['at']} (New York) | {asset} | {'voice ' + voice if voiced else 'text-only'}")
+    return result
+
+
+def queue(results):
+    """ONE read-modify-write for all of a run's reels (queue + state + voice log + hook log), retried on a clash, then
+    re-read from GitHub to confirm every item is there (2026-12-14: two fast queue_reel.py runs once dropped an item)."""
+    good = [r for r in results if r.get("ok") and r.get("item")]
+    if not good:
+        print("nothing to queue")
+        return []
+    if DRY:
+        for r in good:
+            print("DRY RUN: would queue", r["label"], r["item"]["at"])
+        return [r["label"] for r in good]
 
     def q_change(old):
         items = json.loads(old) if old else []
-        if any(i.get("label") == label for i in items) or filled(items, job["at"], kind):
-            return None
-        items.append(item)
-        return json.dumps(items, indent=1, ensure_ascii=False)
+        add = [r["item"] for r in good if not any(i.get("label") == r["label"] for i in items) and not filled(items, r["item"]["at"], r["kind"])]
+        return json.dumps(items + add, indent=1, ensure_ascii=False) if add else None
 
     def s_change(old):
         s = json.loads(old) if old else {}
-        g = job["game"]
-        if job.get("code"):
-            d = s.setdefault("starters", {}).setdefault(g, {}).setdefault("done", [])
-            if job["code"] not in d:
-                d.append(job["code"])
-        if kind.endswith("meta") and info.get("deck"):
-            s.setdefault("meta_used", {}).setdefault(g, []).append(info["deck"])
-            s["meta_used"][g] = s["meta_used"][g][-8:]
-        for beat, i in (info.get("variants") or {}).items():
-            s.setdefault("wording", {}).setdefault(beat, []).append(i)
-            s["wording"][beat] = s["wording"][beat][-4:]
-        s.setdefault("built", []).append({"at": job["at"], "label": label, "asset": asset, "voice": used_voice or "text-only"})
-        s["built"] = s["built"][-60:]
+        for r in good:
+            g = r["game"]
+            if r.get("code"):
+                d = s.setdefault("starters", {}).setdefault(g, {}).setdefault("done", [])
+                if r["code"] not in d:
+                    d.append(r["code"])
+            if r["kind"].endswith("meta") and r.get("deck"):
+                s.setdefault("meta_used", {}).setdefault(g, []).append(r["deck"])
+                s["meta_used"][g] = s["meta_used"][g][-8:]
+            for beat, i in r["variants"].items():
+                s.setdefault("wording", {}).setdefault(beat, []).append(i)
+                s["wording"][beat] = s["wording"][beat][-4:]
+            s.setdefault("built", []).append({"at": r["item"]["at"], "label": r["label"], "asset": r["asset"], "voice": r["voice"] or "text-only"})
+        s["built"] = s.get("built", [])[-60:]
         return json.dumps(s, indent=1, ensure_ascii=False) + "\n"
 
     def l_change(old):
-        if not used_voice:
-            return None
-        row = f"| {job['date']} | {series} | {used_voice} ({gender(used_voice)}) |"
         old = old or ""
-        return None if row in old else old.rstrip("\n") + "\n" + row + "\n"
+        rows = [r["log_row"] for r in sorted(good, key=lambda r: r["item"]["at"]) if r.get("log_row") and r["log_row"] not in old]
+        return (old.rstrip("\n") + "\n" + "\n".join(rows) + "\n") if rows else None
 
-    changes = {QUEUE_REL: q_change, STATE_REL: s_change, LOG_REL: l_change}
-    if extra_state.get("hook_log"):
-        mine = [e for e in extra_state["hook_log"] if e.get("week") == job["date"]]
+    def h_change(old):
+        log = json.loads(old) if old else []
+        mine = [e for r in good for e in r.get("hook_log") or []]
+        if not mine:
+            return None
+        weeks = {e["week"] for e in mine}
+        return json.dumps([e for e in log if not (e.get("week") in weeks and e.get("game") == "op")] + mine, indent=1, ensure_ascii=False)
 
-        def h_change(old):
-            log = json.loads(old) if old else []
-            log = [e for e in log if not (e.get("week") == job["date"] and e.get("game") == "op")] + mine
-            return json.dumps(log, indent=1, ensure_ascii=False)
-        changes["weekly/topdecks/data/hook_log.json"] = h_change
-    push_files(changes, f"Weekly build: queued {label}")
-    print(f"QUEUED: {label} at {job['at']} (New York) | {asset} | {'voice ' + voice if voiced else 'text-only'}")
-    return result
+    push_files({QUEUE_REL: q_change, STATE_REL: s_change, LOG_REL: l_change, "weekly/topdecks/data/hook_log.json": h_change},
+               "Weekly build: queued " + ", ".join(r["label"] for r in good))
+    live = json.loads(read_main(QUEUE_REL) or "[]")
+    ok = [r["label"] for r in good if any(i.get("label") == r["label"] and i.get("at") == r["item"]["at"] for i in live)]
+    for r in good:
+        print(("CONFIRMED on GitHub: " if r["label"] in ok else "MISSING after save: ") + r["label"] + " at " + r["item"]["at"])
+    if len(ok) != len(good):
+        raise SystemExit("some reels are not in the queue after saving")
+    return ok
 
 
 def report(monday=None, results=None):
@@ -345,13 +371,16 @@ if __name__ == "__main__":
             res = {"ok": False, "why": f"{type(e).__name__}: {e}"}
         res["id"] = job["id"]
         print("RESULT:", json.dumps(res, ensure_ascii=False))
-        json.dump(res, open(os.path.join(HERE, "out", "result.json"), "w"))
+        os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+        json.dump(res, open(os.path.join(HERE, "out", "result-%s.json" % job["id"]), "w"), ensure_ascii=False)
         sys.exit(0 if res.get("ok") else 1)
-    elif cmd == "report":
+    elif cmd in ("queue", "report"):
         res = []
         for f in sys.argv[2:]:
             try:
                 res.append(json.load(open(f)))
             except Exception:
                 pass
-        report(week, res)
+        if cmd == "queue":
+            queue(res)
+        report(week, [{k: r.get(k) for k in ("id", "ok", "label", "why", "voice")} for r in res])

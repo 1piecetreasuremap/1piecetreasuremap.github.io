@@ -46,7 +46,8 @@ os.makedirs(CARDS, exist_ok=True)
 os.makedirs(os.path.join(ROOT, "episodes"), exist_ok=True)
 os.makedirs(os.path.join(ROOT, "out"), exist_ok=True)
 UA = {"User-Agent": "deck-list-reel/1.0 (fan project)"}
-BROWSER = {"User-Agent": "Mozilla/5.0 (compatible; TreasureMapWeekly/1.0; fan project)"}
+BROWSER = {"User-Agent": "Mozilla/5.0"}   # card picture CDNs (same as the Mac version)
+HONEST = {"User-Agent": "TreasureMapWeekly/1.0 (fan project)"}
 used_variants = {}
 
 
@@ -69,6 +70,7 @@ def say_name(s):
     for a, b in NAMES["say"].items():
         s = re.sub(rf"(?<![\w-]){re.escape(a)}(?![\w-])", b, s)
     s = s.replace(" - ", ", ").replace("&", "and").replace('"', "")
+    s = re.sub(r"\b[A-Z]{4,}\b", lambda m: m.group(0).capitalize(), s)   # "ONE PIECE FILM" -> words, not letters
     s = re.sub(r"(?<=\w)\.(?=\w)", " ", s)      # Monkey.D.Luffy -> Monkey D Luffy, Mr.3 -> Mr 3
     s = re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", " ", s)
     return s
@@ -291,7 +293,7 @@ if args.kind == "op-starter":
         {"small": "EVERY CARD IN", "big": short_code, "after": first_fit([name, short_code], 58, CHIP(58), 2)},
         {"small": f"LEADER {leader_name}".upper() if fits(f"LEADER {leader_name}", 60) else "STARTER DECK", "big": short_code, "after": after}])
     ep["hook"] = dict(ep["hook"], card=cards[L]["card"])
-    ep["result"] = {"stamp": "STARTER DECK", "event": name.upper(), "players": 0,
+    ep["result"] = {"stamp": first_fit(["STARTER DECK", "STARTER"], 130, 80, 4), "event": name.upper(), "players": 0,
                     "when": first_fit([f"51 CARDS + 10 DON!! · {month}", "51 CARDS + 10 DON!!"], 44, CHIP(44), 2)}
     label = first_fit([f"{COLOR_WORD.get(colors[0], '')} · {name}".strip(" ·"), name, COLOR_WORD.get(colors[0], "")], 40, CHIP(40), 2)
     ep["engine"] = {"title": "LEADER + KEY CARDS", "label": label,
@@ -322,6 +324,8 @@ if args.kind == "op-starter":
                                    ((f"Released {month_say}. Fifty-one cards, ten DON." if month_say else "Fifty-one cards and ten DON."), None)])
     v.append(line("result", r[0], r[0].replace(Ls, Lp), "resStamp", [r[1]] if r[1] else ()))
     lead = pick("op-starter-engine", ["Leader {L},", "{L} leads,", "The leader, {L},"])
+    if "leads" in h[0]:
+        lead = "Leader {L},"
     v.append(line("engine", lead.format(L=Ls), lead.format(L=Lp), "engine0", [Lp]))
     for i, c in enumerate(k):
         sp, sh = count_phrase(c["n"], c["card"]["name"], say_name(c["card"]["name"]))
@@ -589,11 +593,11 @@ elif args.kind == "ygo-meta":
 # =====================================================================================================================
 elif args.kind == "op-meta":
     avoid = {a.strip().lower() for a in args.avoid.split(",") if a.strip()}
-    idx = get("https://onepiecetopdecks.com/deck-list/", raw=True, headers=BROWSER).decode("utf-8", "ignore")
+    idx = get("https://onepiecetopdecks.com/deck-list/", raw=True, headers=HONEST).decode("utf-8", "ignore")
     pages = set(re.findall(r'href="(https://onepiecetopdecks\.com/deck-list/english-[^"]+)"', idx))
     setno = lambda u: max([int(x) for x in re.findall(r"op-?(\d{1,2})", u.lower())] or [0])
     url = max(pages, key=lambda u: (setno(u), "eb" in u.lower()))
-    h = get(url, raw=True, headers=BROWSER).decode("utf-8", "ignore")
+    h = get(url, raw=True, headers=HONEST).decode("utf-8", "ignore")
     cand = []
     for r in re.findall(r"<tr[^>]*>(.*?)</tr>", h, flags=re.S):
         c = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", x))).strip() for x in re.findall(r"<td[^>]*>(.*?)</td>", r, flags=re.S)]

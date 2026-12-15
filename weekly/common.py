@@ -81,8 +81,9 @@ STOP = {"the", "and", "of", "a", "an", "to", "in", "on", "at", "for", "with", "f
 
 
 def name_heard(name, heard, aliases=()):
-    """True when whisper's text holds the name: each real word of the name (3+ letters) must match a heard word
-    closely (whisper spells rare names its own way: 'Gunco' for Gunko), or an accepted alias is heard."""
+    """True when whisper's text holds the name. Whisper spells rare names its own way ("Gunco" for Gunko, "gear free"
+    for Gearfried), so each real word of the name (3+ letters) may match a heard word, or two heard words run together,
+    at 70% letter similarity; most of the name's words must match (2 of 2, 2 of 3, 3 of 4), or an accepted alias is heard."""
     H = norm(heard)
     if any(a and f" {norm(a)} " in f" {H} " for a in aliases):
         return True
@@ -90,12 +91,10 @@ def name_heard(name, heard, aliases=()):
     if not words:
         return True
     hw = H.split()
-    joined = H.replace(" ", "")
-    ok = 0
-    for x in words:
-        if x in hw or any(difflib.SequenceMatcher(None, x, y).ratio() >= 0.75 for y in hw) or (len(x) >= 6 and x in joined):
-            ok += 1
-    return ok >= max(1, round(len(words) * 0.75))
+    grams = set(hw) | {a + b for a, b in zip(hw, hw[1:])} | {a + b + c for a, b, c in zip(hw, hw[1:], hw[2:])}
+    ok = sum(1 for x in words if x in grams or any(difflib.SequenceMatcher(None, x, y).ratio() >= 0.7 for y in grams))
+    need = max(1, -(-len(words) * 6 // 10))
+    return ok >= need
 
 
 def whisper(path_wav):

@@ -83,6 +83,7 @@ def problems(now):
     # Owner, 2026-12-14: "from now on, anything we do will be under watchdog watch" -> Threads, YouTube, scanners,
     # late timed reels.
     found += _more(now, today, hm, reels, TT_START)
+    found += _weekly_build(now, reels)
     for ahead in range(3):  # today and the next 2 days: warns early so there is time to make it
         day = now + timedelta(days=ahead)
         slot, date = DECK_SLOTS.get(day.weekday()), day.strftime("%Y-%m-%d")
@@ -93,6 +94,32 @@ def problems(now):
             if date >= IDEAS_FROM and not any(r.get("at", "").startswith(date) and word in r.get("label", "").lower() for r in reels):
                 found.append(("idea-%s-%s" % (date, hour), "no %s reel is queued for %s" % (what, day.strftime("%a %b %-d"))))
     return found
+
+
+def _weekly_build(now, reels):
+    """GitHub workflow "weekly-build" (weekly/run.py, 2026-12-14; owner: "anything we do will be under watchdog watch").
+    From Saturday noon (New York): every Deck List slot of next week must be queued; from Sunday 6 PM also the
+    One Piece Top 10 Decks (week A). Says which slots are empty and why the build couldn't fill them."""
+    wd, hm = now.weekday(), now.hour * 100 + now.minute
+    if not ((wd == 5 and hm >= 1200) or wd == 6):
+        return []
+    monday = (now + timedelta(days=7 - wd)).date()
+    slots = [(0, "07:00", "deck list"), (1, "14:00", "deck list"), (2, "07:00", "deck list"), (3, "14:00", "deck list"),
+             (4, "07:00", "deck list"), (5, "07:00", "deck list")]
+    if (monday - datetime(2026, 12, 21).date()).days % 14 == 0 and wd == 6 and hm >= 1800:
+        slots.append((0, "14:00", "top 10 decks"))
+    empty = []
+    for d, t, word in slots:
+        at = "%s %s" % ((monday + timedelta(days=d)).isoformat(), t)
+        if not any(r.get("at") == at and r.get("label", "").lower().startswith(word) for r in reels):
+            empty.append("%s %s" % ((monday + timedelta(days=d)).strftime("%a"), t))
+    if not empty:
+        return []
+    st = _read("weekly_build.json")
+    why = "; ".join(sorted({r.get("why", "") for r in st.get("results", []) if not r.get("ok") and r.get("why")}))[:300]
+    last = st.get("last_run", "never")
+    return [("weekly-build-" + monday.isoformat(), "the weekly build left next week's %s empty (last build run: %s%s)"
+             % (", ".join(empty), last, "; " + why if why else ""))]
 
 
 def _ago(stamp, now):

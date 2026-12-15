@@ -13,17 +13,62 @@
   "Neo-Daedalus": "Neo Dedalus",
   "Daedalus": "Dedalus",
   "DON!!": "DON",
-  "Yu-Gi-Oh!": "Yoo-ghee-oh!"
+  "Yu-Gi-Oh!": "Yoo-ghee-oh!",
+  "Uta": "Oo-tah",
+  "Gilford": "Gill-ford"
  },
  "heard": {
-  "Saint Gunko": ["gunco", "gun co", "gunko", "guncoe"],
-  "Franky": ["frankie"],
-  "Buggy": ["buggie"],
-  "Enel": ["nl", "n l"],
-  "Kaido": ["kaido", "kaidoh", "kydo", "kaito"],
-  "Elfnote": ["elf note", "elfnote"],
-  "Ocean Dragon Lord - Neo-Daedalus": ["dedalus", "daedalus", "dadalus"],
-  "Levia-Dragon - Daedalus": ["dedalus", "daedalus", "detalus"],
-  "Mulcharmy Fuwalos": ["fuwallows", "foo wallows", "fuwalos"]
+  "Saint Gunko": [
+   "gunco",
+   "gun co",
+   "gunko",
+   "guncoe"
+  ],
+  "Franky": [
+   "frankie"
+  ],
+  "Buggy": [
+   "buggie"
+  ],
+  "Enel": [
+   "nl",
+   "n l"
+  ],
+  "Kaido": [
+   "kaido",
+   "kaidoh",
+   "kydo",
+   "kaito"
+  ],
+  "Elfnote": [
+   "elf note",
+   "elfnote"
+  ],
+  "Ocean Dragon Lord - Neo-Daedalus": [
+   "dedalus",
+   "daedalus",
+   "dadalus"
+  ],
+  "Levia-Dragon - Daedalus": [
+   "dedalus",
+   "daedalus",
+   "detalus"
+  ],
+  "Mulcharmy Fuwalos": [
+   "fuwallows",
+   "foo wallows",
+   "fuwalos"
+  ],
+  "Uta": [
+   "utah",
+   "uta",
+   "ooh tah",
+   "oota"
+  ],
+  "Gilford the Legend": [
+   "gilford",
+   "gill ford",
+   "guilford"
+  ]
  }
 }
