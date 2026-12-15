@@ -1,0 +1,53 @@
+[
+ {
+  "big_half": [
+   "HALF",
+   "GONE"
+  ],
+  "big": [
+   "LAUNCH",
+   "VS NOW"
+  ],
+  "sub": "{deck}'s new cards, launch week to today",
+  "say_half": "Launch week, the {deck} chase cards cost over {min_then} dollars. Today, less than half.",
+  "say": "Here's what the {deck} cards did after launch week.",
+  "outro": "That's {deck}, launch week to now.",
+  "title": "{deck} Cards: Launch Week vs Now",
+  "caption": "{deck}'s new cards, launch week vs today.",
+  "caption_half": "{deck}'s new cards, launch week vs today: the chase cards lost more than half."
+ },
+ {
+  "big_half": [
+   "CHASE CARDS",
+   "CRASHED"
+  ],
+  "big": [
+   "AFTER",
+   "LAUNCH"
+  ],
+  "sub": "{deck}, launch week to today",
+  "say_half": "If you paid launch prices for these, look away. They're worth less than half now.",
+  "say": "Launch hype fades. Here's how far.",
+  "outro": "Launch week versus now, in one deck.",
+  "title": "{deck}: What Launch Hype Cost",
+  "caption": "Launch week vs today for {deck}'s new cards.",
+  "caption_half": "Launch week vs today for {deck}'s new cards: the chase cards lost more than half."
+ },
+ {
+  "big_half": [
+   "LAUNCH",
+   "HANGOVER"
+  ],
+  "big": [
+   "THEN",
+   "VS NOW"
+  ],
+  "sub": "{deck}: launch week to today",
+  "say_half": "Launch week, {deck} looked expensive. Most of that is gone now.",
+  "say": "{deck} launched with a price tag. Here's where it sits today.",
+  "outro": "{deck}, from launch week to today.",
+  "title": "{deck} Prices: Launch Week vs Today",
+  "caption": "Where {deck}'s new cards sit today, next to their launch week prices.",
+  "caption_half": "{deck}'s new cards lost most of their launch week price. Here's how much."
+ }
+]

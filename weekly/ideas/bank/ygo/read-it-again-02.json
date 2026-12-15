@@ -1,0 +1,154 @@
+{
+ "id": "ygo-ria-02",
+ "series": "read-it-again",
+ "game": "ygo",
+ "topic": "A monster can't be Flip Summoned the turn it was Set (Man-Eater Bug), and no position change the turn it was summoned (Rulebook v10)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Flip Summon (p. 25) and Change Your Monsters' Battle Positions (Main Phase)"
+  }
+ ],
+ "checked": "2026-12-15",
+ "title": "Yu-Gi-Oh! Man-Eater Bug Flip Timing",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Rules: Konami Official TCG Rulebook v10 · Fan-made, not affiliated",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Man-Eater Bug",
+    "color": "#19d36b",
+    "small": "READ IT AGAIN",
+    "big": [
+     "SET IT",
+     "NO FLIP",
+     "THIS TURN"
+    ],
+    "cards": [
+     "@ygo:Man-Eater Bug"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Man-Eater Bug",
+    "color": "#19d36b",
+    "card": "@ygo:Man-Eater Bug",
+    "label": "Man-Eater Bug",
+    "chips": [
+     {
+      "t": "FLIP MONSTER",
+      "c": "#ffd23f"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Man-Eater Bug",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "SET, THEN FLIP",
+    "cards": [
+     "@ygo:Man-Eater Bug"
+    ],
+    "wrong": "Setting Man-Eater Bug and Flip Summoning it the same turn",
+    "right": "A monster can't be Flip Summoned the turn it was Set.",
+    "source": "Konami Official TCG Rulebook v10 · Flip Summon",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Man-Eater Bug",
+    "color": "#ff3b3b",
+    "n": "ALSO",
+    "title": "NO POSITION SWAP",
+    "cards": [
+     "@ygo:Man-Eater Bug"
+    ],
+    "wrong": "Switching a monster's position the turn it hit the field",
+    "right": "You can't change the battle position of a monster played onto the field this turn.",
+    "source": "Konami Official TCG Rulebook v10 · Battle Positions",
+    "min": 240
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Man-Eater Bug",
+    "color": "#2a8cff",
+    "title": "SET THIS TURN",
+    "rows": [
+     {
+      "img": "@ygo:Man-Eater Bug",
+      "big": "Flip Summon",
+      "small": "not the turn it was Set",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Man-Eater Bug",
+      "big": "Position change",
+      "small": "not the turn it was played",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Set Man-Eater Bug, then flip it the same turn. Not allowed.",
+    "cue": "big",
+    "need": [
+     "man eater bug",
+     "maneater bug",
+     "man-eater bug"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "It's a Flip monster. Read the rule again.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "A monster can't be Flip Summoned the turn it was Set.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "So the Bug waits, or your opponent flips it by attacking.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Same idea for position changes.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "A monster played this turn keeps its position. T C G rulebook.",
+    "show": "A monster played this turn keeps its position. TCG rulebook.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Set this turn, flip next turn.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! You Can't Flip Summon the Turn You Set It\n\nSet Man-Eater Bug and flip it the same turn: not allowed.\n\nA monster can't be Flip Summoned in the same turn it was Set onto the field. You also can't change the battle position of a monster that was played onto the field this turn.\n\nSource: Konami Official TCG Rulebook v10 (Flip Summon; Change Your Monsters' Battle Positions). This is a TCG rule.\n© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

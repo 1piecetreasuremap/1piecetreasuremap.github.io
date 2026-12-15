@@ -17,9 +17,16 @@ names = json.load(open(os.path.join(ROOT, "data", "names.json")))
 bad = []
 
 # 1. counts
-raw = os.path.join(ROOT, "data", "raw", ep["data"]["window"][1])
+raw = os.path.join(ROOT, "data", "raw", ep["data"].get("raw") or ep["data"]["window"][1])
 re_count = defaultdict(lambda: [0, 0, 0, 0])   # top8, wins, top4, prev
-for wk, evs in (("cur", ep["data"]["events"]), ("prev", ep["data"]["prevEvents"])):
+if ep.get("game") == "ygo":   # Yu-Gi-Oh! (build_ygo.py): recount from the saved list of counted decks
+    for d in json.load(open(os.path.join(raw, "counted.json"))):
+        c = re_count[d["type"]]
+        if d["week"] == "cur":
+            c[0] += 1; c[1] += d["placing"] == 1; c[2] += d["placing"] <= 4
+        else:
+            c[3] += 1
+for wk, evs in ((("cur", ep["data"]["events"]), ("prev", ep["data"]["prevEvents"])) if ep.get("game") != "ygo" else ()):
     for e in evs:
         for p in json.load(open(os.path.join(raw, f"standings-{e['id']}.json"))):
             if (p.get("placing") or 99) <= 8:
@@ -29,7 +36,7 @@ for wk, evs in (("cur", ep["data"]["events"]), ("prev", ep["data"]["prevEvents"]
                 else:
                     c[3] += 1
 for r in ep["ranks"]:
-    want = re_count[r["number"]]
+    want = re_count[r["full"] if ep.get("game") == "ygo" else r["number"]]
     got = [r["top8"], r["wins"], r["top4"], r["prev"]]
     trend = "rising" if want[0] > want[3] else "falling" if want[0] < want[3] else "steady"
     ok = want == got and trend == r["trend"]
@@ -85,6 +92,9 @@ else:
         base = re.sub(r"^[A-Z]+\d+ ", "", r["short"])               # "OP11 Luffy" -> "Luffy"
         ok_words = [base.lower()] + [h.lower() for h in names.get("heard", {}).get(base, [])]
         found = any(re.search(rf"\b{re.escape(norm(w).strip())}\b", H) for w in ok_words)
+        if not found and ep.get("game") == "ygo":   # deck type names: fuzzy match like the Deck List check (common.name_heard)
+            from common import name_heard
+            found = name_heard(base, heard, ok_words[1:])
         how = "full transcript"
         if not found:   # whisper spells rare names differently with more context: listen to just this line of the final video
             alone = heard_slice(f"r{r['rank']}")

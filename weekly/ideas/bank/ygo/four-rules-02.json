@@ -1,0 +1,201 @@
+{
+ "id": "ygo-4r-02",
+ "series": "four-rules",
+ "game": "ygo",
+ "topic": "First player: no draw, no Battle Phase; no position change in Main Phase 2 after attacking; one position change per turn",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Draw Phase; Battle Phase; Change Your Monsters' Battle Positions"
+  }
+ ],
+ "checked": "2026-12-15",
+ "title": "Yu-Gi-Oh! First Turn and Battle Positions",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULES",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Rules: Konami Official TCG Rulebook v10 · Fan-made, not affiliated",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#2a8cff",
+    "small": "TURN ONE TO MAIN PHASE 2",
+    "big": [
+     "4 RULES",
+     "YOU'RE PLAYING",
+     "WRONG"
+    ],
+    "cards": [
+     "@ygo:Blue-Eyes White Dragon",
+     "@ygo:Dark Magician",
+     "@ygo:Man-Eater Bug"
+    ],
+    "min": 130
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Dark Magician",
+    "color": "#a04dff",
+    "n": "RULE 1",
+    "title": "FIRST DRAW",
+    "cards": [
+     "@ygo:Dark Magician"
+    ],
+    "wrong": "Drawing on turn one when you go first",
+    "right": "The player who goes first can't draw in their first Draw Phase.",
+    "source": "Konami Official TCG Rulebook v10 · Draw Phase",
+    "min": 190
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#2a8cff",
+    "n": "RULE 2",
+    "title": "TURN ONE ATTACK",
+    "cards": [
+     "@ygo:Blue-Eyes White Dragon"
+    ],
+    "wrong": "Attacking with Blue-Eyes on the first turn",
+    "right": "The player going first can't conduct a Battle Phase on their first turn.",
+    "source": "Konami Official TCG Rulebook v10 · Battle Phase",
+    "min": 190
+   },
+   {
+    "id": "r3",
+    "type": "rule",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#ff3b3b",
+    "n": "RULE 3",
+    "title": "ATTACK, THEN DEFEND",
+    "cards": [
+     "@ygo:Blue-Eyes White Dragon"
+    ],
+    "wrong": "Switching to Defense in Main Phase 2 after attacking",
+    "right": "A monster that attacked can't change position in Main Phase 2.",
+    "source": "Konami Official TCG Rulebook v10 · Battle Positions",
+    "min": 190
+   },
+   {
+    "id": "r4",
+    "type": "rule",
+    "bg": "@ygo:Man-Eater Bug",
+    "color": "#19d36b",
+    "n": "RULE 4",
+    "title": "SWITCHING TWICE",
+    "cards": [
+     "@ygo:Man-Eater Bug"
+    ],
+    "wrong": "Changing the same monster's position twice in one turn",
+    "right": "Each monster's battle position can be changed once per turn.",
+    "source": "Konami Official TCG Rulebook v10 · Battle Positions",
+    "min": 190
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#2a8cff",
+    "title": "THE 4 RULES",
+    "rows": [
+     {
+      "img": "@ygo:Dark Magician",
+      "big": "1 · Going first",
+      "small": "no draw",
+      "color": "#a04dff"
+     },
+     {
+      "img": "@ygo:Blue-Eyes White Dragon",
+      "big": "2 · Going first",
+      "small": "no Battle Phase",
+      "color": "#2a8cff"
+     },
+     {
+      "img": "@ygo:Blue-Eyes White Dragon",
+      "big": "3 · Attacked",
+      "small": "no switch in Main Phase 2",
+      "color": "#ff3b3b"
+     },
+     {
+      "img": "@ygo:Man-Eater Bug",
+      "big": "4 · Position change",
+      "small": "once per turn",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10",
+    "min": 150
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Four Yoo-ghee-oh rules from turn one to Main Phase two.",
+    "show": "Four Yu-Gi-Oh rules from turn one to Main Phase 2.",
+    "cue": "big"
+   },
+   {
+    "scene": "r1",
+    "say": "One. Going first, you draw a card.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "The first player skips that first draw.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Two. Blue-Eyes swings on turn one.",
+    "cue": "wrong",
+    "at": "end",
+    "need": [
+     "blue eyes",
+     "blue-eyes",
+     "blueeyes"
+    ]
+   },
+   {
+    "scene": "r2",
+    "say": "Going first, there's no Battle Phase that turn.",
+    "cue": "right"
+   },
+   {
+    "scene": "r3",
+    "say": "Three. Attack, then flip to Defense in Main Phase two.",
+    "show": "Three. Attack, then flip to Defense in Main Phase 2.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r3",
+    "say": "A monster that attacked stays in Attack Position.",
+    "cue": "right"
+   },
+   {
+    "scene": "r4",
+    "say": "Four. Switch a monster to Defense, then back again.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r4",
+    "say": "Once per turn, per monster.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "No draw, no battle, no switch back.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: 4 Yu-Gi-Oh! Rules: Turn One and Battle Positions\n\n4 Yu-Gi-Oh! rules from turn one to Main Phase 2, from Konami's official TCG rulebook.\n\n1️⃣ The player who goes first can't draw during the Draw Phase of their first turn.\n2️⃣ The player who goes first can't conduct a Battle Phase on their first turn.\n3️⃣ A monster that attacked during the Battle Phase can't change its battle position in Main Phase 2.\n4️⃣ Each monster's battle position can be changed only once per turn (and not on the turn it was played).\n\nSource: Konami Official TCG Rulebook, Version 10. These are TCG rules.\n© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

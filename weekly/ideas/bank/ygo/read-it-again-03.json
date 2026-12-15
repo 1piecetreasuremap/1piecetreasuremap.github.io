@@ -1,0 +1,154 @@
+{
+ "id": "ygo-ria-03",
+ "series": "read-it-again",
+ "game": "ygo",
+ "topic": "Pendulum Monsters on the field go face-up to the Extra Deck instead of the GY (Odd-Eyes Pendulum Dragon; Rulebook v10, Pendulum Summon)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Pendulum Monsters / Pendulum Summon (p. 16-17)"
+  }
+ ],
+ "checked": "2026-12-15",
+ "title": "Yu-Gi-Oh! Odd-Eyes Never Hits the Graveyard",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Rules: Konami Official TCG Rulebook v10 · Fan-made, not affiliated",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Odd-Eyes Pendulum Dragon",
+    "color": "#ff3b3b",
+    "small": "READ IT AGAIN",
+    "big": [
+     "DESTROYED",
+     "BUT NOT",
+     "GONE"
+    ],
+    "cards": [
+     "@ygo:Odd-Eyes Pendulum Dragon"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Odd-Eyes Pendulum Dragon",
+    "color": "#ff3b3b",
+    "card": "@ygo:Odd-Eyes Pendulum Dragon",
+    "label": "Odd-Eyes Pendulum Dragon",
+    "chips": [
+     {
+      "t": "PENDULUM MONSTER",
+      "c": "#ffd23f"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Odd-Eyes Pendulum Dragon",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "INTO THE GRAVEYARD",
+    "cards": [
+     "@ygo:Odd-Eyes Pendulum Dragon"
+    ],
+    "wrong": "Sending a destroyed Pendulum Monster to the Graveyard",
+    "right": "From the field it goes face-up to the Extra Deck instead.",
+    "source": "Konami Official TCG Rulebook v10 · Pendulum Summon",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Odd-Eyes Pendulum Dragon",
+    "color": "#19d36b",
+    "n": "SO",
+    "title": "IT COMES BACK",
+    "cards": [
+     "@ygo:Odd-Eyes Pendulum Dragon"
+    ],
+    "wrong": "Counting it as gone for good",
+    "right": "Face-up Pendulum Monsters in the Extra Deck can be Pendulum Summoned again.",
+    "source": "Konami Official TCG Rulebook v10 · Pendulum Summon",
+    "min": 230
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Odd-Eyes Pendulum Dragon",
+    "color": "#2a8cff",
+    "title": "PENDULUM MONSTERS",
+    "rows": [
+     {
+      "img": "@ygo:Odd-Eyes Pendulum Dragon",
+      "big": "Leaves the field",
+      "small": "face-up to the Extra Deck",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Odd-Eyes Pendulum Dragon",
+      "big": "Pendulum Summon",
+      "small": "it can come back",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10 · Pendulum Summon",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "You destroy Odd-Eyes, and it still isn't in the Graveyard.",
+    "cue": "big",
+    "need": [
+     "odd eyes",
+     "odd-eyes",
+     "oddeyes"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "It's a Pendulum Monster. Read the rule again.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "When a Pendulum Monster on the field would go to the Graveyard,",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "it goes face up to the Extra Deck instead.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "And from there, it can be Pendulum Summoned again.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "That's straight from the T C G rulebook.",
+    "show": "That's straight from the TCG rulebook.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Off the field, into the Extra Deck, face up.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! Why Destroyed Pendulum Monsters Come Back\n\nYou destroy Odd-Eyes Pendulum Dragon, and it is not in the Graveyard.\n\nWhenever a Pendulum Monster Card on the field (in a Monster Zone or a Pendulum Zone) would be sent to the Graveyard, it is placed face-up on the Extra Deck instead. Face-up Pendulum Monsters in the Extra Deck can be Pendulum Summoned back to the field.\n\nSource: Konami Official TCG Rulebook v10, Pendulum Summon. This is a TCG rule.\n© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

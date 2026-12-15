@@ -1,0 +1,195 @@
+{
+ "id": "ygo-4r-03",
+ "series": "four-rules",
+ "game": "ygo",
+ "topic": "ATK vs DEF: no damage when you win; tie = nothing destroyed; Replay when the target leaves; piercing damage",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Damage Step: attacking a Defense Position monster; Replay Rules during the Battle Step; Piercing Battle Damage"
+  }
+ ],
+ "checked": "2026-12-15",
+ "title": "Yu-Gi-Oh! Defense Battles, Replays, Piercing",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULES",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Rules: Konami Official TCG Rulebook v10 · Fan-made, not affiliated",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#2a8cff",
+    "small": "BATTLE RULES MOST PEOPLE FUDGE",
+    "big": [
+     "4 RULES",
+     "YOU'RE PLAYING",
+     "WRONG"
+    ],
+    "cards": [
+     "@ygo:Blue-Eyes White Dragon",
+     "@ygo:Dark Magician",
+     "@ygo:Cyber Dragon"
+    ],
+    "min": 130
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#2a8cff",
+    "n": "RULE 1",
+    "title": "DAMAGE THROUGH DEFENSE",
+    "cards": [
+     "@ygo:Blue-Eyes White Dragon"
+    ],
+    "wrong": "Taking damage when a Defense Position monster is destroyed",
+    "right": "ATK higher than DEF: the monster is destroyed, but nobody takes battle damage.",
+    "source": "Konami Official TCG Rulebook v10 · Damage Step",
+    "min": 190
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Dark Magician",
+    "color": "#a04dff",
+    "n": "RULE 2",
+    "title": "ATK EQUALS DEF",
+    "cards": [
+     "@ygo:Dark Magician"
+    ],
+    "wrong": "Destroying both monsters on a tie with DEF",
+    "right": "ATK equal to DEF: neither monster is destroyed.",
+    "source": "Konami Official TCG Rulebook v10 · Damage Step",
+    "min": 190
+   },
+   {
+    "id": "r3",
+    "type": "rule",
+    "bg": "@ygo:Cyber Dragon",
+    "color": "#ffd23f",
+    "n": "RULE 3",
+    "title": "THE TARGET LEFT",
+    "cards": [
+     "@ygo:Cyber Dragon"
+    ],
+    "wrong": "The attack just ends when the target leaves",
+    "right": "Replay: attack again, attack with another monster, or stop.",
+    "source": "Konami Official TCG Rulebook v10 · Replay Rules",
+    "min": 190
+   },
+   {
+    "id": "r4",
+    "type": "rule",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#ff3b3b",
+    "n": "RULE 4",
+    "title": "PIERCING",
+    "cards": [
+     "@ygo:Blue-Eyes White Dragon"
+    ],
+    "wrong": "Dealing full ATK as piercing damage",
+    "right": "Piercing damage is ATK minus the defender's DEF.",
+    "source": "Konami Official TCG Rulebook v10 · Piercing Battle Damage",
+    "min": 190
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#2a8cff",
+    "title": "THE 4 RULES",
+    "rows": [
+     {
+      "img": "@ygo:Blue-Eyes White Dragon",
+      "big": "1 · Win vs DEF",
+      "small": "no battle damage",
+      "color": "#2a8cff"
+     },
+     {
+      "img": "@ygo:Dark Magician",
+      "big": "2 · Tie vs DEF",
+      "small": "nothing destroyed",
+      "color": "#a04dff"
+     },
+     {
+      "img": "@ygo:Cyber Dragon",
+      "big": "3 · Target gone",
+      "small": "replay",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Blue-Eyes White Dragon",
+      "big": "4 · Piercing",
+      "small": "ATK minus DEF",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10",
+    "min": 150
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Four Yoo-ghee-oh battle rules people fudge at the table.",
+    "show": "Four Yu-Gi-Oh battle rules people fudge at the table.",
+    "cue": "big"
+   },
+   {
+    "scene": "r1",
+    "say": "One. Your defender is destroyed, so you take damage.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "Beat a monster's defense, and nobody takes battle damage.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Two. Attack equals defense, so both are destroyed.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "Against defense, a tie destroys nothing.",
+    "cue": "right"
+   },
+   {
+    "scene": "r3",
+    "say": "Three. The target leaves the field, and the attack just ends.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r3",
+    "say": "That's a replay. Attack again, switch attackers, or stop.",
+    "cue": "right"
+   },
+   {
+    "scene": "r4",
+    "say": "Four. Piercing deals your full attack.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r4",
+    "say": "It's only attack minus their defense.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Defense, ties, replays, piercing.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: 4 Yu-Gi-Oh! Battle Rules You're Playing Wrong\n\n4 Yu-Gi-Oh! battle rules people fudge at the table, from Konami's official TCG rulebook.\n\n1️⃣ Attacking a Defense Position monster with higher ATK than its DEF destroys it, but neither player takes battle damage.\n2️⃣ ATK equal to DEF: neither monster is destroyed and nobody takes battle damage.\n3️⃣ If the attack target leaves the field before the Damage Step, it's a Replay: attack again, attack with a different monster (the first still counts as having attacked), or don't attack.\n4️⃣ Piercing battle damage is the attacker's ATK minus the defender's DEF.\n\nSource: Konami Official TCG Rulebook, Version 10. These are TCG rules.\n© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

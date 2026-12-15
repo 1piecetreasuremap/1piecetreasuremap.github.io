@@ -17,8 +17,12 @@ DRY_RUN=1: builds and checks everything, uploads nothing, queues nothing, saves 
 Slots (owner's schedule, rules.md): Mon 7 AM YGO starter · Mon 2 PM Top 10 Decks (One Piece on week A = Mondays
 Dec 21 2026, Jan 4 2027, every 2 weeks) · Tue 2 PM YGO meta · Wed 7 AM OP starter · Thu 2 PM OP meta ·
 Fri 7 AM YGO starter · Sat 7 AM OP starter.
-TODO: Yu-Gi-Oh! Top 10 Decks (week B) needs the YGO branch of topdecks/build.py (YGOPRODeck Tournament Meta Decks);
-until then week B's Monday 2 PM slot is not built here.
+Idea reels (added 2026-12-15; code weekly/ideas/): Tue 7 AM Read It Again,
+Fri 2 PM Weekend Events, Sat 2 PM 4 Rules, Sun 7 AM Holos Under $5, Sun 2 PM After Launch. Games swap weekly (rules.md):
+week A (Dec 21 2026, Jan 4 2027, ...) = One Piece Top 10 / Weekend / Holos, Yu-Gi-Oh! Read It Again / 4 Rules / After Launch;
+week B = the other way round. Top 10 Yu-Gi-Oh! = topdecks/build_ygo.py (YGOPRODeck, last 2 weeks).
+Rulings (Read It Again, 4 Rules) come from the researched bank weekly/ideas/bank/<game>/ (rulings sub-agent fills it);
+report() counts the weeks left so the watchdog warns 4 weeks before it runs out.
 Rules kept: a reel that fails the card picture check is never queued (the slot stays empty and the watchdog says so);
 a voiced reel whose names are not heard right is retried with other spellings/speeds, then made text-only (voice is
 optional). Voices rotate F/M (owner 2026-12-13), logged in weekly/voice_log.md (the source copy; the Mac copy
@@ -44,9 +48,24 @@ DRY = os.environ.get("DRY_RUN") == "1"
 PY = os.environ.get("PY") or sys.executable
 WEEK_A = dt.date(2026, 12, 21)        # Top 10 Decks: One Piece on week A, Yu-Gi-Oh! on week B (games swap weekly)
 SLOTS = [  # (weekday, time, kind)
-    (0, "07:00", "ygo-starter"), (0, "14:00", "top10"), (1, "14:00", "ygo-meta"), (2, "07:00", "op-starter"),
-    (3, "14:00", "op-meta"), (4, "07:00", "ygo-starter"), (5, "07:00", "op-starter")]
-GAME = {"ygo-starter": "ygo", "ygo-meta": "ygo", "op-starter": "op", "op-meta": "op", "top10": "op"}
+    (0, "07:00", "ygo-starter"), (0, "14:00", "top10"), (1, "07:00", "read-it-again"), (1, "14:00", "ygo-meta"), (2, "07:00", "op-starter"),
+    (3, "14:00", "op-meta"), (4, "07:00", "ygo-starter"), (4, "14:00", "weekend"), (5, "07:00", "op-starter"), (5, "14:00", "four-rules"),
+    (6, "07:00", "holos"), (6, "14:00", "after-launch")]
+GAME = {"ygo-starter": "ygo", "ygo-meta": "ygo", "op-starter": "op", "op-meta": "op"}
+WEEK_A_GAME = {"top10": "op", "weekend": "op", "holos": "op", "read-it-again": "ygo", "four-rules": "ygo", "after-launch": "ygo"}
+IDEAS = {  # kind -> (series name = label start, series script, asset stem)
+    "read-it-again": ("Read It Again", "rulings.py", "read-it-again"), "four-rules": ("4 Rules", "rulings.py", "4-rules"),
+    "weekend": ("Weekend Events", "weekend.py", "weekend"), "holos": ("Holos Under $5", "holos.py", "holos-under-5"),
+    "after-launch": ("After Launch", "after_launch.py", "after-launch")}
+GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
+
+
+def game_of(kind, monday):
+    """Deck Lists have fixed games; the weekly idea slots swap games every week (week A = Dec 21 2026)."""
+    if kind in GAME:
+        return GAME[kind]
+    g = WEEK_A_GAME[kind]
+    return g if (monday - WEEK_A).days % 14 == 0 else ("ygo" if g == "op" else "op")
 STATE_REL, QUEUE_REL, LOG_REL, STATUS_REL = "weekly/state.json", "data/scheduled_reels.json", "weekly/voice_log.md", "data/weekly_build.json"
 
 
@@ -69,13 +88,8 @@ def next_monday(today):
 
 
 def filled(queue, at, kind):
-    for i in queue:
-        if i.get("at") != at:
-            continue
-        lab = i.get("label", "").lower()
-        if (kind == "top10" and lab.startswith("top 10 decks")) or (kind != "top10" and lab.startswith("deck list")):
-            return True
-    return False
+    want = "top 10 decks" if kind == "top10" else IDEAS[kind][0].lower() if kind in IDEAS else "deck list"
+    return any(i.get("at") == at and i.get("label", "").lower().startswith(want) for i in queue)
 
 
 def catalogs():
@@ -90,39 +104,79 @@ def catalogs():
     return {"ygo": ygo, "op": op}
 
 
+_HAS = {}
+
+
+def op_has_list(code, state):
+    if code not in _HAS:
+        _HAS[code] = _op_has_list(code, state)
+    return _HAS[code]
+
+
+def _op_has_list(code, state):
+    """One Piece starter counts come from Limitless (decklist code on the set page) or hand-checked state op_counts.
+    Bandai publishes no counts online (only on the in-box sheet: checked 2026-12-15), so a starter with neither is
+    skipped instead of leaving its slot empty (owner: slot never empty)."""
+    if code in state.get("op_counts", {}):
+        return True
+    try:
+        idx = get("https://onepiece.limitlesstcg.com/cards", raw=True, headers={"User-Agent": "Mozilla/5.0"}).decode("utf-8", "ignore")
+        slug = re.search(rf'href="(/cards/{code.replace("-", "").lower()}-[^"]+)"', idx)
+        if not slug:
+            return False
+        h = get("https://onepiece.limitlesstcg.com" + slug.group(1), raw=True, headers={"User-Agent": "Mozilla/5.0"}).decode("utf-8", "ignore")
+        return "imggen?c=" in h
+    except Exception:
+        return True      # site down: let the build try (it reports the reason)
+
+
 def plan(week=None):
     today = now_ny().date()
     monday = dt.date.fromisoformat(week) if week else next_monday(today)
     queue = load(QUEUE_REL, [])
     state = load(STATE_REL, {})
     log = load(LOG_REL, "")
-    jobs, cats = [], None
+    jobs, cats, skipped_now = [], None, {}
     taken = {"ygo": [], "op": []}
     for wd, hm, kind in SLOTS:
         day = monday + dt.timedelta(days=wd)
         at = f"{day.isoformat()} {hm}"
         if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(hours=2):
             continue
-        job = {"id": f"{day.isoformat()}-{kind}", "at": at, "date": day.isoformat(), "kind": kind, "game": GAME[kind]}
+        job = {"id": f"{day.isoformat()}-{kind}", "at": at, "date": day.isoformat(), "kind": kind, "game": game_of(kind, monday)}
         if kind == "top10":
             # the ranking counts the 7 days up to Monday: build it from Sunday (NY) on, so the weekend's events count
             if now_ny().date() < day - dt.timedelta(days=1) and os.environ.get("ONLY", "").find("top10") < 0:
                 print(f"{at} Top 10 waits for Sunday (fresh weekend results)", file=sys.stderr)
                 continue
-            if (monday - WEEK_A).days % 14:
-                print(f"TODO: {at} is a Yu-Gi-Oh! Top 10 week: YGO branch of topdecks/build.py not built yet, slot skipped", file=sys.stderr)
-                continue
         if kind.endswith("starter"):
             cats = cats or catalogs()
             g = GAME[kind]
-            done = set(state.get("starters", {}).get(g, {}).get("done", []))
-            nxt = next((c for c in cats[g] if c not in done and c not in taken[g]), None)
+            done = set(state.get("starters", {}).get(g, {}).get("done", [])) | set(state.get("starters", {}).get(g, {}).get("skipped", []))
+            nxt = None
+            for c in cats[g]:
+                if c in done or c in taken[g]:
+                    continue
+                if g == "op" and not op_has_list(c, state):
+                    skipped_now.setdefault(g, []).append(c)
+                    print(f"{c}: no checkable decklist (Limitless none, op_counts none): skipped", file=sys.stderr)
+                    continue
+                nxt = c
+                break
             if not nxt:
                 print(f"no next {g} starter in the catalog", file=sys.stderr)
                 continue
             taken[g].append(nxt)
             job["code"] = nxt
         jobs.append(job)
+    if skipped_now and not DRY and os.environ.get("GITHUB_ACTIONS"):
+        def sk(old):
+            s = json.loads(old) if old else {}
+            for g, codes in skipped_now.items():
+                lst = s.setdefault("starters", {}).setdefault(g, {}).setdefault("skipped", [])
+                lst += [c for c in codes if c not in lst]
+            return json.dumps(s, indent=1, ensure_ascii=False) + "\n"
+        push_files({STATE_REL: sk}, "Weekly build: starters with no checkable decklist skipped")
     # voices: female one time, male the next (owner 2026-12-13), random within the gender, in posting order
     g = last_gender(log)
     rng = random.Random(monday.isoformat())
@@ -192,20 +246,56 @@ def build(job):
     os.makedirs(out_dir, exist_ok=True)
     if kind == "top10":
         folder = os.path.join(HERE, "topdecks")
-        if sh([PY, "build.py", "--end", job["date"]], folder) != 0:
-            return {"ok": False, "why": "Top 10 build failed (data or texts)"}
-        ep = max(glob.glob(os.path.join(folder, "episodes", f"{job['date']}-op-top*.json")), key=os.path.getmtime)
+        g = job["game"]
+        if sh([PY, "build.py" if g == "op" else "build_ygo.py", "--end", job["date"]], folder) != 0:
+            return {"ok": False, "why": f"Top 10 {g} build failed (data or texts)"}
+        ep = max(glob.glob(os.path.join(folder, "episodes", f"{job['date']}-{g}-top*.json")), key=os.path.getmtime)
         stem = os.path.splitext(os.path.basename(ep))[0]
         mp4 = os.path.join(folder, "out", stem + ".mp4")
         ok, voiced, cc_bad = render_and_check(folder, ep, mp4, voice, ["check.py", ep, mp4])
         txt = open(os.path.join(folder, "out", stem + ".txt"), encoding="utf-8").read().strip().split("\n")
-        label, asset = f"Top 10 Decks: One Piece {job['date']}", f"top10-op-{job['date']}.mp4"
-        series, extra_state = "Top 10 Decks - One Piece", {"hook_log": json.load(open(os.path.join(folder, "data", "hook_log.json")))}
+        label, asset = f"Top 10 Decks: {GAME_NAME[g]} {job['date']}", f"top10-{g}-{job['date']}.mp4"
+        series, extra_state = f"Top 10 Decks - {GAME_NAME[g]}", {"hook_log": json.load(open(os.path.join(folder, "data", "hook_log.json")))}
         info = {}
+    elif kind in IDEAS:
+        name, script, asset_stem = IDEAS[kind]
+        folder = os.path.join(HERE, "ideas")
+        for f in glob.glob(os.path.join(folder, "out", "*")):
+            os.remove(f) if os.path.isfile(f) else None
+        os.makedirs(os.path.join(folder, "out"), exist_ok=True)
+        ist = state.get("ideas", {})
+        n_done = len([b for b in state.get("built", []) if b.get("label", "").startswith(name + ":")])
+        cmd = [PY, os.path.join("series", script), "--slot", job["date"], "--game", job["game"], "--hook", str(n_done)]
+        if kind == "holos":
+            uf = os.path.join(folder, "out", "used.json")
+            json.dump(ist.get("holos_used", {}).get(job["game"], []), open(uf, "w"))
+            cmd += ["--used", uf]
+        if kind == "after-launch":
+            uf = os.path.join(folder, "out", "done.json")
+            json.dump(ist.get("after_launch_done", {}).get(job["game"], []), open(uf, "w"))
+            cmd += ["--done", uf]
+        if kind in ("read-it-again", "four-rules"):
+            uf = os.path.join(folder, "out", "used.json")
+            json.dump(ist.get("rulings_used", []), open(uf, "w"))
+            cmd += ["--series", kind, "--used", uf]
+        if sh(cmd, folder) != 0:
+            return {"ok": False, "why": f"{name} {job['game']} episode build failed (data, bank or texts)"}
+        info = json.load(open(os.path.join(folder, "out", "info.json"), encoding="utf-8"))
+        stem = info["stem"]
+        ep = os.path.join(folder, "episodes", stem + ".json")
+        mp4 = os.path.join(folder, "out", stem + ".mp4")
+        ok, voiced, cc_bad = render_and_check(folder, ep, mp4, voice, ["check.py", ep, mp4])
+        txt = open(os.path.join(folder, "out", stem + ".txt"), encoding="utf-8").read().strip().split("\n")
+        rest = re.sub(r"^(One Piece|Yu-Gi-Oh!)\s*", "", info.get("title", "")).strip()
+        label = f"{name}: {GAME_NAME[job['game']]} {rest or job['date']}"
+        asset = f"{asset_stem}-{job['game']}-{job['date']}.mp4"
+        series, extra_state = f"{name} - {info.get('title') or GAME_NAME[job['game']]}", {}
+        info["idea_state"] = {k: info[k] for k in ("used", "done", "bank_id") if k in info}
     else:
         folder = os.path.join(HERE, "decklists")
         for f in glob.glob(os.path.join(folder, "out", "*")):
             os.remove(f) if os.path.isfile(f) else None
+        os.makedirs(os.path.join(folder, "out"), exist_ok=True)
         recent = os.path.join(folder, "out", "recent.json")
         json.dump(state.get("wording", {}), open(recent, "w"))
         cmd = [PY, "build.py", kind, "--date", job["date"], "--seed", job["id"], "--recent", recent]
@@ -219,7 +309,7 @@ def build(job):
         if kind.endswith("meta"):
             cmd += ["--avoid", ",".join(state.get("meta_used", {}).get(GAME[kind], [])[-4:])]
         if sh(cmd, folder) != 0:
-            if kind == "op-starter" and job.get("code") and job["code"] not in state.get("op_counts", {}):
+            if kind == "op-starter" and job.get("code") and not op_has_list(job["code"], state):
                 return {"ok": False, "why": f"{job['code']}: Limitless has no decklist; add checked counts to weekly/state.json op_counts"}
             return {"ok": False, "why": f"{kind} build failed (data, counts or texts){' for ' + job['code'] if job.get('code') else ''}"}
         info = json.load(open(os.path.join(folder, "out", "info.json"), encoding="utf-8"))
@@ -243,7 +333,8 @@ def build(job):
     result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": used_voice, "title": title,
               "kind": kind, "game": job["game"], "code": job.get("code"), "deck": info.get("deck"), "variants": info.get("variants") or {},
               "log_row": (f"| {job['date']} | {series} | {used_voice} ({gender(used_voice)}) |" if used_voice else None),
-              "hook_log": [e for e in extra_state.get("hook_log", []) if e.get("week") == job["date"]]}
+              "hook_log": [e for e in extra_state.get("hook_log", []) if e.get("week") == job["date"]],
+              "idea_state": info.get("idea_state") or {}}
     if DRY:
         print(f"DRY RUN: would upload {asset} and queue '{label}' at {job['at']} ({'voice ' + voice if voiced else 'text-only'})")
         print("title:", title)
@@ -290,6 +381,19 @@ def queue(results):
             for beat, i in r["variants"].items():
                 s.setdefault("wording", {}).setdefault(beat, []).append(i)
                 s["wording"][beat] = s["wording"][beat][-4:]
+            ist = r.get("idea_state") or {}
+            ideas = s.setdefault("ideas", {})
+            if r["kind"] == "holos" and ist.get("used"):
+                lst = ideas.setdefault("holos_used", {}).setdefault(g, [])
+                lst += [u for u in ist["used"] if u not in lst]
+            if r["kind"] == "after-launch" and ist.get("done"):
+                lst = ideas.setdefault("after_launch_done", {}).setdefault(g, [])
+                if ist["done"] not in lst:
+                    lst.append(ist["done"])
+            if r["kind"] in ("read-it-again", "four-rules") and ist.get("bank_id"):
+                lst = ideas.setdefault("rulings_used", [])
+                if ist["bank_id"] not in lst:
+                    lst.append(ist["bank_id"])
             s.setdefault("built", []).append({"at": r["item"]["at"], "label": r["label"], "asset": r["asset"], "voice": r["voice"] or "text-only"})
         s["built"] = s.get("built", [])[-60:]
         return json.dumps(s, indent=1, ensure_ascii=False) + "\n"
@@ -305,7 +409,8 @@ def queue(results):
         if not mine:
             return None
         weeks = {e["week"] for e in mine}
-        return json.dumps([e for e in log if not (e.get("week") in weeks and e.get("game") == "op")] + mine, indent=1, ensure_ascii=False)
+        keys = {(e["week"], e.get("game")) for e in mine}
+        return json.dumps([e for e in log if (e.get("week"), e.get("game")) not in keys] + mine, indent=1, ensure_ascii=False)
 
     push_files({QUEUE_REL: q_change, STATE_REL: s_change, LOG_REL: l_change, "weekly/topdecks/data/hook_log.json": h_change},
                "Weekly build: queued " + ", ".join(r["label"] for r in good))
@@ -318,6 +423,22 @@ def queue(results):
     return ok
 
 
+def rulings_bank():
+    """Weeks the researched rulings bank still covers (games swap weekly, so each game+series is used every 2 weeks).
+    The watchdog warns when under 4 (task 2026-12-15)."""
+    used = set(load(STATE_REL, {}).get("ideas", {}).get("rulings_used", []))
+    left = {}
+    for g in ("op", "ygo"):
+        for series in ("read-it-again", "four-rules"):
+            n = 0
+            for f in glob.glob(os.path.join(HERE, "ideas", "bank", g, series + "-*.json")):
+                if json.load(open(f, encoding="utf-8"))["id"] not in used:
+                    n += 1
+            left[f"{g} {series}"] = n
+    weeks = min(2 * n for n in left.values())
+    return {"weeks_left": weeks, "detail": ", ".join(f"{k}: {v}" for k, v in left.items())}
+
+
 def report(monday=None, results=None):
     """data/weekly_build.json for the watchdog: when the build last ran and what is still empty next week."""
     monday_d, missing = plan(monday)
@@ -326,6 +447,7 @@ def report(monday=None, results=None):
               "results": results or []}
     if not missing:
         status["last_ok"] = status["last_run"]
+    status["rulings_bank"] = rulings_bank()
 
     def change(old):
         s = json.loads(old) if old else {}

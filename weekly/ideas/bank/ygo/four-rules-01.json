@@ -1,0 +1,207 @@
+{
+ "id": "ygo-4r-01",
+ "series": "four-rules",
+ "game": "ygo",
+ "topic": "Hand limit 6 at End Phase; Traps not the turn Set; Spell Speed 1 can't respond; Normal Spells Set can be used the same turn",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "End Phase; Trap Cards; Spell Speed 1; Set Spell vs Set Trap"
+  }
+ ],
+ "checked": "2026-12-15",
+ "title": "Yu-Gi-Oh! Hand Limit, Set Traps, Spell Speed",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULES",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Rules: Konami Official TCG Rulebook v10 · Fan-made, not affiliated",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Mirror Force",
+    "color": "#ff3b3b",
+    "small": "EVEN GOOD PLAYERS MISS THESE",
+    "big": [
+     "4 RULES",
+     "YOU'RE PLAYING",
+     "WRONG"
+    ],
+    "cards": [
+     "@ygo:Mirror Force",
+     "@ygo:Raigeki",
+     "@ygo:Monster Reborn"
+    ],
+    "min": 130
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Dark Magician",
+    "color": "#a04dff",
+    "n": "RULE 1",
+    "title": "HAND SIZE",
+    "cards": [
+     "@ygo:Dark Magician"
+    ],
+    "wrong": "Ending your turn with 8 cards in hand",
+    "right": "End Phase: more than 6 cards, discard down to 6.",
+    "source": "Konami Official TCG Rulebook v10 · End Phase",
+    "min": 190
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Mirror Force",
+    "color": "#ff3b3b",
+    "n": "RULE 2",
+    "title": "SET TRAPS",
+    "cards": [
+     "@ygo:Mirror Force"
+    ],
+    "wrong": "Setting Mirror Force and using it the same turn",
+    "right": "A Trap can't be activated the turn it was Set.",
+    "source": "Konami Official TCG Rulebook v10 · Trap Cards",
+    "min": 190
+   },
+   {
+    "id": "r3",
+    "type": "rule",
+    "bg": "@ygo:Raigeki",
+    "color": "#ffd23f",
+    "n": "RULE 3",
+    "title": "CHAINING RAIGEKI",
+    "cards": [
+     "@ygo:Raigeki"
+    ],
+    "wrong": "Chaining a Normal Spell to your opponent's card",
+    "right": "Spell Speed 1 can't be activated in response to anything.",
+    "source": "Konami Official TCG Rulebook v10 · Spell Speed 1",
+    "min": 190
+   },
+   {
+    "id": "r4",
+    "type": "rule",
+    "bg": "@ygo:Monster Reborn",
+    "color": "#19d36b",
+    "n": "RULE 4",
+    "title": "SET SPELLS",
+    "cards": [
+     "@ygo:Monster Reborn"
+    ],
+    "wrong": "Waiting a turn to use a Set Monster Reborn",
+    "right": "Normal Spells can be activated in your Main Phase the same turn you Set them.",
+    "source": "Konami Official TCG Rulebook v10 · Set Spell vs Set Trap",
+    "min": 190
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Mirror Force",
+    "color": "#2a8cff",
+    "title": "THE 4 RULES",
+    "rows": [
+     {
+      "img": "@ygo:Dark Magician",
+      "big": "1 · Hand limit",
+      "small": "6 at the End Phase",
+      "color": "#a04dff"
+     },
+     {
+      "img": "@ygo:Mirror Force",
+      "big": "2 · Set Traps",
+      "small": "wait a turn",
+      "color": "#ff3b3b"
+     },
+     {
+      "img": "@ygo:Raigeki",
+      "big": "3 · Spell Speed 1",
+      "small": "never a response",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Monster Reborn",
+      "big": "4 · Set Spells",
+      "small": "usable this turn",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10",
+    "min": 150
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Four Yoo-ghee-oh rules people get wrong, every week.",
+    "show": "Four Yu-Gi-Oh rules people get wrong, every week.",
+    "cue": "big"
+   },
+   {
+    "scene": "r1",
+    "say": "One. You end your turn holding eight cards.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "In the End Phase, discard down to six.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Two. Set Mirror Force, then use it that same turn.",
+    "cue": "wrong",
+    "at": "end",
+    "need": [
+     "mirror force"
+    ]
+   },
+   {
+    "scene": "r2",
+    "say": "A Trap can't be activated the turn it was Set.",
+    "cue": "right"
+   },
+   {
+    "scene": "r3",
+    "say": "Three. Chaining Raigeki to your opponent's card.",
+    "cue": "wrong",
+    "at": "end",
+    "need": [
+     "raigeki",
+     "righeki",
+     "raigaki"
+    ]
+   },
+   {
+    "scene": "r3",
+    "say": "Normal Spells are Spell Speed one. They never respond.",
+    "show": "Normal Spells are Spell Speed 1. They never respond.",
+    "cue": "right"
+   },
+   {
+    "scene": "r4",
+    "say": "Four. A Set Monster Reborn has to wait a turn.",
+    "cue": "wrong",
+    "at": "end",
+    "need": [
+     "monster reborn"
+    ]
+   },
+   {
+    "scene": "r4",
+    "say": "No. Set Normal Spells work in your Main Phase that same turn.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Hand size, Traps, Spell Speed, Set Spells.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: 4 Yu-Gi-Oh! Rules: Hand Size, Set Traps, Spell Speed\n\n4 Yu-Gi-Oh! rules players get wrong, straight from Konami's official TCG rulebook.\n\n1️⃣ If you have more than 6 cards in hand at the end of your End Phase, discard down to 6.\n2️⃣ Trap Cards can't be activated in the same turn they are Set (Mirror Force included).\n3️⃣ Spell Speed 1 (Normal Spells like Raigeki, Ignition effects) can't be activated in response to anything.\n4️⃣ A Set Normal Spell like Monster Reborn can be activated in your Main Phase the same turn you Set it (Quick-Play Spells are the exception).\n\nSource: Konami Official TCG Rulebook, Version 10. These are TCG rules.\n© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

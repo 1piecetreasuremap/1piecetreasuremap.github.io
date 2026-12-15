@@ -1,0 +1,38 @@
+[
+ {
+  "small": "PRICES {date}",
+  "big": [
+   "5 HOLOS",
+   "UNDER $5"
+  ],
+  "sub": "Big art, small price",
+  "say": "These five {game_say} holos look expensive. None of them are.",
+  "outro": "Five holos, all under five dollars.",
+  "title": "5 {game} Holos Under $5",
+  "caption": "5 {game} holos that look expensive and cost under $5 today."
+ },
+ {
+  "small": "PRICES {date}",
+  "big": [
+   "CHEAP",
+   "HOLOS"
+  ],
+  "sub": "Full foil, under $5",
+  "say": "Full foil, great art, and every one of these costs less than five bucks.",
+  "outro": "That's five holos for under twenty-five dollars.",
+  "title": "Cheap {game} Holos Worth a Look",
+  "caption": "Full foil, great art, and every one of these {game} cards is under $5 right now."
+ },
+ {
+  "small": "PRICES {date}",
+  "big": [
+   "BINDER",
+   "UPGRADE"
+  ],
+  "sub": "5 holos under $5",
+  "say": "Want a binder that shines without the price tag. Start with these five.",
+  "outro": "Five holos. Each one under five dollars.",
+  "title": "{game} Binder Holos Under $5",
+  "caption": "A binder that shines without the price tag: 5 {game} holos under $5."
+ }
+]

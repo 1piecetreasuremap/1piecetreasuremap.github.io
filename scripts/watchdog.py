@@ -99,14 +99,23 @@ def problems(now):
 def _weekly_build(now, reels):
     """GitHub workflow "weekly-build" (weekly/run.py, 2026-12-14; owner: "anything we do will be under watchdog watch").
     From Saturday noon (New York): every Deck List slot of next week must be queued; from Sunday 6 PM also the
-    One Piece Top 10 Decks (week A). Says which slots are empty and why the build couldn't fill them."""
+    Top 10 Decks (both games, 2026-12-15). Since 2026-12-15 also the 5 weekly idea reels it builds (Read It Again,
+    Weekend Events, 4 Rules, Holos Under $5, After Launch), and every day: the researched rulings bank must hold at least
+    4 more weeks (data/weekly_build.json "rulings_bank", written by the build). Says which slots are empty and why."""
     wd, hm = now.weekday(), now.hour * 100 + now.minute
+    found = []
+    bank = _read("weekly_build.json").get("rulings_bank") or {}
+    if bank and bank.get("weeks_left", 99) < 4:
+        found.append(("rulings-bank-" + now.strftime("%Y-%m-%d"), "the rulings bank (Read It Again + 4 Rules) has only %s week(s) left (%s): "
+                      "run the rulings sub-agent to research and add new episodes" % (bank.get("weeks_left"), bank.get("detail", ""))))
     if not ((wd == 5 and hm >= 1200) or wd == 6):
-        return []
+        return found
     monday = (now + timedelta(days=7 - wd)).date()
     slots = [(0, "07:00", "deck list"), (1, "14:00", "deck list"), (2, "07:00", "deck list"), (3, "14:00", "deck list"),
-             (4, "07:00", "deck list"), (5, "07:00", "deck list")]
-    if (monday - datetime(2026, 12, 21).date()).days % 14 == 0 and wd == 6 and hm >= 1800:
+             (4, "07:00", "deck list"), (5, "07:00", "deck list"),
+             (1, "07:00", "read it again"), (4, "14:00", "weekend events"), (5, "14:00", "4 rules"),
+             (6, "07:00", "holos under"), (6, "14:00", "after launch")]
+    if wd == 6 and hm >= 1800:
         slots.append((0, "14:00", "top 10 decks"))
     empty = []
     for d, t, word in slots:
@@ -114,12 +123,12 @@ def _weekly_build(now, reels):
         if not any(r.get("at") == at and r.get("label", "").lower().startswith(word) for r in reels):
             empty.append("%s %s" % ((monday + timedelta(days=d)).strftime("%a"), t))
     if not empty:
-        return []
+        return found
     st = _read("weekly_build.json")
     why = "; ".join(sorted({r.get("why", "") for r in st.get("results", []) if not r.get("ok") and r.get("why")}))[:300]
     last = st.get("last_run", "never")
-    return [("weekly-build-" + monday.isoformat(), "the weekly build left next week's %s empty (last build run: %s%s)"
-             % (", ".join(empty), last, "; " + why if why else ""))]
+    return found + [("weekly-build-" + monday.isoformat(), "the weekly build left next week's %s empty (last build run: %s%s)"
+                     % (", ".join(empty), last, "; " + why if why else ""))]
 
 
 def _ago(stamp, now):

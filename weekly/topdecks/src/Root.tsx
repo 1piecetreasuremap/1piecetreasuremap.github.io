@@ -107,7 +107,7 @@ const RankScene: React.FC<{p: Props; r: Rank; f: number}> = ({p, r, f}) => {
   const {x, y, flash} = impactAt(f, [[4, top3 ? 1 : 0.6], [STAT + 4, 0.35]]);
   const h = top3 ? 765 : 740, cardTop = top3 ? 435 : 455;
   const cardIn = pop(f, 0, 14);
-  const label = `${r.full} · ${r.number}`;
+  const label = r.full === r.short && !/^[A-Z]+\d*-\d{3}$/.test(r.number) ? r.full : `${r.full} · ${r.number}`;  // YGO: deck type only
   const nameSize = Math.min(64, Math.floor(800 / (label.length * 0.48)));
   const chips = [{t: t8(r.top8), c: HYPE, fg: '#000'}, ...(r.wins ? [{t: `${r.wins} WIN${r.wins > 1 ? 'S' : ''}`, c: '#fff', fg: '#000'}] : []),
     {t: tr.label, c: tr.color, fg: '#fff'}];

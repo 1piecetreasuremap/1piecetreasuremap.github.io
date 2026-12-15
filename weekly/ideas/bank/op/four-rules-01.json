@@ -1,0 +1,202 @@
+{
+ "id": "op-4r-01",
+ "series": "four-rules",
+ "game": "op",
+ "topic": "First turn no battle; first player no draw + 1 DON!!; one Blocker per battle; DON!! power only on your turn",
+ "sources": [
+  {
+   "name": "ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai, updated Aug 28, 2026)",
+   "url": "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf",
+   "section": "6-5-6-1, 6-3-1, 6-4-1, 7-1-2-1, 6-5-5-2"
+  }
+ ],
+ "checked": "2026-12-15",
+ "title": "One Piece First Turn, Blocker, DON",
+ "episode": {
+  "comp": "Beats",
+  "chip": "ONE PIECE RULES",
+  "tag": "COMPREHENSIVE RULES",
+  "source": "Source: Bandai Comprehensive Rules v1.2.1",
+  "credit": "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Rules: Bandai Comprehensive Rules v1.2.1 · Fan-made, not affiliated",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@op:ST10-010",
+    "color": "#2a8cff",
+    "small": "EVEN GOOD PLAYERS MISS THESE",
+    "big": [
+     "4 RULES",
+     "YOU'RE PLAYING",
+     "WRONG"
+    ],
+    "cards": [
+     "@op:OP01-025",
+     "@op:ST10-010",
+     "@op:ST10-006"
+    ],
+    "min": 130
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@op:OP01-025",
+    "color": "#19d36b",
+    "n": "RULE 1",
+    "title": "FIRST TURN ATTACKS",
+    "cards": [
+     "@op:OP01-025"
+    ],
+    "wrong": "Attacking on your first turn, even with Rush",
+    "right": "Neither player can battle on their first turn.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 6-5-6-1",
+    "min": 190
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@op:ST10-006",
+    "color": "#ffd23f",
+    "n": "RULE 2",
+    "title": "GOING FIRST",
+    "cards": [
+     "@op:ST10-006"
+    ],
+    "wrong": "Drawing and taking 2 DON!! on turn one",
+    "right": "Going first: no draw, and only 1 DON!! on your first turn.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 6-3-1 · 6-4-1",
+    "min": 190
+   },
+   {
+    "id": "r3",
+    "type": "rule",
+    "bg": "@op:ST10-010",
+    "color": "#2a8cff",
+    "n": "RULE 3",
+    "title": "TWO BLOCKERS",
+    "cards": [
+     "@op:ST10-010"
+    ],
+    "wrong": "Blocking twice in the same battle",
+    "right": "Only one Blocker can be activated per battle.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 7-1-2-1",
+    "min": 190
+   },
+   {
+    "id": "r4",
+    "type": "rule",
+    "bg": "@op:ST10-006",
+    "color": "#ff3b3b",
+    "n": "RULE 4",
+    "title": "DON!! ON DEFENSE",
+    "cards": [
+     "@op:ST10-006"
+    ],
+    "wrong": "Counting given DON!! power on your opponent's turn",
+    "right": "Given DON!! add 1000 power during YOUR turn only.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 6-5-5-2",
+    "min": 190
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@op:ST10-010",
+    "color": "#2a8cff",
+    "title": "THE 4 RULES",
+    "rows": [
+     {
+      "img": "@op:OP01-025",
+      "big": "1 · No battles turn one",
+      "small": "both players",
+      "color": "#19d36b"
+     },
+     {
+      "img": "@op:ST10-006",
+      "big": "2 · First player",
+      "small": "no draw, 1 DON!!",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@op:ST10-010",
+      "big": "3 · One Blocker",
+      "small": "per battle",
+      "color": "#2a8cff"
+     },
+     {
+      "img": "@op:ST10-006",
+      "big": "4 · DON!! power",
+      "small": "your turn only",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Bandai Comprehensive Rules v1.2.1",
+    "min": 150
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Four One Piece rules people get wrong at locals.",
+    "cue": "big"
+   },
+   {
+    "scene": "r1",
+    "say": "One. Zoro has Rush, so you swing on turn one.",
+    "cue": "wrong",
+    "at": "end",
+    "need": [
+     "zoro"
+    ]
+   },
+   {
+    "scene": "r1",
+    "say": "Nobody can battle on their first turn.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Two. Going first, you draw and take two Don.",
+    "show": "Two. Going first, you draw and take two DON.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "No draw, and only one Don on that first turn.",
+    "show": "No draw, and only one DON on that first turn.",
+    "cue": "right"
+   },
+   {
+    "scene": "r3",
+    "say": "Three. Two Blockers in one battle.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r3",
+    "say": "Only one Blocker per battle.",
+    "cue": "right"
+   },
+   {
+    "scene": "r4",
+    "say": "Four. Don on your Leader to defend.",
+    "show": "Four. DON on your Leader to defend.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r4",
+    "say": "Given Don only adds power on your own turn.",
+    "show": "Given DON only adds power on your own turn.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "First turn, going first, Blockers, Don.",
+    "show": "First turn, going first, Blockers, DON.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: 4 One Piece TCG Rules You're Playing Wrong\n\n4 One Piece TCG rules players get wrong at locals, straight from Bandai's Comprehensive Rules.\n\n1️⃣ Neither player can battle on their first turn, even with [Rush] (6-5-6-1).\n2️⃣ The player going first does not draw on their first turn and places only 1 DON!! card (6-3-1, 6-4-1).\n3️⃣ Only one [Blocker] can be activated in a battle (7-1-2-1).\n4️⃣ Given DON!! cards add 1000 power during your turn only, not on your opponent's turn (6-5-5-2).\n\nSource: ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai).\n© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #onepiecerules"
+}

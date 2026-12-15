@@ -1,0 +1,199 @@
+{
+ "id": "op-4r-03",
+ "series": "four-rules",
+ "game": "op",
+ "topic": "Given DON!! return at Refresh; Unblockable stops Blocker; [Rush: Character] only hits Characters; DON!! go back rested when the card leaves",
+ "sources": [
+  {
+   "name": "ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai, updated Aug 28, 2026)",
+   "url": "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf",
+   "section": "6-2-3, 6-2-4, 10-1-7-1, 10-1-6-1, 6-5-5-4"
+  }
+ ],
+ "checked": "2026-12-15",
+ "title": "One Piece DON Return, Unblockable, Rush Character",
+ "episode": {
+  "comp": "Beats",
+  "chip": "ONE PIECE RULES",
+  "tag": "COMPREHENSIVE RULES",
+  "source": "Source: Bandai Comprehensive Rules v1.2.1",
+  "credit": "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Rules: Bandai Comprehensive Rules v1.2.1 · Fan-made, not affiliated",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@op:ST10-006",
+    "color": "#ffd23f",
+    "small": "SMALL RULES, BIG SWINGS",
+    "big": [
+     "4 RULES",
+     "YOU'RE PLAYING",
+     "WRONG"
+    ],
+    "cards": [
+     "@op:ST10-006",
+     "@op:ST10-010",
+     "@op:OP01-025"
+    ],
+    "min": 130
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@op:ST10-006",
+    "color": "#ffd23f",
+    "n": "RULE 1",
+    "title": "DON!! STAYS ON",
+    "cards": [
+     "@op:ST10-006"
+    ],
+    "wrong": "Leaving given DON!! on your Leader for next turn",
+    "right": "At your Refresh Phase, given DON!! return to your cost area, then everything is set active.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 6-2-3 · 6-2-4",
+    "min": 190
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@op:ST10-010",
+    "color": "#2a8cff",
+    "n": "RULE 2",
+    "title": "BLOCKING UNBLOCKABLE",
+    "cards": [
+     "@op:ST10-010"
+    ],
+    "wrong": "Using Blocker against an Unblockable attacker",
+    "right": "Unblockable: the opponent cannot activate Blocker.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 10-1-7-1",
+    "min": 190
+   },
+   {
+    "id": "r3",
+    "type": "rule",
+    "bg": "@op:OP01-025",
+    "color": "#19d36b",
+    "n": "RULE 3",
+    "title": "RUSH: CHARACTER",
+    "cards": [
+     "@op:OP01-025"
+    ],
+    "wrong": "Hitting the Leader with Rush: Character",
+    "right": "On the turn it is played it can only attack Characters.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 10-1-6-1",
+    "min": 190
+   },
+   {
+    "id": "r4",
+    "type": "rule",
+    "bg": "@op:ST10-006",
+    "color": "#ff3b3b",
+    "n": "RULE 4",
+    "title": "K.O.'D WITH DON!!",
+    "cards": [
+     "@op:ST10-006"
+    ],
+    "wrong": "Keeping the DON!! active after the Character leaves",
+    "right": "Its given DON!! go to your cost area, rested.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 6-5-5-4",
+    "min": 190
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@op:ST10-006",
+    "color": "#2a8cff",
+    "title": "THE 4 RULES",
+    "rows": [
+     {
+      "img": "@op:ST10-006",
+      "big": "1 · Given DON!!",
+      "small": "back at Refresh",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@op:ST10-010",
+      "big": "2 · Unblockable",
+      "small": "no Blocker",
+      "color": "#2a8cff"
+     },
+     {
+      "img": "@op:OP01-025",
+      "big": "3 · Rush: Character",
+      "small": "Characters only",
+      "color": "#19d36b"
+     },
+     {
+      "img": "@op:ST10-006",
+      "big": "4 · Card leaves",
+      "small": "its DON!! come back rested",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Bandai Comprehensive Rules v1.2.1",
+    "min": 150
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Four small One Piece rules that swing real games.",
+    "cue": "big"
+   },
+   {
+    "scene": "r1",
+    "say": "One. Your Don stays on the Leader into next turn.",
+    "show": "One. Your DON stays on the Leader into next turn.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "At your Refresh Phase it comes back to the cost area.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Two. Blocking an Unblockable attacker.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "Unblockable means no Blocker at all.",
+    "cue": "right"
+   },
+   {
+    "scene": "r3",
+    "say": "Three. Rush Character into the Leader.",
+    "show": "Three. Rush: Character into the Leader.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r3",
+    "say": "That turn, it can only attack Characters.",
+    "cue": "right"
+   },
+   {
+    "scene": "r4",
+    "say": "Four. A Character with Don gets K O'd, and you keep the Don active.",
+    "show": "Four. A Character with DON gets K.O.'d, and you keep the DON active.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r4",
+    "say": "Those Don go back to your cost area, rested.",
+    "show": "Those DON go back to your cost area, rested.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Refresh, Unblockable, Rush Character, rested Don.",
+    "show": "Refresh, Unblockable, Rush Character, rested DON.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: 4 One Piece TCG Rules: DON!!, Unblockable, Rush: Character\n\n4 small One Piece TCG rules that swing real games, from Bandai's Comprehensive Rules.\n\n1️⃣ At your Refresh Phase, DON!! given to your Leader and Characters return to your cost area, then all your rested cards are set active (6-2-3, 6-2-4).\n2️⃣ [Unblockable] means the opponent cannot activate [Blocker] against that attacker (10-1-7-1).\n3️⃣ [Rush: Character] can attack only the opponent's Characters on the turn it is played (10-1-6-1).\n4️⃣ When a card with given DON!! moves to another area, its DON!! go to your cost area rested (6-5-5-4).\n\nSource: ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai).\n© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #onepiecerules"
+}

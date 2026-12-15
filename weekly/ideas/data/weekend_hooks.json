@@ -1,0 +1,35 @@
+[
+ {
+  "big": [
+   "THIS",
+   "WEEKEND"
+  ],
+  "sub": "Events, the deck to beat, what's next",
+  "say": "Here's what's on for {game_say} this weekend, and the deck you'll have to beat.",
+  "outro": "That's the weekend.",
+  "title": "{game} Events This Weekend",
+  "caption": "What's on for {game} this weekend, and the deck to beat."
+ },
+ {
+  "big": [
+   "WEEKEND",
+   "PLANS"
+  ],
+  "sub": "Official events + the deck to beat",
+  "say": "Before you pack your deck box, here's the {game_say} weekend.",
+  "outro": "Pack the deck box.",
+  "title": "{game} Weekend Guide",
+  "caption": "Before you pack your deck box: the {game} weekend in one reel."
+ },
+ {
+  "big": [
+   "WHO TO",
+   "BEAT"
+  ],
+  "sub": "This weekend's events",
+  "say": "{deck_say} is the deck to beat this weekend. Here's where you can play.",
+  "outro": "Good luck out there.",
+  "title": "{game} This Weekend: {deck} to Beat",
+  "caption": "{deck} is the deck to beat this weekend. Here's where you can play {game}."
+ }
+]

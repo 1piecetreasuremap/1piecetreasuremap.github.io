@@ -303,7 +303,9 @@ if args.kind == "op-starter":
     strip = lambda c: {k: c[k] for k in ("card", "n", "each")}
     ep["cost"] = {"title": "WHAT IT COSTS", "rows": [strip(cards[L])] + [strip(cards[k]) for k in keys], "total": total,
                   "note": f"Cheapest printing, market price · TCGplayer · {today_note}"}
-    ep["end"] = {"name": short_code + " " + name.upper() if wrap_ok(short_code + " " + name, 118, 2) else name.upper(),
+    end_name = next((t for t in (short_code + " " + name, name, re.sub(r"\.(?=\S)", " ", name).replace("  ", " "), leader_name)
+                     if wrap_ok(t, 118, 2)), re.sub(r"\.(?=\S)", " ", leader_name))   # "RED EDWARD.NEWGATE" is one word: too wide (2026-12-15)
+    ep["end"] = {"name": end_name.upper(),
                  "line": first_fit(["ONE PIECE · STARTER DECK", "STARTER DECK"], 36, CHIP(36), 2)}
     ep["source"] = {"counts": counts, "counts_from": "Limitless TCG" if not args.counts else "weekly/state.json op_counts", "code": code}
 
