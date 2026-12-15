@@ -13,7 +13,7 @@ import difflib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, ".."))
-from common import master_problems, name_heard, norm, transcribe_video  # noqa: E402
+from common import master_problems, name_heard, script_recall, transcribe_windows  # noqa: E402
 
 ep_path, video = sys.argv[1], sys.argv[2]
 text_only = "--text-only" in sys.argv
@@ -46,17 +46,17 @@ if r.returncode != 0 or not re.search(r"\b0 wrong", r.stdout):
 if text_only:
     print("voice: none (text-only reel)")
 else:
-    heard = transcribe_video(video)
+    heard = transcribe_windows(video)
     print("\nHEARD:", heard)
     for v in ep["voice"]:
         for n, al in v.get("need", []):
             if not name_heard(n, heard, al):
                 bad.append(f"name not heard right: {n}")
     script = " ".join(v["show"] for v in ep["voice"])
-    sm = difflib.SequenceMatcher(None, norm(script).split(), norm(heard).split())
-    print(f"script vs heard: {sm.ratio():.2f} word match")
-    if sm.ratio() < 0.6:
-        bad.append(f"voice does not match the script ({sm.ratio():.2f})")
+    rec = script_recall(script, heard)
+    print(f"script vs heard: {rec:.2f} of the script's words heard")
+    if rec < 0.7:
+        bad.append(f"voice does not match the script ({rec:.2f})")
 
 # 4. master
 spec, mp = master_problems(video)

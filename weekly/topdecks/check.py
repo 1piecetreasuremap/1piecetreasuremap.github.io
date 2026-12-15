@@ -56,11 +56,10 @@ if TEXT_ONLY:
     print("voice: none (text-only reel)")
 else:
     # 3. voice
-    with tempfile.TemporaryDirectory() as d:
-        wav = os.path.join(d, "a.wav")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-ar", "16000", "-ac", "1", wav], check=True)
-        model = os.environ.get("WHISPER_MODEL", os.path.expanduser("~/.local/share/whisper.cpp/models/ggml-base.bin"))
-        out = subprocess.run(["whisper-cli", "-m", model, "-l", "en", "-np", "-nt", "-f", wav], capture_output=True, text=True).stdout
+    sys.path.insert(0, os.path.join(ROOT, ".."))
+    from common import transcribe_windows, script_recall
+    model = os.environ.get("WHISPER_MODEL", os.path.expanduser("~/.local/share/whisper.cpp/models/ggml-base.bin"))
+    out = transcribe_windows(video)   # whole-mix whisper drops lines after sound effects; overlapping 8 s windows don't
     heard = " ".join(out.split())
     print("\nHEARD:", heard)
     norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", re.sub(r"(?<=\d)(?=[a-z])|(?<=[a-z])(?=\d)", " ", s.lower().replace("-", " ")))
@@ -81,7 +80,7 @@ else:
             wav = os.path.join(d, "s.wav")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{spans[k] - 0.1:.2f}", "-to", f"{spans[k + '_end'] + 0.1:.2f}", "-i", video,
                             "-ar", "16000", "-ac", "1", wav], check=True)
-            return " ".join(subprocess.run(["whisper-cli", "-m", model, "-l", "en", "-np", "-nt", "-f", wav], capture_output=True, text=True).stdout.split())
+            return " ".join(subprocess.run([os.environ.get("WHISPER_BIN", "whisper-cli"), "-m", model, "-l", "en", "-np", "-nt", "-f", wav], capture_output=True, text=True).stdout.split())
     for r in ep["ranks"]:
         base = re.sub(r"^[A-Z]+\d+ ", "", r["short"])               # "OP11 Luffy" -> "Luffy"
         ok_words = [base.lower()] + [h.lower() for h in names.get("heard", {}).get(base, [])]

@@ -99,7 +99,7 @@ def name_heard(name, heard, aliases=()):
 
 def whisper(path_wav):
     model = os.environ.get("WHISPER_MODEL", os.path.expanduser("~/.local/share/whisper.cpp/models/ggml-base.bin"))
-    r = subprocess.run([os.environ.get("WHISPER_BIN", "whisper-cli"), "-m", model, "-l", "en", "-np", "-nt", "-f", path_wav],
+    r = subprocess.run([os.environ.get("WHISPER_BIN", "whisper-cli"), "-m", model, "-l", "en", "-mc", "0", "-np", "-nt", "-f", path_wav],
                        capture_output=True, text=True)
     return " ".join(r.stdout.split())
 
@@ -110,6 +110,26 @@ def transcribe_video(video, start=None, end=None):
         cut = (["-ss", f"{start:.2f}", "-to", f"{end:.2f}"] if start is not None else [])
         subprocess.run(["ffmpeg", "-v", "error", "-y"] + cut + ["-i", video, "-ar", "16000", "-ac", "1", wav], check=True)
         return whisper(wav)
+
+
+def transcribe_windows(video, win=8.0, step=5.0):
+    """Whisper on the whole mix sometimes drops lines after a sound effect (2026-12-14: heard 3 of 12 lines).
+    So the finished video is heard in overlapping 8 s windows; every name fits whole inside at least one window."""
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+                               capture_output=True, text=True).stdout.strip() or 0)
+    parts, t = [], 0.0
+    while t < dur:
+        parts.append(transcribe_video(video, t, min(dur, t + win)))
+        t += step
+    return " ".join(parts)
+
+
+def script_recall(script, heard):
+    """Share of the script's words heard in order (windows overlap, so plain similarity would punish the repeats)."""
+    a, b = norm(script).split(), norm(heard).split()
+    if not a:
+        return 1.0
+    return sum(m.size for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks()) / len(a)
 
 
 def master_problems(video, max_len=45.05):
