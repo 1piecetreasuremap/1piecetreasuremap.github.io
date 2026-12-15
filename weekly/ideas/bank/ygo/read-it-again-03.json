@@ -145,7 +145,7 @@
    },
    {
     "scene": "recap",
-    "say": "Off the field, into the Extra Deck, face up.",
+    "say": "Once it leaves the field, it goes face up to the Extra Deck.",
     "cue": "rows"
    }
   ]

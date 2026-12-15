@@ -15,7 +15,10 @@
   "DON!!": "DON",
   "Yu-Gi-Oh!": "Yoo-ghee-oh!",
   "Uta": "Oo-tah",
-  "Gilford": "Gill-ford"
+  "Gilford": "Gill-ford",
+  "Portgas D. Ace": "Port-gas Dee. Ace",
+  "Portgas.D.Ace": "Port-gas Dee. Ace",
+  "Raigeki": "Rai-geki"
  },
  "heard": {
   "Saint Gunko": [
@@ -69,6 +72,42 @@
    "gilford",
    "gill ford",
    "guilford"
+  ],
+  "Portgas D. Ace": [
+   "port gas d ace",
+   "portgas d ace",
+   "port gas dee ace"
+  ],
+  "Ars Magna": [
+   "ars magna",
+   "arts magna",
+   "ours magna",
+   "r's magna",
+   "r's magno",
+   "rs magna"
+  ],
+  "Raigeki": [
+   "rygeki",
+   "rai geki",
+   "rigeki"
+  ],
+  "Tri-Brigade": [
+   "tri brigade",
+   "tri burgade",
+   "tribrigade",
+   "triburgade"
+  ],
+  "Toon": [
+   "tune"
+  ],
+  "Ryzeal": [
+   "rhizial",
+   "rizeal",
+   "ryzeal"
+  ],
+  "Angelechy": [
+   "angela chi",
+   "angelechi"
   ]
  }
 }

@@ -25,6 +25,10 @@ pipe = KPipeline(lang_code=VOICE[0], repo_id="hexgrad/Kokoro-82M")
 
 NUMS = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen "
            "twenty thirty forty fifty sixty seventy eighty ninety hundred thousand and".split())
+sys.path.insert(0, os.path.dirname(ROOT))   # weekly/common.py: close whisper spellings count (2026-12-15)
+from common import name_heard
+
+
 def norm(s):  # lower case, digits split from letters ("10nl" -> "10 nl")
     s = re.sub(r"(?<=\d)(?=[a-z])|(?<=[a-z])(?=\d)", " ", s.lower().replace("-", " "))
     return " " + re.sub(r"[^a-z0-9' ]", " ", s) + " "
@@ -77,7 +81,7 @@ for i, l in enumerate(ep["voice"]):
         h = heard(a)
         score = difflib.SequenceMatcher(None, words(target), words(h)).ratio()
         if need:
-            score += 1 if any(norm(n).strip() and f" {norm(n).strip()} " in norm(h) for n in need) else 0
+            score += 1 if any(norm(n).strip() and f" {norm(n).strip()} " in norm(h) for n in need) or any(name_heard(n, h) for n in need) else 0
         if best is None or score > best[0] + 1e-6:
             best = (score, a, h, sp)
         if score >= (1.7 if need else 0.95):

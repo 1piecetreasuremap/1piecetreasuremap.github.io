@@ -113,6 +113,8 @@ if not TEXT_ONLY:
         want = norm(l.get("show", l["say"])).split()
         got = norm(whisper(SP[i][0] - 0.12, SP[i][1] + 0.12)).split()
         r = difflib.SequenceMatcher(None, want, got).ratio()
+        # whisper splits/merges words ("banish trashed" -> "ban is trash"): also compare the letters with spaces removed
+        r = max(r, difflib.SequenceMatcher(None, "".join(want), "".join(got)).ratio())
         print(f"  {r:.2f}  {' '.join(want)!r:70} heard {' '.join(got)!r}")
         if r < 0.6:
             weak.append(i)

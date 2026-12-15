@@ -143,7 +143,7 @@
    },
    {
     "scene": "recap",
-    "say": "Set Quick-Plays wait a turn.",
+    "say": "A Set Quick-Play Spell always waits one turn.",
     "cue": "rows"
    }
   ]

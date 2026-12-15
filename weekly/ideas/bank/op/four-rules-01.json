@@ -192,9 +192,9 @@
    },
    {
     "scene": "recap",
-    "say": "First turn, going first, Blockers, Don.",
-    "show": "First turn, going first, Blockers, DON.",
-    "cue": "rows"
+    "say": "That's first turn, going first, Blockers, and Don power.",
+    "cue": "rows",
+    "show": "That's first turn, going first, Blockers, and DON power."
    }
   ]
  },

@@ -189,9 +189,9 @@
    },
    {
     "scene": "recap",
-    "say": "Refresh, Unblockable, Rush Character, rested Don.",
-    "show": "Refresh, Unblockable, Rush Character, rested DON.",
-    "cue": "rows"
+    "say": "That's Refresh, Unblockable, Rush Character, and rested Don.",
+    "cue": "rows",
+    "show": "That's Refresh, Unblockable, Rush: Character, and rested DON."
    }
   ]
  },

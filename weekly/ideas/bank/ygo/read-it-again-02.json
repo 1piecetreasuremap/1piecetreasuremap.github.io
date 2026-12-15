@@ -145,7 +145,7 @@
    },
    {
     "scene": "recap",
-    "say": "Set this turn, flip next turn.",
+    "say": "Set it this turn, and flip it next turn.",
     "cue": "rows"
    }
   ]

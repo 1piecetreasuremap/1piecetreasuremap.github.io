@@ -167,14 +167,17 @@
    },
    {
     "scene": "r3",
-    "say": "Three. Chaining Raigeki to your opponent's card.",
+    "say": "Three. Chaining Rai-geki to your opponent's card.",
     "cue": "wrong",
     "at": "end",
     "need": [
      "raigeki",
-     "righeki",
-     "raigaki"
-    ]
+     "rygeki",
+     "raigeki",
+     "rai geki",
+     "rigeki"
+    ],
+    "show": "Three. Chaining Raigeki to your opponent's card."
    },
    {
     "scene": "r3",
@@ -198,7 +201,7 @@
    },
    {
     "scene": "recap",
-    "say": "Hand size, Traps, Spell Speed, Set Spells.",
+    "say": "That's hand size, Set Traps, Spell Speed, and Set Spells.",
     "cue": "rows"
    }
   ]

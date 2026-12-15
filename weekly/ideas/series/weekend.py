@@ -130,7 +130,9 @@ else:
     counts = json.load(open(os.path.join(raw, "counts.json")))
     top = counts["ranking"][0]
     short = say_short = top["name"]
-    heard = [short.lower()]
+    WN = json.load(open(os.path.join(os.path.dirname(ROOT), "names.json"), encoding="utf-8"))   # weekly/names.json (2026-12-15)
+    say_short = WN["say"].get(short, short)
+    heard = [short.lower()] + [x.lower() for x in WN["heard"].get(short, [])]
     covers = collections.Counter(d.get("cover") for d in json.load(open(os.path.join(raw, "counted.json"))) if d["type"] == short and d["week"] == "cur" and d.get("cover"))
     if covers:
         with urllib.request.urlopen(urllib.request.Request("https://db.ygoprodeck.com/api/v7/cardinfo.php?id=" + str(covers.most_common(1)[0][0]), headers=UA), timeout=60) as r:

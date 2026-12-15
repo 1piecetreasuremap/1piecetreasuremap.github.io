@@ -192,7 +192,7 @@
    },
    {
     "scene": "recap",
-    "say": "No draw, no battle, no switch back.",
+    "say": "So no draw, no battle, and no switching back.",
     "cue": "rows"
    }
   ]

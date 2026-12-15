@@ -148,9 +148,9 @@
    },
    {
     "scene": "recap",
-    "say": "Full board trash. Not a K O.",
-    "show": "Full board trash. Not a K.O.",
-    "cue": "rows"
+    "say": "Trashing for room is never a K O.",
+    "cue": "rows",
+    "show": "Trashing for room is never a K.O."
    }
   ]
  },

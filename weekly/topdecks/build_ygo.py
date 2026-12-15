@@ -203,7 +203,10 @@ for r in sorted(rows, key=lambda r: -r["rank"]):
     tail = trend_say(r)
     if r["rank"] == 1 and ok["clear_top"] and r["trend"] != "falling":
         tail = rng.choice(["the most of any deck", tail or "the most of any deck"])
-    line = op.format(N=w(r["rank"]).capitalize(), n=w(r["rank"]), name=r["say"]) + " " + stats_say(r) + (", " + tail if tail else "") + "."
+    stats = stats_say(r)
+    if r["rank"] > 3:   # ranks 4-10: top 8s only, wins + trend stay on screen (voiced reel was 51 s > 45 s, 2026-12-15)
+        stats, tail = stats.split(" and ")[0], ""
+    line = op.format(N=w(r["rank"]).capitalize(), n=w(r["rank"]), name=r["say"]) + " " + stats + (", " + tail if tail else "") + "."
     base = r["short"]
     need = [base] + NAMES.get("heard", {}).get(base, [])
     voice.append({"scene": f"r{r['rank']}", "say": line, "cue": "name", "need": need})

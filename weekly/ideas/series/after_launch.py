@@ -111,11 +111,12 @@ def rows_for(grp):
         f = os.path.join(RAW, f"launch-{d}.json")
         if not os.path.exists(f):
             try:
-                arc = fetch(f"https://tcgcsv.com/archive/tcgplayer/prices-{d}.ppmd.7z", os.path.join(RAW, f"{d}.7z"), binary=True)
+                arc = os.path.join(TMP, f"{d}.7z")   # shared by sets launched the same day; removed at the end (2026-12-15)
+                if not os.path.exists(arc):
+                    arc = fetch(f"https://tcgcsv.com/archive/tcgplayer/prices-{d}.ppmd.7z", arc, binary=True)
             except Exception as e:
                 print("  no archive for", d, e); continue
             src = unpack(arc, d)
-            os.remove(arc)
             if not src:
                 print("  no prices on", d); continue
             shutil.move(src, f)
@@ -152,11 +153,13 @@ def rows_for(grp):
     return rows
 
 
-for grp in order[:4]:                  # at most 4 sets per run (TCGCSV is free: keep the load small)
+for grp in order[:10]:                 # at most 10 sets per run (same-day archives are fetched once; TCGCSV is free: keep it small)
     rows = rows_for(grp)
     if len(rows) >= a.n:
         break
     print(f"  {grp['name']}: only {len(rows)} new cards with prices, next set")
+for f in glob.glob(os.path.join(TMP, "*.7z")):
+    os.remove(f)
 for r in sorted(rows, key=lambda r: r["now"] - r["then"]):
     print(f"  {r['number']} {r['rarity'][:26]:26} {r['name'][:32]:32} ${r['then']:8.2f} -> ${r['now']:8.2f}  {r['pct']:+d}%")
 if len(rows) < a.n:
