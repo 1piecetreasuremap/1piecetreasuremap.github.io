@@ -112,86 +112,86 @@
  ],
  "posted": "2026-12-14",
  "ygo": {
-  "made": "2026-12-14",
+  "made": "2026-12-15",
   "input": {
-   "then": "Dec 13",
-   "now": "Dec 14",
+   "then": "Dec 14",
+   "now": "Dec 15",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Puppet King · 1st Edition",
-     "number": "CRMS-EN093",
-     "percent": 206.47382920110192,
-     "before": 7.26,
-     "now": 22.25,
-     "pid": 29061,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/29061_in_1000x1000.jpg"
+     "name": "Big Piece Golem",
+     "number": "DT01-EN053",
+     "percent": 424.99999999999994,
+     "before": 1.12,
+     "now": 5.88,
+     "pid": 80948,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/80948_in_1000x1000.jpg"
     },
     {
-     "name": "Chaos King Archfiend",
-     "number": "TSHD-EN041",
-     "percent": 101.92307692307692,
-     "before": 1.56,
-     "now": 3.15,
-     "pid": 34988,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/34988_in_1000x1000.jpg"
+     "name": "Green Baboon, Defender of the Forest",
+     "number": "RP02-EN099",
+     "percent": 414.57286432160805,
+     "before": 1.99,
+     "now": 10.24,
+     "pid": 78271,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78271_in_1000x1000.jpg"
     },
     {
-     "name": "Overmind Archfiend (UTR)",
-     "number": "EXVC-EN044",
-     "percent": 80.16032064128257,
-     "before": 4.99,
-     "now": 8.99,
-     "pid": 58410,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58410_in_1000x1000.jpg"
+     "name": "Giant Trunade",
+     "number": "YSDJ-EN022",
+     "percent": 73.43750000000001,
+     "before": 1.28,
+     "now": 2.22,
+     "pid": 26433,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/26433_in_1000x1000.jpg"
     },
     {
-     "name": "Manga Ryu-Ran",
-     "number": "SRL-EN071",
-     "percent": 42.70134228187921,
-     "before": 11.92,
-     "now": 17.01,
-     "pid": 478891,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/478891_in_1000x1000.jpg"
+     "name": "Limiter Removal (Red)",
+     "number": "DL16-EN013",
+     "percent": 70.51282051282053,
+     "before": 2.34,
+     "now": 3.99,
+     "pid": 77648,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77648_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Nephe Shaddoll Fusion · 1st Edition",
-     "number": "SECE-EN059",
-     "percent": -64.43850267379679,
-     "before": 11.22,
-     "now": 3.99,
-     "pid": 95553,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/95553_in_1000x1000.jpg"
+     "name": "Mobius the Mega Monarch (Ghost Rare)",
+     "number": "LVAL-EN040",
+     "percent": -66.82780463410569,
+     "before": 59.99,
+     "now": 19.9,
+     "pid": 77972,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77972_in_1000x1000.jpg"
     },
     {
-     "name": "Earthbound Immortal Wiraqocha Rasca · 1st Edition",
-     "number": "SOVR-EN026",
-     "percent": -59.12408759124087,
-     "before": 5.48,
-     "now": 2.24,
-     "pid": 33663,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/33663_in_1000x1000.jpg"
+     "name": "Elemental Hero Rampart Blaster (UTR) · 1st Edition",
+     "number": "EEN-EN033",
+     "percent": -36.86509816306122,
+     "before": 189.99,
+     "now": 119.95,
+     "pid": 58615,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58615_in_1000x1000.jpg"
     },
     {
-     "name": "Dried Winds · 1st Edition",
-     "number": "CORE-EN075",
-     "percent": -41.666666666666664,
-     "before": 5.64,
-     "now": 3.29,
-     "pid": 102494,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/102494_in_1000x1000.jpg"
+     "name": "Carnot the Eternal Machine · 1st Edition",
+     "number": "PHNI-EN024",
+     "percent": -17.151162790697672,
+     "before": 3.44,
+     "now": 2.85,
+     "pid": 536382,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/536382_in_1000x1000.jpg"
     },
     {
-     "name": "Obelisk the Tormentor",
-     "number": "EGO1-EN001",
-     "percent": -35.84070796460177,
-     "before": 2.26,
-     "now": 1.45,
-     "pid": 241960,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/241960_in_1000x1000.jpg"
+     "name": "Neo the Magic Swordsman · 1st Edition",
+     "number": "MRL-E105",
+     "percent": -16.134453781512605,
+     "before": 5.95,
+     "now": 4.99,
+     "pid": 229393,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/229393_in_1000x1000.jpg"
     }
    ]
   },
