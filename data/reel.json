@@ -114,86 +114,86 @@
  ],
  "posted": "2026-12-15",
  "ygo": {
-  "made": "2026-12-15",
+  "made": "2026-12-16",
   "input": {
-   "then": "Dec 14",
-   "now": "Dec 15",
+   "then": "Dec 15",
+   "now": "Dec 16",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Big Piece Golem",
-     "number": "DT01-EN053",
-     "percent": 424.99999999999994,
-     "before": 1.12,
-     "now": 5.88,
-     "pid": 80948,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/80948_in_1000x1000.jpg"
+     "name": "Trial of Hell",
+     "number": "LOB-012",
+     "percent": 959.6666666666666,
+     "before": 9.0,
+     "now": 95.37,
+     "pid": 129069,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/129069_in_1000x1000.jpg"
     },
     {
-     "name": "Green Baboon, Defender of the Forest",
-     "number": "RP02-EN099",
-     "percent": 414.57286432160805,
-     "before": 1.99,
-     "now": 10.24,
-     "pid": 78271,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78271_in_1000x1000.jpg"
+     "name": "Parasite Paracide",
+     "number": "PSV-EN003",
+     "percent": 367.3400673400673,
+     "before": 2.97,
+     "now": 13.88,
+     "pid": 476233,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/476233_in_1000x1000.jpg"
     },
     {
-     "name": "Giant Trunade",
-     "number": "YSDJ-EN022",
-     "percent": 73.43750000000001,
-     "before": 1.28,
-     "now": 2.22,
-     "pid": 26433,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/26433_in_1000x1000.jpg"
+     "name": "Different Dimension Dragon",
+     "number": "DR1-EN177",
+     "percent": 277.3109243697479,
+     "before": 1.19,
+     "now": 4.49,
+     "pid": 23964,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/23964_in_1000x1000.jpg"
     },
     {
-     "name": "Limiter Removal (Red)",
-     "number": "DL16-EN013",
-     "percent": 70.51282051282053,
-     "before": 2.34,
-     "now": 3.99,
-     "pid": 77648,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77648_in_1000x1000.jpg"
+     "name": "Armed Samurai - Ben Kei (Red)",
+     "number": "DL14-EN003",
+     "percent": 66.66666666666667,
+     "before": 18.0,
+     "now": 30.0,
+     "pid": 77579,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77579_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Mobius the Mega Monarch (Ghost Rare)",
-     "number": "LVAL-EN040",
-     "percent": -66.82780463410569,
-     "before": 59.99,
-     "now": 19.9,
-     "pid": 77972,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77972_in_1000x1000.jpg"
+     "name": "Satellarknight Skybridge · 1st Edition",
+     "number": "MP15-EN102",
+     "percent": -43.96135265700483,
+     "before": 2.07,
+     "now": 1.16,
+     "pid": 105240,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/105240_in_1000x1000.jpg"
     },
     {
-     "name": "Elemental Hero Rampart Blaster (UTR) · 1st Edition",
-     "number": "EEN-EN033",
-     "percent": -36.86509816306122,
-     "before": 189.99,
-     "now": 119.95,
-     "pid": 58615,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/58615_in_1000x1000.jpg"
+     "name": "Legendary Dragon Decks Collector's Set",
+     "number": "",
+     "percent": -38.819598060902706,
+     "before": 212.47,
+     "now": 129.99,
+     "pid": 145850,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/145850_in_1000x1000.jpg"
     },
     {
-     "name": "Carnot the Eternal Machine · 1st Edition",
-     "number": "PHNI-EN024",
-     "percent": -17.151162790697672,
-     "before": 3.44,
-     "now": 2.85,
-     "pid": 536382,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/536382_in_1000x1000.jpg"
+     "name": "Albion the Sanctifire Dragon · 1st Edition",
+     "number": "MP24-EN082",
+     "percent": -24.66960352422908,
+     "before": 2.27,
+     "now": 1.71,
+     "pid": 579556,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/579556_in_1000x1000.jpg"
     },
     {
-     "name": "Neo the Magic Swordsman · 1st Edition",
-     "number": "MRL-E105",
-     "percent": -16.134453781512605,
-     "before": 5.95,
-     "now": 4.99,
-     "pid": 229393,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/229393_in_1000x1000.jpg"
+     "name": "Return Journey to the Light \"Zenet\" · 1st Edition",
+     "number": "GLVI-EN008",
+     "percent": -22.85714285714287,
+     "before": 2.45,
+     "now": 1.89,
+     "pid": 735819,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/735819_in_1000x1000.jpg"
     }
    ]
   },
