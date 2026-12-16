@@ -1,84 +1,84 @@
 {
- "made": "2026-12-15",
+ "made": "2026-12-16",
  "input": {
-  "then": "Dec 14",
-  "now": "Dec 15",
+  "then": "Dec 15",
+  "now": "Dec 16",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Hody Jones (SP)",
-    "number": "OP06-020",
-    "percent": 57.25597307289082,
-    "before": 362.46,
-    "now": 569.99,
-    "pid": 629174,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/629174_in_1000x1000.jpg"
+    "name": "Brannew (Offline Regional 2024) Finalist",
+    "number": "OP03-089",
+    "percent": 83.6734693877551,
+    "before": 24.5,
+    "now": 45.0,
+    "pid": 539184,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/539184_in_1000x1000.jpg"
    },
    {
-    "name": "Marco",
-    "number": "PRB02-008",
-    "percent": 34.603174603174615,
-    "before": 3.15,
-    "now": 4.24,
-    "pid": 653589,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/653589_in_1000x1000.jpg"
+    "name": "Lim (037) (Parallel)",
+    "number": "OP09-037",
+    "percent": 77.77777777777776,
+    "before": 2.16,
+    "now": 3.84,
+    "pid": 596965,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/596965_in_1000x1000.jpg"
    },
    {
-    "name": "Jack (Online Regional 2023) Finalist",
-    "number": "ST04-008",
-    "percent": 25.502092050209217,
-    "before": 95.6,
-    "now": 119.98,
-    "pid": 482231,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/482231_in_1000x1000.jpg"
+    "name": "Lim (022) (Parallel)",
+    "number": "OP09-022",
+    "percent": 56.491712707182316,
+    "before": 7.24,
+    "now": 11.33,
+    "pid": 596947,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/596947_in_1000x1000.jpg"
    },
    {
-    "name": "Rebecca (Alternate Art)",
-    "number": "EB05-018",
-    "percent": 19.207317073170742,
-    "before": 6.56,
-    "now": 7.82,
-    "pid": 723375,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/723375_in_1000x1000.jpg"
+    "name": "Lim (Parallel)",
+    "number": "OP10-037",
+    "percent": 49.28229665071772,
+    "before": 2.09,
+    "now": 3.12,
+    "pid": 617076,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/617076_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Oars",
-    "number": "OP18-081",
-    "percent": -31.294964028776974,
-    "before": 2.78,
-    "now": 1.91,
-    "pid": 733334,
-    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-081_EN.webp"
+    "name": "Monkey.D.Luffy (016)",
+    "number": "OP18-016",
+    "percent": -31.088082901554397,
+    "before": 3.86,
+    "now": 2.66,
+    "pid": 733303,
+    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-016_EN.webp"
    },
    {
-    "name": "Charlotte Pudding (Offline Regional 2023) Finalist",
-    "number": "ST07-008",
-    "percent": -29.280662904493184,
-    "before": 139.99,
-    "now": 99.0,
-    "pid": 483197,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/483197_in_1000x1000.jpg"
+    "name": "Kamakiri",
+    "number": "OP06-102",
+    "percent": -26.1029411764706,
+    "before": 2.72,
+    "now": 2.01,
+    "pid": 541713,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/541713_in_1000x1000.jpg"
    },
    {
-    "name": "Marshall.D.Teach",
-    "number": "ST03-014",
-    "percent": -28.901734104046252,
-    "before": 5.19,
-    "now": 3.69,
-    "pid": 421466,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/421466_in_1000x1000.jpg"
+    "name": "Donquixote Doflamingo",
+    "number": "ST03-009",
+    "percent": -25.2927400468384,
+    "before": 8.54,
+    "now": 6.38,
+    "pid": 420317,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/420317_in_1000x1000.jpg"
    },
    {
-    "name": "DON!! Card (Sabo) (Special DON!! Set Vol. 3)",
-    "number": "",
-    "percent": -22.6928895612708,
-    "before": 6.61,
-    "now": 5.11,
-    "pid": 620148,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/620148_in_1000x1000.jpg"
+    "name": "Kaido (003)",
+    "number": "ST04-003",
+    "percent": -25.17911975435005,
+    "before": 9.77,
+    "now": 7.31,
+    "pid": 423447,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/423447_in_1000x1000.jpg"
    }
   ]
  },
