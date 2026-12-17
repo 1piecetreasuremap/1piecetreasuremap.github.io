@@ -17,6 +17,7 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import social
+import title_check
 
 NY = ZoneInfo("America/New_York")
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
@@ -26,8 +27,6 @@ API = "https://www.googleapis.com/youtube/v3/"
 STOP = {"the", "a", "an", "of", "for", "to", "in", "on", "and", "or", "is", "are", "with", "your", "you", "my", "i",
         "this", "that", "it", "how", "what", "why", "shorts", "short", "new", "vs", "them", "now", "just", "day",
         "don't", "after", "before", "about", "all", "from", "but", "not", "can", "was", "has", "have", "get"}
-VAGUE = {"amazing", "incredible", "insane", "crazy", "huge", "massive", "ultimate", "best", "powerful", "secret",
-         "revolutionary", "mindblowing", "epic", "perfect", "complete", "everything"}
 
 
 def _read(name, default):
@@ -60,23 +59,15 @@ def _words(t):
 
 
 def score(title, common=(), own=()):
-    """The yt-package title rules (60-character desktop cut, a number/name/date, two caps words at most,
-    no vague adjectives, subject in the first three words) plus the niche check: +6 for each word the
-    top Shorts in the niche keep using, +3 for each word of the owner's own recent title style."""
-    t, s = title.strip(), 100
+    """The yt-package kit's own title checker (title_check.py, copied from the kit unchanged) plus the niche
+    check: +6 for each word the top Shorts in the niche keep using, +3 for each word of the owner's own
+    recent title style. A cut-off title (ending in ...) loses 30: it reads as broken."""
+    t = title.strip()
     if len(t) > 100:
         return 0
-    if t.endswith("…"):
-        s -= 30  # a cut-off title reads as broken
-    if len(t) > 60:
-        s -= 14
-    if len([w for w in t.split() if len(w) > 2 and w.isupper()]) > 2:
-        s -= 14
-    if any(w in VAGUE for w in _words(t)):
-        s -= 14
-    s += 4 if re.search(r"\d", t) else -14
-    if not [w for w in _words(t)[:3] if w not in STOP]:
-        s -= 14
+    s = title_check.check(t)["score"]
+    if t.endswith("\u2026"):
+        s -= 30
     s += 6 * len(set(_words(t)) & set(common)) + 3 * len(set(_words(t)) & set(own))
     return s
 
