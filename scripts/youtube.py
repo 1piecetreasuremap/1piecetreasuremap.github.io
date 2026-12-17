@@ -196,6 +196,56 @@ def upload(token, item, state):
     return vid, title, name, privacy
 
 
+RENAME_DAILY = 40  # each rename costs 51 of YouTube's 10,000 daily units; uploads (~1,760 each) keep the rest
+
+
+def rename_old(state):
+    """Old-video renames (owner, 2026-12-17: "the hashtag and typo cleanup, plus the repeated titles if their
+    descriptions tell them apart"). The list is data/youtube_renames.json, built on the Mac and checked with the
+    kit's title checker. Runs only when no upload is waiting, 3 per run, 40 a day, stops for the day on a 403.
+    A video whose title was changed by hand since the list was made is left alone."""
+    plan = _read("youtube_renames.json", {})
+    done = state.setdefault("renamed", {})
+    jobs = [j for j in plan.get("jobs", []) if j["id"] not in done]
+    today = datetime.now(NY).strftime("%Y-%m-%d")
+    count = state.get("rename_day", {}).get(today, 0)
+    if not jobs or state.get("rename_stop") == today or count >= RENAME_DAILY:
+        return
+    token = _token()
+    if not token:
+        return
+    for job in jobs[:3]:
+        if count >= RENAME_DAILY:
+            break
+        try:
+            found = _api(token, "GET", "videos", part="snippet", id=job["id"]).get("items", [])
+            if not found:
+                done[job["id"]] = "gone"
+                continue
+            old = found[0]["snippet"]
+            if html.unescape(old["title"]) != job["old"]:
+                done[job["id"]] = "skipped: title changed by hand"
+                continue
+            snip = {k: old[k] for k in ("title", "description", "categoryId", "tags", "defaultLanguage",
+                                        "defaultAudioLanguage") if k in old}
+            snip["title"] = job["new"]
+            add = job.get("desc_add", "")
+            if add and add not in snip.get("description", ""):
+                snip["description"] = (snip.get("description", "").rstrip() + "\n\n" + add).strip()
+            if os.environ.get("DRY_RUN"):
+                print("YouTube rename (dry run): %s -> %s" % (job["old"], job["new"]))
+                continue
+            _api(token, "PUT", "videos", {"id": job["id"], "snippet": snip}, part="snippet")
+            done[job["id"]] = today
+            count += 1
+            print("YouTube renamed %s" % job["id"])
+        except Exception as error:
+            print("YouTube rename stopped for today: %s" % type(error).__name__)
+            state["rename_stop"] = today
+            break
+    state["rename_day"] = {today: count}
+
+
 def run():
     state = _read("youtube.json", {})
     today = datetime.now(NY).strftime("%Y-%m-%d")
@@ -211,6 +261,9 @@ def run():
             json.dump(state, h, indent=1, ensure_ascii=False)
     items = pending()
     if not items:
+        rename_old(state)
+        with open(STATE, "w", encoding="utf-8") as h:
+            json.dump(state, h, indent=1, ensure_ascii=False)
         return
     token = _token()
     if not token:

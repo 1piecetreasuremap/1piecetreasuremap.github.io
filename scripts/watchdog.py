@@ -185,6 +185,14 @@ def _more(now, today, hm, reels, tt_start):
                 overdue = item.get("day", today) < today or hm >= 2000
             if overdue:
                 found.append(("youtube-" + item["key"], "the reel \"%s\" is on Instagram but not on YouTube yet" % item.get("label", item["key"])))
+    # 2b. Old-video renames (owner, 2026-12-17): flag it if renames are left but none went through for 2 days
+    plan, yt = _read("youtube_renames.json"), _read("youtube.json")
+    done = yt.get("renamed", {})
+    left = [j for j in plan.get("jobs", []) if j["id"] not in done]
+    if left:
+        dates = [v for v in done.values() if v[:2] == "20"] + [plan.get("started", today)]
+        if (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(max(dates), "%Y-%m-%d")).days >= 2:
+            found.append(("youtube-renames", "old YouTube video renames stalled: %d left, none since %s" % (len(left), max(dates))))
     # 3. Scanners: official One Piece site, Yu-Gi-Oh! site and card reveals each must work at least every 3 hours
     spoil = _read("spoilers.json")
     if not spoil:
