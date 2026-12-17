@@ -147,7 +147,7 @@ def _browser():
         return False
 
 
-def _sharpen(pages, budget=120):  # the bot run has 10 minutes in all
+def _sharpen(pages, budget=150):  # the bot run has 10 minutes in all
     """Every picture on the slides, upscaled 2x with Upscayl (weekly/card3d.py) before the photo is taken (owner,
     2026-12-17: "make sure that everything get's upscale that has pictures"). Stays within a time budget and keeps the
     original picture for anything that fails, so a post is never late or empty because of it."""
@@ -184,7 +184,21 @@ def _sharpen(pages, budget=120):  # the bot run has 10 minutes in all
             except Exception:
                 continue
         done, failed = card3d.upscale_files(d, [os.path.basename(f) for f in local.values()], timeout=max(30, budget - (time.time() - t0)))
-        print("Slides: %d picture(s) upscaled%s" % (done, ", %d kept as they were" % len(failed) if failed else ""))
+        quick, ok_quick = 0, set()
+        for r in failed:  # the AI ran out of time: a quick sharp 2x instead, so every picture is enlarged (2026-12-17)
+            try:
+                from PIL import Image, ImageFilter
+                f = os.path.join(d, r)
+                with Image.open(f) as im:
+                    big = im.convert("RGB").resize((im.width * 2, im.height * 2), Image.LANCZOS)
+                big.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)).save(f, quality=95) if f.lower().endswith((".jpg", ".jpeg")) else \
+                    big.filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2)).save(f)
+                quick += 1
+                ok_quick.add(r)
+            except Exception:
+                pass
+        print("Slides: %d picture(s) upscaled by AI, %d by the quick 2x%s" % (done, quick, ", %d kept as they were" % (len(failed) - quick) if len(failed) > quick else ""))
+        failed = [r for r in failed if r not in ok_quick]
         bad = {os.path.join(d, r) for r in failed}
         swap = {u: "file://" + f for u, f in local.items() if f not in bad}
         out = []

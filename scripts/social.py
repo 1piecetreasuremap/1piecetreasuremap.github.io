@@ -292,11 +292,39 @@ def _loads(url):
         return False
 
 
+def ygo_hd(r, tcg_url):
+    """The official HD picture (YGOPRODeck, 813x1185) of this exact card and artwork, or None.
+    TCGplayer's Yu-Gi-Oh! pictures are often old small scans (200-500 px wide), which looked blurry and pale.
+    Same card name, and the artwork must match TCGplayer's picture of the printing: a card with one artwork is
+    safe; with several, the closest must clearly win, else None (TCGplayer's picture stays; exact pictures rule)."""
+    import io, re, sys, urllib.parse
+    from PIL import Image
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "weekly"))
+    try:
+        from card_check import fingerprint, distance, _get
+        name = re.sub(r"\s*\([^)]*\)\s*$", "", r.get("name", "").replace(" · 1st Edition", "")).strip()
+        info = json.loads(_get("https://db.ygoprodeck.com/api/v7/cardinfo.php?name=" + urllib.parse.quote(name)))["data"][0]
+        arts = [ci["image_url"] for ci in info["card_images"]]
+        if len(arts) == 1:
+            return arts[0] if _loads(arts[0]) else None
+        mine = fingerprint(Image.open(io.BytesIO(_get(tcg_url))))
+        scored = sorted((distance(mine, fingerprint(Image.open(io.BytesIO(_get(u))))), u) for u in arts)
+        if scored[0][0] <= 60 and scored[1][0] - scored[0][0] >= 15 and _loads(scored[0][1]):
+            return scored[0][1]
+    except Exception as error:
+        print("Social: no HD picture for %s (%s)" % (r.get("name"), type(error).__name__))
+    return None
+
+
 def picture_for(r, game="op"):
     """A working picture for one card: TCGplayer first, then a free backup source, else None.
     Added 2026-12-06 after a Yu-Gi-Oh! post went out with an empty card (TCGplayer had no picture)."""
     import re, urllib.parse
     first = card_url(r.get("pid"), "in_1000x1000")
+    if game == "ygo" and r.get("number"):  # official HD picture first (owner, 2026-12-17: pictures "really bad quality")
+        hd = ygo_hd(r, first)
+        if hd:
+            return hd
     if r.get("pid") and _loads(first):
         return first
     if game == "ygo":  # YGOPRODeck, by card name
