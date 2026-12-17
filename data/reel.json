@@ -112,7 +112,8 @@
   "market-watch-ygo-2026-12-15.mp4",
   "market-watch-2026-12-15.mp4",
   "market-watch-ygo-2026-12-16.mp4",
-  "market-watch-2026-12-16.mp4"
+  "market-watch-2026-12-16.mp4",
+  "market-watch-ygo-2026-12-17.mp4"
  ],
  "posted": "2026-12-16",
  "ygo": {
@@ -200,17 +201,25 @@
    ]
   },
   "done": {
-   "ig": "2026-12-16",
+   "ig": "2026-12-17",
    "th": "2026-12-16",
    "kit": "2026-12-16"
   },
   "posted": "2026-12-16",
   "youtube": {
-   "day": "2026-12-16",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-16.mp4",
-   "title": "Trial of Hell SURGES +960% to $95 | Yu-Gi-Oh! TCG Market Watch",
-   "caption": "📈 Yu-Gi-Oh! Market Watch · Dec 16\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 15:\n\n🟢 Trial of Hell (LOB-012): $9.00 → $95.37 (+960%)\n🟢 Parasite Paracide (PSV-EN003): $2.97 → $13.88 (+367%)\n🟢 Different Dimension Dragon (DR1-EN177): $1.19 → $4.49 (+277%)\n🟢 Armed Samurai - Ben Kei (DL14-EN003): $18.00 → $30.00 (+67%)\n🔴 Satellarknight Skybridge · 1st Edition (MP15-EN102): $2.07 → $1.16 (-44%)\n🔴 Legendary Dragon Decks Collector's Set: $212.47 → $129.99 (-39%)\n🔴 Albion the Sanctifire Dragon · 1st Edition (MP24-EN082): $2.27 → $1.71 (-25%)\n🔴 Return Journey to the Light \"Zenet\" · 1st Edition (GLVI-EN008): $2.45 → $1.89 (-23%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #tcg #cardprices #yugiohcards",
+   "day": "2026-12-17",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-17.mp4",
+   "title": "Hanewata · 1st Edition SURGES +81% to $9.27 | Yu-Gi-Oh! TCG Market Watch",
+   "caption": "📈 Yu-Gi-Oh! Market Watch · Dec 17\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 16:\n\n🟢 Hanewata · 1st Edition (CSOC-EN034): $5.13 → $9.27 (+81%)\n🟢 Raigeki (RP01-EN005): $5.19 → $8.99 (+73%)\n🟢 Phoenix Wing Wind Blast (DR3-EN173): $5.88 → $8.91 (+52%)\n🟢 Yu-Gi-Oh! World Superstars Booster Box: $84.99 → $114.98 (+35%)\n🔴 The Flute of Summoning Kuriboh · 1st Edition (AC19-EN020): $4.02 → $1.98 (-51%)\n🔴 Apoqliphort Skybase (SECE-EN023): $2.98 → $1.64 (-45%)\n🔴 Transcendent Wings · 1st Edition (LCGX-EN079): $4.57 → $2.64 (-42%)\n🔴 Serpent Night Dragon (MRL-E130): $18.99 → $11.00 (-42%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #tcg #cardprices #yugiohcards",
    "label": "Yu-Gi-Oh! Market Watch reel"
+  },
+  "card3d": {
+   "ok": false,
+   "why": "sway clip skipped: TimeoutExpired; time ran out: 5 card(s) stayed flat",
+   "upscaled": 8,
+   "clips": 3,
+   "seconds": 600,
+   "day": "2026-12-17"
   }
  },
  "youtube": {
