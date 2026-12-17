@@ -116,86 +116,86 @@
  ],
  "posted": "2026-12-16",
  "ygo": {
-  "made": "2026-12-16",
+  "made": "2026-12-17",
   "input": {
-   "then": "Dec 15",
-   "now": "Dec 16",
+   "then": "Dec 16",
+   "now": "Dec 17",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Trial of Hell",
-     "number": "LOB-012",
-     "percent": 959.6666666666666,
-     "before": 9.0,
-     "now": 95.37,
-     "pid": 129069,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/129069_in_1000x1000.jpg"
+     "name": "Hanewata · 1st Edition",
+     "number": "CSOC-EN034",
+     "percent": 80.7017543859649,
+     "before": 5.13,
+     "now": 9.27,
+     "pid": 28427,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/28427_in_1000x1000.jpg"
     },
     {
-     "name": "Parasite Paracide",
-     "number": "PSV-EN003",
-     "percent": 367.3400673400673,
-     "before": 2.97,
-     "now": 13.88,
-     "pid": 476233,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/476233_in_1000x1000.jpg"
+     "name": "Raigeki",
+     "number": "RP01-EN005",
+     "percent": 73.21772639691714,
+     "before": 5.19,
+     "now": 8.99,
+     "pid": 78075,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78075_in_1000x1000.jpg"
     },
     {
-     "name": "Different Dimension Dragon",
-     "number": "DR1-EN177",
-     "percent": 277.3109243697479,
-     "before": 1.19,
-     "now": 4.49,
-     "pid": 23964,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/23964_in_1000x1000.jpg"
+     "name": "Phoenix Wing Wind Blast",
+     "number": "DR3-EN173",
+     "percent": 51.53061224489796,
+     "before": 5.88,
+     "now": 8.91,
+     "pid": 25968,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25968_in_1000x1000.jpg"
     },
     {
-     "name": "Armed Samurai - Ben Kei (Red)",
-     "number": "DL14-EN003",
-     "percent": 66.66666666666667,
-     "before": 18.0,
-     "now": 30.0,
-     "pid": 77579,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/77579_in_1000x1000.jpg"
+     "name": "Yu-Gi-Oh! World Superstars Booster Box",
+     "number": "",
+     "percent": 35.28650429462291,
+     "before": 84.99,
+     "now": 114.98,
+     "pid": 97841,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/97841_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Satellarknight Skybridge · 1st Edition",
-     "number": "MP15-EN102",
-     "percent": -43.96135265700483,
-     "before": 2.07,
-     "now": 1.16,
-     "pid": 105240,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/105240_in_1000x1000.jpg"
+     "name": "The Flute of Summoning Kuriboh · 1st Edition",
+     "number": "AC19-EN020",
+     "percent": -50.74626865671642,
+     "before": 4.02,
+     "now": 1.98,
+     "pid": 199867,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/199867_in_1000x1000.jpg"
     },
     {
-     "name": "Legendary Dragon Decks Collector's Set",
-     "number": "",
-     "percent": -38.819598060902706,
-     "before": 212.47,
-     "now": 129.99,
-     "pid": 145850,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/145850_in_1000x1000.jpg"
+     "name": "Apoqliphort Skybase",
+     "number": "SECE-EN023",
+     "percent": -44.966442953020135,
+     "before": 2.98,
+     "now": 1.64,
+     "pid": 95467,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/95467_in_1000x1000.jpg"
     },
     {
-     "name": "Albion the Sanctifire Dragon · 1st Edition",
-     "number": "MP24-EN082",
-     "percent": -24.66960352422908,
-     "before": 2.27,
-     "now": 1.71,
-     "pid": 579556,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/579556_in_1000x1000.jpg"
+     "name": "Transcendent Wings · 1st Edition",
+     "number": "LCGX-EN079",
+     "percent": -42.23194748358863,
+     "before": 4.57,
+     "now": 2.64,
+     "pid": 56973,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/56973_in_1000x1000.jpg"
     },
     {
-     "name": "Return Journey to the Light \"Zenet\" · 1st Edition",
-     "number": "GLVI-EN008",
-     "percent": -22.85714285714287,
-     "before": 2.45,
-     "now": 1.89,
-     "pid": 735819,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/735819_in_1000x1000.jpg"
+     "name": "Serpent Night Dragon (MRL-E130)",
+     "number": "MRL-E130",
+     "percent": -42.07477619799894,
+     "before": 18.99,
+     "now": 11.0,
+     "pid": 229418,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/229418_in_1000x1000.jpg"
     }
    ]
   },
