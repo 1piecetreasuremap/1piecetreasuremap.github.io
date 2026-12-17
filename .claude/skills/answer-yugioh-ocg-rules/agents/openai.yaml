@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏王 OCG 规则裁定"
+  short_description: "检索官方日文资料，回答游戏王 OCG 规则、互动与比赛合法性"
+  default_prompt: "使用 $answer-yugioh-ocg-rules，核对官方日文资料并分析这个游戏王 OCG 规则或合法性问题。"
