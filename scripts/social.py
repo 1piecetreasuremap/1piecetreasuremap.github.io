@@ -875,7 +875,8 @@ def tiktok_draft(urls, caption, token):
                 q = urllib.request.Request(TIKTOK + "/v2/user/info/?fields=display_name,username", headers={"Authorization": "Bearer " + token})
                 with urllib.request.urlopen(q, timeout=30) as r:
                     u = json.loads(r.read()).get("data", {}).get("user", {})
-                print("TikTok: sent to account '%s' (@%s)." % (u.get("display_name"), u.get("username")))
+                n = u.get("username") or ""  # masked: logs can be public, never print a full username
+                print("TikTok: sent to account @%s%s (%d letters)." % (n[:2], "*" * max(0, len(n) - 2), len(n)))
             except Exception as error:
                 print("TikTok: could not read the account name (%s)." % type(error).__name__)
             return
