@@ -90,8 +90,19 @@ def check(path):
             op = re.match(r"^([A-Z]{1,3}\d{0,2}-\d{3})", base)
             if op:
                 num = op.group(1)
-                ref = Image.open(io.BytesIO(_get("https://en.onepiece-cardgame.com/images/cardlist/card/%s.png" % num)))
-                d = distance(mine, fingerprint(ref))
+                # Bandai shows every official version of a number: NUM.png, then NUM_p1.png, NUM_p2.png ...
+                # (e.g. ST-16's P-057 is P-057_p1, 2026-12-17). The picture must be one of THAT number's versions.
+                d = 999
+                for suf in [""] + ["_p%d" % i for i in range(1, 9)]:
+                    try:
+                        ref = Image.open(io.BytesIO(_get("https://en.onepiece-cardgame.com/images/cardlist/card/%s%s.png" % (num, suf))))
+                    except Exception:
+                        if suf:
+                            break   # no more versions
+                        raise
+                    d = min(d, distance(mine, fingerprint(ref)))
+                    if d <= LIMIT:
+                        break
                 results.append((d <= LIMIT, num, name, d, "" if d <= LIMIT else "not the official %s picture" % num))
                 continue
             yid = re.match(r"^(\d+)\.(jpg|png|webp)$", base)
