@@ -836,7 +836,28 @@ def tiktok_token():
             print("TikTok: refresh key renewed.")
         except Exception as error:
             print("TikTok: could not save the new refresh key: %s" % type(error).__name__)
+    tiktok_whoami(r["access_token"])
     return r["access_token"]
+
+
+def tiktok_whoami(token):
+    """Once: tells the owner in the private #post-kit which TikTok account the drafts go to (owner, 2026-12-17:
+    drafts reported sent but "Not there"). Never printed in the public log."""
+    flag = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "tiktok_whoami.json")
+    if os.path.exists(flag) or not os.environ.get("DISCORD_TOKEN", "").strip():
+        return
+    try:
+        q = urllib.request.Request("https://open.tiktokapis.com/v2/user/info/?fields=display_name,avatar_url",
+                                   headers={"Authorization": "Bearer " + token})
+        with urllib.request.urlopen(q, timeout=30) as r:
+            name = json.loads(r.read())["data"]["user"].get("display_name", "?")
+        import bot
+        bot.call("POST", "/channels/%s/messages" % _kit_id(), {"content": "🔎 TikTok drafts are going to the TikTok account named: **%s**. If that is not the cards account, tell the Social Agent." % name[:60], "allowed_mentions": {"parse": []}})
+        with open(flag, "w") as h:
+            json.dump({"sent": time.strftime("%Y-%m-%d")}, h)
+        print("TikTok: account name sent to the post kit.")
+    except Exception as error:
+        print("TikTok: account check not sent: %s" % type(error).__name__)
 
 
 def tiktok_parts(caption):
@@ -893,6 +914,8 @@ def publish():
     kit = bool(os.environ.get("DISCORD_TOKEN", "").strip())
     tt_on = bool(os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip())
     tt_token = None  # fetched only when a draft is due
+    if tt_on and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "tiktok_whoami.json")):
+        tt_token = tiktok_token() or None  # once: the account check for the post kit
     q, changed = _load(), False
     try:
         import watch_spoilers
