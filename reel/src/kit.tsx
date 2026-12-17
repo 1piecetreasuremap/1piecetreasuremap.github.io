@@ -105,11 +105,9 @@ export const HoloCard: React.FC<{img: string | null; name: string; h: number; co
         background: '#111',
       }}>
         {img
-          ? <Img src={staticFile(img)} style={{display: 'block', height: h}} />
+          ? <Img src={staticFile(img)} style={{display: 'block', height: h, filter: 'saturate(1.15) contrast(1.06)'}} />
           : <div style={{height: h, width: h * 0.716, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
             padding: 30, fontFamily: FONT, fontSize: h * 0.08, color: '#fff', background: `linear-gradient(160deg, #1b2230, ${INK})`}}>{name}</div>}
-        <div style={{position: 'absolute', inset: 0, mixBlendMode: 'color-dodge', opacity: .55,
-          background: `linear-gradient(115deg, transparent ${shine - 30}%, rgba(255,0,170,.35) ${shine - 12}%, rgba(0,255,230,.4) ${shine}%, rgba(255,240,0,.35) ${shine + 12}%, transparent ${shine + 30}%)`}} />
       </div>
     </div>
   );

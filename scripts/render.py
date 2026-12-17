@@ -73,7 +73,7 @@ def card_html(r, rank, then_day, now_day, img):
     glow = UP if r["percent"] > 0 else DOWN
     pct = "%+d%%" % round(r["percent"])
     name = esc(r["name"]) + (" <span style='opacity:.65'>· %s</span>" % esc(r["number"]) if r["number"] else "")
-    pic = ("<img src='%s' style='height:640px;border-radius:22px;display:block;"
+    pic = ("<img src='%s' style='height:640px;border-radius:22px;display:block;filter:saturate(1.15) contrast(1.06);"
            "box-shadow:0 0 0 8px #f2bb45,0 0 0 12px #2e1b0d,0 0 90px 10px %s,0 30px 60px rgba(0,0,0,.6)'>" % (esc(img), glow)
            if img else "<div style='width:460px;height:640px;border-radius:22px;background:#f2d9a2'></div>")
     body = """
@@ -224,7 +224,7 @@ def wanted_html(r, rank, then_day, now_day, img):
 def ticker_html(r, rank, then_day, now_day, img):
     up = r["percent"] > 0
     c = "#22d17b" if up else "#ff5a4f"
-    pic = "<img src='%s' style='height:720px;border-radius:26px;display:block;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)'>" % esc(img) if img else ""
+    pic = "<img src='%s' style='height:720px;border-radius:26px;display:block;filter:saturate(1.15) contrast(1.06);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)'>" % esc(img) if img else ""
     pts = [0, 12, 7, 18, 14, 24, 21, 30] if up else [30, 22, 26, 15, 19, 9, 12, 0]
     path = " ".join("%d,%d" % (i * 60, 120 - v * 3.6) for i, v in enumerate(pts))
     body = """
@@ -248,7 +248,7 @@ def ticker_html(r, rank, then_day, now_day, img):
 def gazette_html(r, rank, then_day, now_day, img):
     up = r["percent"] > 0
     head = ("PRICE SURGE!" if up else "PRICE PLUNGE!") if abs(r["percent"]) >= 25 else ("ON THE RISE" if up else "SLIPPING")
-    pic = "<img src='%s' style='height:700px;display:block;border:3px solid #1d1a16;transform:rotate(%sdeg);box-shadow:8px 10px 0 rgba(0,0,0,.25)'>" % (esc(img), "2" if up else "-2") if img else ""
+    pic = "<img src='%s' style='height:700px;display:block;filter:saturate(1.15) contrast(1.06);border:3px solid #1d1a16;transform:rotate(%sdeg);box-shadow:8px 10px 0 rgba(0,0,0,.25)'>" % (esc(img), "2" if up else "-2") if img else ""
     body = """
 <div class='paper' style='position:absolute;inset:0;--paper:#efe6cf'></div>
 <div style='position:absolute;inset:0;box-shadow:inset 0 0 140px rgba(80,60,20,.45)'></div>
@@ -292,9 +292,7 @@ HYPE = """
 .cardwrap { position:absolute; left:50%%; perspective: 1400px; }
 .card { position:relative; transform: rotateY(var(--ry, -10deg)) rotateZ(var(--rz, 2deg)); border-radius: 26px; overflow:hidden;
   box-shadow: 0 0 0 6px #fff, 0 0 0 10px #000, 0 50px 90px rgba(0,0,0,.75), 0 0 140px var(--c); }
-.card img { display:block; height: var(--h); }
-.card::after { content:""; position:absolute; inset:0; mix-blend-mode: color-dodge; opacity:.55;
-  background: linear-gradient(115deg, transparent 30%%, rgba(255,0,170,.35) 42%%, rgba(0,255,230,.4) 50%%, rgba(255,240,0,.35) 58%%, transparent 70%%); }
+.card img { display:block; height: var(--h); filter: saturate(1.15) contrast(1.06); }
 .price { position:absolute; text-align:center; width:250px; }
 .price .l { display:inline-block; font:400 34px Anton; letter-spacing:2px; color:#fff; padding:4px 18px 2px; border:3px solid #000; border-radius:8px 8px 0 0; }
 .price .v { font:400 58px/1 Anton; color:#000; background:#fff; border:4px solid #000; border-radius:12px; padding:12px 10px 8px; box-shadow: 6px 6px 0 #000; white-space:nowrap; }

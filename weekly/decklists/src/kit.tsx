@@ -100,7 +100,7 @@ export const HoloCard: React.FC<{img: string | null; name: string; h: number; co
   const f = useCurrentFrame();
   const shine = ((f * 2.2) % 260) - 80; // percent
   const squash = Math.cos((ry * Math.PI) / 180);
-  const art = tone > 0.001 ? `grayscale(${tone * 0.8}) brightness(${1 - tone * 0.4})` : undefined;
+  const art = tone > 0.001 ? `grayscale(${tone * 0.8}) brightness(${1 - tone * 0.4})` : 'saturate(1.15) contrast(1.06)'; // vivid, not bleached (owner, 2026-12-17)
   return (
     <div style={{
       position: 'relative', transform: `rotate(${rz}deg) scaleX(${squash})`, borderRadius: h * 0.036, overflow: 'hidden',
@@ -111,8 +111,6 @@ export const HoloCard: React.FC<{img: string | null; name: string; h: number; co
         ? <Img src={staticFile(img)} style={{display: 'block', height: h, filter: art}} />
         : <div style={{height: h, width: h * 0.716, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
           padding: 30, fontFamily: FONT, fontSize: h * 0.08, color: '#fff', background: `linear-gradient(160deg, #1b2230, ${INK})`, filter: art}}>{name}</div>}
-      <div style={{position: 'absolute', inset: 0, opacity: .55 * (1 - tone),
-        background: `linear-gradient(115deg, transparent ${shine - 30}%, rgba(255,0,170,.22) ${shine - 12}%, rgba(0,255,230,.26) ${shine}%, rgba(255,240,0,.22) ${shine + 12}%, transparent ${shine + 30}%)`}} />
     </div>
   );
 };
