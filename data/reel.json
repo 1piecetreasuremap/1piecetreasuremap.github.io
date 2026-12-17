@@ -73,11 +73,7 @@
    }
   ]
  },
- "done": {
-  "ig": "2026-12-17",
-  "th": "2026-12-17",
-  "kit": "2026-12-17"
- },
+ "done": {},
  "assets": [
   "market-watch-2026-12-04.mp4",
   "market-watch-ygo-2026-12-05.mp4",
@@ -107,7 +103,7 @@
   "market-watch-ygo-2026-12-17.mp4",
   "market-watch-2026-12-17.mp4"
  ],
- "posted": "2026-12-17",
+ "posted": "2026-12-16",
  "ygo": {
   "made": "2026-12-17",
   "input": {
@@ -213,13 +209,6 @@
    "seconds": 600,
    "day": "2026-12-17"
   }
- },
- "youtube": {
-  "day": "2026-12-17",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-17.mp4",
-  "title": "Portgas.D.Ace SURGES +2,350% to $1,337 | One Piece TCG Market Watch",
-  "caption": "📈 Market Watch · Dec 17\n\nThe biggest One Piece TCG price moves since Dec 16:\n\n🟢 Portgas.D.Ace (OP02-013): $54.56 → $1336.67 (+2,350%)\n🟢 Shanks (OP13-065): $6.34 → $12.36 (+95%)\n🟢 Gol.D.Roger (OP13-003): $15.08 → $29.23 (+94%)\n🟢 Buggy (OP13-072): $6.16 → $11.52 (+87%)\n🔴 Event Pack Vol. 8: $20.92 → $14.99 (-28%)\n🔴 Brook (OP09-111): $2.82 → $2.04 (-28%)\n🔴 Pica (OP14-071): $5.05 → $3.66 (-28%)\n🔴 Vinsmoke Reiju (OP12-063): $3.91 → $2.84 (-27%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
-  "label": "Market Watch reel"
  },
  "card3d": {
   "ok": true,
