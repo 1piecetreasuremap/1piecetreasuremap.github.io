@@ -837,6 +837,7 @@ def tiktok_token():
         except Exception as error:
             print("TikTok: could not save the new refresh key: %s" % type(error).__name__)
     tiktok_whoami(r["access_token"])
+    tiktok_diag(r["access_token"])
     return r["access_token"]
 
 
@@ -858,6 +859,39 @@ def tiktok_whoami(token):
         print("TikTok: account name sent to the post kit.")
     except Exception as error:
         print("TikTok: account check not sent: %s" % type(error).__name__)
+
+
+TT_DIAG_IDS = [  # today's drafts (Dec 17): YGO 20:31 arrived, the rest did not
+    ("YGO Market Watch 20:31", "v2.7720373972444940302"), ("OP Market Watch 21:09", "v2.7720383526197315598"),
+    ("OP fix 21:31", "v2.7720388981841922062"), ("OP fix2 21:51", "v2.7720394128768731149"),
+    ("Spoiler 21:51", "v2.7720394248923662349"), ("OP fix3 22:04", "v2.7720397377017907213"),
+    ("OP resend 22:41", "v2.7720407064727586830")]
+
+
+def tiktok_diag(token):
+    """Once: TikTok's own final status for today's drafts + the account's posting info, to the private #post-kit
+    (owner, 2026-12-17: "can we check anything else to make sure nothing is broken?")."""
+    flag = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "tiktok_diag.json")
+    if os.path.exists(flag) or not os.environ.get("DISCORD_TOKEN", "").strip():
+        return
+    lines = ["🔎 TikTok check (what TikTok itself says):"]
+    for label, pid in TT_DIAG_IDS:
+        st = _tt_call("/v2/post/publish/status/fetch/", {"publish_id": "p_inbox_url~" + pid}, token=token)
+        d, e = st.get("data", {}), st.get("error", {})
+        lines.append("• %s: %s%s%s" % (label, d.get("status", "?"), (" · reason " + str(d.get("fail_reason"))) if d.get("fail_reason") else "",
+                                        (" · error " + str(e.get("code"))) if e.get("code") not in (None, "ok") else ""))
+    ci = _tt_call("/v2/post/publish/creator_info/query/", {}, token=token)
+    d, e = ci.get("data", {}), ci.get("error", {})
+    lines.append("• Account posting info: privacy options %s, max video %s s, error %s" % (
+        ",".join(d.get("privacy_level_options") or []) or "?", d.get("max_video_post_duration_sec", "?"), e.get("code")))
+    try:
+        import bot
+        bot.call("POST", "/channels/%s/messages" % _kit_id(), {"content": "\n".join(lines)[:1900], "allowed_mentions": {"parse": []}})
+        with open(flag, "w") as h:
+            json.dump({"sent": time.strftime("%Y-%m-%d"), "lines": lines}, h, indent=1)
+        print("TikTok: check sent to the post kit.")
+    except Exception as error:
+        print("TikTok: check not sent: %s" % type(error).__name__)
 
 
 def tiktok_parts(caption):
@@ -914,7 +948,7 @@ def publish():
     kit = bool(os.environ.get("DISCORD_TOKEN", "").strip())
     tt_on = bool(os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip())
     tt_token = None  # fetched only when a draft is due
-    if tt_on and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "tiktok_whoami.json")):
+    if tt_on and not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "tiktok_diag.json")):
         tt_token = tiktok_token() or None  # once: the account check for the post kit
     q, changed = _load(), False
     try:
