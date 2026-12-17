@@ -11,6 +11,11 @@ Sources (free, matched by card number, never by name):
              Plus OPlay's spoiler page (oplaytcg.com/en/spoilers): every revealed card with name, rarity and
              date. Its picture is used only when OPlay marks it "official"; placeholder pictures never post,
              those cards wait (not remembered) until a real picture shows up on either site.
+  Yu-Gi-Oh! (first): Konami's official Japanese product pages (yugioh-card.com/japan/products/<code>/), the clean
+             official card pictures everyone else posts (owner, 2026-12-17: "why are people able to get clean pictures").
+             Picture file images/<set><nnn><style>.jpg = printing <SET>-JP<nnn>; "-of" = Overframe. English name from
+             Yugipedia's page for that printing number (bot user agent; Claude tabs never browse Yugipedia). No name yet:
+             the card waits (not remembered) and is checked again next run. Catches reprints and new versions too.
   Yu-Gi-Oh!: YGOPRODeck's free card database, cards whose TCG or OCG release date is still ahead
              (TCG only once an English set is listed). Named by card, never by a printing number.
 
@@ -25,6 +30,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -39,6 +45,11 @@ TCGCSV = "https://tcgcsv.com/tcgplayer/68"
 OPLAY = "https://oplaytcg.com/en/spoilers"  # the owner's simulator site (owner, 2026-12-11); robots.txt allows "*" here, not /api/
 OPLAY_UA = {"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot, reads /en/spoilers about every 20 minutes)"}
 YGO_API = "https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&startdate=%s&enddate=2099-12-31&dateregion=%s"
+KONAMI = "https://www.yugioh-card.com/japan/products/"
+KONAMI_IMG = re.compile(r'src="images/([a-z]+\d*?)(\d{3})([a-z]*(?:-[a-z]+)*)\.jpg"')
+KONAMI_SKIP_DAYS = 2   # a product out within 2 days is old news, not a reveal (owner, 2026-12-17: "too late now")
+YUGIPEDIA = "https://yugipedia.com/api.php?action=query&redirects=1&format=json&titles="
+BOT_UA = {"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot, looks up card names about every 20 minutes)"}
 YGO_IMG = re.compile(r"https://images\.ygoprodeck\.com/images/cards/\d+\.jpg\Z")
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"}
 HOLD = False  # owner, 2026-12-11: "u do the posting ... automatic like other functionalities" (True = spoiler posts wait)
@@ -197,6 +208,79 @@ def tcgplayer_names():
     return cards
 
 
+def konami_date(text):
+    """2026年12月19日(土) -> December 19, 2026 (a day); 2027年3月下旬 -> Late March 2027 (no day)."""
+    m = re.match(r"(\d{4})年(\d{1,2})月(\d{1,2})日", text)
+    if m:
+        d = datetime(int(m.group(1)), int(m.group(2)), int(m.group(3))).date()
+        return d, d.strftime("%B %-d, %Y")
+    m = re.match(r"(\d{4})年(\d{1,2})月(上旬|中旬|下旬)?", text)
+    if m:
+        part = {"上旬": "Early ", "中旬": "Mid ", "下旬": "Late "}.get(m.group(3) or "", "")
+        return None, part + datetime(int(m.group(1)), int(m.group(2)), 1).strftime("%B %Y")
+    return None, ""
+
+
+def yugipedia_names(numbers):
+    """Printing number (PASO-JP027) -> English card name, from Yugipedia's redirect for that number."""
+    names = {}
+    numbers = sorted(numbers)
+    for i in range(0, len(numbers), 40):
+        part = numbers[i:i + 40]
+        request = urllib.request.Request(YUGIPEDIA + urllib.parse.quote("|".join(part)), headers=BOT_UA)
+        with urllib.request.urlopen(request, timeout=30) as r:
+            data = json.loads(r.read().decode("utf-8", "replace"))
+        for x in (data.get("query") or {}).get("redirects") or []:
+            name = clean(str(x.get("to", "")))
+            if x.get("from") in part and name and not re.search(r"\(|-JP\d|^List of|Set Card", name):
+                names[x["from"]] = name
+        time.sleep(1)
+    return names
+
+
+def konami_cards():
+    """Cards shown on Konami's official Japanese product pages of products not out yet (first, clean pictures)."""
+    today, cards = ny_today(), []
+    page = fetch(KONAMI)
+    products = []
+    for m in re.finditer(r"p\[\d+\]=\{(.*?)\};", page):
+        d = dict((k, v) for k, v in re.findall(r'"([\w-]+)":"([^"]*)"', m.group(1)))
+        if d.get("detail") != "page" or not re.fullmatch(r"[a-z0-9]+", d.get("url", "")):
+            continue
+        day, date = konami_date(d.get("release-date", ""))
+        if day and day <= today + timedelta(days=KONAMI_SKIP_DAYS):
+            continue
+        if not day and not date:
+            continue
+        products.append((d["url"], clean(d.get("title", ""), 60), date))
+    if not products and "p[0]=" not in page:
+        raise bot.BotError("Konami's product list looks different")
+    for code, title, date in products:
+        time.sleep(1.5)
+        html_page = fetch(KONAMI + code + "/")
+        seen_here = set()
+        for prefix, nnn, style in KONAMI_IMG.findall(html_page):
+            if prefix != code.lstrip("0123456789") and prefix != code:
+                continue  # pictures of other products on the page
+            number = "%s-JP%s" % (code.upper(), nnn)
+            key = "konami|%s%s" % (number, style)
+            if key in seen_here:
+                continue
+            seen_here.add(key)
+            cards.append({"game": "ygo", "key": key, "number": number, "name": "", "rarity": "",
+                          "art": "Overframe" if style.endswith("-of") else "",
+                          "img": "%s%s/images/%s%s%s.jpg" % (KONAMI, code, prefix, nnn, style),
+                          "region": "OCG", "set": title, "date": date})
+    if cards:
+        names = yugipedia_names({c["number"] for c in cards})
+        for c in cards:
+            c["name"] = names.get(c["number"], "")
+        waiting = sum(1 for c in cards if not c["name"])
+        if waiting:
+            print("Spoilers: %d Konami card(s) have no English name yet, waiting." % waiting)
+    return [c for c in cards if c["name"]]
+
+
 def ygo_cards():
     """Cards in YGOPRODeck whose TCG or OCG release is still ahead."""
     start = (ny_today() + timedelta(days=1)).isoformat()
@@ -238,11 +322,15 @@ def ygo_cards():
 def scan():
     """Every card revealed so far, by source. A source that fails is left out, never guessed."""
     found, problems = [], []
-    for name, source in (("One Piece", op_cards), ("Yu-Gi-Oh!", ygo_cards)):
+    for name, source in (("One Piece", op_cards), ("Konami", konami_cards), ("Yu-Gi-Oh!", ygo_cards)):
         try:
             found += source()
         except Exception as error:  # one game never blocks the other
             problems.append("%s: %s" % (name, error))
+    official = {c["name"].lower() for c in found if c["key"].startswith("konami|")}
+    for c in found:  # the same card in YGOPRODeck: Konami's official picture wins
+        if c["key"].startswith("ygo|") and c["name"].lower() in official:
+            c["dupe"] = True
     return found, problems
 
 
@@ -404,6 +492,11 @@ def check(yes):
     for p in problems:
         print("Spoilers: %s" % p, file=sys.stderr)
     seen = set(state["seen"])
+    old_names = {c["name"].lower() for c in found if c["key"].startswith("ygo|") and c["key"] in seen}
+    for c in found:  # a card already handled through YGOPRODeck is not posted again from Konami's page
+        if c["key"].startswith("konami|") and not c.get("art") and c["name"].lower() in old_names:
+            seen.add(c["key"])
+    found = [c for c in found if not c.get("dupe") or c["key"] in seen]
     new = [c for c in found if c["key"] not in seen]
     if len(new) > MAX_NEW_AT_ONCE:
         print("Spoilers: %d new cards at once, probably a source changed. Nothing saved." % len(new))
@@ -428,6 +521,8 @@ def check(yes):
             return True
     state["pending"] = [c for c in pending.values() if still_ahead(c)]
     state["posted"] = [d for d in state.get("posted", []) if d >= (today - timedelta(days=3)).isoformat()]
+    if not any(p.startswith("Konami") for p in problems):
+        state.setdefault("ok", {})["konami"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     save(state)
     if not (LIVE or state.get("live")):
         print("Spoilers: not live yet (waiting for the owner's go). %d waiting." % len(state["pending"]))

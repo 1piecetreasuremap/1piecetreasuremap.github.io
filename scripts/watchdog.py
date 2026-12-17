@@ -222,7 +222,7 @@ def _more(now, today, hm, reels, tt_start):
             found.append(("scan-all", "the news and spoiler scanners haven't run for 3+ hours"))
         ok = spoil.get("ok", {})
         for key, what in (("products", "official One Piece site scanner"), ("yugioh", "Yu-Gi-Oh! site scanner"),
-                          ("spoilers", "new card reveal scanner")):
+                          ("spoilers", "new card reveal scanner"), ("konami", "Konami official reveal scanner")):
             if ok and _ago(ok.get(key), now) >= 180:
                 found.append(("scan-" + key, "the %s hasn't worked for 3+ hours" % what))
     # 4. Timed reels: anything past its time by 30+ minutes and still not on Instagram
