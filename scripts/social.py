@@ -574,6 +574,9 @@ def _kit_id():
     return made["id"]
 
 
+TT_IN_KIT = True
+
+
 def send_kit(item):
     """Pictures, then the X, YouTube and TikTok texts, each as its own message
     so a long press, Copy Text, copies just that text."""
@@ -582,7 +585,9 @@ def send_kit(item):
     paths = [os.path.join(SITE, r) for r in item.get("images") or [item["image"]]]
     # TikTok gets these pictures as a draft with its caption, so no TikTok text here (owner, 2026-12-14:
     # "for caraousel no need for tt discription")
-    tt = bool(os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()) and _tt_pending(item)
+    # Dec 17: TikTok says drafts are delivered but they don't show on the owner's phone, so the TikTok text is back in
+    # every kit (owner: "Not there"). Drafts are still sent; set TT_IN_KIT = False once they show up again.
+    tt = not TT_IN_KIT and bool(os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()) and _tt_pending(item)
     for i in range(0, len(paths), 10):
         if i:
             note = ""
