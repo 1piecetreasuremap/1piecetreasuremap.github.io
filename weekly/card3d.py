@@ -232,6 +232,8 @@ def _engine(b):
     """Mac: EEVEE. GitHub (no GPU): EEVEE if it works headless with software OpenGL, else fast Cycles. Probed once."""
     if MAC:
         return False
+    if os.environ.get("CARD3D_EEVEE") != "1":   # 2026-12-17: EEVEE on GitHub took 30 s a frame, fast Cycles ~3 s
+        return True
     if "cycles" not in ENGINE:
         d = tempfile.mkdtemp()
         from PIL import Image
@@ -246,14 +248,14 @@ def _engine(b):
     return ENGINE["cycles"]
 
 
-def render(front, back, out, move, n):
+def render(front, back, out, move, n, timeout=3000):
     b = blender()
     if not b:
         raise RuntimeError("Blender missing")
     args = json.dumps({"front": front, "back": back, "out": out, "move": move, "frames": n,
                        "w": FW, "h": FH, "card_px": CARD_PX, "cycles": _engine(b)})
     r = subprocess.run([b, "-b", "-P", os.path.join(HERE, "card3d_blender.py"), "--", args],
-                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=3000)
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=max(10, timeout))
     if r.returncode != 0 or len(glob.glob(out + "*.png")) < n:
         raise RuntimeError("Blender failed: " + r.stdout[-400:])
 
@@ -362,11 +364,19 @@ def prep(props_file, public):
                 out = os.path.join(public, rel)
                 if len(glob.glob(out + "*.png")) < n:
                     t = time.time()
-                    render(src, back, out, mv, n)
+                    try:   # one clip may never run past the budget, and one failed card never takes the others flat
+                        render(src, back, out, mv, n, timeout=budget - (time.time() - t0))
+                    except Exception as e:
+                        log(f"{img} {mv}: skipped ({type(e).__name__})")
+                        status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"{mv} clip skipped: {type(e).__name__}"[:200])
+                        if mv == "sway":
+                            break   # no sway clip = this card stays flat
+                        continue
                     log(f"{img} {mv}: {n} frames in {time.time() - t:.0f} s")
                     status["clips"] += 1
                 entry[mv], entry[mv + "_n"] = rel, n
-            man[img] = entry
+            if "sway" in entry:
+                man[img] = entry
         props["card3d"] = man
         if late:
             status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"time ran out: {late} card(s) stayed flat")
