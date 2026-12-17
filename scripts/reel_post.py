@@ -309,6 +309,16 @@ def post(mp4):
     if part.get("posted") == today:
         print("Reel: already posted today, nothing to do.")
         return True
+    # never post a reel built from moves that were changed while it rendered (Dec 17: the Ace price glitch was
+    # removed from reel.json during the render and the old video still went out). Next run rebuilds it.
+    try:
+        with open(TODAY_INPUT, encoding="utf-8") as h:
+            built = json.load(h)
+        if part.get("input") and built != part["input"]:
+            print("Reel: the moves changed while this reel was made, so it is NOT posted; the next run rebuilds it.")
+            return False
+    except (OSError, ValueError):
+        pass
     name = "market-watch-%s%s.mp4" % ("" if game == "op" else game + "-", today)
     url = host(mp4, name)
     youtube = {"day": today, "url": url, "title": title or social.youtube_title(caption), "caption": caption,
