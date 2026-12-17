@@ -1,0 +1,295 @@
+"""card3d.py - 3D cards (Blender) and sharper pictures (Upscayl) for every reel.
+
+Owner, 2026-12-17: "add the 3D cards to literally every reel built/build from now one. make sure sound is intact ...
+also make sure that everything get's upscale that has pictures cuz we want to have quality".
+
+    python3 weekly/card3d.py prep <props.json> <public dir>   -> upscales every picture under <public dir>/cards (once),
+        renders a looping 3D sway clip for every card a HoloCard shows (+ flip / spin clips where the reel asks for them)
+        and writes props["card3d"] (the kits read it). Nothing here touches sound.
+    python3 weekly/card3d.py upscale <folder>                  -> upscale every picture in a folder (once per picture)
+    python3 weekly/card3d.py selftest                          -> times both tools (used by the GitHub dry run)
+
+Works on the Mac (Blender + Upscayl apps) and on GitHub (downloads both, CPU only: Cycles + Vulkan on lavapipe).
+If a tool fails the reel still renders with flat cards (a slot is never missed) and out/card3d.json says why
+(run.py puts it in the build result; the watchdog warns).
+Exact pictures: the 3D card is the same picture on a card-shaped plane, never redrawn. Card backs are the real ones
+(weekly/assets/backs/); a game with no back on file only sways (the back never shows).
+"""
+import glob
+import hashlib
+import json
+import os
+import platform
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+import zipfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CACHE = os.path.expanduser("~/.cache/card3d")
+BACKS = os.path.join(HERE, "assets", "backs")
+BLENDER_URL = "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
+UPSCAYL_URL = "https://github.com/upscayl/upscayl-ncnn/releases/download/20251207-174704/upscayl-bin-20251207-174704-linux.zip"
+MODEL = "digital-art-4x"  # cleanest on card text (tested 2026-12-17)
+MODEL_URL = "https://raw.githubusercontent.com/upscayl/upscayl/main/resources/models/" + MODEL + ".%s"
+MAC = platform.system() == "Darwin"
+SWAY_N = 72          # looping sway, frames (2.4 s at 30 fps)
+FLIP_N = 30          # back -> front reveal, then the sway loop takes over
+SPIN_N = 60          # one full turn, then the sway loop
+CARD_PX, FW, FH = 760, 880, 1080   # card height inside a transparent FW x FH frame
+
+
+def log(*a):
+    print("[card3d]", *a, file=sys.stderr, flush=True)
+
+
+def _get(url, path):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=600) as r, open(path + ".part", "wb") as h:
+        shutil.copyfileobj(r, h)
+    os.replace(path + ".part", path)
+
+
+def _apt(*pkgs):
+    if MAC or not shutil.which("apt-get"):
+        return
+    subprocess.run(["sudo", "apt-get", "install", "-y", "-qq", *pkgs], stdout=subprocess.DEVNULL, timeout=600)
+
+
+def blender():
+    if MAC:
+        b = shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"
+        return b if os.path.exists(b) else None
+    exe = os.path.join(CACHE, "blender", "blender")
+    if not os.path.exists(exe):
+        os.makedirs(CACHE, exist_ok=True)
+        tar = os.path.join(CACHE, "blender.tar.xz")
+        _get(BLENDER_URL, tar)
+        os.makedirs(os.path.join(CACHE, "blender"), exist_ok=True)
+        subprocess.run(["tar", "-xJf", tar, "-C", os.path.join(CACHE, "blender"), "--strip-components=1"], check=True)
+        os.remove(tar)
+        _apt("libxi6", "libxxf86vm1", "libxfixes3", "libxrender1", "libgl1", "libegl1", "libsm6", "libxkbcommon0")
+    return exe
+
+
+def upscayl():
+    """(binary, models dir) or None."""
+    if MAC:
+        r = "/Applications/Upscayl.app/Contents/Resources"
+        return (r + "/bin/upscayl-bin", r + "/models") if os.path.exists(r + "/bin/upscayl-bin") else None
+    d = os.path.join(CACHE, "upscayl")
+    exe = os.path.join(d, "upscayl-bin")
+    if not os.path.exists(exe):
+        os.makedirs(os.path.join(d, "models"), exist_ok=True)
+        z = os.path.join(CACHE, "upscayl.zip")
+        _get(UPSCAYL_URL, z)
+        with zipfile.ZipFile(z) as zf:
+            for n in zf.namelist():
+                if n.endswith("upscayl-bin"):
+                    open(exe, "wb").write(zf.read(n))
+        os.remove(z)
+        os.chmod(exe, 0o755)
+        for ext in ("param", "bin"):
+            _get(MODEL_URL % ext, os.path.join(d, "models", f"{MODEL}.{ext}"))
+        _apt("mesa-vulkan-drivers", "libvulkan1", "libgomp1")
+    return exe, os.path.join(d, "models")
+
+
+# ---------------- sharper pictures ----------------
+
+def upscale(folder):
+    """Upscales (2x) every picture under folder once; the file keeps its name and format. Returns (done, failed)."""
+    tool = upscayl()
+    pics = [p for p in glob.glob(os.path.join(folder, "**", "*"), recursive=True)
+            if p.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and "/3d/" not in p]
+    mark_f = os.path.join(folder, ".upscaled.json")
+    mark = json.load(open(mark_f)) if os.path.exists(mark_f) else {}
+    from PIL import Image
+    todo = []
+    for p in pics:
+        rel = os.path.relpath(p, folder)
+        h = hashlib.sha1(open(p, "rb").read()).hexdigest()
+        if mark.get(rel) == h:
+            continue
+        try:
+            with Image.open(p) as im:
+                if im.height >= 2000 or im.height < 120:   # already big, or an icon
+                    mark[rel] = h
+                    continue
+        except Exception:
+            continue
+        todo.append((p, rel))
+    if not todo:
+        return 0, []
+    if not tool:
+        return 0, [r for _, r in todo]
+    exe, models = tool
+    failed, done = [], 0
+    cache = os.path.join(CACHE, "hd")
+    os.makedirs(cache, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tin, tempfile.TemporaryDirectory() as tout:
+        need = []
+        for p, rel in todo:
+            key = hashlib.sha1(open(p, "rb").read()).hexdigest()
+            hit = os.path.join(cache, key + ".png")
+            if not os.path.exists(hit):
+                src = os.path.join(tin, key + ".png")
+                Image.open(p).convert("RGB").save(src)
+                need.append(key)
+        if need:
+            t = time.time()
+            subprocess.run([exe, "-i", tin, "-o", tout, "-m", models, "-n", MODEL, "-s", "2", "-f", "png"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3600)
+            log(f"upscaled {len(need)} picture(s) in {time.time() - t:.0f} s")
+            for key in need:
+                o = os.path.join(tout, key + ".png")
+                if os.path.exists(o) and os.path.getsize(o) > 1000:
+                    shutil.move(o, os.path.join(cache, key + ".png"))
+        for p, rel in todo:
+            key = hashlib.sha1(open(p, "rb").read()).hexdigest()
+            hit = os.path.join(cache, key + ".png")
+            if not os.path.exists(hit):
+                failed.append(rel)
+                continue
+            big = Image.open(hit).convert("RGB")
+            if p.lower().endswith((".jpg", ".jpeg")):
+                big.save(p, quality=95, subsampling=0)
+            else:
+                big.save(p)
+            mark[rel] = hashlib.sha1(open(p, "rb").read()).hexdigest()
+            done += 1
+    json.dump(mark, open(mark_f, "w"), indent=0)
+    return done, failed
+
+
+# ---------------- 3D cards ----------------
+
+def back_for(img):
+    """The real card back for this picture, or None (then the card only sways)."""
+    name = os.path.basename(img)
+    if name[:1].isdigit():                       # Yu-Gi-Oh! pictures are named by passcode
+        p = os.path.join(BACKS, "ygo.jpg")
+    elif name.upper().startswith("DON"):
+        p = os.path.join(BACKS, "op-don.jpg")
+    else:                                        # One Piece: Leader red, the rest blue (owner, 2026-12-17)
+        p = os.path.join(BACKS, "op-main.jpg")   # Leaders are told apart in prep (props role) when the back exists
+    return p if os.path.exists(p) else None
+
+
+def render(front, back, out, move, n):
+    b = blender()
+    if not b:
+        raise RuntimeError("Blender missing")
+    args = json.dumps({"front": front, "back": back, "out": out, "move": move, "frames": n,
+                       "w": FW, "h": FH, "card_px": CARD_PX, "cycles": not MAC})
+    r = subprocess.run([b, "-b", "-P", os.path.join(HERE, "card3d_blender.py"), "--", args],
+                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=3000)
+    if r.returncode != 0 or len(glob.glob(out + "*.png")) < n:
+        raise RuntimeError("Blender failed: " + r.stdout[-400:])
+
+
+def _walk(o, found):
+    """Every card picture in the props, with the move the reel asks for (keys "flip3d" / "spin3d" list pictures)."""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k == "img" and isinstance(v, str) and v.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and "cards/" in v:
+                found.add(v)
+            else:
+                _walk(v, found)
+    elif isinstance(o, list):
+        for v in o:
+            _walk(v, found)
+
+
+def prep(props_file, public):
+    t0 = time.time()
+    status = {"ok": True, "why": "", "upscaled": 0, "clips": 0}
+    props = json.load(open(props_file, encoding="utf-8"))
+    try:
+        done, failed = upscale(os.path.join(public, "cards")) if os.path.isdir(os.path.join(public, "cards")) else (0, [])
+        status["upscaled"] = done
+        if failed:
+            status.update(ok=False, why=f"{len(failed)} picture(s) not upscaled")
+    except Exception as e:
+        status.update(ok=False, why=f"upscale: {type(e).__name__}: {e}"[:300])
+    cards = set()
+    _walk(props, cards)
+    want = {c: {"sway"} for c in cards}
+    for c in props.get("flip3d", []) or []:
+        want.setdefault(c, {"sway"}).add("flip")
+    for c in props.get("spin3d", []) or []:
+        want.setdefault(c, {"sway"}).add("spin")
+    man = {}
+    try:
+        for img, moves in sorted(want.items()):
+            src = os.path.join(public, img)
+            if not os.path.exists(src):
+                continue
+            key = hashlib.sha1((img + str(os.path.getmtime(src))).encode()).hexdigest()[:12]
+            back = back_for(img)
+            from PIL import Image
+            with Image.open(src) as im:
+                ar = im.width / im.height
+            entry = {"ar": round(ar, 4), "px": CARD_PX, "w": FW, "h": FH}
+            for mv in sorted(moves):
+                if mv != "sway" and not back:
+                    continue
+                n = {"sway": SWAY_N, "flip": FLIP_N, "spin": SPIN_N}[mv]
+                rel = f"3d/{key}/{mv}_"
+                out = os.path.join(public, rel)
+                if len(glob.glob(out + "*.png")) < n:
+                    t = time.time()
+                    render(src, back, out, mv, n)
+                    log(f"{img} {mv}: {n} frames in {time.time() - t:.0f} s")
+                    status["clips"] += 1
+                entry[mv] = rel
+                entry[mv + "_n"] = n
+            man[img] = entry
+        props["card3d"] = man
+    except Exception as e:
+        props["card3d"] = {}
+        status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"3D: {type(e).__name__}: {e}"[:300])
+    json.dump(props, open(props_file, "w", encoding="utf-8"), ensure_ascii=False)
+    status["seconds"] = round(time.time() - t0)
+    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+    json.dump(status, open(os.path.join(HERE, "out", "card3d.json"), "w"))
+    log(json.dumps(status))
+
+
+def selftest():
+    res = {}
+    d = tempfile.mkdtemp()
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (813, 1185), (200, 90, 40))
+    ImageDraw.Draw(im).rectangle((60, 200, 750, 840), fill=(30, 60, 160))
+    os.makedirs(os.path.join(d, "cards"))
+    im.save(os.path.join(d, "cards", "12345678.jpg"))
+    t = time.time()
+    try:
+        res["upscale"] = list(upscale(os.path.join(d, "cards")))
+        res["upscale_size"] = Image.open(os.path.join(d, "cards", "12345678.jpg")).size
+    except Exception as e:
+        res["upscale"] = f"{type(e).__name__}: {e}"[:300]
+    res["upscale_s"] = round(time.time() - t)
+    t = time.time()
+    try:
+        render(os.path.join(d, "cards", "12345678.jpg"), back_for("12345678.jpg"), os.path.join(d, "f_"), "sway", 12)
+        res["blender"] = "ok"
+    except Exception as e:
+        res["blender"] = f"{type(e).__name__}: {e}"[:400]
+    res["blender_12_frames_s"] = round(time.time() - t)
+    print(json.dumps(res))
+    return res
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "selftest"
+    if cmd == "prep":
+        prep(sys.argv[2], sys.argv[3])
+    elif cmd == "upscale":
+        print(upscale(sys.argv[2]))
+    else:
+        selftest()

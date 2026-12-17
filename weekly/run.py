@@ -240,6 +240,9 @@ def upload(mp4, asset):
 
 
 def build(job):
+    if job["kind"] == "selftest-3d":  # dry-run check of the 3D cards + upscaler on GitHub (2026-12-17); queues nothing
+        import card3d
+        return {"ok": True, "selftest": card3d.selftest()}
     state = load(STATE_REL, {})
     kind, voice = job["kind"], job["voice"]
     out_dir = os.path.join(HERE, "out")
@@ -477,6 +480,8 @@ if __name__ == "__main__":
         only = os.environ.get("ONLY", "").strip()
         if only:
             jobs = [j for j in jobs if any(o.strip() in j["id"] for o in only.split(","))]
+        if only == "selftest-3d":
+            jobs = [{"id": "selftest-3d", "kind": "selftest-3d", "at": "", "date": "", "game": "", "voice": ""}]
         print(f"week of {monday}: {len(jobs)} slot(s) to build", file=sys.stderr)
         for j in jobs:
             print("  ", j, file=sys.stderr)
