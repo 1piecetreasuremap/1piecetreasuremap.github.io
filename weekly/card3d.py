@@ -175,14 +175,52 @@ def upscale_files(folder, rels, timeout=3600):
 
 # ---------------- 3D cards ----------------
 
-def back_for(img, game):
-    """The real card back for this picture, or None (then the card only sways, the back never shows)."""
+def op_type(number):
+    """Leader / Character / Event / Stage for a One Piece card number (Limitless card page; cached). None if unknown."""
+    import re
+    if not number or not re.match(r"^[A-Z]+\d*-\d{3}$", number):
+        return None
+    f = os.path.join(CACHE, "op_types.json")
+    try:
+        known = json.load(open(f))
+    except (OSError, ValueError):
+        known = {}
+    if number not in known:
+        try:
+            req = urllib.request.Request("https://onepiece.limitlesstcg.com/cards/" + number, headers={"User-Agent": "Mozilla/5.0"})
+            page = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+            m = re.search(r'card-text-type">\s*(?:<[^>]*>\s*)*([A-Za-z]+)', page)
+            if not m:
+                return None
+            known[number] = m.group(1)
+            os.makedirs(CACHE, exist_ok=True)
+            json.dump(known, open(f, "w"))
+        except Exception:
+            return None
+    return known[number]
+
+
+def back_for(img, game, number=None):
+    """The real card back for this picture, or None (then the card only sways and its back never shows)."""
     if game == "ygo":
         p = os.path.join(BACKS, "ygo.jpg")
-    # One Piece: Leader = red back, DON!! = white, everything else = blue (owner, 2026-12-17). Only the blue one is on
-    # file (assets/backs/op-main.jpg) and the picture names don't say which card is a Leader, so One Piece cards only
-    # sway for now: a Leader must never flip to a blue back. Add op-leader.jpg + op-don.jpg and a Leader test to enable.
-    return None
+        return p if os.path.exists(p) else None
+    # One Piece (owner, 2026-12-17): Leader = red, DON!! = white, everything else = blue. Backs cut from the official
+    # rule manual (en.onepiece-cardgame.com/pdf/rule_manual.pdf). A card whose type can't be told only sways.
+    import re
+    name = os.path.basename(img)
+    if name.upper().startswith("DON"):
+        p = os.path.join(BACKS, "op-don.jpg")
+    else:
+        m = re.match(r"^([A-Z]+\d*-\d{3})", name)
+        t = op_type(number or (m.group(1) if m else None))
+        if t == "Leader":
+            p = os.path.join(BACKS, "op-leader.jpg")
+        elif t in ("Character", "Event", "Stage"):
+            p = os.path.join(BACKS, "op-main.jpg")
+        else:
+            return None
+    return p if os.path.exists(p) else None
 
 
 def render(front, back, out, move, n):
@@ -264,6 +302,17 @@ def prep(props_file, public):
     except Exception as e:
         status.update(ok=False, why=f"upscale: {type(e).__name__}: {e}"[:300])
     flips, spins = heroes(props)
+    numbers = {}
+    def find_numbers(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("img"), str) and isinstance(o.get("number"), str):
+                numbers[o["img"]] = o["number"].strip()
+            for v in o.values():
+                find_numbers(v)
+        elif isinstance(o, list):
+            for v in o:
+                find_numbers(v)
+    find_numbers(props)
     budget = float(os.environ.get("CARD3D_BUDGET", "1800"))  # seconds; a post is never late because of 3D
     cards.sort(key=lambda c: (c not in flips and c not in spins))  # the hook / ending cards first
     man, late = {}, 0
@@ -275,7 +324,7 @@ def prep(props_file, public):
                 continue
             src = os.path.join(public, img)
             key = hashlib.sha1((img + open(src, "rb").read(4096).hex() + str(os.path.getsize(src))).encode()).hexdigest()[:12]
-            back = back_for(img, game)
+            back = back_for(img, game, numbers.get(img))
             with Image.open(src) as im:
                 ar = im.width / im.height
             entry = {"ar": round(ar, 4), "px": CARD_PX, "w": FW, "h": FH, "ph": int(key, 16) % SWAY_N}
