@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Composition, Easing, Img, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
 import {
-  DOWN, FONT, FPS, HYPE, SAFE, SLATE, UP, Captions, Flash, HoloCard, HypeBg, Legal, SafeBox, TopRow, ease, impactAt, megaText,
+  DOWN, FONT, FPS, HYPE, SAFE, SLATE, UP, Captions, Flash, HoloCard, HypeBg, Legal, SafeBox, TopRow, ease, impactAt, megaText, C3D,
 } from './kit';
 
 export type Card = {
@@ -99,7 +99,7 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; last: 
           {cardH < CARD_H && <div style={{position: 'absolute', left: '50%', top: '50%', width: cardH * 1.15, height: cardH * 1.25,
             transform: 'translate(-50%, -50%)', borderRadius: 40, background: `radial-gradient(ellipse, ${c}66 0%, ${c}22 45%, transparent 72%)`,
             filter: 'blur(18px)'}} />}
-          <HoloCard img={card.img} name={card.name} h={cardH} color={c} ry={up ? -12 : 12} rz={up ? 2 : -2} glow={cardH < CARD_H ? 90 : 140} />
+          <HoloCard img={card.img} name={card.name} h={cardH} color={c} ry={up ? -12 : 12} rz={up ? 2 : -2} glow={cardH < CARD_H ? 90 : 140} move="flip" />
         </div>
 
         <Tag label="THEN" value={money(card.before)} date={p.then} color={SLATE} left={SAFE.x + 8} f={f} at={THEN_AT} tilt={-4} />
@@ -188,6 +188,7 @@ const CoverScene: React.FC<{p: Props; line: Line; len: number; last: boolean}> =
 
 // ---------- whole reel ----------
 export const MarketWatch: React.FC<Props> = (p) => {
+  C3D.m = (p as any).card3d || {}; // 3D cards from weekly/card3d.py
   const lens = sceneLens(p);
   const starts = sceneStarts(lens);
   const cards = [...p.ups, ...p.downs];

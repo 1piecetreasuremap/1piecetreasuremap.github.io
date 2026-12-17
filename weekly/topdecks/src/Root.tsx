@@ -3,7 +3,7 @@
 // Scenes stretch to fit their voice lines. Flat 2D cards only, no CSS-filter parents, no 3D, no whole-scene blur.
 import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Composition, Easing, Img, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
-import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeBox, TopRow, UP, ease, impactAt, megaText} from './kit';
+import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeBox, TopRow, UP, ease, impactAt, megaText, C3D} from './kit';
 
 type Trend = 'rising' | 'falling' | 'steady';
 type Rank = {rank: number; number: string; full: string; short: string; top8: number; wins: number; top4: number; prev: number;
@@ -208,6 +208,7 @@ const sfxCues = (p: Props): [string, number, number][] => {
 };
 
 export const Reel: React.FC<Props> = (p) => {
+  C3D.m = (p as any).card3d || {}; // 3D cards from weekly/card3d.py
   const {K, LENS, START, TOTAL, vo} = tl(p);
   return (
     <AbsoluteFill style={{background: '#05080e'}}>

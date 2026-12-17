@@ -108,6 +108,18 @@ def _weekly_build(now, reels):
     if bank and bank.get("weeks_left", 99) < 4:
         found.append(("rulings-bank-" + now.strftime("%Y-%m-%d"), "the rulings bank (Read It Again + 4 Rules) has only %s week(s) left (%s): "
                       "the weekly Claude cloud timer 'Treasure Map: refill rulings bank' (Mon 3 AM) did not refill it: tell the Social Agent \"fill the rulings bank\"" % (bank.get("weeks_left"), bank.get("detail", ""))))
+    # 3D cards + upscaled pictures in every reel (owner, 2026-12-17): any built reel or today's Market Watch reel without them
+    for r in _read("weekly_build.json").get("results", []) or []:
+        c3 = r.get("card3d")
+        if r.get("ok") and isinstance(c3, dict) and not c3.get("ok"):
+            found.append(("card3d-" + str(r.get("id")), "the reel \"%s\" was built without all its 3D cards / sharper pictures (%s)"
+                          % (r.get("label") or r.get("id"), c3.get("why", "")[:200])))
+    reel = _read("reel.json")
+    for name, part in (("One Piece", reel), ("Yu-Gi-Oh!", reel.get("ygo", {}) if isinstance(reel, dict) else {})):
+        c3 = part.get("card3d") if isinstance(part, dict) else None
+        if isinstance(c3, dict) and not c3.get("ok") and c3.get("day") == now.strftime("%Y-%m-%d"):
+            found.append(("card3d-mw-%s-%s" % (name, c3["day"]), "today's %s Market Watch reel went out without all its 3D cards / sharper pictures (%s)"
+                          % (name, c3.get("why", "")[:200])))
     if not ((wd == 5 and hm >= 1200) or wd == 6):
         return found
     monday = (now + timedelta(days=7 - wd)).date()

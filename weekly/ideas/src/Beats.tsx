@@ -5,7 +5,7 @@
 // each line's cue puts a reveal on its words. Flat 2D cards only, no CSS-filter parents, no 3D, no whole-scene blur.
 import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Easing, Img, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
-import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeBox, TopRow, UP, ease, impactAt, megaText} from './kit';
+import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeBox, TopRow, UP, ease, impactAt, megaText, C3D} from './kit';
 
 type Card = {img: string; name: string; aspect?: number};
 type ChipT = {t: string; c?: string; fg?: string};
@@ -136,7 +136,7 @@ const CardScene: React.FC<{p: Props; s: Extract<Scene, {type: 'card'}>; f: numbe
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
       <div style={{position: 'absolute', left: 0, width: 980, top: cardTop, display: 'flex', justifyContent: 'center',
         transform: `translateX(${(1 - cardIn) * 700}px) translateY(${Math.sin(f / 20) * 6}px)`}}>
-        <HoloCard img={s.card.img} name={s.card.name} h={h} color={tone} ry={-8 + Math.sin(f / 22) * 3} rz={s.id.length % 2 ? 3 : -3} glow={150} />
+        <HoloCard img={s.card.img} name={s.card.name} h={h} color={tone} ry={-8 + Math.sin(f / 22) * 3} rz={s.id.length % 2 ? 3 : -3} glow={150} move="flip" />
       </div>
       {s.kicker && <div style={{position: 'absolute', left: SAFE.x - 6, top: 400, zIndex: 10, transform: 'rotate(-7deg)', transformOrigin: '0 50%'}}>
         <div style={{fontSize: 130, lineHeight: 1, ...megaText('#000'), color: HYPE, ...slam(f, 2, 2.2)}}>{s.kicker}</div>
@@ -337,6 +337,7 @@ const sfxCues = (p: Props): [string, number, number][] => {
 };
 
 export const Beats: React.FC<Props> = (p) => {
+  C3D.m = (p as any).card3d || {}; // 3D cards from weekly/card3d.py
   const {LENS, START, TOTAL, vo} = tl(p);
   return (
     <AbsoluteFill style={{background: '#05080e'}}>

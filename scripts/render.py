@@ -147,10 +147,62 @@ def _browser():
         return False
 
 
+def _sharpen(pages, budget=120):  # the bot run has 10 minutes in all
+    """Every picture on the slides, upscaled 2x with Upscayl (weekly/card3d.py) before the photo is taken (owner,
+    2026-12-17: "make sure that everything get's upscale that has pictures"). Stays within a time budget and keeps the
+    original picture for anything that fails, so a post is never late or empty because of it."""
+    import re
+    import time
+    import urllib.request
+    t0 = time.time()
+    urls = []
+    for doc in pages:
+        for u in re.findall(r"""(?:src=['"]|url\(['"]?)((?:https?|file)://[^'")\s]+?\.(?:jpe?g|png|webp)(?:\?[^'")\s]*)?)""", doc, re.I):
+            if u not in urls:
+                urls.append(u)
+    if not urls:
+        return pages
+    try:
+        sys.path.insert(0, os.path.join(HERE, "..", "weekly"))
+        import card3d
+        d = os.path.join(tempfile.gettempdir(), "slide-pics")
+        os.makedirs(d, exist_ok=True)
+        local = {}
+        for i, u in enumerate(urls):
+            if time.time() - t0 > budget / 3:
+                break
+            ext = os.path.splitext(u.split("?")[0])[1].lower() or ".jpg"
+            f = os.path.join(d, "%02d-%s%s" % (i, abs(hash(u)) % 10 ** 8, ext))
+            try:
+                if u.startswith("file://"):
+                    import shutil
+                    shutil.copy(u[7:], f)
+                else:
+                    req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+                    open(f, "wb").write(urllib.request.urlopen(req, timeout=30).read())
+                local[u] = f
+            except Exception:
+                continue
+        done, failed = card3d.upscale_files(d, [os.path.basename(f) for f in local.values()], timeout=max(30, budget - (time.time() - t0)))
+        print("Slides: %d picture(s) upscaled%s" % (done, ", %d kept as they were" % len(failed) if failed else ""))
+        bad = {os.path.join(d, r) for r in failed}
+        swap = {u: "file://" + f for u, f in local.items() if f not in bad}
+        out = []
+        for doc in pages:
+            for u, f in swap.items():
+                doc = doc.replace(u, f)
+            out.append(doc)
+        return out
+    except Exception as e:
+        print("Slides: pictures not upscaled (%s), using the originals" % e)
+        return pages
+
+
 def render(pages, paths, size=(1080, 1350)):
     """Photographs each HTML page into the matching JPEG path. False if the browser is missing."""
     if not _browser():
         return False
+    pages = _sharpen(list(pages))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = p.chromium.launch()

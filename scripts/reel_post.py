@@ -314,9 +314,17 @@ def post(mp4):
     youtube = {"day": today, "url": url, "title": title or social.youtube_title(caption), "caption": caption,
                "label": "%sMarket Watch reel" % GAME[game][2]}  # youtube.py uploads it from the bot
 
+    try:  # 3D cards + upscale status from weekly/card3d.py (watchdog reads it, 2026-12-17)
+        with open(os.path.join(SITE, "weekly", "out", "card3d.json")) as h:
+            c3 = json.load(h)
+    except (OSError, ValueError):
+        c3 = {"ok": False, "why": "3D step did not run"}
+    c3["day"] = today
+
     def mark(key):
         def change(state):
             p = _part(state, game)
+            p["card3d"] = c3
             p.setdefault("done", {})[key] = today
             p["youtube"] = youtube
             state.setdefault("assets", [])

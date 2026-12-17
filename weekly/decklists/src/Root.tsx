@@ -5,7 +5,7 @@
 // Cards are flat 2D (no 3D tilt, no filter wrappers, no blur transitions): those made Chrome drop parts of cards.
 import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Composition, Easing, Img, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
-import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeBox, TopRow, UP, ease, impactAt, megaText} from './kit';
+import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeBox, TopRow, UP, ease, impactAt, megaText, C3D} from './kit';
 
 export type CardRef = {img: string; art: string; name: string};
 type Counted = {card: CardRef; n: number};
@@ -112,7 +112,7 @@ const Hook: React.FC<{p: Props; f: number}> = ({p, f}) => {
   return (
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
       <div style={{position: 'absolute', left: 0, width: 980, top: 760 + cardIn, display: 'flex', justifyContent: 'center'}}>
-        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={660} color="#7fd0ff" ry={-10 + Math.sin(f / 18) * 3} rz={-4} />
+        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={660} color="#7fd0ff" ry={-10 + Math.sin(f / 18) * 3} rz={-4} move="flip" />
       </div>
       <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 88, textAlign: 'center'}}>
         <div style={{fontSize: 60, lineHeight: 1, ...megaText('#2a8cff'), ...slam(f, 2)}}>{p.hook.small}</div>
@@ -256,7 +256,7 @@ const End: React.FC<{p: Props; f: number}> = ({p, f}) => {
   return (
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
       <div style={{position: 'absolute', left: 0, width: 980, top: 760, display: 'flex', justifyContent: 'center', transform: `scale(${ease(f, 0, 20, 0.85, 1)})`}}>
-        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={640} color={HYPE} ry={-10 + Math.sin(f / 20) * 4} rz={4} />
+        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={640} color={HYPE} ry={-10 + Math.sin(f / 20) * 4} rz={4} move="spin" />
       </div>
       <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 88, textAlign: 'center'}}>
         <div style={{fontSize: 118, lineHeight: 1, textWrap: 'balance' as any, ...megaText(HYPE), ...slam(f, CUE.endSlam)}}>{p.end.name}</div>
@@ -313,6 +313,7 @@ const sfxCues = (p: Props): [string, number, number][] => {
 };
 
 export const Reel: React.FC<Props> = (p) => {
+  C3D.m = (p as any).card3d || {}; // 3D cards from weekly/card3d.py
   AR = p.aspect ?? 0.686;
   const {LENS, START, TOTAL, vo} = tl(p);
   return (

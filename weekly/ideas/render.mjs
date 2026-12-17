@@ -31,6 +31,11 @@ if (TEXT_ONLY) fs.writeFileSync(path.join(ROOT, 'public', 'run', 'voice.json'), 
 const props = {...ep, room: 'run/room.wav', voice, debugSafe: process.env.DEBUG_SAFE === '1'};
 const propsFile = path.join(work, 'props.json');
 fs.writeFileSync(propsFile, JSON.stringify(props));
+// 3D cards + upscaled pictures (owner, 2026-12-17); sound is not touched. If it fails the cards stay flat.
+if (process.env.NO_3D !== '1') {
+  try { execFileSync(PY, [path.join(ROOT, '../card3d.py'), 'prep', propsFile, path.join(ROOT, 'public')], {stdio: 'inherit', timeout: 50 * 60 * 1000}); }
+  catch (e) { console.error('3D cards skipped:', e.message); }
+}
 const raw = path.join(work, 'raw.mp4');
 execFileSync('npx', ['remotion', 'render', 'src/index.ts', ep.comp || 'Beats', raw, `--props=${propsFile}`, '--crf=14', '--audio-bitrate=320k', '--log=error'],
   {cwd: ROOT, stdio: 'inherit'});

@@ -4,7 +4,7 @@
 // With a voice, each scene stretches to fit its lines, and the key moments (stamp, glow, lock) land on the words.
 import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Easing, Img, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
-import {DOWN, FONT, BODY, FPS, HYPE, SAFE, UP, Flash, HoloCard, HypeBg, Legal, SafeBox, TopRow, ease, impactAt, megaText} from './kit';
+import {DOWN, FONT, BODY, FPS, HYPE, SAFE, UP, Flash, HoloCard, HypeBg, Legal, SafeBox, TopRow, ease, impactAt, megaText, C3D} from './kit';
 
 export type VoiceLine = {file: string; scene: string; dur: number; cue?: string | null; at?: 'start' | 'end'; lead?: number};
 export type CardRef = {img: string; art: string; name: string};
@@ -144,7 +144,7 @@ const Hook: React.FC<{p: Props; f: number}> = ({p, f}) => {
         ))}
       </div>
       <div style={{position: 'absolute', left: 0, width: 1080 - 190 + 100, top: 820, display: 'flex', justifyContent: 'center', transform: `translateY(${cardIn}px)`}}>
-        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={640} color="#7fd0ff" ry={-14 + Math.sin(f / 18) * 3} rz={-4} />
+        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={640} color="#7fd0ff" ry={-14 + Math.sin(f / 18) * 3} rz={-4} move="flip" />
       </div>
       <Flash opacity={flash} />
     </AbsoluteFill>
@@ -351,7 +351,7 @@ const Recap: React.FC<{p: Props; f: number}> = ({p, f}) => {
   return (
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
       <div style={{position: 'absolute', left: 0, width: 980, top: 790, display: 'flex', justifyContent: 'center', opacity: 0.9, transform: `scale(${ease(f, 0, 20, 0.85, 1)})`}}>
-        <HoloCard img={p.recap.card.img} name={p.recap.card.name} h={680} color="#7fd0ff" ry={-12 + Math.sin(f / 20) * 4} rz={5} />
+        <HoloCard img={p.recap.card.img} name={p.recap.card.name} h={680} color="#7fd0ff" ry={-12 + Math.sin(f / 20) * 4} rz={5} move="spin" />
       </div>
       <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 96, textAlign: 'center'}}>
         {p.recap.lines.map((l, i) => (
@@ -398,6 +398,7 @@ const sfxCues = (p: Props): [string, number, number][] => {
 };
 
 export const ReadItAgain: React.FC<Props> = (p) => {
+  C3D.m = (p as any).card3d || {}; // 3D cards from weekly/card3d.py
   const {LENS, START, TOTAL, vo} = tl(p);
   return (
   <AbsoluteFill style={{background: '#05080e'}}>

@@ -92,10 +92,37 @@ export const TopRow: React.FC<{left: string; right: string; color: string; show?
 );
 
 // ---- the card: white + black frame, tilt, glow, sweeping holo shine ----
-export const HoloCard: React.FC<{img: string | null; name: string; h: number; color: string; ry: number; rz: number; glow?: number}> = (
-  {img, name, h, color, ry, rz, glow = 140},
+// ---- 3D cards (owner, 2026-12-17: "add the 3D cards to literally every reel") ----
+// weekly/card3d.py renders each card in Blender (transparent PNG frames) and lists them in props.card3d;
+// the reel's main component sets C3D.m from it. A card with no clip stays the flat HoloCard (a slot is never missed).
+export const C3D: {m: Record<string, any>} = {m: {}};
+const c3frame = (base: string, i: number) => staticFile(`${base}${String(i + 1).padStart(4, '0')}.png`);
+const Card3D: React.FC<{c: any; h: number; color: string; rz: number; glow: number; tone: number; move?: 'flip' | 'spin'; f: number}> = (
+  {c, h, color, rz, glow, tone, move, f},
+) => {
+  const n = c.sway_n;
+  let src: string;
+  if (move && c[move] && f < c[move + '_n']) src = c3frame(c[move], Math.max(0, f));
+  else {
+    const t = (move && c[move] ? f - c[move + '_n'] : f + c.ph);
+    src = c3frame(c.sway, ((t % n) + n) % n);
+  }
+  const k = h / c.px, W = h * c.ar;
+  const grey = tone > 0.001 ? `grayscale(${tone * 0.8}) brightness(${1 - tone * 0.4}) ` : 'saturate(1.15) contrast(1.06) ';
+  return (
+    <div style={{position: 'relative', width: W, height: h, transform: `rotate(${rz}deg)`}}>
+      <Img src={src} style={{position: 'absolute', left: (W - c.w * k) / 2, top: (h - c.h * k) / 2, width: c.w * k, height: c.h * k, maxWidth: 'none',
+        filter: `${grey}drop-shadow(0 ${h * 0.04}px ${h * 0.05}px rgba(0,0,0,.7)) drop-shadow(0 0 ${glow * 0.45}px ${color})`}} />
+    </div>
+  );
+};
+
+export const HoloCard: React.FC<{img: string | null; name: string; h: number; color: string; ry: number; rz: number; glow?: number; move?: 'flip' | 'spin'}> = (
+  {img, name, h, color, ry, rz, glow = 140, move},
 ) => {
   const f = useCurrentFrame();
+  const c3 = img ? C3D.m[img] : null;
+  if (c3 && c3.sway) return <Card3D c={c3} h={h} color={color} rz={rz} glow={glow} tone={0} move={move} f={f} />;
   const shine = ((f * 2.2) % 260) - 80; // percent
   return (
     <div style={{perspective: 1400}}>

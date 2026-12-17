@@ -39,6 +39,11 @@ const voiceFile = path.join(ROOT, 'public', 'run', 'voice.json');
 const props = {...epJson, room: 'run/room.wav', voice: epJson.voice?.length ? JSON.parse(fs.readFileSync(voiceFile, 'utf8')) : []};
 const propsFile = path.join(work, 'props.json');
 fs.writeFileSync(propsFile, JSON.stringify(props));
+// 3D cards + upscaled pictures (owner, 2026-12-17); sound is not touched. If it fails the cards stay flat.
+if (process.env.NO_3D !== '1') {
+  try { execFileSync(PY, [path.join(ROOT, '../card3d.py'), 'prep', propsFile, path.join(ROOT, 'public')], {stdio: 'inherit', timeout: 50 * 60 * 1000}); }
+  catch (e) { console.error('3D cards skipped:', e.message); }
+}
 
 const raw = path.join(work, 'raw.mp4');
 remotion([raw, `--props=${propsFile}`, '--crf=14', '--audio-bitrate=320k']);

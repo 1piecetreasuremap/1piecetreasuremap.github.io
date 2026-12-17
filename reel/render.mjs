@@ -266,6 +266,11 @@ const props = {
 };
 const propsFile = path.join(RUN, 'props.json');
 fs.writeFileSync(propsFile, JSON.stringify(props, null, 2));
+// 3D cards + upscaled pictures (owner, 2026-12-17); sound is not touched. If it fails the cards stay flat.
+if (process.env.NO_3D !== '1') {
+  try { execFileSync(PY, [path.join(ROOT, '../weekly/card3d.py'), 'prep', propsFile, path.join(ROOT, 'public')], {stdio: 'inherit', timeout: 15 * 60 * 1000, env: {...process.env, CARD3D_BUDGET: process.env.CARD3D_BUDGET || '600'}}); }
+  catch (e) { console.error('3D cards skipped:', e.message); }
+}
 const rawOut = path.join(RUN, 'raw.mp4');
 execFileSync('npx', ['remotion', 'render', 'src/index.ts', 'MarketWatch', rawOut, `--props=${propsFile}`, '--log=error', '--audio-bitrate=320k', '--crf=14',
   ...(process.env.CHROME_MODE ? [`--chrome-mode=${process.env.CHROME_MODE}`, '--bundle-cache=false'] : [])],

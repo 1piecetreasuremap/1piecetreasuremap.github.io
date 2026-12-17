@@ -101,10 +101,15 @@ def upscayl():
 # ---------------- sharper pictures ----------------
 
 def upscale(folder):
-    """Upscales (2x) every picture under folder once; the file keeps its name and format. Returns (done, failed)."""
-    tool = upscayl()
-    pics = [p for p in glob.glob(os.path.join(folder, "**", "*"), recursive=True)
+    pics = [os.path.relpath(p, folder) for p in glob.glob(os.path.join(folder, "**", "*"), recursive=True)
             if p.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and "/3d/" not in p]
+    return upscale_files(folder, pics)
+
+
+def upscale_files(folder, rels, timeout=3600):
+    """Upscales (2x) each picture once; the file keeps its name and format. Returns (done, failed)."""
+    tool = upscayl()
+    pics = [os.path.join(folder, r) for r in rels]
     mark_f = os.path.join(folder, ".upscaled.json")
     mark = json.load(open(mark_f)) if os.path.exists(mark_f) else {}
     from PIL import Image
@@ -141,8 +146,11 @@ def upscale(folder):
                 need.append(key)
         if need:
             t = time.time()
-            subprocess.run([exe, "-i", tin, "-o", tout, "-m", models, "-n", MODEL, "-s", "2", "-f", "png"],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3600)
+            try:
+                subprocess.run([exe, "-i", tin, "-o", tout, "-m", models, "-n", MODEL, "-s", "2", "-f", "png"],
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout)
+            except subprocess.TimeoutExpired:
+                log("upscale ran out of time; finished pictures are used, the rest stay as they were")
             log(f"upscaled {len(need)} picture(s) in {time.time() - t:.0f} s")
             for key in need:
                 o = os.path.join(tout, key + ".png")
@@ -167,16 +175,14 @@ def upscale(folder):
 
 # ---------------- 3D cards ----------------
 
-def back_for(img):
-    """The real card back for this picture, or None (then the card only sways)."""
-    name = os.path.basename(img)
-    if name[:1].isdigit():                       # Yu-Gi-Oh! pictures are named by passcode
+def back_for(img, game):
+    """The real card back for this picture, or None (then the card only sways, the back never shows)."""
+    if game == "ygo":
         p = os.path.join(BACKS, "ygo.jpg")
-    elif name.upper().startswith("DON"):
-        p = os.path.join(BACKS, "op-don.jpg")
-    else:                                        # One Piece: Leader red, the rest blue (owner, 2026-12-17)
-        p = os.path.join(BACKS, "op-main.jpg")   # Leaders are told apart in prep (props role) when the back exists
-    return p if os.path.exists(p) else None
+    # One Piece: Leader = red back, DON!! = white, everything else = blue (owner, 2026-12-17). Only the blue one is on
+    # file (assets/backs/op-main.jpg) and the picture names don't say which card is a Leader, so One Piece cards only
+    # sway for now: a Leader must never flip to a blue back. Add op-leader.jpg + op-don.jpg and a Leader test to enable.
+    return None
 
 
 def render(front, back, out, move, n):
@@ -191,50 +197,90 @@ def render(front, back, out, move, n):
         raise RuntimeError("Blender failed: " + r.stdout[-400:])
 
 
-def _walk(o, found):
-    """Every card picture in the props, with the move the reel asks for (keys "flip3d" / "spin3d" list pictures)."""
+PIC = (".jpg", ".jpeg", ".png", ".webp")
+
+
+FLAT = {"list", "cost"}  # Deck List grid + price rows show small flat pictures (plain Img), no 3D clip needed
+
+
+def _walk(o, found, keys=("img",), skip=()):
+    """Every picture path the props give under one of keys (subtrees under a key in skip are left out)."""
     if isinstance(o, dict):
         for k, v in o.items():
-            if k == "img" and isinstance(v, str) and v.lower().endswith((".jpg", ".jpeg", ".png", ".webp")) and "cards/" in v:
-                found.add(v)
+            if k in skip:
+                continue
+            if k in keys and isinstance(v, str) and v.lower().endswith(PIC):
+                found.append(v)
             else:
-                _walk(v, found)
+                _walk(v, found, keys, skip)
     elif isinstance(o, list):
         for v in o:
-            _walk(v, found)
+            _walk(v, found, keys, skip)
+
+
+def heroes(p):
+    """Which card flips in (hook) and which spins (ending), from the props shape of each reel maker."""
+    g = lambda d, *ks: (d.get(ks[0]) if len(ks) == 1 else g(d.get(ks[0]) or {}, *ks[1:])) if isinstance(d, dict) else None
+    flip = g(p, "hook", "card", "img")
+    if not flip:
+        flip = next((s["card"].get("img") for s in p.get("scenes", []) if s.get("type") == "card" and s.get("card")), None)
+    if not flip:
+        flip = next((c.get("img") for c in (p.get("ups") or []) + (p.get("downs") or []) if c.get("img")), None)
+    spin = g(p, "recap", "card", "img") or (g(p, "hook", "card", "img") if "end" in p else None)
+    return [x for x in [flip] if x], [x for x in [spin] if x]
 
 
 def prep(props_file, public):
     t0 = time.time()
+    try:
+        import PIL  # noqa: F401
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pillow"], timeout=300)
     status = {"ok": True, "why": "", "upscaled": 0, "clips": 0}
     props = json.load(open(props_file, encoding="utf-8"))
+    game = "ygo" if "KONAMI" in json.dumps(props) else "op"
+    cards, pics = [], []
+    _walk(props, cards, ("img",), FLAT)
+    _walk(props, pics, ("img", "art"))
+    cards = list(dict.fromkeys(c for c in cards if os.path.exists(os.path.join(public, c))))
+    pics = list(dict.fromkeys(c for c in pics if os.path.exists(os.path.join(public, c))))
     try:
-        done, failed = upscale(os.path.join(public, "cards")) if os.path.isdir(os.path.join(public, "cards")) else (0, [])
+        done, failed = upscale_files(public, pics)
         status["upscaled"] = done
         if failed:
             status.update(ok=False, why=f"{len(failed)} picture(s) not upscaled")
+        from PIL import Image
+        def fix_size(o):  # Market Watch keeps each picture's size: give it the new one
+            if isinstance(o, dict):
+                if isinstance(o.get("img"), str) and "imgW" in o and os.path.exists(os.path.join(public, o["img"])):
+                    with Image.open(os.path.join(public, o["img"])) as im:
+                        o["imgW"], o["imgH"] = im.size
+                for v in o.values():
+                    fix_size(v)
+            elif isinstance(o, list):
+                for v in o:
+                    fix_size(v)
+        fix_size(props)
     except Exception as e:
         status.update(ok=False, why=f"upscale: {type(e).__name__}: {e}"[:300])
-    cards = set()
-    _walk(props, cards)
-    want = {c: {"sway"} for c in cards}
-    for c in props.get("flip3d", []) or []:
-        want.setdefault(c, {"sway"}).add("flip")
-    for c in props.get("spin3d", []) or []:
-        want.setdefault(c, {"sway"}).add("spin")
-    man = {}
+    flips, spins = heroes(props)
+    budget = float(os.environ.get("CARD3D_BUDGET", "1800"))  # seconds; a post is never late because of 3D
+    cards.sort(key=lambda c: (c not in flips and c not in spins))  # the hook / ending cards first
+    man, late = {}, 0
     try:
-        for img, moves in sorted(want.items()):
-            src = os.path.join(public, img)
-            if not os.path.exists(src):
+        from PIL import Image
+        for img in cards:
+            if time.time() - t0 > budget:
+                late += 1
                 continue
-            key = hashlib.sha1((img + str(os.path.getmtime(src))).encode()).hexdigest()[:12]
-            back = back_for(img)
-            from PIL import Image
+            src = os.path.join(public, img)
+            key = hashlib.sha1((img + open(src, "rb").read(4096).hex() + str(os.path.getsize(src))).encode()).hexdigest()[:12]
+            back = back_for(img, game)
             with Image.open(src) as im:
                 ar = im.width / im.height
-            entry = {"ar": round(ar, 4), "px": CARD_PX, "w": FW, "h": FH}
-            for mv in sorted(moves):
+            entry = {"ar": round(ar, 4), "px": CARD_PX, "w": FW, "h": FH, "ph": int(key, 16) % SWAY_N}
+            moves = ["sway"] + (["flip"] if img in flips else []) + (["spin"] if img in spins else [])
+            for mv in moves:
                 if mv != "sway" and not back:
                     continue
                 n = {"sway": SWAY_N, "flip": FLIP_N, "spin": SPIN_N}[mv]
@@ -245,10 +291,11 @@ def prep(props_file, public):
                     render(src, back, out, mv, n)
                     log(f"{img} {mv}: {n} frames in {time.time() - t:.0f} s")
                     status["clips"] += 1
-                entry[mv] = rel
-                entry[mv + "_n"] = n
+                entry[mv], entry[mv + "_n"] = rel, n
             man[img] = entry
         props["card3d"] = man
+        if late:
+            status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"time ran out: {late} card(s) stayed flat")
     except Exception as e:
         props["card3d"] = {}
         status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"3D: {type(e).__name__}: {e}"[:300])
@@ -257,6 +304,7 @@ def prep(props_file, public):
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     json.dump(status, open(os.path.join(HERE, "out", "card3d.json"), "w"))
     log(json.dumps(status))
+    return status
 
 
 def selftest():
@@ -276,7 +324,7 @@ def selftest():
     res["upscale_s"] = round(time.time() - t)
     t = time.time()
     try:
-        render(os.path.join(d, "cards", "12345678.jpg"), back_for("12345678.jpg"), os.path.join(d, "f_"), "sway", 12)
+        render(os.path.join(d, "cards", "12345678.jpg"), back_for("12345678.jpg", "ygo"), os.path.join(d, "f_"), "sway", 12)
         res["blender"] = "ok"
     except Exception as e:
         res["blender"] = f"{type(e).__name__}: {e}"[:400]

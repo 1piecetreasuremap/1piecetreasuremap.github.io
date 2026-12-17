@@ -245,6 +245,9 @@ def build(job):
         return {"ok": True, "selftest": card3d.selftest()}
     state = load(STATE_REL, {})
     kind, voice = job["kind"], job["voice"]
+    c3f = os.path.join(HERE, "out", "card3d.json")  # written by card3d.py prep during the render (3D cards + upscale)
+    if os.path.exists(c3f):
+        os.remove(c3f)
     out_dir = os.path.join(HERE, "out")
     os.makedirs(out_dir, exist_ok=True)
     if kind == "top10":
@@ -337,7 +340,8 @@ def build(job):
               "kind": kind, "game": job["game"], "code": job.get("code"), "deck": info.get("deck"), "variants": info.get("variants") or {},
               "log_row": (f"| {job['date']} | {series} | {used_voice} ({gender(used_voice)}) |" if used_voice else None),
               "hook_log": [e for e in extra_state.get("hook_log", []) if e.get("week") == job["date"]],
-              "idea_state": info.get("idea_state") or {}}
+              "idea_state": info.get("idea_state") or {},
+              "card3d": json.load(open(c3f)) if os.path.exists(c3f) else {"ok": False, "why": "3D step did not run"}}
     if DRY:
         print(f"DRY RUN: would upload {asset} and queue '{label}' at {job['at']} ({'voice ' + voice if voiced else 'text-only'})")
         print("title:", title)
@@ -512,4 +516,4 @@ if __name__ == "__main__":
                 pass
         if cmd == "queue":
             queue(res)
-        report(week, [{k: r.get(k) for k in ("id", "ok", "label", "why", "voice")} for r in res])
+        report(week, [{k: r.get(k) for k in ("id", "ok", "label", "why", "voice", "card3d")} for r in res])
