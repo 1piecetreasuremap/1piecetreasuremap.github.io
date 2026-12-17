@@ -10,8 +10,10 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 if a.get("cycles"):
     sc.render.engine = "CYCLES"
-    sc.cycles.device = "CPU"; sc.cycles.samples = 16; sc.cycles.use_denoising = True
-    sc.cycles.max_bounces = 2; sc.cycles.use_adaptive_sampling = True
+    # fast settings for GitHub's CPU (2026-12-17 dry run: 16 samples took 14 s a frame)
+    sc.cycles.device = "CPU"; sc.cycles.samples = 6; sc.cycles.use_denoising = True
+    sc.cycles.max_bounces = 1; sc.cycles.use_adaptive_sampling = True
+    sc.render.use_persistent_data = True
 else:
     for eng in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
         try:

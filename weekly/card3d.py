@@ -33,9 +33,11 @@ CACHE = os.path.expanduser("~/.cache/card3d")
 BACKS = os.path.join(HERE, "assets", "backs")
 BLENDER_URL = "https://download.blender.org/release/Blender5.3/blender-5.3.1-linux-x64.tar.xz"
 UPSCAYL_URL = "https://github.com/upscayl/upscayl-ncnn/releases/download/20251207-174704/upscayl-bin-20251207-174704-linux.zip"
-MODEL = "digital-art-4x"  # cleanest on card text (tested 2026-12-17)
-MODEL_URL = "https://raw.githubusercontent.com/upscayl/upscayl/main/resources/models/" + MODEL + ".%s"
 MAC = platform.system() == "Darwin"
+# digital-art-4x is cleanest on card text (Mac GPU, ~3 s a card); GitHub has no GPU (software Vulkan), so it uses the
+# ~4x lighter upscayl-lite-4x there (2026-12-17 dry run: digital-art took 226 s a picture on GitHub).
+MODEL = "digital-art-4x" if MAC else "upscayl-lite-4x"
+MODEL_URL = "https://raw.githubusercontent.com/upscayl/upscayl/main/resources/models/" + MODEL + ".%s"
 SWAY_N = 72          # looping sway, frames (2.4 s at 30 fps)
 FLIP_N = 30          # back -> front reveal, then the sway loop takes over
 SPIN_N = 60          # one full turn, then the sway loop
@@ -71,7 +73,8 @@ def blender():
         os.makedirs(os.path.join(CACHE, "blender"), exist_ok=True)
         subprocess.run(["tar", "-xJf", tar, "-C", os.path.join(CACHE, "blender"), "--strip-components=1"], check=True)
         os.remove(tar)
-        _apt("libxi6", "libxxf86vm1", "libxfixes3", "libxrender1", "libgl1", "libegl1", "libsm6", "libxkbcommon0")
+        _apt("libxi6", "libxxf86vm1", "libxfixes3", "libxrender1", "libgl1", "libegl1", "libsm6", "libxkbcommon0",
+             "libgl1-mesa-dri", "libglx-mesa0", "libegl-mesa0", "xvfb")
     return exe
 
 
@@ -137,13 +140,12 @@ def upscale_files(folder, rels, timeout=3600):
     os.makedirs(cache, exist_ok=True)
     with tempfile.TemporaryDirectory() as tin, tempfile.TemporaryDirectory() as tout:
         need = []
-        for p, rel in todo:
+        for n_, (p, rel) in enumerate(todo):  # numbered: the tool works in name order, so the first pictures finish first
             key = hashlib.sha1(open(p, "rb").read()).hexdigest()
             hit = os.path.join(cache, key + ".png")
-            if not os.path.exists(hit):
-                src = os.path.join(tin, key + ".png")
-                Image.open(p).convert("RGB").save(src)
-                need.append(key)
+            if not os.path.exists(hit) and key not in [k for _, k in need]:
+                Image.open(p).convert("RGB").save(os.path.join(tin, "%04d-%s.png" % (n_, key)))
+                need.append(("%04d-%s" % (n_, key), key))
         if need:
             t = time.time()
             try:
@@ -151,9 +153,9 @@ def upscale_files(folder, rels, timeout=3600):
                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout)
             except subprocess.TimeoutExpired:
                 log("upscale ran out of time; finished pictures are used, the rest stay as they were")
-            log(f"upscaled {len(need)} picture(s) in {time.time() - t:.0f} s")
-            for key in need:
-                o = os.path.join(tout, key + ".png")
+            log(f"upscale: {len(need)} picture(s) sent, {time.time() - t:.0f} s")
+            for stem, key in need:
+                o = os.path.join(tout, stem + ".png")
                 if os.path.exists(o) and os.path.getsize(o) > 1000:
                     shutil.move(o, os.path.join(cache, key + ".png"))
         for p, rel in todo:
@@ -223,12 +225,33 @@ def back_for(img, game, number=None):
     return p if os.path.exists(p) else None
 
 
+ENGINE = {}
+
+
+def _engine(b):
+    """Mac: EEVEE. GitHub (no GPU): EEVEE if it works headless with software OpenGL, else fast Cycles. Probed once."""
+    if MAC:
+        return False
+    if "cycles" not in ENGINE:
+        d = tempfile.mkdtemp()
+        from PIL import Image
+        Image.new("RGB", (60, 88), (200, 60, 40)).save(os.path.join(d, "c.png"))
+        t = time.time()
+        r = subprocess.run([b, "-b", "-P", os.path.join(HERE, "card3d_blender.py"), "--", json.dumps(
+            {"front": os.path.join(d, "c.png"), "out": os.path.join(d, "f_"), "move": "sway", "frames": 2,
+             "w": FW, "h": FH, "card_px": CARD_PX, "cycles": False})], capture_output=True, text=True, timeout=300)
+        ok = r.returncode == 0 and len(glob.glob(os.path.join(d, "f_*.png"))) == 2
+        ENGINE["cycles"] = not ok
+        log(f"EEVEE headless: {'works' if ok else 'not available'} ({time.time() - t:.0f} s for 2 frames)")
+    return ENGINE["cycles"]
+
+
 def render(front, back, out, move, n):
     b = blender()
     if not b:
         raise RuntimeError("Blender missing")
     args = json.dumps({"front": front, "back": back, "out": out, "move": move, "frames": n,
-                       "w": FW, "h": FH, "card_px": CARD_PX, "cycles": not MAC})
+                       "w": FW, "h": FH, "card_px": CARD_PX, "cycles": _engine(b)})
     r = subprocess.run([b, "-b", "-P", os.path.join(HERE, "card3d_blender.py"), "--", args],
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=3000)
     if r.returncode != 0 or len(glob.glob(out + "*.png")) < n:
@@ -282,8 +305,10 @@ def prep(props_file, public):
     _walk(props, pics, ("img", "art"))
     cards = list(dict.fromkeys(c for c in cards if os.path.exists(os.path.join(public, c))))
     pics = list(dict.fromkeys(c for c in pics if os.path.exists(os.path.join(public, c))))
+    budget = float(os.environ.get("CARD3D_BUDGET", "1800"))  # seconds; a post is never late because of 3D
+    pics = [c for c in cards if c in pics] + [c for c in pics if c not in cards]  # cards shown big first
     try:
-        done, failed = upscale_files(public, pics)
+        done, failed = upscale_files(public, pics, timeout=max(30, budget * 0.4))
         status["upscaled"] = done
         if failed:
             status.update(ok=False, why=f"{len(failed)} picture(s) not upscaled")

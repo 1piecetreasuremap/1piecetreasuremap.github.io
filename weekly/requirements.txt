@@ -1,3 +1,7 @@
+# torch locked 2026-12-17: torch 2.16 (out ~Dec 16) broke the Kokoro voice ("torch.jit has no attribute script").
+# The workflow installs the newest CPU torch first; this line puts the last good one back.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
 kokoro==0.9.4
 misaki[en]==0.9.4
 soundfile
