@@ -8,7 +8,7 @@ export type Card = {
   dir: 'up' | 'down'; rank: number; name: string; number: string;
   before: number; now: number; percent: number; img: string | null; imgW?: number; imgH?: number; cash?: string;
 };
-export type Line = {file: string; text: string; dur: number; lead?: number}; // lead: extra breath frames before the line
+export type Line = {file: string; text: string; show?: string; dur: number; lead?: number}; // lead: extra breath frames before the line
 export type Props = {
   then: string; now: string; market: string; credit: string;
   ups: Card[]; downs: Card[]; lines: Line[]; // lines[0] = cover, then one per card (ups, then downs)
@@ -119,7 +119,7 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; last: 
             boxShadow: `9px 9px 0 #000, 0 12px ${40 + 20 * Math.sin(f / 6)}px ${c}`}}>{pctText}</span>
         </div>
       </AbsoluteFill>
-      <Captions text={line.text} dur={line.dur} from={voIn(line) + WHIP} top={CAP_TOP} />
+      <Captions text={line.show || line.text} dur={line.dur} from={voIn(line) + WHIP} top={CAP_TOP} />
       <Legal text={p.credit} />
       <Flash opacity={imp.flash} color={c} />
     </AbsoluteFill>
@@ -179,7 +179,7 @@ const CoverScene: React.FC<{p: Props; line: Line; len: number; last: boolean}> =
         {p.downs.length > 0 && <Label text="▼ BIGGEST DROPS" color={DOWN} top={downTop - 58} show={ease(f, DOWN_AT - 4, DOWN_AT + 2, 0, 1)} />}
         <Fan cards={p.downs} top={downTop} f={f} at={DOWN_AT} />
       </AbsoluteFill>
-      <Captions text={line.text} dur={line.dur} from={voIn(line)} top={CAP_TOP} />
+      <Captions text={line.show || line.text} dur={line.dur} from={voIn(line)} top={CAP_TOP} />
       <Legal text={p.credit} />
       <Flash opacity={imp.flash} color={HYPE} />
     </AbsoluteFill>

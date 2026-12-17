@@ -43,7 +43,8 @@ const ART = game === 'One Piece' ? 'Eiichiro Oda/Shueisha, Toei Animation, Banda
 // ---------- clean names ----------
 // "Edward.Newgate (001) (Alternate Art) · Foil" -> display "Edward.Newgate", spoken "Edward Newgate"
 // spelling hints for names the voices get wrong (whole words, case-sensitive)
-const SAY = {Vinsmoke: 'Vin smoke'};
+// Luffy: said "Loo-fee" like fans say it (owner, 2026-12-17; plain "Luffy" came out "Luh-fee", whisper heard "Lafay")
+const SAY = {Vinsmoke: 'Vin smoke', Luffy: 'Loofy'};
 const parse = (raw) => {
   const name = raw.replace(/·\s*foil/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s*\(.*$/, '').replace(/\s+-\s+[A-Z]+\d*-\d+\s*$/, '').trim();  // also drops a cut-off "(..." and a trailing " - P-145"
   const spoken = Object.entries(SAY).reduce((t, [k, v]) => t.replace(new RegExp(`\\b${k}\\b`, 'g'), v), name).replace(/\bVol\.\s*/gi, 'Volume ').replace(/\./g, ' ').replace(/!!/g, '').replace(/&/g, ' and ').replace(/·/g, ',').replace(/\s+/g, ' ').trim();
@@ -121,7 +122,9 @@ const wavDuration = (file) => {
 };
 // human pauses: each line gets its own breath before it (0-0.27 s on top of the base gap), never one fixed gap
 const BREATH = [0, 4, 7, 2, 6, 3, 8, 1, 5];
-const vo = lines.map((text, i) => ({file: `run/vo-${i}.wav`, text, dur: wavDuration(path.join(RUN, `vo-${i}.wav`)), lead: BREATH[i % BREATH.length]}));
+// captions show the real names: respellings in SAY are only for the voice ("Loofy" is said, "Luffy" is shown)
+const unsay = (t) => Object.entries(SAY).reduce((x, [k, v]) => x.replace(new RegExp(`\\b${v}\\b`, 'g'), k), t);
+const vo = lines.map((text, i) => ({file: `run/vo-${i}.wav`, text, show: unsay(text), dur: wavDuration(path.join(RUN, `vo-${i}.wav`)), lead: BREATH[i % BREATH.length]}));
 
 // ---------- sound effects, made here so there is nothing to download or license ----------
 const writeWav = (file, samples, rate = 44100) => {
