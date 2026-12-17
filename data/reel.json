@@ -1,84 +1,84 @@
 {
- "made": "2026-12-16",
+ "made": "2026-12-17",
  "input": {
-  "then": "Dec 15",
-  "now": "Dec 16",
+  "then": "Dec 16",
+  "now": "Dec 17",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Brannew (Offline Regional 2024) Finalist",
-    "number": "OP03-089",
-    "percent": 83.6734693877551,
-    "before": 24.5,
-    "now": 45.0,
-    "pid": 539184,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/539184_in_1000x1000.jpg"
+    "name": "Portgas.D.Ace (Parallel) (Manga) (Alternate Art)",
+    "number": "OP02-013",
+    "percent": 2349.9083577712613,
+    "before": 54.56,
+    "now": 1336.67,
+    "pid": 485862,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/485862_in_1000x1000.jpg"
    },
    {
-    "name": "Lim (037) (Parallel)",
-    "number": "OP09-037",
-    "percent": 77.77777777777776,
-    "before": 2.16,
-    "now": 3.84,
-    "pid": 596965,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/596965_in_1000x1000.jpg"
+    "name": "Shanks (065) (Alternate Art)",
+    "number": "OP13-065",
+    "percent": 94.95268138801262,
+    "before": 6.34,
+    "now": 12.36,
+    "pid": 657328,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657328_in_1000x1000.jpg"
    },
    {
-    "name": "Lim (022) (Parallel)",
-    "number": "OP09-022",
-    "percent": 56.491712707182316,
-    "before": 7.24,
-    "now": 11.33,
-    "pid": 596947,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/596947_in_1000x1000.jpg"
+    "name": "Gol.D.Roger (003) (Alternate Art)",
+    "number": "OP13-003",
+    "percent": 93.83289124668435,
+    "before": 15.08,
+    "now": 29.23,
+    "pid": 657255,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657255_in_1000x1000.jpg"
    },
    {
-    "name": "Lim (Parallel)",
-    "number": "OP10-037",
-    "percent": 49.28229665071772,
-    "before": 2.09,
-    "now": 3.12,
-    "pid": 617076,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/617076_in_1000x1000.jpg"
+    "name": "Buggy (Premium Card Collection -Best Selection Vol. 6-)",
+    "number": "OP13-072",
+    "percent": 87.01298701298701,
+    "before": 6.16,
+    "now": 11.52,
+    "pid": 694879,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694879_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Monkey.D.Luffy (016)",
-    "number": "OP18-016",
-    "percent": -31.088082901554397,
-    "before": 3.86,
-    "now": 2.66,
-    "pid": 733303,
-    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-016_EN.webp"
+    "name": "Event Pack Vol. 8",
+    "number": "",
+    "percent": -28.346080305927345,
+    "before": 20.92,
+    "now": 14.99,
+    "pid": 675734,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/675734_in_1000x1000.jpg"
    },
    {
-    "name": "Kamakiri",
-    "number": "OP06-102",
-    "percent": -26.1029411764706,
-    "before": 2.72,
-    "now": 2.01,
-    "pid": 541713,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/541713_in_1000x1000.jpg"
+    "name": "Brook (111)",
+    "number": "OP09-111",
+    "percent": -27.659574468085104,
+    "before": 2.82,
+    "now": 2.04,
+    "pid": 600754,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/600754_in_1000x1000.jpg"
    },
    {
-    "name": "Donquixote Doflamingo",
-    "number": "ST03-009",
-    "percent": -25.2927400468384,
-    "before": 8.54,
-    "now": 6.38,
-    "pid": 420317,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/420317_in_1000x1000.jpg"
+    "name": "Pica",
+    "number": "OP14-071",
+    "percent": -27.52475247524752,
+    "before": 5.05,
+    "now": 3.66,
+    "pid": 671869,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/671869_in_1000x1000.jpg"
    },
    {
-    "name": "Kaido (003)",
-    "number": "ST04-003",
-    "percent": -25.17911975435005,
-    "before": 9.77,
-    "now": 7.31,
-    "pid": 423447,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/423447_in_1000x1000.jpg"
+    "name": "Vinsmoke Reiju (Gift Collection -ONE PIECE Heroines- Set)",
+    "number": "OP12-063",
+    "percent": -27.36572890025576,
+    "before": 3.91,
+    "now": 2.84,
+    "pid": 735318,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735318_in_1000x1000.jpg"
    }
   ]
  },
