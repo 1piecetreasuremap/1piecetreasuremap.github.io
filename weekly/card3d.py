@@ -370,7 +370,7 @@ def prep(props_file, public):
                         log(f"{img} {mv}: skipped ({type(e).__name__})")
                         status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"{mv} clip skipped: {type(e).__name__}"[:200])
                         if mv == "sway":
-                            break   # no sway clip = this card stays flat
+                            break   # no sway clip = this card gets the quick browser 3D
                         continue
                     log(f"{img} {mv}: {n} frames in {time.time() - t:.0f} s")
                     status["clips"] += 1
@@ -379,7 +379,10 @@ def prep(props_file, public):
                 man[img] = entry
         props["card3d"] = man
         if late:
-            status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"time ran out: {late} card(s) stayed flat")
+            status["why"] = (status["why"] + "; " if status["why"] else "") + f"time ran out: {late} card(s) used the quick browser 3D"
+        # every big card without a Blender clip sways in the browser instead (kit.tsx, 2026-12-17), so only a reel
+        # with no Blender clip at all is a problem for the watchdog
+        status["ok"] = status["clips"] > 0 or not cards
     except Exception as e:
         props["card3d"] = {}
         status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"3D: {type(e).__name__}: {e}"[:300])

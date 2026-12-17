@@ -398,7 +398,9 @@ def hype_card_html(r, rank, then_day, now_day, img, game="op"):
 <div class='pct' style='top:1066px'><span>%+d%%</span></div>
 <div class='legal'>Card image © __ART__ · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
 """ % (rank, "RISER" if up else "DROP", word, "-12deg" if up else "12deg", "2deg" if up else "-2deg",
-       "<img src='%s'>" % esc(img) if img else "", money(r["before"]), esc(then_day), c, money(r["now"]), esc(now_day),
+       ("<img src='%s'%s>" % (esc(img), "" if r.get("number") else  # sealed products are wide: keep them card-width,
+         " style='width:490px;height:auto;max-height:680px;object-fit:contain;background:#fff'")) if img else "",  # never over the prices (2026-12-17)
+       money(r["before"]), esc(then_day), c, money(r["now"]), esc(now_day),
        esc(r["name"]), esc(r["number"]), round(r["percent"]))
     n = len(r["name"]) + len(r["number"]) + 1  # long names shrink to one line so the % banner never covers them
     size = 44 if n <= 50 else max(22, int(44 * 50 / n))

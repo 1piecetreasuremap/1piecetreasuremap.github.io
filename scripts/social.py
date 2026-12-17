@@ -292,6 +292,19 @@ def _loads(url):
         return False
 
 
+def _big_enough(url, min_h=450):
+    """TCGplayer sometimes only has a tiny picture (a 200x223 booster box looked awful on 2026-12-17: owner "wtf is even
+    this"). Under min_h pixels tall the item is skipped (the next mover takes its place) unless a sharp backup exists."""
+    import io
+    try:
+        from PIL import Image
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as h:
+            return Image.open(io.BytesIO(h.read())).height >= min_h
+    except Exception:
+        return True  # cannot tell: keep the old behaviour
+
+
 def ygo_hd(r, tcg_url):
     """The official HD picture (YGOPRODeck, 813x1185) of this exact card and artwork, or None.
     TCGplayer's Yu-Gi-Oh! pictures are often old small scans (200-500 px wide), which looked blurry and pale.
@@ -325,7 +338,7 @@ def picture_for(r, game="op"):
         hd = ygo_hd(r, first)
         if hd:
             return hd
-    if r.get("pid") and _loads(first):
+    if r.get("pid") and _loads(first) and _big_enough(first):
         return first
     if game == "ygo":  # YGOPRODeck, by card name
         name = r.get("name", "").replace(" · 1st Edition", "").strip()

@@ -123,6 +123,24 @@ export const HoloCard: React.FC<{img: string | null; name: string; h: number; co
   const f = useCurrentFrame();
   const c3 = img ? C3D.m[img] : null;
   if (c3 && c3.sway) return <Card3D c={c3} h={h} color={color} rz={rz} glow={glow} tone={0} move={move} f={f} />;
+  if (img && h >= 400) {  // no Blender clip (GitHub ran out of time): a quick 3D sway in the browser, so a big card is never flat (2026-12-17)
+    const ph = Array.from(img).reduce((s, ch) => s + ch.charCodeAt(0), 0) % 90;
+    const a = ((f + ph) / 90) * 2 * Math.PI;
+    const g = 50 - Math.sin(a) * 60;
+    return (
+      <div style={{perspective: h * 2.2}}>
+        <div style={{
+          position: 'relative', transform: `rotate(${rz}deg) rotateY(${ry + 13 * Math.sin(a)}deg) rotateX(${4 * Math.sin(a + 1.3)}deg)`,
+          borderRadius: h * 0.036, overflow: 'hidden', background: '#111',
+          boxShadow: `0 0 0 ${Math.max(3, h * 0.0065)}px #fff, 0 0 0 ${Math.max(6, h * 0.0105)}px #000, 0 ${h * 0.05}px ${h * 0.09}px rgba(0,0,0,.75), 0 0 ${glow}px ${color}`,
+        }}>
+          <Img src={staticFile(img)} style={{display: 'block', height: h, filter: 'saturate(1.15) contrast(1.06)'}} />
+          <div style={{position: 'absolute', inset: 0, mixBlendMode: 'screen',
+            background: `linear-gradient(105deg, transparent ${g - 16}%, rgba(255,255,255,.14) ${g}%, transparent ${g + 16}%)`}} />
+        </div>
+      </div>
+    );
+  }
   const shine = ((f * 2.2) % 260) - 80; // percent
   return (
     <div style={{perspective: 1400}}>
