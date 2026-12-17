@@ -18,6 +18,9 @@ import social
 CHANNEL_FILE = os.path.join(bot.DATA, "market.json")
 BASE = "https://tcgcsv.com/tcgplayer/68"
 MIN_PRICE, MIN_CHANGE, MIN_PERCENT, SHOW = 2.0, 0.5, 10, 5
+# A price that moves more than 4x up or down in one day is a TCGplayer data glitch, not a real move
+# (Dec 17: manga Ace OP02-013 "$54.56 -> $1,336.67, +2350%" went out). Skip it, both games.
+MAX_RATIO = 4.0
 
 
 def get(url):
@@ -59,6 +62,9 @@ def movers(old, new, n=SHOW):
     for key, now in new.items():
         before = old.get(key)
         if not before or max(before, now) < MIN_PRICE:
+            continue
+        if now / before > MAX_RATIO or before / now > MAX_RATIO:
+            print("Market Watch: skipped price glitch %s $%.2f -> $%.2f" % (key, before, now))
             continue
         change = now - before
         percent = 100 * change / before

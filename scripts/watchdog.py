@@ -120,6 +120,14 @@ def _weekly_build(now, reels):
         if isinstance(c3, dict) and not c3.get("ok") and c3.get("day") == now.strftime("%Y-%m-%d"):
             found.append(("card3d-mw-%s-%s" % (name, c3["day"]), "today's %s Market Watch reel went out without all its 3D cards / sharper pictures (%s)"
                           % (name, c3.get("why", "")[:200])))
+        # price glitch guard (Dec 17: Ace "+2350%" went out): no move over 4x in today's Market Watch
+        inp = part.get("input") if isinstance(part, dict) else None
+        if isinstance(inp, dict) and part.get("made") == now.strftime("%Y-%m-%d"):
+            for m in (inp.get("up") or []) + (inp.get("down") or []):
+                b, n = m.get("before") or 0, m.get("now") or 0
+                if b > 0 and n > 0 and (n / b > 4 or b / n > 4):
+                    found.append(("glitch-mw-%s-%s" % (name, part["made"]), "today's %s Market Watch has a fake-looking price move: %s $%.2f -> $%.2f"
+                                  % (name, m.get("name", "?")[:60], b, n)))
     if not ((wd == 5 and hm >= 1200) or wd == 6):
         return found
     monday = (now + timedelta(days=7 - wd)).date()
