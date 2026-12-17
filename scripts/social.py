@@ -574,7 +574,7 @@ def _kit_id():
     return made["id"]
 
 
-TT_IN_KIT = True
+TT_IN_KIT = False  # owner Dec 17: "Yes, drafts only" (drafts found in TikTok Inbox messages)
 
 
 def send_kit(item):
