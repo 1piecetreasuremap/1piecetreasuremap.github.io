@@ -871,6 +871,13 @@ def tiktok_draft(urls, caption, token):
             raise RuntimeError("TikTok draft failed: %s" % st.get("fail_reason"))
         if st.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
             print("TikTok: %s (publish_id %s)." % (st["status"], pid))
+            try:  # which TikTok account got it (Dec 17: owner saw no drafts arrive)
+                q = urllib.request.Request(TIKTOK + "/v2/user/info/?fields=display_name,username", headers={"Authorization": "Bearer " + token})
+                with urllib.request.urlopen(q, timeout=30) as r:
+                    u = json.loads(r.read()).get("data", {}).get("user", {})
+                print("TikTok: sent to account '%s' (@%s)." % (u.get("display_name"), u.get("username")))
+            except Exception as error:
+                print("TikTok: could not read the account name (%s)." % type(error).__name__)
             return
     # still processing: TikTok finishes it by itself; counted as sent so it is never sent twice
     print("TikTok: still %s after 60 s (publish_id %s)." % (st.get("status"), pid))
