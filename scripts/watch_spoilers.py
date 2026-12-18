@@ -46,7 +46,12 @@ OPLAY = "https://oplaytcg.com/en/spoilers"  # the owner's simulator site (owner,
 OPLAY_UA = {"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot, reads /en/spoilers about every 20 minutes)"}
 YGO_API = "https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&startdate=%s&enddate=2099-12-31&dateregion=%s"
 KONAMI = "https://www.yugioh-card.com/japan/products/"
-KONAMI_IMG = re.compile(r'src="images/(\d*[a-z]+\d*?)(\d{3})([a-z]*(?:-[a-z]+)*)\.jpg(?:\?[^"]*)?"')  # 27pp001.jpg, mvb1003-of.jpg?v=1217 (2026-12-18)
+KONAMI_IMG = re.compile(r'src="images/(\d*[a-z]+\d*?)(\d{3})([a-z]*(?:-[a-z]+)*)\.jpg(\?[^"]*)?"')  # 27pp001.jpg, mvb1003-of.jpg?v=1217 (2026-12-18)
+# The ?v=... part is KEPT in the picture link: without it Konami's server sends the old placeholder (a card back).
+# That is how Mahad MVB1-JP003 posted as a card back on 2026-12-18. looks_like_back() is the second guard.
+BACKS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "weekly", "assets", "backs")
+BACK_FILES = {"ygo": ("ygo.jpg", "ygo-konami-placeholder.jpg"), "op": ("op-leader.jpg", "op-main.jpg", "op-don.jpg")}
+BACK_LIMIT = 35  # tested 2026-12-18: card backs score under 9, real card fronts 86 and up
 KONAMI_SKIP_DAYS = -1  # post every reveal until its release day passes (owner, 2026-12-18: "i want everything to be posted")
 YUGIPEDIA = "https://yugipedia.com/api.php?action=query&redirects=1&format=json&titles="
 BOT_UA = {"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot, looks up card names about every 20 minutes)"}
@@ -259,7 +264,7 @@ def konami_cards():
         time.sleep(1.5)
         html_page = fetch(KONAMI + code + "/")
         seen_here = set()
-        for prefix, nnn, style in KONAMI_IMG.findall(html_page):
+        for prefix, nnn, style, query in KONAMI_IMG.findall(html_page):
             if prefix != code.lstrip("0123456789") and prefix != code:
                 continue  # pictures of other products on the page
             number = "%s-JP%s" % (code.upper(), nnn)
@@ -269,7 +274,7 @@ def konami_cards():
             seen_here.add(key)
             cards.append({"game": "ygo", "key": key, "number": number, "name": "", "rarity": "",
                           "art": "Overframe" if style.endswith("-of") else "",
-                          "img": "%s%s/images/%s%s%s.jpg" % (KONAMI, code, prefix, nnn, style),
+                          "img": "%s%s/images/%s%s%s.jpg%s" % (KONAMI, code, prefix, nnn, style, html.unescape(query)),
                           "region": "OCG", "set": title, "date": date})
     if cards:
         names = yugipedia_names({c["number"] for c in cards})
@@ -404,6 +409,40 @@ def group(cards):
     return groups
 
 
+def _back_sig(source):
+    from PIL import Image
+    im = Image.open(source).convert("L")
+    w, h = im.size
+    im = im.crop((int(w * .06), int(h * .05), int(w * .94), int(h * .95))).resize((16, 16))
+    return list(im.tobytes())
+
+
+_BACK_SIGS = {}
+
+
+def looks_like_back(card):
+    """True when the card's picture is a card back (a placeholder) or can't be read: that card never posts and is
+    checked again next run (owner, 2026-12-18: "avoid this kind of error for future posts")."""
+    import io
+    try:
+        req = urllib.request.Request(card["img"], headers=UA)
+        with urllib.request.urlopen(req, timeout=30) as r:
+            sig = _back_sig(io.BytesIO(r.read()))
+    except Exception as error:
+        print("Spoilers: picture of %s could not be read (%s), waiting." % (card.get("number") or card["name"], error))
+        return True
+    game = "op" if card.get("game") == "op" else "ygo"
+    if game not in _BACK_SIGS:
+        _BACK_SIGS[game] = [_back_sig(os.path.join(BACKS, f)) for f in BACK_FILES[game] if os.path.exists(os.path.join(BACKS, f))]
+    if not _BACK_SIGS[game]:
+        raise RuntimeError("card back pictures missing in weekly/assets/backs")
+    score = min(sum(abs(a - b) for a, b in zip(sig, ref)) / len(sig) for ref in _BACK_SIGS[game])
+    if score < BACK_LIMIT:
+        print("Spoilers: picture of %s %s is a card back (score %.0f), waiting." % (card.get("number", ""), card["name"], score))
+        return True
+    return False
+
+
 def draw(cards, paths):
     """Photographs one slide per card. Raises if any card picture does not load: nothing is queued then."""
     import render
@@ -528,7 +567,8 @@ def check(yes):
         print("Spoilers: not live yet (waiting for the owner's go). %d waiting." % len(state["pending"]))
         return
     made = 0
-    for cards in group(state["pending"]):
+    ready = [c for c in state["pending"] if not looks_like_back(c)]  # card backs / unreadable pictures wait
+    for cards in group(ready):
         if made >= MAX_POSTS_PER_RUN or posted_today(state) >= MAX_POSTS_PER_DAY:
             break
         try:
