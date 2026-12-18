@@ -54,6 +54,7 @@ const tl = (p: Props) => {
         if (l.cue === 'listExtra') start = Math.max(start, CUE.listMain + 96);
         local.push({file: l.file, scene: k, at: start});
         if (l.cue) CUE[l.cue] = l.at === 'end' ? start + len - 6 : start;
+        if (l.cue === 'hookStamp') CUE[l.cue] = Math.min(CUE[l.cue], start + 54); // the hook's stamp always lands by ~2 s
         t = start + len + GAP;
       }
       LENS[k] = Math.max(MIN_VOICED[k], t - GAP + (k === 'end' ? END_HOLD : TAIL));

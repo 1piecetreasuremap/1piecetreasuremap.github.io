@@ -379,7 +379,7 @@ def twist(rows, boss_word, total, n_cards):
             lines.append(line("cost", f"{sp}, {m}.", f"{sh}, {m}.", f"cost{i}", [r["card"]["name"]]))
     sp, sh = say(top)
     top_cap = top["card"]["name"]
-    if top is boss:   # "the leader alone" (a key card can share the leader's name, e.g. ST-04 Kaido)
+    if top is boss and any(r is not boss and r["card"]["name"] == boss["card"]["name"] for r in rows):   # "the leader alone" (ST-04: a key card shares the leader's name, Kaido)
         sp = sh = f"the {boss_word}"
         top_cap = f"The {boss_word} ({top['card']['name']})"
     m = money_say(val(top))
@@ -428,7 +428,9 @@ def assemble(facts, fact_beat, result_line, engine_lines, cost_lines, list_lines
     a["at"] = "end"
     v = [a]
     if l2:
-        v.append(line("hook", l2[0], l2[1], None, l2[2]))
+        h2 = line("hook", l2[0], l2[1], None, l2[2])
+        h2["opt"] = "hook2"
+        v.append(h2)
     ep["fact"] = None
     if F.get("second"):
         ep["fact"] = F["second"]["screen"]
@@ -436,8 +438,8 @@ def assemble(facts, fact_beat, result_line, engine_lines, cost_lines, list_lines
     if result_line:
         v.append(result_line)
     v += engine_lines + cost_lines + list_lines + [end_line]
-    for drop in ("costHead", "result", "fact", "listExtraLine"):
-        if estimate(v, extra) <= 42:
+    for drop in ("costHead", "result", "fact", "listExtraLine", "hook2", "engineShort", "costShort"):
+        if estimate(v, extra) <= 39:   # the estimate runs up to ~4 s short on long names (Fiendsmith: 40.5 -> 44.5 s)
             break
         if drop == "fact":
             v = [x for x in v if x["scene"] != "fact"]
@@ -446,8 +448,15 @@ def assemble(facts, fact_beat, result_line, engine_lines, cost_lines, list_lines
             v = [x for x in v if x.get("cue") != "costHead"]
         elif drop == "result":
             v = [x for x in v if x["scene"] != "result"]
-        else:
+        elif drop == "listExtraLine":
             v = [x for x in v if x.get("cue") != "listExtra"]
+        elif drop == "hook2":
+            v = [x for x in v if x.get("opt") != "hook2"]
+        else:   # engine / cost rows: names only (the count badges are on screen)
+            for x in v:
+                if x["scene"] == ("engine" if drop == "engineShort" else "cost"):
+                    for k_ in ("say", "show"):
+                        x[k_] = cap(re.sub(r"^(and )?(\w+) copies of ", r"\1", x[k_], flags=re.I))
     info["estimate_s"] = round(estimate(v, extra), 1)
     ep["voice"] = v
     return F
