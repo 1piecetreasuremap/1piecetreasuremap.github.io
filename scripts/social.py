@@ -575,6 +575,9 @@ def _kit_id():
 
 
 TT_IN_KIT = False  # owner Dec 17: "Yes, drafts only" (drafts found in TikTok Inbox messages)
+# TikTok drafts paused (owner, 2026-12-18: "stop sending drafts so they do not backlog"; TikTok refused new ones:
+# spam_risk_too_many_pending_share). While False: no drafts are sent and every picture kit carries the TikTok text.
+TT_DRAFTS = False
 
 
 def send_kit(item):
@@ -803,6 +806,8 @@ TT_START = "20261214-06"  # TikTok photo drafts for EVERY picture post (all kind
 
 def _tt_pending(item):
     """True while this picture post still has to go to the TikTok drafts. Older posts never do."""
+    if not TT_DRAFTS:
+        return False
     flag = item.get("tt", False if item.get("made", "") >= TT_START else True)
     return flag is False and item.get("tt_tries", 0) < 5
 

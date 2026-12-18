@@ -60,9 +60,10 @@ def problems(now):
     if landed_today and after >= 60 and cw.get("watching") and cw.get("stamp") != stamp:
         found.append(("card-watch", "Card Watch price alerts haven't gone out after today's prices"))
     try:
-        from social import TT_START
+        from social import TT_START, TT_DRAFTS
     except Exception:
         TT_START = "99999999"
+        TT_DRAFTS = False
     for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
         if item.get("tries", 0) >= 5 and not item.get("ig"):
             found.append(("queue-" + item["id"], "a post (%s) failed 5 times on Instagram" % item["id"]))
@@ -73,7 +74,7 @@ def problems(now):
             age = (now - datetime.strptime(made[:13], "%Y%m%d-%H%M").replace(tzinfo=ZoneInfo("UTC"))).total_seconds() / 60
         except ValueError:
             age = -1
-        if (os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip() and made >= TT_START and item.get("ig")
+        if (TT_DRAFTS and os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip() and made >= TT_START and item.get("ig")
                 and item.get("tt", False) is False and age >= 60):
             found.append(("tiktok-" + item["id"], "the TikTok draft for %s hasn't gone out" % item["id"]))
     for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:
