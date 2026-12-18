@@ -1010,5 +1010,24 @@
   "th": true,
   "kit": true,
   "tries": 1
+ },
+ {
+  "id": "20261218-103150-product",
+  "images": [
+   "posts/20261218-103150-product.jpg"
+  ],
+  "caption": "\ud83d\udd14 New \ud83c\uddef\ud83c\uddf5 Yu-Gi-Oh! OCG (Japan) product:\nPRIDE AND SOUL\n\ud83d\udcc5 Release: 23 January 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\nProduct image \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261218-103150",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "run": "20261218-103118",
+  "head": "\ud83d\udd14 New \ud83c\uddef\ud83c\uddf5 Yu-Gi-Oh! OCG (Japan) product:",
+  "lines": [
+   "PRIDE AND SOUL\n\ud83d\udcc5 Release: 23 January 2027"
+  ],
+  "foot": "OCG is the Japanese release. It often comes out before the English TCG.\n\nProduct image \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
  }
 ]
