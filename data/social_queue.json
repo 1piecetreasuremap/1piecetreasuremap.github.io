@@ -929,7 +929,7 @@
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
   "run": "20261218-031116",
   "head": "\ud83d\udd14 New \ud83c\uddfa\ud83c\uddf8 Yu-Gi-Oh! TCG product:",
