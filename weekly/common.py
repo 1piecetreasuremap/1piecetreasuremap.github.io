@@ -126,7 +126,13 @@ def transcribe_windows(video, win=8.0, step=5.0):
 
 def script_recall(script, heard):
     """Share of the script's words heard in order (windows overlap, so plain similarity would punish the repeats)."""
-    a, b = norm(script).split(), norm(heard).split()
+    # numbers are left out on both sides: the voice says "nine hundred", whisper writes "900" (2026-12-18, a price-heavy
+    # Deck List scored 0.59 with every word heard right)
+    NUMW = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
+            "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty", "fifty", "sixty",
+            "seventy", "eighty", "ninety", "hundred", "thousand", "and"}
+    keep = lambda t: [x for x in norm(t).split() if x not in NUMW and not x.isdigit()]
+    a, b = keep(script), keep(heard)
     if not a:
         return 1.0
     return sum(m.size for m in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks()) / len(a)

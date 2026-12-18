@@ -388,7 +388,8 @@ def twist(rows, boss_word, total, n_cards):
         flag = f"BEATS THE {boss_word.upper()}"
         them = "them both" if len(order) == 3 else "it"
         t = pick("twist-beats", ["But {x} beats {them}. {m}!", "And {x} costs more than the {b}. {m}!", "But the priciest one is {x}. {m}!"])
-        lines.append(line("cost", t.format(x=sp, them=them, m=m, b=boss_word), t.format(x=sh, them=them, m=m, b=boss_word), f"cost{k}", [top["card"]["name"]]))
+        nm = top["card"]["name"]   # the name alone ("four copies of X costs" reads wrong; the count is on screen)
+        lines.append(line("cost", t.format(x=say_name(nm), them=them, m=m, b=boss_word), t.format(x=nm, them=them, m=m, b=boss_word), f"cost{k}", [nm]))
         cap_s = f"The twist: {top['card']['name']} (${val(top):.2f}) is worth more than the {boss_word} ({boss['card']['name']}, ${val(boss):.2f})."
     elif pct >= 15:
         flag = f"{pct}% OF THE DECK"
