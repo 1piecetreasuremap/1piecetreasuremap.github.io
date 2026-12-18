@@ -71,6 +71,7 @@ def say_name(s):
     """Spoken spelling: weekly/names.json "say" respellings (pronunciation.md), punctuation the voice trips on removed."""
     for a, b in NAMES["say"].items():
         s = re.sub(rf"(?<![\w-]){re.escape(a)}(?![\w-])", b, s)
+    s = re.sub(r"\bLV(\d+)\b", r"Level \1", s)   # Mystic Swordsman LV2 -> "Level 2", how players say it (2026-12-18)
     s = s.replace(" - ", ", ").replace("&", "and").replace('"', "")
     s = re.sub(r"\b[A-Z]{4,}\b", lambda m: m.group(0).capitalize(), s)   # "ONE PIECE FILM" -> words, not letters
     s = re.sub(r"(?<=\w)\.(?=\w)", " ", s)      # Monkey.D.Luffy -> Monkey D Luffy, Mr.3 -> Mr 3
@@ -703,7 +704,7 @@ elif args.kind == "ygo-starter":
                     f["second"] = {"screen": s2, "line": sl("{x}. Also " + word + ".", n2)}
                     f["cap"] += f" {n2} too ({BAN_STAMP[ban_of(n2)].title()})."
             facts.append(f)
-    mons = sorted([n for n in merged if "Monster" in merged[n]["type"]], key=lambda n: (-(info_by[n].get("atk") or 0), n))
+    mons = sorted([n for n in merged if "Monster" in merged[n]["type"]], key=lambda n: (-(info_by[n].get("atk") or 0), n != key1, n))  # tie: the cover boss
     if mons and (info_by[mons[0]].get("atk") or 0) >= 2400:
         b = mons[0]
         atk = info_by[b]["atk"]
@@ -787,7 +788,9 @@ elif args.kind == "ygo-meta":
     PLACE = {"Winner": 1, "Runner-Up": 2, "Top 4": 4}
     cand = [d for d in decks if d.get("tournamentPlacement") in PLACE and age_days(d.get("submit_date")) <= 10
             and d["deck_name"].lower() not in avoid]
-    if args.deck:   # rebuild of a queued reel: the same deck + event
+    if args.deck:   # rebuild of a queued reel: the same deck + event (the API gives 20 decks a page: look further back)
+        for off in range(20, 220, 20):
+            decks += get(f"https://ygoprodeck.com/api/decks/getDecks.php?format=Tournament%20Meta%20Decks&limit=20&offset={off}", headers=UA) or []
         cand = [d for d in decks if d.get("tournamentPlacement") in PLACE and d["deck_name"].strip().lower() == args.deck.lower()
                 and args.event.lower() in (d.get("tournamentName") or "").lower()]
     if not cand:
