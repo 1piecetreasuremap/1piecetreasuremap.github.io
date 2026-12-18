@@ -37,7 +37,8 @@
   "market-watch-2026-12-17.mp4": "2X4YBXH5p9k",
   "deck-list-sd4-2026-12-18-newlook.mp4": "ylExEYOU8-U",
   "discord-promo-v7-2026-12-18.mp4": "BvXpC2hO4qI",
-  "market-watch-ygo-2026-12-18.mp4": "G6eJNG04500"
+  "market-watch-ygo-2026-12-18.mp4": "G6eJNG04500",
+  "market-watch-2026-12-18.mp4": "EztO7scRpwo"
  },
  "log": [
   {
@@ -1046,6 +1047,33 @@
     "yu-gi-oh",
     "piece",
     "surges",
+    "one",
+    "deck",
+    "list"
+   ]
+  },
+  {
+   "at": "2026-12-18 16:32",
+   "video": "EztO7scRpwo",
+   "title": "Brook SURGES +38% to $2.82 | One Piece TCG",
+   "playlist": "One Piece Market Moves",
+   "privacy": "public",
+   "searched": "one piece tcg card prices",
+   "niche_words": [
+    "one",
+    "piece",
+    "onepiece",
+    "cards",
+    "onepiecetcg",
+    "onepiececardgame",
+    "card",
+    "tcg"
+   ],
+   "own_words": [
+    "tcg",
+    "surges",
+    "yu-gi-oh",
+    "piece",
     "one",
     "deck",
     "list"
