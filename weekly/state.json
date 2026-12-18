@@ -50,16 +50,21 @@
   ],
   "ygo-starter-engine": [
    0,
+   1,
+   2,
    0
   ],
   "ygo-starter-engine2": [
    0,
+   1,
+   2,
    0
   ],
   "ygo-list": [
+   1,
    0,
-   0,
-   2
+   2,
+   1
   ],
   "cost-intro": [
    0,
@@ -78,27 +83,38 @@
    2
   ],
   "ygo-starter-title": [
+   0,
+   1,
    2,
    0
   ],
   "ygo-starter-caption": [
    1,
+   2,
+   0,
    1
   ],
   "meta-screen": [
    2,
-   0
+   0,
+   1,
+   2
   ],
   "meta-hook": [
    3,
-   0
+   0,
+   1,
+   2
   ],
   "meta-result": [
    0,
+   0,
+   1,
    0
   ],
   "ygo-extra": [
-   0
+   0,
+   1
   ],
   "meta-cost-intro": [
    2,
@@ -114,11 +130,15 @@
   ],
   "meta-title": [
    0,
-   0
+   0,
+   2,
+   1
   ],
   "meta-caption": [
    2,
-   1
+   1,
+   0,
+   2
   ],
   "op-starter-screen": [
    0,
@@ -133,13 +153,16 @@
    2
   ],
   "op-starter-engine": [
+   2,
+   1,
    0,
    2
   ],
   "op-list": [
+   2,
    0,
-   0,
-   1
+   1,
+   2
   ],
   "op-starter-cost0": [
    0,
@@ -150,15 +173,161 @@
    2
   ],
   "op-starter-title": [
+   1,
+   0,
    2,
    1
   ],
   "op-starter-caption": [
+   1,
+   0,
    2,
    1
   ],
   "op-meta-engine": [
+   2,
+   1
+  ],
+  "ygo-ban-hook": [
+   1,
+   2,
+   0
+  ],
+  "ygo-ban-hook2-Forbidden": [
+   0,
+   1,
+   1
+  ],
+  "ygo-atk-hook": [
+   1,
+   0,
+   0
+  ],
+  "ygo-atk-hook2": [
+   1,
+   0,
+   1
+  ],
+  "ygo-age-hook": [
+   0,
+   1,
+   1
+  ],
+  "ygo-starter-etitle": [
+   0,
+   1,
+   1
+  ],
+  "ygo-starter-end2": [
+   2,
+   1,
+   0
+  ],
+  "ygo-starter-result2": [
+   0,
+   2,
+   1
+  ],
+  "ygo-starter-engine3": [
+   1,
+   0,
+   0
+  ],
+  "twist-head": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "twist-boss": [
+   1,
+   0,
+   2,
+   1
+  ],
+  "twist-beats": [
+   0,
+   2,
+   1,
+   0
+  ],
+  "twist-total": [
+   2,
+   1,
+   0,
    2
+  ],
+  "twist-title": [
+   0,
+   2,
+   1,
+   0
+  ],
+  "ygo-starter-fact": [
+   "ban",
+   "atk",
+   "age"
+  ],
+  "op-power-hook": [
+   0,
+   1,
+   0
+  ],
+  "op-power-hook2": [
+   1,
+   0,
+   0
+  ],
+  "op-rare-hook": [
+   1,
+   0,
+   1
+  ],
+  "op-leader-hook2": [
+   1,
+   0,
+   1
+  ],
+  "op-starter-end2": [
+   1,
+   2,
+   0
+  ],
+  "op-starter-result2": [
+   1,
+   0,
+   2
+  ],
+  "twist-share": [
+   0,
+   1,
+   1,
+   0
+  ],
+  "op-starter-fact": [
+   "power",
+   "rare",
+   "leader"
+  ],
+  "meta-lim-hook": [
+   0
+  ],
+  "meta-copies-hook": [
+   1,
+   0
+  ],
+  "meta-tech-hook": [
+   0
+  ],
+  "meta-end2": [
+   2,
+   0
+  ],
+  "ygo-meta-fact": [
+   "result"
+  ],
+  "op-meta-fact": [
+   "result"
   ]
  },
  "built": [
