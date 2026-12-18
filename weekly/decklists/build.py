@@ -300,6 +300,16 @@ def first_body(options):
     return options[-1]
 
 
+def big_say(n):
+    """3000 -> "three thousand", 2900 -> "twenty-nine hundred" (how players say ATK / power)."""
+    n = int(n)
+    if n % 1000 == 0:
+        return w(n // 1000) + " thousand"
+    if n % 100 == 0 and n < 10000:
+        return w(n // 100) + " hundred"
+    return w(n)
+
+
 def pick_named(beat, names):
     """Hook facts, strongest first (names in preference order): the first one not used the last 2 times for this beat,
     so a ban stamp leads when there is one, but never 3 reels of the same kind in a row."""
@@ -367,6 +377,10 @@ def twist(rows, boss_word, total, n_cards):
         else:
             lines.append(line("cost", f"{sp}, {m}.", f"{sh}, {m}.", f"cost{i}", [r["card"]["name"]]))
     sp, sh = say(top)
+    top_cap = top["card"]["name"]
+    if top is boss:   # "the leader alone" (a key card can share the leader's name, e.g. ST-04 Kaido)
+        sp = sh = f"the {boss_word}"
+        top_cap = f"The {boss_word} ({top['card']['name']})"
     m = money_say(val(top))
     k = len(order) - 1
     if top is not boss and val(top) > val(boss) * 1.15 and val(top) >= 1:
@@ -379,12 +393,12 @@ def twist(rows, boss_word, total, n_cards):
         flag = f"{pct}% OF THE DECK"
         t = pick("twist-share", ["{x} alone, {m}. That's {p} percent of the whole deck!", "{x}, {m}. {P} percent of the deck, in one line!"])
         f = dict(m=m, p=w(pct) , P=cap(w(pct)))
-        lines.append(line("cost", t.format(x=sp, **f), t.format(x=sh, **f), f"cost{k}", [top["card"]["name"]]))
-        cap_s = f"The twist: {top['card']['name']} alone is {pct}% of the whole deck's price."
+        lines.append(line("cost", t.format(x=sp, **f), t.format(x=sh, **f), f"cost{k}", [] if top is boss else [top["card"]["name"]]))
+        cap_s = f"The twist: {top_cap} alone is {pct}% of the whole deck's price."
     else:
         flag = "PRICIEST CARD"
-        lines.append(line("cost", f"And the priciest one, {sp}. {m}!", f"And the priciest one, {sh}. {m}!", f"cost{k}", [top["card"]["name"]]))
-        cap_s = f"Priciest card: {top['card']['name']} (${val(top):.2f})."
+        lines.append(line("cost", f"And the priciest one, {sp}. {m}!", f"And the priciest one, {sh}. {m}!", f"cost{k}", [] if top is boss else [top["card"]["name"]]))
+        cap_s = f"Priciest card: {top_cap} (${val(top):.2f})."
     tot = pick("twist-total", ["All {n} cards together, {m}.", "The whole deck, {m}.", "Every card in it, {m}."])
     lines.append(line("cost", tot.format(n=n_cards, m=money_say(total)), None, "costTotal"))
     if not fits(flag, 30, CHIP(30), 2, 560):
@@ -496,30 +510,30 @@ if args.kind == "op-starter":
     if chars and pw(chars[0]) >= 7000:
         c = cards[chars[0]]
         scr = fact_screen(first_fit([f"THE BIGGEST HITTER IN {short_code}", "THE BIGGEST HITTER"], 58), f"{pw(chars[0])} POWER",
-                          f"x{c['n']}" if c["n"] > 1 else short_code, first_body([f"{short_code} CARD DATA · {DATE_UP}"]), c["card"], "gold")
+                          f"{c['n']} COPIES" if c["n"] > 1 else short_code, first_body([f"CARD DATA · TCGPLAYER · {DATE_UP}"]), c["card"], "gold")
         if scr:
             facts.append({"id": "power", "screen": scr, "cap": f"Biggest hitter: {c['card']['name']}, {pw(chars[0])} power.",
-                          "lines": [sl(pick("op-power-hook", ["{x} hits for {p} power.", "{p} power. That's {x}."]), c["card"]["name"], p=w(pw(chars[0]))),
+                          "lines": [sl(pick("op-power-hook", ["{x} hits for {p} power.", "{p} power. That's {x}."]), c["card"]["name"], p=big_say(pw(chars[0]))),
                                     sl(pick("op-power-hook2", ["Straight out of a starter deck.", "And it comes in a starter."]))]})
     srs = sorted([n for n in cards if n != L and rar(n) in ("SR", "SEC")], key=lambda n: (rar(n) != "SEC", -pw(n), n))
     if srs:
         c = cards[srs[0]]
         word = "SECRET RARE" if rar(srs[0]) == "SEC" else "SUPER RARE"
         scr = fact_screen(first_fit([f"THE {word} IN {short_code}", f"THE {word}"], 58), c["card"]["name"], word,
-                          first_body([f"{short_code} CARD LIST · LIMITLESS TCG · {DATE_UP}", f"{short_code} · {DATE_UP}"]), c["card"], "gold")
+                          first_body([f"CARD DATA · TCGPLAYER · {DATE_UP}"]), c["card"], "gold")
         if scr:
             facts.append({"id": "rare", "screen": scr, "cap": f"The {word.lower()} in the box: {c['card']['name']}.",
                           "lines": [sl(pick("op-rare-hook", ["Every copy of starter deck {n} has a {r} inside.", "This starter comes with a {r}."]), n=nw, r=word.lower()),
                                     sl("{x}.", c["card"]["name"])]})
     life = (db.get(L) or [None] * 8)[7]
     scr = fact_screen("THIS STARTER IS LED BY", leader_name, f"{life} LIFE" if life else "LEADER",
-                      first_body([f"{short_code} CARD DATA · {DATE_UP}"]), cards[L]["card"], "gold")
+                      first_body([f"CARD DATA · TCGPLAYER · {DATE_UP}"]), cards[L]["card"], "gold")
     if scr or not facts:
         scr = scr or fact_screen("STARTER DECK", short_code, "LEADER", first_body([f"{short_code} · {DATE_UP}"]), cards[L]["card"], "gold")
         facts.append({"id": "leader", "screen": scr, "cap": f"Leader: {leader_name}" + (f", {life} life." if life else "."),
                       "lines": [sl("{x} leads this deck" + (f" with {w(life)} life." if life else "."), leader_name),
                                 sl(pick("op-leader-hook2", ["Starter deck {n}, {d}.", "This is {d}."]), n=nw, d=say_name(name))]})
-    ep["result"] = {"stamp": first_fit(["STARTER DECK", "STARTER"], 130, 80, 4), "event": name.upper(), "players": 0,
+    ep["result"] = {"stamp": short_code, "event": name.upper(), "players": 0,
                     "when": first_fit([f"51 CARDS + 10 DON!! · {month}", "51 CARDS + 10 DON!!"], 44, CHIP(44), 2)}
     label = first_fit([f"{COLOR_WORD.get(colors[0], '')} · {name}".strip(" ·"), name, COLOR_WORD.get(colors[0], "")], 40, CHIP(40), 2)
     ep["engine"] = {"title": "LEADER + KEY CARDS", "label": label,
@@ -697,7 +711,7 @@ elif args.kind == "ygo-starter":
                           first_body([f"CARD DATA · YGOPRODECK · {DATE_UP}"]), ref(b), "gold")
         if scr:
             facts.append({"id": "atk", "screen": scr, "cap": f"The boss: {b}, {atk} ATK.",
-                          "lines": [sl(pick("ygo-atk-hook", ["{x}. {a} attack.", "A {a} attack boss, {x}."]), b, a=w(atk)),
+                          "lines": [sl(pick("ygo-atk-hook", ["{x}. {a} attack.", "A {a} attack boss, {x}."]), b, a=big_say(atk)),
                                     sl(pick("ygo-atk-hook2", ["Straight out of a starter deck.", "And it came in a starter."]))]})
     if age >= 5:
         scr = fact_screen(f"OPENED IN {year}", f"{age} YEARS AGO", code.upper(),

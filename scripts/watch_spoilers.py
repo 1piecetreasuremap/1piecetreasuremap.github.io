@@ -46,8 +46,8 @@ OPLAY = "https://oplaytcg.com/en/spoilers"  # the owner's simulator site (owner,
 OPLAY_UA = {"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot, reads /en/spoilers about every 20 minutes)"}
 YGO_API = "https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&startdate=%s&enddate=2099-12-31&dateregion=%s"
 KONAMI = "https://www.yugioh-card.com/japan/products/"
-KONAMI_IMG = re.compile(r'src="images/([a-z]+\d*?)(\d{3})([a-z]*(?:-[a-z]+)*)\.jpg"')
-KONAMI_SKIP_DAYS = 2   # a product out within 2 days is old news, not a reveal (owner, 2026-12-17: "too late now")
+KONAMI_IMG = re.compile(r'src="images/(\d*[a-z]+\d*?)(\d{3})([a-z]*(?:-[a-z]+)*)\.jpg(?:\?[^"]*)?"')  # 27pp001.jpg, mvb1003-of.jpg?v=1217 (2026-12-18)
+KONAMI_SKIP_DAYS = -1  # post every reveal until its release day passes (owner, 2026-12-18: "i want everything to be posted")
 YUGIPEDIA = "https://yugipedia.com/api.php?action=query&redirects=1&format=json&titles="
 BOT_UA = {"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot, looks up card names about every 20 minutes)"}
 YGO_IMG = re.compile(r"https://images\.ygoprodeck\.com/images/cards/\d+\.jpg\Z")
