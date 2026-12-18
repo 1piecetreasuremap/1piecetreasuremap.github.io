@@ -109,86 +109,86 @@
  ],
  "posted": "2026-12-17",
  "ygo": {
-  "made": "2026-12-17",
+  "made": "2026-12-18",
   "input": {
-   "then": "Dec 16",
-   "now": "Dec 17",
+   "then": "Dec 17",
+   "now": "Dec 18",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Hanewata · 1st Edition",
-     "number": "CSOC-EN034",
-     "percent": 80.7017543859649,
-     "before": 5.13,
-     "now": 9.27,
-     "pid": 28427,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/28427_in_1000x1000.jpg"
+     "name": "Token: Ojama (Green)",
+     "number": "TKN2-EN001",
+     "percent": 121.99661590524532,
+     "before": 11.82,
+     "now": 26.24,
+     "pid": 71276,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/71276_in_1000x1000.jpg"
     },
     {
-     "name": "Raigeki",
-     "number": "RP01-EN005",
-     "percent": 73.21772639691714,
-     "before": 5.19,
-     "now": 8.99,
-     "pid": 78075,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78075_in_1000x1000.jpg"
+     "name": "Guardian Eatos · 1st Edition",
+     "number": "SOVR-EN097",
+     "percent": 98.66225165562915,
+     "before": 151.0,
+     "now": 299.98,
+     "pid": 33734,
+     "image": "https://images.ygoprodeck.com/images/cards/34022290.jpg"
     },
     {
-     "name": "Phoenix Wing Wind Blast",
-     "number": "DR3-EN173",
-     "percent": 51.53061224489796,
-     "before": 5.88,
-     "now": 8.91,
-     "pid": 25968,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/25968_in_1000x1000.jpg"
+     "name": "Blade Knight (Green)",
+     "number": "DL09-EN007",
+     "percent": 84.31372549019606,
+     "before": 4.08,
+     "now": 7.52,
+     "pid": 77696,
+     "image": "https://images.ygoprodeck.com/images/cards/39507162.jpg"
     },
     {
-     "name": "Yu-Gi-Oh! World Superstars Booster Box",
-     "number": "",
-     "percent": 35.28650429462291,
-     "before": 84.99,
-     "now": 114.98,
-     "pid": 97841,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/97841_in_1000x1000.jpg"
+     "name": "Black Rose Moonlight Dragon · 1st Edition",
+     "number": "LDS2-EN112",
+     "percent": 46.125461254612546,
+     "before": 2.71,
+     "now": 3.96,
+     "pid": 230357,
+     "image": "https://images.ygoprodeck.com/images/cards/33698022.jpg"
     }
    ],
    "down": [
     {
-     "name": "The Flute of Summoning Kuriboh · 1st Edition",
-     "number": "AC19-EN020",
-     "percent": -50.74626865671642,
-     "before": 4.02,
-     "now": 1.98,
-     "pid": 199867,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/199867_in_1000x1000.jpg"
+     "name": "Doomkaiser Dragon/Assault Mode · 1st Edition",
+     "number": "CRMS-EN019",
+     "percent": -72.04460966542752,
+     "before": 13.45,
+     "now": 3.76,
+     "pid": 28988,
+     "image": "https://images.ygoprodeck.com/images/cards/1764972.jpg"
     },
     {
-     "name": "Apoqliphort Skybase",
-     "number": "SECE-EN023",
-     "percent": -44.966442953020135,
-     "before": 2.98,
-     "now": 1.64,
-     "pid": 95467,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/95467_in_1000x1000.jpg"
+     "name": "Raiza the Storm Monarch (UTR)",
+     "number": "FOTB-EN026",
+     "percent": -44.33221661083055,
+     "before": 199.99,
+     "now": 111.33,
+     "pid": 58609,
+     "image": "https://images.ygoprodeck.com/images/cards/73125233.jpg"
     },
     {
-     "name": "Transcendent Wings · 1st Edition",
-     "number": "LCGX-EN079",
-     "percent": -42.23194748358863,
-     "before": 4.57,
-     "now": 2.64,
-     "pid": 56973,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/56973_in_1000x1000.jpg"
+     "name": "Maiden with Eyes of Blue",
+     "number": "LCKC-EN012",
+     "percent": -39.666666666666664,
+     "before": 3.0,
+     "now": 1.81,
+     "pid": 161938,
+     "image": "https://images.ygoprodeck.com/images/cards/88241506.jpg"
     },
     {
-     "name": "Serpent Night Dragon (MRL-E130)",
-     "number": "MRL-E130",
-     "percent": -42.07477619799894,
-     "before": 18.99,
-     "now": 11.0,
-     "pid": 229418,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/229418_in_1000x1000.jpg"
+     "name": "Torrential Tribute (Blue)",
+     "number": "DL18-EN016",
+     "percent": -35.03430531732418,
+     "before": 23.32,
+     "now": 15.15,
+     "pid": 94910,
+     "image": "https://images.ygoprodeck.com/images/cards/53582587.jpg"
     }
    ]
   },
