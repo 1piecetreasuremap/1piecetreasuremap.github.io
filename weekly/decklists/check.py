@@ -42,6 +42,22 @@ if r.returncode != 0 or not re.search(r"\b0 wrong", r.stdout):
     bad.append("card_check failed")
     open(os.path.join(ROOT, "out", "card_check_failed"), "w").write(r.stdout[-2000:])
 
+# 2b. sharp pictures (owner, 2026-12-18: "improve pictures quality and make cards size bigger"): every big card
+# (hook, fact, engine, end; shown up to ~930 px tall) must be at least 1000 px tall after the upscale step.
+from PIL import Image  # noqa: E402
+big = [ep["hook"]["card"]] + ([ep["fact"]["card"]] if ep.get("fact") else []) + [c["card"] for c in ep["engine"]["cards"]] + [ep["end"]["card"]]
+soft = []
+for c in big:
+    try:
+        with Image.open(os.path.join(ROOT, "public", c["img"])) as im:
+            if im.height < 1000:
+                soft.append(f"{c['name']} ({im.height} px)")
+    except Exception:
+        soft.append(f"{c['name']} (missing)")
+print("big card pictures:", "all sharp (>= 1000 px tall)" if not soft else "SOFT: " + ", ".join(soft))
+if soft:
+    bad.append("big card picture too small (would look soft): " + ", ".join(soft))
+
 # 3. voice
 if text_only:
     print("voice: none (text-only reel)")

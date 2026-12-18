@@ -1,8 +1,9 @@
-// Deck List reel: one deck (meta winner or starter deck), told in six beats.
-// hook ($ + result) -> result (stamp, event, players) -> engine (key cards with counts) -> full list (main, then extra)
-// -> cost (priciest cards count up with the cash counter, then the total) -> end (name + result).
+// Deck List reel, NEW LOOK (owner, 2026-12-18: "use the new and improve pictures quality and make cards size bigger";
+// from the SAMPLE (lessons) SD4 reel). Beats: hook (a real standout fact + stamp + source/date, in ~2 s) -> fact (optional
+// second standout, e.g. a 2nd banned card) -> result (deck / event) -> engine (each key card big, one per line)
+// -> cost = THE TWIST in the middle (cash counter, flag chip, total) -> full list -> relatable end (MVP card, no CTA).
 // Voice optional: with lines, each scene stretches to fit, and its key moments land on the words (cues).
-// Cards are flat 2D (no 3D tilt, no filter wrappers, no blur transitions): those made Chrome drop parts of cards.
+// Big cards (hook, fact, engine, end) are as large as the safe box allows (x 90-890, y 290-1440); text stays inside.
 import React from 'react';
 import {AbsoluteFill, Audio, CalculateMetadataFunction, Composition, Easing, Img, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
 import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeBox, TopRow, UP, ease, impactAt, megaText, C3D} from './kit';
@@ -10,14 +11,16 @@ import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeB
 export type CardRef = {img: string; art: string; name: string};
 type Counted = {card: CardRef; n: number};
 export type VoiceLine = {file: string; scene: string; dur: number; cue?: string | null; at?: 'start' | 'end'; lead?: number};
+export type Fact = {small: string; big?: string | null; bigSize?: number; lines?: number; stamp: string; stampSize?: number; proof: string; card: CardRef; tone?: 'ban' | 'gold'};
 export type Props = {
   chip: string; credit: string; deckName: string;
-  hook: {small: string; big: string; after: string; card: CardRef};
+  hook: Fact;
+  fact?: Fact | null;
   result: {stamp: string; event: string; players: number; when: string};
   engine: {title: string; label: string; cards: Counted[]};
   list: {main: Counted[]; extra: Counted[]; mainCount: number; extraCount: number; header?: string};
-  cost: {title: string; rows: (Counted & {each: number})[]; total: number; note: string};
-  end: {name: string; line: string};
+  cost: {title: string; rows: (Counted & {each: number})[]; total: number; note: string; flag?: {i: number; text: string} | null};
+  end: {name: string; line: string; card: CardRef; kicker: string; lines?: number};
   room?: string | null; voice?: VoiceLine[];
   sfx: {whoosh: string; hit: string; pop: string; stamp: string; ding: string; cash?: {small: string; mid: string; big: string}};
   aspect?: number; // card width/height: Yu-Gi-Oh 0.686, One Piece 0.716
@@ -26,13 +29,13 @@ export type Props = {
 let AR = 0.686;
 
 // ---------- timeline (30 fps) ----------
-const BASE = {hook: 105, result: 90, engine: 150, list: 180, cost: 270, end: 120};
-const MIN_VOICED = {hook: 75, result: 75, engine: 105, list: 120, cost: 210, end: 90};
+const BASE = {hook: 105, fact: 70, result: 90, engine: 150, cost: 270, list: 120, end: 120};
+const MIN_VOICED = {hook: 75, fact: 70, result: 70, engine: 105, cost: 210, list: 90, end: 90};
 type SceneKey = keyof typeof BASE;
-const ORDER: SceneKey[] = ['hook', 'result', 'engine', 'list', 'cost', 'end'];
+const ORDER: SceneKey[] = ['hook', 'fact', 'result', 'engine', 'cost', 'list', 'end'];
 const WHIP = 6, COUNT = 28;
 const DEFAULT_CUE: Record<string, number> = {
-  hookSlam: 8, hookWon: 40, resStamp: 10, engine0: 14, engine1: 34, engine2: 54,
+  hookSlam: 4, hookStamp: 40, factStamp: 10, costHead: 6, resStamp: 10, engine0: 14, engine1: 34, engine2: 54,
   listMain: 6, listExtra: 100, cost0: 14, cost1: 60, cost2: 100, costTotal: 150, endSlam: 8,
 };
 const VO_IN = 8, GAP = 9, TAIL = 20, END_HOLD = 40;
@@ -54,10 +57,11 @@ const tl = (p: Props) => {
         t = start + len + GAP;
       }
       LENS[k] = Math.max(MIN_VOICED[k], t - GAP + (k === 'end' ? END_HOLD : TAIL));
-      if (k === 'list') LENS[k] = Math.max(LENS[k], CUE.listExtra + 80);
+      if (k === 'list' && p.list.extra.length) LENS[k] = Math.max(LENS[k], CUE.listExtra + 80);
       if (k === 'cost') LENS[k] = Math.max(LENS[k], CUE.costTotal + COUNT + 40);
     }
   }
+  if (!p.fact) LENS.fact = 0;
   const START = ORDER.reduce((a, k, i) => ({...a, [k]: i ? a[ORDER[i - 1]] + LENS[ORDER[i - 1]] : 0}), {} as Record<SceneKey, number>);
   const TOTAL = START.end + LENS.end;
   return {LENS, START, TOTAL, CUE, vo: local.map((v) => ({file: v.file, from: START[v.scene] + v.at}))};
@@ -105,23 +109,47 @@ const Stamp: React.FC<{text: string; f: number; at: number; color?: string; size
 );
 
 // ---------- scenes ----------
-const Hook: React.FC<{p: Props; f: number}> = ({p, f}) => {
-  const {CUE} = tl(p);
-  const {x, y, flash} = impactAt(f, [[CUE.hookSlam + 6, 1], [CUE.hookWon + 4, 0.6]]);
-  const cardIn = ease(f, 0, 14, 300, 0, Easing.out(Easing.back(1.2)));
+// Bottom edge for big cards: 25 px above the safe box, so a tilted / swaying card never leaves it.
+const CARD_BOTTOM = 1415;
+const Proof: React.FC<{text: string; s: number; color?: string}> = ({text, s, color = DOWN}) => (
+  <div style={{display: 'inline-block', fontFamily: BODY, fontWeight: 700, fontSize: 30, color: '#fff', background: 'rgba(5,8,14,.86)', border: `3px solid ${color}`,
+    borderRadius: 10, padding: '8px 18px', transform: `scale(${s})`, opacity: s > 0.02 ? 1 : 0, whiteSpace: 'nowrap', textShadow: '0 2px 4px #000'}}>{text}</div>
+);
+// One standout fact: headline at the top, the card as big as the box allows, a stamp across it, the source + date under it.
+const FactCard: React.FC<{f: number; fact: Fact; slamAt: number; stampAt: number; move?: 'flip'}> = ({f, fact, slamAt, stampAt, move}) => {
+  const ban = fact.tone !== 'gold';
+  const col = ban ? DOWN : HYPE;
+  const {x, y, flash} = impactAt(f, [[slamAt + 4, 0.7], [stampAt + 4, 1]]);
+  const cardIn = ease(f, 0, 12, 300, 0, Easing.out(Easing.back(1.2)));
+  const red = ban && f >= stampAt ? ease(f, stampAt, stampAt + 8, 0, 1) : 0;
+  const bigSize = fact.bigSize ?? 124, lines = fact.big ? (fact.lines ?? 1) : 0;
+  const textBottom = SAFE.y + 92 + 58 + (lines ? 8 + bigSize * lines : 0);
+  const top = textBottom + 24;
+  const h = Math.min(930, CARD_BOTTOM - top);
   return (
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
-      <div style={{position: 'absolute', left: 0, width: 980, top: 760 + cardIn, display: 'flex', justifyContent: 'center'}}>
-        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={660} color="#7fd0ff" ry={-10 + Math.sin(f / 18) * 3} rz={-4} move="flip" />
+      <div style={{position: 'absolute', left: 0, width: 980, top: top + cardIn, display: 'flex', justifyContent: 'center'}}>
+        <HoloCard img={fact.card.img} name={fact.card.name} h={h} color={red > 0.5 ? DOWN : ban ? '#7fd0ff' : HYPE} ry={-8 + Math.sin(f / 18) * 3} rz={-3} tone={red * 0.6} move={move} />
       </div>
-      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 88, textAlign: 'center'}}>
-        <div style={{fontSize: 60, lineHeight: 1, ...megaText('#2a8cff'), ...slam(f, 2)}}>{p.hook.small}</div>
-        <div style={{fontSize: 170, lineHeight: 1, marginTop: 6, ...megaText(HYPE), ...slam(f, CUE.hookSlam)}}>{p.hook.big}</div>
-        <div style={{marginTop: 18, ...slam(f, CUE.hookWon)}}><Chip text={p.hook.after} color={UP} size={58} /></div>
+      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 92, textAlign: 'center'}}>
+        <div style={{fontSize: 58, lineHeight: 1, ...megaText('#2a8cff'), ...slam(f, 1)}}>{fact.small}</div>
+        {fact.big && <div style={{fontSize: bigSize, lineHeight: 1, marginTop: 8, textWrap: 'balance' as any, ...megaText(col), ...slam(f, slamAt)}}>{fact.big}</div>}
       </div>
-      <Flash opacity={flash} color={HYPE} />
+      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: top + h * 0.36, display: 'flex', justifyContent: 'center'}}>
+        <Stamp text={fact.stamp} f={f} at={stampAt} color={col} size={fact.stampSize ?? 124} />
+      </div>
+      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1378, textAlign: 'center'}}><Proof text={fact.proof} s={pop(f, stampAt + 8)} color={col} /></div>
+      <Flash opacity={flash} color={col} />
     </AbsoluteFill>
   );
+};
+const Hook: React.FC<{p: Props; f: number}> = ({p, f}) => {
+  const {CUE} = tl(p);
+  return <FactCard f={f} fact={p.hook} slamAt={CUE.hookSlam} stampAt={CUE.hookStamp} move="flip" />;
+};
+const FactScene: React.FC<{p: Props; f: number}> = ({p, f}) => {
+  const {CUE} = tl(p);
+  return p.fact ? <FactCard f={f} fact={p.fact} slamAt={2} stampAt={CUE.factStamp} /> : null;
 };
 
 const Result: React.FC<{p: Props; f: number}> = ({p, f}) => {
@@ -139,39 +167,58 @@ const Result: React.FC<{p: Props; f: number}> = ({p, f}) => {
         {p.result.when && <Chip text={p.result.when} color="#2a8cff" s={pop(f, CUE.resStamp + 24)} tilt={3} />}
       </div>
       <div style={{position: 'absolute', left: 0, width: 980, top: 1110, display: 'flex', justifyContent: 'center', transform: `translateY(${(1 - pop(f, CUE.resStamp + 30, 14)) * 500}px)`}}>
-        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={330} color={HYPE} ry={0} rz={-6} glow={90} />
+        <HoloCard img={p.engine.cards[0].card.img} name={p.engine.cards[0].card.name} h={300} color={HYPE} ry={0} rz={-5} glow={90} />
       </div>
       <Flash opacity={flash} color={HYPE} />
     </AbsoluteFill>
   );
 };
 
+// Engine: every key card gets the screen to itself, big, when the voice names it; the ones already named wait as
+// small cards in the side margins (left, then right). The screen changes with every line.
 const Engine: React.FC<{p: Props; f: number}> = ({p, f}) => {
   const {CUE} = tl(p);
-  const cs = p.engine.cards.slice(0, 3), n = cs.length, gap = 14, w = (SAFE.w - gap * (n - 1)) / n, h = w / AR;
-  const cues = [CUE.engine0, CUE.engine1, CUE.engine2];
+  const cs = p.engine.cards.slice(0, 3), n = cs.length;
+  const cues = [CUE.engine0, CUE.engine1, CUE.engine2].slice(0, n);
+  let cur = 0;
+  cues.forEach((c, i) => { if (f >= c - 2) cur = i; });
+  const top = p.engine.label ? 590 : 515, h = 1255 - top, miniW = 128;
+  const side = [SAFE.x + 4, SAFE.x + SAFE.w - miniW - 4];
+  const c = cs[cur];
+  const s = pop(f, cues[cur] - 2, 11);
   return (
     <AbsoluteFill>
-      <Head text={p.engine.title} f={f} />
-      {cs.map((c, i) => {
-        const s = pop(f, cues[i], 11);
-        return (
-          <div key={i} style={{position: 'absolute', left: SAFE.x + i * (w + gap), top: 520, width: w, opacity: s > 0.02 ? 1 : 0,
-            transform: `translateY(${(1 - s) * 420}px) translateY(${Math.sin((f + i * 20) / 22) * 6}px)`}}>
-            <HoloCard img={c.card.img} name={c.card.name} h={h} color="#7fd0ff" ry={0} rz={(i - 1) * 3} glow={70} />
-            <div style={{position: 'absolute', right: -8, top: -26, transform: `scale(${pop(f, cues[i] + 6, 9)})`}}><Badge n={c.n} size={64} /></div>
-            <div style={{marginTop: 22, textAlign: 'center', fontFamily: FONT, fontSize: 34, lineHeight: 1.08, color: '#fff', textTransform: 'uppercase',
-              WebkitTextStroke: '3px #000', paintOrder: 'stroke fill', textShadow: '0 4px 0 #000', textWrap: 'balance' as any}}>{c.card.name}</div>
-          </div>
-        );
-      })}
-      {p.engine.label && <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1200, textAlign: 'center'}}>
-        <Chip text={p.engine.label} color="#7a4dff" s={pop(f, cues[n - 1] + 14)} size={40} />
+      <div style={{position: 'absolute', inset: 0, zIndex: 3}}><Head text={p.engine.title} f={f} /></div>
+      {p.engine.label && <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 492, textAlign: 'center', zIndex: 3}}>
+        <Chip text={p.engine.label} color="#7a4dff" s={pop(f, 8)} size={40} />
       </div>}
+      {cs.map((m, i) => i < cur && i < 2 && (
+        <div key={`m${i}`} style={{position: 'absolute', left: side[i], top: top + 60, zIndex: 1}}>
+          <Thumb c={m} w={miniW} s={pop(f, cues[i + 1] + 2, 12)} />
+        </div>
+      ))}
+      <div style={{position: 'absolute', left: 0, width: 980, top, display: 'flex', justifyContent: 'center', opacity: s > 0.02 ? 1 : 0,
+        transform: `translateY(${(1 - s) * 360}px) scale(${0.7 + 0.3 * s})`, zIndex: 2}}>
+        <div style={{position: 'relative'}}>
+          <HoloCard key={c.card.img} img={c.card.img} name={c.card.name} h={h} color="#7fd0ff" ry={-6 + Math.sin(f / 20) * 3} rz={cur % 2 ? 3 : -3} glow={90} />
+          <div style={{position: 'absolute', right: -18, top: -24, transform: `scale(${pop(f, cues[cur] + 6, 9)})`}}><Badge n={c.n} size={78} /></div>
+        </div>
+      </div>
+      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1275, textAlign: 'center', fontFamily: FONT, fontSize: 46, lineHeight: 1.05, color: '#fff',
+        textTransform: 'uppercase', WebkitTextStroke: '3px #000', paintOrder: 'stroke fill', textShadow: '0 4px 0 #000', textWrap: 'balance' as any,
+        ...slam(f, cues[cur])}}>{c.card.name}</div>
     </AbsoluteFill>
   );
 };
 
+// grid columns: the fewest (= biggest cards) that still fit the safe box
+const gridCols = (n: number, top: number) => {
+  for (let cols = 4; cols <= 9; cols++) {
+    const w = (SAFE.w - 12 * (cols - 1)) / cols, h = w / AR;
+    if (Math.ceil(n / cols) * (h + 12) - 12 <= 1430 - top) return cols;
+  }
+  return 9;
+};
 const Grid: React.FC<{items: Counted[]; cols: number; f: number; at: number; top: number}> = ({items, cols, f, at, top}) => {
   const gap = 12, w = (SAFE.w - gap * (cols - 1)) / cols, h = w / AR;
   return (
@@ -199,51 +246,57 @@ const List: React.FC<{p: Props; f: number}> = ({p, f}) => {
         {showExtra ? `EXTRA DECK · ${L.extraCount}` : (L.header || `MAIN DECK · ${L.mainCount}`)}
       </div>
       {!showExtra && <div style={{position: 'absolute', inset: 0, transform: `translateX(${-swap * 1080}px)`}}>
-        <Grid items={L.main} cols={L.main.length > 30 ? 7 : L.main.length > 20 ? 6 : 5} f={f} at={CUE.listMain + 4} top={478} />
+        <Grid items={L.main} cols={gridCols(L.main.length, 478)} f={f} at={CUE.listMain + 4} top={478} />
       </div>}
-      {showExtra && <Grid items={L.extra} cols={5} f={f} at={CUE.listExtra + 2} top={500} />}
+      {showExtra && <Grid items={L.extra} cols={gridCols(L.extra.length, 500)} f={f} at={CUE.listExtra + 2} top={500} />}
     </AbsoluteFill>
   );
 };
 
+// THE TWIST: the priciest cards count up with the cash counter; the twist row (flag) lands last with its chip.
 const Cost: React.FC<{p: Props; f: number}> = ({p, f}) => {
   const {CUE} = tl(p);
   const cues = [CUE.cost0, CUE.cost1, CUE.cost2];
   const C = p.cost;
   const tot = f < CUE.costTotal ? 0 : C.total * ease(f, CUE.costTotal, CUE.costTotal + COUNT, 0, 1, Easing.in(Easing.quad));
   const landed = f >= CUE.costTotal + COUNT;
-  const {x, y, flash} = impactAt(f, [[CUE.costTotal + COUNT, 1]]);
+  const fl = C.flag ?? null;
+  const {x, y, flash} = impactAt(f, [[cues[Math.min(2, C.rows.length - 1)] + COUNT, 1], [CUE.costTotal + COUNT, 0.7]]);
+  const RH = 205, RW = RH * AR;
   return (
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
-      <Head text={C.title} f={f} />
+      <Head text={C.title} f={f} at={CUE.costHead} color={DOWN} />
       {C.rows.map((r, i) => {
         const at = cues[i], s = pop(f, at - 6, 14), line = r.n * r.each;
         const v = f < at ? 0 : line * ease(f, at, at + COUNT, 0, 1, Easing.in(Easing.quad));
         const done = f >= at + COUNT;
+        const flagged = fl && fl.i === i;
         return (
-          <div key={i} style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 515 + i * 200, height: 190, opacity: Math.min(1, s * 1.5),
+          <div key={i} style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 505 + i * 212, height: RH, opacity: Math.min(1, s * 1.5),
             transform: `translateX(${(1 - s) * -320}px)`}}>
-            <Img src={staticFile(r.card.img)} style={{position: 'absolute', left: 0, top: 0, height: 180, borderRadius: 8, boxShadow: '0 0 0 3px #000, 0 8px 18px rgba(0,0,0,.6)'}} />
-            <div style={{position: 'absolute', left: 150, top: 18, width: 370}}>
+            <Img src={staticFile(r.card.img)} style={{position: 'absolute', left: 0, top: 0, height: RH, width: RW, borderRadius: 9,
+              boxShadow: flagged && done ? `0 0 0 4px ${DOWN}, 0 0 30px ${DOWN}` : '0 0 0 3px #000, 0 8px 18px rgba(0,0,0,.6)', filter: 'saturate(1.15) contrast(1.06)'}} />
+            <div style={{position: 'absolute', left: RW + 22, top: 22, width: 360}}>
               <Badge n={r.n} size={44} />
               <div style={{marginTop: 10, fontFamily: FONT, fontSize: 36, lineHeight: 1.05, color: '#fff', textTransform: 'uppercase', WebkitTextStroke: '3px #000',
                 paintOrder: 'stroke fill', textShadow: '0 3px 0 #000'}}>{short(r.card.name)}</div>
               <div style={{marginTop: 6, fontFamily: BODY, fontWeight: 700, fontSize: 24, color: 'rgba(255,255,255,.85)', textShadow: '0 2px 6px #000'}}>{money(r.each)} each</div>
             </div>
-            <div style={{position: 'absolute', right: 0, top: 40, fontFamily: FONT, fontSize: 86, lineHeight: 1, color: done ? HYPE : '#fff',
+            {flagged && <div style={{position: 'absolute', right: 0, top: -28}}><Chip text={fl!.text} color={DOWN} size={30} s={pop(f, at + COUNT + 2)} tilt={4} /></div>}
+            <div style={{position: 'absolute', right: 0, top: 50, fontFamily: FONT, fontSize: 86, lineHeight: 1, color: done ? (flagged ? DOWN : HYPE) : '#fff',
               WebkitTextStroke: '6px #000', paintOrder: 'stroke fill', textShadow: '0 6px 18px rgba(0,0,0,.7)',
               transform: `scale(${done ? ease(f, at + COUNT, at + COUNT + 8, 1.25, 1, Easing.out(Easing.back(2))) : 1})`, transformOrigin: '100% 50%'}}>{money(v)}</div>
           </div>
         );
       })}
-      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1125, textAlign: 'center', opacity: f >= CUE.costTotal - 4 ? 1 : 0,
+      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1150, textAlign: 'center', opacity: f >= CUE.costTotal - 4 ? 1 : 0,
         transform: `scale(${pop(f, CUE.costTotal - 4, 12)})`}}>
         <div style={{display: 'inline-block', fontFamily: FONT, fontSize: 40, letterSpacing: 3, color: '#000', background: HYPE, border: '5px solid #000',
           borderBottom: 'none', borderRadius: '12px 12px 0 0', padding: '6px 22px 2px'}}>WHOLE DECK</div>
-        <div style={{fontFamily: FONT, fontSize: 150, lineHeight: 1, color: '#000', background: '#fff', border: '7px solid #000', borderRadius: 16,
-          padding: '14px 40px 4px', boxShadow: landed ? `10px 10px 0 #000, 0 0 70px ${HYPE}` : '10px 10px 0 #000', display: 'inline-block'}}>{money(tot)}</div>
+        <div style={{fontFamily: FONT, fontSize: 140, lineHeight: 1, color: '#000', background: '#fff', border: '7px solid #000', borderRadius: 16,
+          padding: '12px 40px 4px', boxShadow: landed ? `10px 10px 0 #000, 0 0 70px ${HYPE}` : '10px 10px 0 #000', display: 'inline-block'}}>{money(tot)}</div>
       </div>
-      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1405, textAlign: 'center', fontFamily: BODY, fontWeight: 700, fontSize: 24,
+      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1400, textAlign: 'center', fontFamily: BODY, fontWeight: 700, fontSize: 24,
         color: 'rgba(255,255,255,.8)', textShadow: '0 2px 6px #000', opacity: ease(f, 10, 20, 0, 1)}}>{C.note}</div>
       <Flash opacity={flash * 0.8} color={HYPE} />
     </AbsoluteFill>
@@ -253,16 +306,23 @@ const Cost: React.FC<{p: Props; f: number}> = ({p, f}) => {
 const End: React.FC<{p: Props; f: number}> = ({p, f}) => {
   const {CUE} = tl(p);
   const {x, y, flash} = impactAt(f, [[CUE.endSlam + 4, 0.8]]);
+  const mvp = [...p.list.main, ...p.list.extra].find((c) => c.card.img === p.end.card.img)?.n ?? 1;
+  const lines = p.end.lines ?? 2;
+  const top = SAFE.y + 92 + 104 * lines + 22 + 70 + 26;
+  const h = CARD_BOTTOM - top;
   return (
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
-      <div style={{position: 'absolute', left: 0, width: 980, top: 760, display: 'flex', justifyContent: 'center', transform: `scale(${ease(f, 0, 20, 0.85, 1)})`}}>
-        <HoloCard img={p.hook.card.img} name={p.hook.card.name} h={640} color={HYPE} ry={-10 + Math.sin(f / 20) * 4} rz={4} move="spin" />
+      <div style={{position: 'absolute', left: 0, width: 980, top, display: 'flex', justifyContent: 'center', transform: `scale(${ease(f, 0, 20, 0.85, 1)})`, transformOrigin: '50% 100%'}}>
+        <div style={{position: 'relative'}}>
+          <HoloCard img={p.end.card.img} name={p.end.card.name} h={h} color={HYPE} ry={-10 + Math.sin(f / 20) * 4} rz={3} move="spin" />
+          {mvp > 1 && <div style={{position: 'absolute', right: -24, bottom: 40, transform: `scale(${pop(f, CUE.endSlam + 14, 9)})`}}><Badge n={mvp} size={80} /></div>}
+        </div>
       </div>
-      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 88, textAlign: 'center'}}>
-        <div style={{fontSize: 118, lineHeight: 1, textWrap: 'balance' as any, ...megaText(HYPE), ...slam(f, CUE.endSlam)}}>{p.end.name}</div>
-        <div style={{marginTop: 22, display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'wrap'}}>
-          <Chip text={p.end.line} color={UP} s={pop(f, CUE.endSlam + 10)} size={36} />
-          <Chip text={money(p.cost.total, 0)} color="#000" fg={HYPE} s={pop(f, CUE.endSlam + 16)} size={36} tilt={3} />
+      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 92, textAlign: 'center'}}>
+        <div style={{fontSize: 104, lineHeight: 1, textWrap: 'balance' as any, ...megaText(HYPE), ...slam(f, CUE.endSlam)}}>{p.end.name}</div>
+        <div style={{marginTop: 22, display: 'flex', justifyContent: 'center', gap: 20, flexWrap: 'nowrap'}}>
+          <Chip text={p.end.line} color={UP} s={pop(f, CUE.endSlam + 6)} size={34} />
+          <Chip text={p.end.kicker} color="#000" fg={HYPE} s={pop(f, CUE.endSlam + 22)} size={34} tilt={3} />
         </div>
       </div>
       <Flash opacity={flash * 0.6} />
@@ -272,12 +332,13 @@ const End: React.FC<{p: Props; f: number}> = ({p, f}) => {
 
 // ---------- the reel ----------
 const SCENES: Record<SceneKey, {art: (p: Props) => string; color: string; spin: number; C: React.FC<{p: Props; f: number}>}> = {
-  hook: {art: (p) => p.hook.card.art, color: '#2a8cff', spin: 0, C: Hook},
-  result: {art: (p) => p.hook.card.art, color: HYPE, spin: 20, C: Result},
+  hook: {art: (p) => p.hook.card.art, color: DOWN, spin: 0, C: Hook},
+  fact: {art: (p) => (p.fact ?? p.hook).card.art, color: DOWN, spin: 10, C: FactScene},
+  result: {art: (p) => p.engine.cards[0].card.art, color: '#2a8cff', spin: 20, C: Result},
   engine: {art: (p) => p.engine.cards[0].card.art, color: '#7a4dff', spin: 40, C: Engine},
   list: {art: (p) => p.engine.cards[1]?.card.art ?? p.hook.card.art, color: '#2a8cff', spin: 60, C: List},
-  cost: {art: (p) => p.cost.rows[0].card.art, color: UP, spin: 80, C: Cost},
-  end: {art: (p) => p.hook.card.art, color: HYPE, spin: 100, C: End},
+  cost: {art: (p) => p.cost.rows[p.cost.flag?.i ?? p.cost.rows.length - 1].card.art, color: UP, spin: 80, C: Cost},
+  end: {art: (p) => p.end.card.art, color: HYPE, spin: 100, C: End},
 };
 
 const Scene: React.FC<{k: SceneKey; len: number; p: Props}> = ({k, len, p}) => {
@@ -296,19 +357,21 @@ const Scene: React.FC<{k: SceneKey; len: number; p: Props}> = ({k, len, p}) => {
 const sfxCues = (p: Props): [string, number, number][] => {
   const {START, CUE} = tl(p);
   const s = p.sfx, c: [string, number, number][] = [];
-  ORDER.forEach((k, i) => { if (i) c.push([s.whoosh, START[k] - 4, 0.5]); });
-  c.push([s.hit, START.hook + CUE.hookSlam + 4, 0.8], [s.pop, START.hook + CUE.hookWon, 0.6]);
+  ORDER.forEach((k, i) => { if (i && (k !== 'fact' || p.fact)) c.push([s.whoosh, START[k] - 4, 0.5]); });
+  c.push([s.hit, START.hook + CUE.hookSlam + 2, 0.5], [s.stamp, START.hook + CUE.hookStamp + 3, 1], ...(p.fact ? [[s.stamp, START.fact + CUE.factStamp + 3, 0.9] as [string, number, number]] : []));
+  c.push([s.hit, START.cost + CUE.costHead + 2, 0.4]);
   c.push([s.stamp, START.result + CUE.resStamp + 3, 1], [s.pop, START.result + CUE.resStamp + 18, 0.5]);
   [CUE.engine0, CUE.engine1, CUE.engine2].slice(0, p.engine.cards.length).forEach((a) => c.push([s.pop, START.engine + a, 0.6]));
-  c.push([s.whoosh, START.list + CUE.listMain, 0.35], [s.whoosh, START.list + CUE.listExtra - 4, 0.45]);
+  c.push([s.whoosh, START.list + CUE.listMain, 0.35]);
+  if (p.list.extra.length) c.push([s.whoosh, START.list + CUE.listExtra - 4, 0.45]);
   if (s.cash) {
     [CUE.cost0, CUE.cost1, CUE.cost2].slice(0, p.cost.rows.length).forEach((a, i) => {
       const v = p.cost.rows[i].n * p.cost.rows[i].each;
-      c.push([v >= 20 ? s.cash!.mid : s.cash!.small, START.cost + a, 0.5]);
+      c.push([v >= 20 ? s.cash!.mid : s.cash!.small, START.cost + a, v < 5 ? 0.28 : 0.5]); // lower and softer under ~$5
     });
     c.push([s.cash.big, START.cost + CUE.costTotal, 0.6]);
   }
-  c.push([s.hit, START.cost + CUE.costTotal + COUNT, 0.6], [s.hit, START.end + CUE.endSlam + 4, 0.6]);
+  c.push([s.hit, START.cost + CUE.cost2 + COUNT, 0.6], [s.hit, START.cost + CUE.costTotal + COUNT, 0.5], [s.hit, START.end + CUE.endSlam + 4, 0.6]);
   return c;
 };
 
@@ -318,7 +381,7 @@ export const Reel: React.FC<Props> = (p) => {
   const {LENS, START, TOTAL, vo} = tl(p);
   return (
     <AbsoluteFill style={{background: '#05080e'}}>
-      {ORDER.map((k, i) => (
+      {ORDER.map((k, i) => LENS[k] > 0 && (
         <Sequence key={k} from={i ? START[k] - WHIP : 0} durationInFrames={LENS[k] + (i ? WHIP : 0)}>
           <Scene k={k} len={LENS[k]} p={p} />
         </Sequence>

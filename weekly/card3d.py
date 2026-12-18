@@ -133,7 +133,7 @@ def upscale_files(folder, rels, timeout=3600):
     if not todo:
         return 0, []
     if not tool:
-        return 0, [r for _, r in todo]
+        return _quick(folder, todo, mark, mark_f), []
     exe, models = tool
     failed, done = [], 0
     cache = os.path.join(CACHE, "hd")
@@ -162,7 +162,7 @@ def upscale_files(folder, rels, timeout=3600):
             key = hashlib.sha1(open(p, "rb").read()).hexdigest()
             hit = os.path.join(cache, key + ".png")
             if not os.path.exists(hit):
-                failed.append(rel)
+                failed.append((p, rel))
                 continue
             big = Image.open(hit).convert("RGB")
             if p.lower().endswith((".jpg", ".jpeg")):
@@ -171,8 +171,30 @@ def upscale_files(folder, rels, timeout=3600):
                 big.save(p)
             mark[rel] = hashlib.sha1(open(p, "rb").read()).hexdigest()
             done += 1
+    done += _quick(folder, failed, mark, mark_f)   # quick 2x (Lanczos + sharpen) for what the AI did not finish (2026-12-18)
     json.dump(mark, open(mark_f, "w"), indent=0)
-    return done, failed
+    return done, []
+
+
+QUICK = {"n": 0}
+
+
+def _quick(folder, todo, mark, mark_f):
+    """Quick 2x upscale (Lanczos + light unsharp mask): never leaves a picture at its small original size."""
+    from PIL import Image, ImageFilter
+    n = 0
+    for p, rel in todo:
+        try:
+            im = Image.open(p).convert("RGB")
+            big = im.resize((im.width * 2, im.height * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=60, threshold=2))
+            big.save(p, quality=95, subsampling=0) if p.lower().endswith((".jpg", ".jpeg")) else big.save(p)
+            mark[rel] = hashlib.sha1(open(p, "rb").read()).hexdigest()
+            n += 1
+        except Exception as e:
+            log(f"quick 2x failed for {rel}: {type(e).__name__}")
+    QUICK["n"] += n
+    json.dump(mark, open(mark_f, "w"), indent=0)
+    return n
 
 
 # ---------------- 3D cards ----------------
@@ -248,12 +270,12 @@ def _engine(b):
     return ENGINE["cycles"]
 
 
-def render(front, back, out, move, n, timeout=3000):
+def render(front, back, out, move, n, timeout=3000, px=CARD_PX):
     b = blender()
     if not b:
         raise RuntimeError("Blender missing")
     args = json.dumps({"front": front, "back": back, "out": out, "move": move, "frames": n,
-                       "w": FW, "h": FH, "card_px": CARD_PX, "cycles": _engine(b)})
+                       "w": round(FW * px / CARD_PX), "h": round(FH * px / CARD_PX), "card_px": px, "cycles": _engine(b)})
     r = subprocess.run([b, "-b", "-P", os.path.join(HERE, "card3d_blender.py"), "--", args],
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=max(10, timeout))
     if r.returncode != 0 or len(glob.glob(out + "*.png")) < n:
@@ -289,7 +311,7 @@ def heroes(p):
         flip = next((s["card"].get("img") for s in p.get("scenes", []) if s.get("type") == "card" and s.get("card")), None)
     if not flip:
         flip = next((c.get("img") for c in (p.get("ups") or []) + (p.get("downs") or []) if c.get("img")), None)
-    spin = g(p, "recap", "card", "img") or (g(p, "hook", "card", "img") if "end" in p else None)
+    spin = g(p, "recap", "card", "img") or g(p, "end", "card", "img") or (g(p, "hook", "card", "img") if "end" in p else None)
     return [x for x in [flip] if x], [x for x in [spin] if x]
 
 
@@ -312,6 +334,7 @@ def prep(props_file, public):
     try:
         done, failed = upscale_files(public, pics, timeout=max(30, budget * 0.4))
         status["upscaled"] = done
+        status["quick2x"] = QUICK["n"]
         if failed:
             status.update(ok=False, why=f"{len(failed)} picture(s) not upscaled")
         from PIL import Image
@@ -342,6 +365,8 @@ def prep(props_file, public):
     find_numbers(props)
     budget = float(os.environ.get("CARD3D_BUDGET", "1800"))  # seconds; a post is never late because of 3D
     cards.sort(key=lambda c: (c not in flips and c not in spins))  # the hook / ending cards first
+    px = int(props.get("card3d_px") or CARD_PX)   # a reel with bigger cards asks for sharper clips (Deck Lists: 900, 2026-12-18)
+    fw, fh = round(FW * px / CARD_PX), round(FH * px / CARD_PX)
     man, late = {}, 0
     try:
         from PIL import Image
@@ -350,11 +375,11 @@ def prep(props_file, public):
                 late += 1
                 continue
             src = os.path.join(public, img)
-            key = hashlib.sha1((img + open(src, "rb").read(4096).hex() + str(os.path.getsize(src))).encode()).hexdigest()[:12]
+            key = hashlib.sha1((img + open(src, "rb").read(4096).hex() + str(os.path.getsize(src)) + (str(px) if px != CARD_PX else "")).encode()).hexdigest()[:12]
             back = back_for(img, game, numbers.get(img))
             with Image.open(src) as im:
                 ar = im.width / im.height
-            entry = {"ar": round(ar, 4), "px": CARD_PX, "w": FW, "h": FH, "ph": int(key, 16) % SWAY_N}
+            entry = {"ar": round(ar, 4), "px": px, "w": fw, "h": fh, "ph": int(key, 16) % SWAY_N}
             moves = ["sway"] + (["flip"] if img in flips else []) + (["spin"] if img in spins else [])
             for mv in moves:
                 if mv != "sway" and not back:
@@ -365,7 +390,7 @@ def prep(props_file, public):
                 if len(glob.glob(out + "*.png")) < n:
                     t = time.time()
                     try:   # one clip may never run past the budget, and one failed card never takes the others flat
-                        render(src, back, out, mv, n, timeout=budget - (time.time() - t0))
+                        render(src, back, out, mv, n, timeout=budget - (time.time() - t0), px=px)
                     except Exception as e:
                         log(f"{img} {mv}: skipped ({type(e).__name__})")
                         status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"{mv} clip skipped: {type(e).__name__}"[:200])

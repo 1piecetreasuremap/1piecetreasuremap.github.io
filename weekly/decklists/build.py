@@ -34,6 +34,8 @@ ap.add_argument("--seed", default="")
 ap.add_argument("--avoid", default="", help="deck names used lately (meta), comma separated")
 ap.add_argument("--recent", help="json {beat: [recently used variant ids]} so wording rotates week to week")
 ap.add_argument("--counts", help="json file with hand-checked counts for a starter Limitless has no list for")
+ap.add_argument("--deck", default="", help="meta: rebuild this exact deck (name), e.g. a queued reel in a new look")
+ap.add_argument("--event", default="", help="meta: with --deck, a word of the event / country to pick the same result")
 args = ap.parse_args()
 POST = dt.date.fromisoformat(args.date)
 TODAY = dt.date.today()
@@ -194,6 +196,26 @@ def op_cards(counts):
     return cards, don_card
 
 
+STAPLES_ANY = re.compile(r"Ash Blossom|Maxx \"C\"|Mulcharmy|Effect Veiler|Ghost Belle|Ghost Ogre|Droll & Lock|Nibiru|Infinite Impermanence|"
+                         r"Called by the Grave|Crossout Designator|Triple Tactics|Forbidden Droplet|Dimension Shifter|Lightning Storm|"
+                         r"Pot of|Harpie's Feather|Evenly Matched|Dominus|Book of|Cosmic Cyclone|Droplet", re.I)
+
+
+def op_rules():
+    """One Piece official ban list (Bandai), kept in deck/cards.json by the site."""
+    try:
+        return json.load(open(os.path.join(WEEKLY, "..", "deck", "cards.json"), encoding="utf-8"))[0].get("rules", {})
+    except Exception:
+        return {}
+
+
+def sl(t, name=None, **kw):
+    """(say, show, need) for a voice line that names one card ({x}) or none."""
+    if name is None:
+        return (t.format(**kw), t.format(**kw), ())
+    return (t.format(x=say_name(name), **kw), t.format(x=name, **kw), [name])
+
+
 def op_db():
     return {r[0]: r for r in json.load(open(os.path.join(WEEKLY, "..", "deck", "cards.json"), encoding="utf-8"))[1:]}
 
@@ -234,6 +256,8 @@ def ep_base(chip, credit, deck_name, aspect):
 def line(scene, say, show=None, cue=None, need=()):
     """A voice line. need = names that must be heard; alts = the same line with plain spellings (retried if not heard)."""
     show = show or say
+    up = lambda t: re.sub(r"([.!] )([a-z])", lambda m: m.group(1) + m.group(2).upper(), t)   # "boss. about" -> "boss. About"
+    say, show = up(say), up(show)
     out = {"scene": scene, "say": cap(say), "show": cap(show), "at": "start"}
     if cue:
         out["cue"] = cue
@@ -251,7 +275,172 @@ def count_phrase(n, name, spoken):
     return f"{w(n)} copies of {spoken}", f"{w(n)} copies of {name}"
 
 
+# ---------- NEW LOOK (owner, 2026-12-18: "use the new and improve pictures quality and make cards size bigger") ----------
+# From the SAMPLE (lessons) SD4 reel: a real standout fact (never the price) with a stamp + source/date in the first ~2 s,
+# the screen changes with every line, THE TWIST (prices) in the middle, a relatable ending, no call to action.
+# Hook facts and every beat's wording rotate (never the same as the last 2 reels of the same kind; no fixed script).
+BODY_FONT = os.path.join(ROOT, "public", "fonts", "Kreon.ttf")
+BAN_STAMP = {"Forbidden": "FORBIDDEN", "Banned": "FORBIDDEN", "Limited": "LIMITED", "Semi-Limited": "SEMI-LIMITED"}   # YGOPRODeck ban_tcg values
+BAN_RANK = {"Forbidden": 0, "Banned": 0, "Limited": 1, "Semi-Limited": 2}
+
+
+def body_fits(text, size=30):
+    f = ImageFont.truetype(BODY_FONT, size)
+    try:
+        f.set_variation_by_axes([700])
+    except Exception:
+        pass
+    return f.getlength(text) * 1.06 + 2 * 18 + 6 <= SAFE_W
+
+
+def first_body(options):
+    for o in options:
+        if o and body_fits(o):
+            return o
+    return options[-1]
+
+
+def pick_named(beat, names):
+    """Hook facts, strongest first (names in preference order): the first one not used the last 2 times for this beat,
+    so a ban stamp leads when there is one, but never 3 reels of the same kind in a row."""
+    recent = RECENT.get(beat, [])[-2:]
+    fresh = [n for n in names if n not in recent] or names
+    n = fresh[0]
+    used_variants[beat] = n
+    return n
+
+
+def fact_screen(small, big, stamp, proof, card, tone="ban"):
+    """Hook / fact screen, measured against the safe box. None if it can't fit (the fact is then not used)."""
+    if not wrap_ok(small, 58, 1):
+        return None
+    out = {"small": small.upper(), "big": None, "stamp": stamp.upper(), "proof": proof, "card": card, "tone": tone}
+    if big:
+        big = big.upper()
+        if wrap_ok(big, 124, 1):
+            out.update(big=big, bigSize=124, lines=1)
+        elif wrap_ok(big, 96, 2):
+            out.update(big=big, bigSize=96, lines=2)
+        else:
+            return None
+    size = next((s for s in (124, 104, 88, 72) if fits(stamp, s, 2 * 30 + 20 + 40, 4)), None)
+    if not size or not body_fits(proof):
+        return None
+    out["stampSize"] = size
+    return out
+
+
+def estimate(voice, extra):
+    """Seconds the voiced reel will run (same timeline as src/Root.tsx; ~3 words/s; the SD4 sample: estimate 45.1 s, real 44.2 s)."""
+    MIN = {"hook": 75, "fact": 70, "result": 70, "engine": 105, "cost": 210, "list": 90, "end": 90}
+    total = 0
+    for k in MIN:
+        ls = [x for x in voice if x["scene"] == k]
+        if k == "fact" and not ls:
+            continue
+        t = 8 + sum((0.1 + len(x["say"].split()) / 3.0) * 30 + 9 for x in ls) - (9 if ls else 0)
+        t += 40 if k == "end" else 20
+        if k == "list" and extra:
+            t = max(t, 6 + 96 + 80)
+        total += max(MIN[k], t)
+    return total / 30
+
+
+def twist(rows, boss_word, total, n_cards):
+    """THE TWIST (middle of the reel). rows[0] is the boss / leader. Returns (rows in screen order, flag, voice lines,
+    caption sentence). Either a card beats the boss, or one card is a big share of the whole deck."""
+    val = lambda r: r["n"] * r["each"]
+    boss = rows[0]
+    top = max(rows, key=val)
+    order = [r for r in rows if r is not top] + [top]
+    pct = round(100 * val(top) / total) if total else 0
+    say = lambda r: count_phrase(r["n"], r["card"]["name"], say_name(r["card"]["name"]))
+    lines = [line("cost", pick("twist-head", ["Now here's the twist.", "Now, the surprise.", "Here's the part nobody expects.",
+                                              "Now the plot twist."]), cue="costHead")]
+    for i, r in enumerate(order[:-1]):
+        sp, sh = say(r)
+        m = money_say(val(r))
+        if r is boss:
+            t = pick("twist-boss", ["The {b}, {m}.", "{x}, {m}.", "First, the {b}. {m}."])
+            lines.append(line("cost", t.format(b=boss_word, m=m, x=sp), t.format(b=boss_word, m=m, x=sh), f"cost{i}",
+                              [r["card"]["name"]] if "{x}" in t else ()))
+        else:
+            lines.append(line("cost", f"{sp}, {m}.", f"{sh}, {m}.", f"cost{i}", [r["card"]["name"]]))
+    sp, sh = say(top)
+    m = money_say(val(top))
+    k = len(order) - 1
+    if top is not boss and val(top) > val(boss) * 1.15 and val(top) >= 1:
+        flag = f"BEATS THE {boss_word.upper()}"
+        them = "them both" if len(order) == 3 else "it"
+        t = pick("twist-beats", ["But {x} beats {them}. {m}!", "And {x} costs more than the {b}. {m}!", "But the priciest one is {x}. {m}!"])
+        lines.append(line("cost", t.format(x=sp, them=them, m=m, b=boss_word), t.format(x=sh, them=them, m=m, b=boss_word), f"cost{k}", [top["card"]["name"]]))
+        cap_s = f"The twist: {top['card']['name']} (${val(top):.2f}) is worth more than the {boss_word} ({boss['card']['name']}, ${val(boss):.2f})."
+    elif pct >= 15:
+        flag = f"{pct}% OF THE DECK"
+        t = pick("twist-share", ["{x} alone, {m}. That's {p} percent of the whole deck!", "{x}, {m}. {P} percent of the deck, in one line!"])
+        f = dict(m=m, p=w(pct) , P=cap(w(pct)))
+        lines.append(line("cost", t.format(x=sp, **f), t.format(x=sh, **f), f"cost{k}", [top["card"]["name"]]))
+        cap_s = f"The twist: {top['card']['name']} alone is {pct}% of the whole deck's price."
+    else:
+        flag = "PRICIEST CARD"
+        lines.append(line("cost", f"And the priciest one, {sp}. {m}!", f"And the priciest one, {sh}. {m}!", f"cost{k}", [top["card"]["name"]]))
+        cap_s = f"Priciest card: {top['card']['name']} (${val(top):.2f})."
+    tot = pick("twist-total", ["All {n} cards together, {m}.", "The whole deck, {m}.", "Every card in it, {m}."])
+    lines.append(line("cost", tot.format(n=n_cards, m=money_say(total)), None, "costTotal"))
+    if not fits(flag, 30, CHIP(30), 2, 560):
+        flag = "THE TWIST"
+    return order, {"i": k, "text": flag}, lines, cap_s
+
+
+def end_screen(name_options, line_text, kicker, card):
+    name, lines = name_options[-1], 2
+    for t in name_options:   # the first option that fits 1 or 2 lines (the deck name beats a shorter code)
+        if t and wrap_ok(t.upper(), 104, 2):
+            name, lines = t, (1 if wrap_ok(t.upper(), 104, 1) else 2)
+            break
+    if width(line_text, 34) + CHIP(34) + width(kicker, 34) + CHIP(34) + 20 > SAFE_W:
+        line_text = first_fit([line_text], 34, CHIP(34) + width(kicker, 34) + CHIP(34) + 20, 2)
+    return {"name": name.upper(), "line": line_text.upper(), "kicker": kicker.upper(), "card": card, "lines": lines}
+
+
+def assemble(facts, fact_beat, result_line, engine_lines, cost_lines, list_lines, end_line, extra=False):
+    """Puts the reel together: hook fact (+ optional 2nd fact), result, engine, twist, list, end; then trims optional
+    lines until the voiced reel fits 30-45 s (estimate <= 41 s)."""
+    F = next(f for f in facts if f["id"] == pick_named(fact_beat, [f["id"] for f in facts]))
+    ep["hook"] = F["screen"]
+    l1, l2 = F["lines"]
+    a = line("hook", l1[0], l1[1], "hookStamp", l1[2])
+    a["at"] = "end"
+    v = [a]
+    if l2:
+        v.append(line("hook", l2[0], l2[1], None, l2[2]))
+    ep["fact"] = None
+    if F.get("second"):
+        ep["fact"] = F["second"]["screen"]
+        v.append(line("fact", *F["second"]["line"][:2], "factStamp", F["second"]["line"][2]))   # stamp lands with the name
+    if result_line:
+        v.append(result_line)
+    v += engine_lines + cost_lines + list_lines + [end_line]
+    for drop in ("costHead", "result", "fact", "listExtraLine"):
+        if estimate(v, extra) <= 42:
+            break
+        if drop == "fact":
+            v = [x for x in v if x["scene"] != "fact"]
+            ep["fact"] = None
+        elif drop == "costHead":
+            v = [x for x in v if x.get("cue") != "costHead"]
+        elif drop == "result":
+            v = [x for x in v if x["scene"] != "result"]
+        else:
+            v = [x for x in v if x.get("cue") != "listExtra"]
+    info["estimate_s"] = round(estimate(v, extra), 1)
+    ep["voice"] = v
+    return F
+
+
 today_note = f"{TODAY:%b} {TODAY.day}, {TODAY.year}"
+DATE_UP = today_note.upper()
+
 info = {"kind": args.kind, "date": args.date}
 
 # =====================================================================================================================
@@ -288,11 +477,48 @@ if args.kind == "op-starter":
                  name, 0.716)
     ep["title"] = f"{short_code} {name} Deck List"
     after = first_fit([f"{short_code} · {name}", name, short_code], 58, CHIP(58), 2)
-    ep["hook"] = pick("op-starter-screen", [
-        {"small": "STARTER DECK", "big": short_code, "after": first_fit([name, short_code], 58, CHIP(58), 2)},
-        {"small": "EVERY CARD IN", "big": short_code, "after": first_fit([name, short_code], 58, CHIP(58), 2)},
-        {"small": f"LEADER {leader_name}".upper() if fits(f"LEADER {leader_name}", 60) else "STARTER DECK", "big": short_code, "after": after}])
-    ep["hook"] = dict(ep["hook"], card=cards[L]["card"])
+    rules = op_rules()
+    pw = lambda n: (db.get(n) or [None] * 6)[5] or 0
+    nw = w(num)
+    Ls, Lp = say_name(leader_name), leader_name
+    facts = []
+    bans = [n for n in cards if n in (rules.get("ban") or [])]
+    if bans:
+        c1 = cards[bans[0]]["card"]
+        eff = (rules.get("effective") or "").upper()
+        scr = fact_screen("THIS STARTER CAME WITH", c1["name"], "BANNED",
+                          first_body([f"OFFICIAL BAN LIST · BANDAI · {eff}", f"BAN LIST · BANDAI · {DATE_UP}"]), c1)
+        if scr:
+            facts.append({"id": "ban", "screen": scr, "cap": f"It came with {c1['name']}, banned today (Bandai ban list).",
+                          "lines": [sl(pick("op-ban-hook", ["Starter deck {n} came with {x}.", "{x} came in this starter deck."]), c1["name"], n=nw),
+                                    sl(pick("op-ban-hook2", ["Today, it's banned.", "You can't even play it today."]))]})
+    chars = sorted([n for n in cards if n != L and cards[n]["type"] == "Character"], key=lambda n: (-pw(n), -cards[n]["n"], n))
+    if chars and pw(chars[0]) >= 7000:
+        c = cards[chars[0]]
+        scr = fact_screen(first_fit([f"THE BIGGEST HITTER IN {short_code}", "THE BIGGEST HITTER"], 58), f"{pw(chars[0])} POWER",
+                          f"x{c['n']}" if c["n"] > 1 else short_code, first_body([f"{short_code} CARD DATA · {DATE_UP}"]), c["card"], "gold")
+        if scr:
+            facts.append({"id": "power", "screen": scr, "cap": f"Biggest hitter: {c['card']['name']}, {pw(chars[0])} power.",
+                          "lines": [sl(pick("op-power-hook", ["{x} hits for {p} power.", "{p} power. That's {x}."]), c["card"]["name"], p=w(pw(chars[0]))),
+                                    sl(pick("op-power-hook2", ["Straight out of a starter deck.", "And it comes in a starter."]))]})
+    srs = sorted([n for n in cards if n != L and rar(n) in ("SR", "SEC")], key=lambda n: (rar(n) != "SEC", -pw(n), n))
+    if srs:
+        c = cards[srs[0]]
+        word = "SECRET RARE" if rar(srs[0]) == "SEC" else "SUPER RARE"
+        scr = fact_screen(first_fit([f"THE {word} IN {short_code}", f"THE {word}"], 58), c["card"]["name"], word,
+                          first_body([f"{short_code} CARD LIST · LIMITLESS TCG · {DATE_UP}", f"{short_code} · {DATE_UP}"]), c["card"], "gold")
+        if scr:
+            facts.append({"id": "rare", "screen": scr, "cap": f"The {word.lower()} in the box: {c['card']['name']}.",
+                          "lines": [sl(pick("op-rare-hook", ["Every copy of starter deck {n} has a {r} inside.", "This starter comes with a {r}."]), n=nw, r=word.lower()),
+                                    sl("{x}.", c["card"]["name"])]})
+    life = (db.get(L) or [None] * 8)[7]
+    scr = fact_screen("THIS STARTER IS LED BY", leader_name, f"{life} LIFE" if life else "LEADER",
+                      first_body([f"{short_code} CARD DATA · {DATE_UP}"]), cards[L]["card"], "gold")
+    if scr or not facts:
+        scr = scr or fact_screen("STARTER DECK", short_code, "LEADER", first_body([f"{short_code} · {DATE_UP}"]), cards[L]["card"], "gold")
+        facts.append({"id": "leader", "screen": scr, "cap": f"Leader: {leader_name}" + (f", {life} life." if life else "."),
+                      "lines": [sl("{x} leads this deck" + (f" with {w(life)} life." if life else "."), leader_name),
+                                sl(pick("op-leader-hook2", ["Starter deck {n}, {d}.", "This is {d}."]), n=nw, d=say_name(name))]})
     ep["result"] = {"stamp": first_fit(["STARTER DECK", "STARTER"], 130, 80, 4), "event": name.upper(), "players": 0,
                     "when": first_fit([f"51 CARDS + 10 DON!! · {month}", "51 CARDS + 10 DON!!"], 44, CHIP(44), 2)}
     label = first_fit([f"{COLOR_WORD.get(colors[0], '')} · {name}".strip(" ·"), name, COLOR_WORD.get(colors[0], "")], 40, CHIP(40), 2)
@@ -305,52 +531,35 @@ if args.kind == "op-starter":
                   "note": f"Cheapest printing, market price · TCGplayer · {today_note}"}
     end_name = next((t for t in (short_code + " " + name, name, re.sub(r"\.(?=\S)", " ", name).replace("  ", " "), leader_name)
                      if wrap_ok(t, 118, 2)), re.sub(r"\.(?=\S)", " ", leader_name))   # "RED EDWARD.NEWGATE" is one word: too wide (2026-12-15)
-    ep["end"] = {"name": end_name.upper(),
-                 "line": first_fit(["ONE PIECE · STARTER DECK", "STARTER DECK"], 36, CHIP(36), 2)}
+    mvp_n = next((n for n in sorted([n for n in chars if n not in keys], key=lambda n: (-cards[n]["n"], -pw(n), n))), keys[-1])
+    end_t, kicker = pick("op-starter-end2", [
+        ("Be honest. {x} won more games than the leader did.", "THE REAL MVP"),
+        ("Everyone who sleeved this up remembers {x}.", "KITCHEN TABLE HERO"),
+        ("And if you played it back then, {x} carried every game.", "THE REAL MVP")])
+    ep["end"] = end_screen([short_code + " " + name, name, re.sub(r"\.(?=\S)", " ", name), leader_name],
+                           first_fit(["ONE PIECE · STARTER DECK", "STARTER DECK"], 34, CHIP(34), 2), kicker, cards[mvp_n]["card"])
     ep["source"] = {"counts": counts, "counts_from": "Limitless TCG" if not args.counts else "weekly/state.json op_counts", "code": code}
 
-    Ls, Lp = say_name(leader_name), leader_name
     k = [cards[x] for x in keys]
-    nw = w(num)
     v = []
-    h = pick("op-starter-hook", [
-        (f"Starter deck {nw}.", f"{name}!"),
-        (f"Everything inside starter deck {nw}.", f"{name}."),
-        (f"{Ls} leads this one.", f"Starter deck {nw}, {name}."),
-        (f"Here's the full list for starter deck {nw}.", f"{name}" + (f", from {month_say}." if month_say else ".")),
-        (f"Card by card, starter deck {nw}.", f"{name}!")])
-    h_show = [x.replace(Ls, Lp) for x in h]
-    v.append(line("hook", h[0], h_show[0], "hookSlam", [Lp] if Ls in h[0] else ()))
-    v.append(line("hook", say_name(h[1]), h_show[1], "hookWon"))
-    r = pick("op-starter-result", [("Fifty-one cards, plus ten DON.", None), (f"{Ls} up front, fifty cards behind.", Lp),
-                                   ((f"Released {month_say}. Fifty-one cards, ten DON." if month_say else "Fifty-one cards and ten DON."), None)])
-    v.append(line("result", r[0], r[0].replace(Ls, Lp), "resStamp", [r[1]] if r[1] else ()))
+    r = pick("op-starter-result2", [f"This is starter deck {nw}, {name}.", f"Starter deck {nw}. {name}.",
+                                    (f"Starter deck {nw}, from {month_say}." if month_say else f"Starter deck {nw}, {name}.")])
+    result_line = line("result", say_name(r), r, "resStamp")
     lead = pick("op-starter-engine", ["Leader {L},", "{L} leads,", "The leader, {L},"])
-    if "leads" in h[0]:
-        lead = "Leader {L},"
     v.append(line("engine", lead.format(L=Ls), lead.format(L=Lp), "engine0", [Lp]))
     for i, c in enumerate(k):
         sp, sh = count_phrase(c["n"], c["card"]["name"], say_name(c["card"]["name"]))
         pre = "and " if i == len(k) - 1 else ""
         end = "." if i == len(k) - 1 else ","
         v.append(line("engine", pre + sp + end, pre + sh + end, f"engine{i + 1}", [c["card"]["name"]]))
+    strip = lambda c: {k_: c[k_] for k_ in ("card", "n", "each")}
+    order, flag, cost_lines, twist_cap = twist([strip(cards[L])] + [strip(c) for c in k], "leader", total, "fifty-one")
+    ep["cost"] = {"title": pick("twist-title", ["THE TWIST", "PLOT TWIST", "WAIT FOR IT"]), "rows": order, "total": total, "flag": flag,
+                  "note": f"Cheapest printing, market price · TCGplayer · {today_note}"}
     li = pick("op-list", ["Here's all fifty cards, and the ten DON.", "All fifty cards, plus ten DON.", "The full fifty, and ten DON."])
-    v.append(line("list", li, li, "listMain"))
-    intro = pick("cost-intro", ["Now, the singles.", "Now the price tag.", "Here's what it costs.", ""])
-    if intro:
-        v.append(line("cost", intro))
-    lc = pick("op-starter-cost0", ["The leader, {m}.", "{L}, {m}."])
-    v.append(line("cost", lc.format(L=Ls, m=money_say(cards[L]["each"])), lc.format(L=Lp, m=money_say(cards[L]["each"])), "cost0",
-                  [Lp] if "{L}" in lc else ()))
-    for i, c in enumerate(k):
-        sp, sh = count_phrase(c["n"], c["card"]["name"], say_name(c["card"]["name"]))
-        m = money_say(c["n"] * c["each"])
-        v.append(line("cost", f"{sp}, {m}.", f"{sh}, {m}.", f"cost{i + 1}", [c["card"]["name"]]))
-    tot = pick("starter-total", ["Every card inside, {m}!", "The whole deck, {m}!", "All fifty-one cards, {m}!"])
-    v.append(line("cost", tot.format(m=money_say(total)), None, "costTotal"))
-    en = pick("op-starter-end", [f"{name}. Starter deck {nw}.", f"{name}. That's the whole box.", f"Starter deck {nw}, {name}."])
-    v.append(line("end", say_name(en), en, "endSlam"))
-    ep["voice"] = v
+    et = sl(end_t, cards[mvp_n]["card"]["name"])
+    F = assemble(facts, "op-starter-fact", result_line, v, cost_lines, [line("list", li, li, "listMain")],
+                 line("end", et[0], et[1], "endSlam", et[2]))
     nth = ORD.get(num, f"#{num}")
     sealed = None
     tg = next((g for g in get("https://tcgcsv.com/tcgplayer/68/groups", headers=UA)["results"] if (g.get("abbreviation") or "") == short_code), None)
@@ -368,7 +577,9 @@ if args.kind == "op-starter":
         f"Every card in {short_code} {name}, leader {leader_name}: the full 50 + 10 DON!!.",
         f"The full {short_code} {name} list, card by card, with leader {leader_name}."])
     caption = (first + "\n\n"
+               + F["cap"] + "\n"
                + f"Leader + key cards: {leader_name} (leader) · " + " · ".join(f"{c['card']['name']} x{c['n']}" for c in k) + "\n"
+               + twist_cap + "\n"
                + f"Every card inside, as singles: about ${round(total)}" + (f". Sealed: about ${round(sealed)}." if sealed else ".") + "\n\n"
                + f"Counts: Limitless TCG. Prices: TCGplayer, cheapest printing, {today_note}.\n"
                + "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n"
@@ -448,71 +659,100 @@ elif args.kind == "ygo-starter":
     key1 = key1 or by_atk[0]
     key2 = next(n for n in by_atk if n != key1)
     keys = [merged[key1], merged[key2]]
+    spells = sorted([n for n in merged if "Monster" not in merged[n]["type"] and merged[n]["n"] >= 2], key=lambda n: (-merged[n]["n"], -merged[n]["each"], n))
+    engine3 = [merged[spells[0]]] if spells else []
     others = sorted([r for r in main if r["card"]["name"] not in (key1, key2)], key=lambda r: -r["n"] * r["each"])
     ep = ep_base("YU-GI-OH STRUCTURE DECK", "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Counts: Yugipedia · Prices: TCGplayer · Fan-made, not affiliated",
                  short, 0.686)
     ep["title"] = f"{set_name} Deck List"
-    ep["hook"] = dict(pick("ygo-starter-screen", [
-        {"small": "STRUCTURE DECK", "big": code.upper(), "after": first_fit([short, code.upper()], 58, CHIP(58), 2)},
-        {"small": "EVERY CARD IN", "big": code.upper(), "after": first_fit([short, code.upper()], 58, CHIP(58), 2)},
-        {"small": f"FROM {year}", "big": code.upper(), "after": first_fit([short, code.upper()], 58, CHIP(58), 2)}]), card=ref(key1))
-    ep["result"] = {"stamp": first_fit(["STRUCTURE DECK", "STRUCTURE"], 130, 80, 4), "event": short.upper(), "players": 0,
-                    "when": first_fit([f"{size} CARDS · {year}", f"{size} CARDS"], 44, CHIP(44), 2)}
-    ep["engine"] = {"title": "THE KEY CARDS", "label": "", "cards": [{"card": r["card"], "n": r["n"]} for r in keys]}
-    ep["list"] = {"main": [{"card": r["card"], "n": r["n"]} for r in main], "extra": [], "mainCount": size, "extraCount": 0}
-    ep["cost"] = {"title": "WHAT IT'S WORTH", "rows": [{k: r[k] for k in ("card", "n", "each")} for r in keys + others[:1]], "total": total,
-                  "note": f"Singles, market price · TCGplayer · {today_note}"}
-    ep["end"] = {"name": short.upper(), "line": first_fit([f"{code.upper()} · YU-GI-OH STRUCTURE DECK", f"{code.upper()} · STRUCTURE DECK"], 36, CHIP(36), 2)}
-    ep["source"] = {"code": code, "counts": "Yugipedia " + page, "tcgcsv_group": g["groupId"], "sealed_market": sealed,
-                    "rows": [{"code": r["code"], "name": r["name"], "n": r["n"]} for r in rows]}
     nw = w(num) if num < 100 else str(num)
     ys = year_say(year)
-    K1s, K1 = say_name(key1), key1
+    age = TODAY.year - int(year)
+    ban_of = lambda n: (info_by[n].get("banlist_info") or {}).get("ban_tcg")
+    facts = []
+    bans = sorted([n for n in merged if ban_of(n) in BAN_RANK], key=lambda n: (BAN_RANK[ban_of(n)], -merged[n]["each"], n))
+    ban_proof = first_body([f"TCG BAN LIST · YGOPRODECK · {DATE_UP}", f"TCG BAN LIST · {DATE_UP}"])
+    NOW = {"Forbidden": ["You can't even play it today.", "Today, it's forbidden."], "Banned": ["You can't even play it today.", "Today, it's forbidden."], "Limited": ["Today, you're allowed one copy.", "Today, it's limited to one."],
+           "Semi-Limited": ["Today, you're allowed two.", "Today, it's semi-limited."]}
+    if bans:
+        n1 = bans[0]
+        scr = fact_screen(first_fit([f"THIS {year} STARTER CAME WITH", "THIS STARTER CAME WITH"], 58), n1, BAN_STAMP[ban_of(n1)], ban_proof, ref(n1))
+        if scr:
+            f = {"id": "ban", "screen": scr, "cap": f"It came with {n1}, {BAN_STAMP[ban_of(n1)].title()} in the TCG today.",
+                 "lines": [sl(pick("ygo-ban-hook", ["This starter came with {x}.", "Structure deck {n} came with {x}.", "{x} came in this starter deck."]), n1, n=nw),
+                           sl(pick("ygo-ban-hook2-" + ban_of(n1), NOW[ban_of(n1)]))]}
+            if len(bans) > 1:
+                n2 = bans[1]
+                s2 = fact_screen("AND IN THE SAME BOX", None, BAN_STAMP[ban_of(n2)], ban_proof, ref(n2))
+                if s2:
+                    word = {"Forbidden": "banned", "Banned": "banned", "Limited": "limited", "Semi-Limited": "semi-limited"}[ban_of(n2)]
+                    f["second"] = {"screen": s2, "line": sl("{x}. Also " + word + ".", n2)}
+                    f["cap"] += f" {n2} too ({BAN_STAMP[ban_of(n2)].title()})."
+            facts.append(f)
+    mons = sorted([n for n in merged if "Monster" in merged[n]["type"]], key=lambda n: (-(info_by[n].get("atk") or 0), n))
+    if mons and (info_by[mons[0]].get("atk") or 0) >= 2400:
+        b = mons[0]
+        atk = info_by[b]["atk"]
+        scr = fact_screen(first_fit([f"THE {year} STARTER BOSS", "THE STARTER BOSS"], 58), f"{atk} ATK", code.upper(),
+                          first_body([f"CARD DATA · YGOPRODECK · {DATE_UP}"]), ref(b), "gold")
+        if scr:
+            facts.append({"id": "atk", "screen": scr, "cap": f"The boss: {b}, {atk} ATK.",
+                          "lines": [sl(pick("ygo-atk-hook", ["{x}. {a} attack.", "A {a} attack boss, {x}."]), b, a=w(atk)),
+                                    sl(pick("ygo-atk-hook2", ["Straight out of a starter deck.", "And it came in a starter."]))]})
+    if age >= 5:
+        scr = fact_screen(f"OPENED IN {year}", f"{age} YEARS AGO", code.upper(),
+                          first_body([f"{code.upper()} · TCG RELEASE {year} · TCGPLAYER"]), ref(key1), "gold")
+        if scr:
+            facts.append({"id": "age", "screen": scr, "cap": f"Released {year}, {age} years ago.",
+                          "lines": [sl(pick("ygo-age-hook", ["{a} years ago, this was the deck to buy.", "This box is {a} years old."]), a=cap(w(age)) if True else ""),
+                                    sl("Structure deck {n}, {d}.", n=nw, d=say_name(short))]})
+    if not facts:
+        facts.append({"id": "deck", "screen": fact_screen("STRUCTURE DECK", code.upper(), f"{size} CARDS", first_body([f"{code.upper()} · {DATE_UP}"]), ref(key1), "gold"),
+                      "cap": "", "lines": [sl("Structure deck {n}, card by card.", n=nw), sl("{d}.", d=say_name(short))]})
+    ep["result"] = {"stamp": code.upper(), "event": short.upper(), "players": 0,
+                    "when": first_fit([f"{size} CARDS · {year}", f"{size} CARDS"], 44, CHIP(44), 2)}
+    ep["engine"] = {"title": pick("ygo-starter-etitle", ["THE GAME PLAN", "THE KEY CARDS"]), "label": "", "cards": [{"card": r["card"], "n": r["n"]} for r in keys + engine3]}
+    ep["list"] = {"main": [{"card": r["card"], "n": r["n"]} for r in main], "extra": [], "mainCount": size, "extraCount": 0}
+    mvp = next((n for n in sorted([n for n in merged if "Monster" in merged[n]["type"] and n not in (key1, key2)],
+                                  key=lambda n: (-merged[n]["n"], -(info_by[n].get("atk") or 0), n))), key2)
+    end_t, kicker = pick("ygo-starter-end2", [
+        ("And if you played it back then, {x} did all the heavy lifting.", "THE REAL MVP"),
+        ("Everyone who opened this box remembers {x}.", "BOX CLASSIC"),
+        ("Be honest. {x} won you more duels than the boss ever did.", "THE REAL MVP")])
+    ep["end"] = end_screen([short, code.upper()], first_fit([f"{code.upper()} · {year}", code.upper()], 34, CHIP(34), 2), kicker, ref(mvp))
+    ep["source"] = {"code": code, "counts": "Yugipedia " + page, "tcgcsv_group": g["groupId"], "sealed_market": sealed,
+                    "rows": [{"code": r["code"], "name": r["name"], "n": r["n"]} for r in rows]}
     v = []
-    h = pick("ygo-starter-hook", [
-        (f"Structure deck {nw}, from {ys}.", f"{short}!"),
-        (f"Everything inside structure deck {nw}.", f"{short}."),
-        (f"Back to {ys}. Structure deck {nw}.", f"{short}!"),
-        (f"{K1s} leads this one.", f"Structure deck {nw}, {short}."),
-        (f"Card by card, structure deck {nw}.", f"{short}.")])
-    v.append(line("hook", h[0], h[0].replace(K1s, K1), "hookSlam", [K1] if K1s in h[0] else ()))
-    v.append(line("hook", say_name(h[1]), h[1], "hookWon"))
     ordinal = ORD.get(num, "")
-    r = pick("ygo-starter-result", [f"{w(size).capitalize()} cards, straight out of the box.",
-                                    (f"The {ordinal} structure deck ever. {w(size).capitalize()} cards." if ordinal else f"{w(size).capitalize()} cards in the box."),
-                                    f"{w(size).capitalize()} cards, released {ys}."])
-    v.append(line("result", r, r, "resStamp"))
-    for i, c in enumerate(keys):
+    r = pick("ygo-starter-result2", [f"This is structure deck {nw}, {short}.", f"Structure deck {nw}. {short}.",
+                                     (f"The {ordinal} structure deck ever. {short}." if ordinal else f"Structure deck {nw}, {short}.")])
+    result_line = line("result", say_name(r), r, "resStamp")
+    for i, c in enumerate(keys + engine3):
         sp, sh = count_phrase(c["n"], c["card"]["name"], say_name(c["card"]["name"]))
         if i == 0:
-            t = pick("ygo-starter-engine", ["{x} at the top,", "{x} first,", "Up front, {x},"])
-            v.append(line("engine", t.format(x=sp), t.format(x=sh), "engine0", [c["card"]["name"]]))
+            t = pick("ygo-starter-engine", ["The boss, {x}.", "{x} at the top.", "Up front, {x}."])
+        elif i == 1:
+            t = pick("ygo-starter-engine2", ["Then {x}.", "Right behind it, {x}.", "Next, {x}."])
         else:
-            t = pick("ygo-starter-engine2", ["and {x} right behind it.", "then {x}.", "and {x}."])
-            v.append(line("engine", t.format(x=sp), t.format(x=sh), "engine1", [c["card"]["name"]]))
-    li = pick("ygo-list", [f"Here's all {w(size)} cards.", f"All {w(size)} cards in the deck.", f"The full {w(size)}."])
-    v.append(line("list", li, li, "listMain"))
-    intro = pick("cost-intro", ["Now, the singles.", "Now the price tag.", "Here's what it's worth.", ""])
-    if intro:
-        v.append(line("cost", intro))
-    cr = ep["cost"]["rows"]
-    for i, c in enumerate(cr):
-        sp, sh = count_phrase(c["n"], c["card"]["name"], say_name(c["card"]["name"]))
-        m = money_say(c["n"] * c["each"])
-        tail = ", the priciest card" if i == 2 and c is cr[2] and c["n"] * c["each"] >= max(x["n"] * x["each"] for x in cr) else ""
-        v.append(line("cost", f"{sp}{tail}, {m}.", f"{sh}{tail}, {m}.", f"cost{i}", [c["card"]["name"]]))
-    tot = pick("starter-total", ["Every card inside, {m}!", "The whole deck, {m}!", "All {n} cards, {m}!"])
-    v.append(line("cost", tot.format(m=money_say(total), n=w(size)), None, "costTotal"))
-    en = pick("ygo-starter-end", [f"{short}. Structure deck {nw}.", f"{short}. That's the whole box.", f"Structure deck {nw}, {short}."])
-    v.append(line("end", say_name(en), en, "endSlam"))
-    ep["voice"] = v
+            t = pick("ygo-starter-engine3", ["And {x} hold it together.", "Plus {x}."]) if c["n"] > 1 else "And {x}."
+        v.append(line("engine", t.format(x=sp), t.format(x=sh), f"engine{i}", [c["card"]["name"]]))
+    strip = lambda r: {k_: r[k_] for k_ in ("card", "n", "each")}
+    order, flag, cost_lines, twist_cap = twist([strip(r) for r in keys + others[:1]], "boss", total, w(size))
+    ep["cost"] = {"title": pick("twist-title", ["THE TWIST", "PLOT TWIST", "WAIT FOR IT"]), "rows": order, "total": total, "flag": flag,
+                  "note": f"Singles, market price · TCGplayer · {today_note}"}
+    li = pick("ygo-list", ["Here's every single one.", "Here's the full list.", "And here's the whole box, card by card."])
+    et = sl(end_t, mvp)
+    F = assemble(facts, "ygo-starter-fact", result_line, v, cost_lines, [line("list", li, li, "listMain")],
+                 line("end", et[0], et[1], "endSlam", et[2]))
     title = pick("ygo-starter-title", [f"{short} {code.upper()} Deck List: All {size} Cards", f"{code.upper()} {short} Structure Deck List",
                                        f"{short} ({code.upper()}) Structure Deck: Every Card"])
     caption = (pick("ygo-starter-caption", [
         f"Yu-Gi-Oh! Structure Deck: {short} ({code.upper()}) deck list: all {size} cards, from {year}.",
         f"Every card in {short} ({code.upper()}), the {ordinal or 'classic'} Yu-Gi-Oh! structure deck: the full {size}.",
         f"The full {short} ({code.upper()}) list, card by card, led by {key1}."]) + "\n\n"
-        + "Key cards: " + " · ".join(f"{c['card']['name']} x{c['n']}" for c in keys) + "\n"
+        + (F["cap"] + "\n" if F["cap"] else "")
+        + "Key cards: " + " · ".join(f"{c['card']['name']} x{c['n']}" for c in keys + engine3) + "\n"
+        + twist_cap + "\n"
         + f"Every card inside, as singles: about ${round(total)}" + (f". Sealed: about ${round(sealed)}." if sealed else ".") + "\n\n"
         + f"Card counts: Yugipedia. Prices: TCGplayer market, {today_note}.\n"
         + "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n"
@@ -533,6 +773,9 @@ elif args.kind == "ygo-meta":
     PLACE = {"Winner": 1, "Runner-Up": 2, "Top 4": 4}
     cand = [d for d in decks if d.get("tournamentPlacement") in PLACE and age_days(d.get("submit_date")) <= 10
             and d["deck_name"].lower() not in avoid]
+    if args.deck:   # rebuild of a queued reel: the same deck + event
+        cand = [d for d in decks if d.get("tournamentPlacement") in PLACE and d["deck_name"].strip().lower() == args.deck.lower()
+                and args.event.lower() in (d.get("tournamentName") or "").lower()]
     if not cand:
         raise SystemExit("no fresh Yu-Gi-Oh! meta deck (Winner / Runner-Up / Top 4, last 10 days) that wasn't used lately")
     cand.sort(key=lambda d: (PLACE[d["tournamentPlacement"]], -int(d.get("tournamentPlayerCount") or 0), age_days(d.get("submit_date"))))
@@ -611,7 +854,10 @@ elif args.kind == "op-meta":
         except ValueError:
             continue
         pm = re.match(r"(1st|2nd|T4|T8|Top ?4|Top ?8)", placing, re.I)
-        if not pm or (TODAY - d).days > 10 or dname.lower() in avoid:
+        if args.deck:   # rebuild of a queued reel: the same deck + event
+            if not pm or dname.lower() != args.deck.lower() or args.event.lower() not in f"{tourn} {country}".lower():
+                continue
+        elif not pm or (TODAY - d).days > 10 or dname.lower() in avoid:
             continue
         p = pm.group(1).lower().replace(" ", "")
         place = {"1st": 1, "2nd": 2, "t4": 4, "top4": 4, "t8": 8, "top8": 8}[p]
@@ -689,50 +935,100 @@ if args.kind.endswith("meta"):
     pf = {1: "first place", 2: "second place", 4: "top four", 8: "top eight"}[place]
     ev_say, ev_txt = info["ev_say"], info["ev_txt"]
     D, Ds = dname, say_name(dname)
-    v = []
     pl_w = w(players) if players else ""
-    hooks = [(f"This {Ds} list {verb} {ev_say}.", "Here's the exact list."),
-             (f"{Ds} just {verb} {ev_say}.", "Card for card, here it is."),
-             (f"The {Ds} list that {verb} {ev_say}.", "Every card in it.")]
+    when_up = f"{when_d:%b} {when_d.day}, {when_d.year}".upper()
+    src_up = "ONEPIECETOPDECKS" if OP else "YGOPRODECK"
+    facts = []
+    # hook fact 1: the result itself (players + placing)
+    hk = hook_card if not OP else cards[L]["card"]
+    small = {1: "THIS LIST BEAT", 2: "2ND PLACE OUT OF", 4: "TOP 4 OUT OF", 8: "TOP 8 OUT OF"}[place] if players else "FRESH RESULT"
+    scr = fact_screen(small, f"{players} PLAYERS" if players else {1: "1ST", 2: "2ND", 4: "TOP 4", 8: "TOP 8"}[place], place_full,
+                      first_body([f"{event} · {when_up}".upper(), f"{src_up} · {when_up}"]), hk, "gold")
+    hooks = [(f"This {Ds} list {verb} {ev_say}.", "Here's the exact list."), (f"{Ds} just {verb} {ev_say}.", "Card for card, here it is.")]
     if players:
         hooks.append((f"{cap(pl_w)} players, and {Ds} {verb2}.", "Here's the list."))
     h = pick("meta-hook", hooks)
-    v.append(line("hook", h[0], h[0].replace(Ds, D), "hookSlam", [D]))
-    v.append(line("hook", h[1], h[1], "hookWon"))
+    if scr:
+        facts.append({"id": "result", "screen": scr, "cap": "", "lines": [(h[0], h[0].replace(Ds, D), [D]), (h[1], h[1], ())]})
+    if OP:
+        pool = [c for n, c in cards.items() if n != L]
+        boss, boss_word = cards[L], "leader"
+        val = lambda c: c["n"] * c["each"]
+    else:
+        pool = [r for r in main_rows + extra_rows]
+        boss, boss_word = engine[0], "boss"
+        val = lambda r: r["n"] * r["each"]
+        ban_of = lambda r: (inf[r["id"]].get("banlist_info") or {}).get("ban_tcg")
+        lim = sorted([r for r in pool if ban_of(r) in ("Limited", "Semi-Limited")], key=lambda r: -r["each"])
+        if lim:
+            r = lim[0]
+            scr = fact_screen("THIS LIST STILL RUNS", r["card"]["name"], BAN_STAMP[ban_of(r)],
+                              first_body([f"TCG BAN LIST · YGOPRODECK · {DATE_UP}", f"TCG BAN LIST · {DATE_UP}"]), r["card"])
+            word = {"Limited": "limited", "Semi-Limited": "semi-limited"}[ban_of(r)]
+            if scr:
+                facts.append({"id": "limited", "screen": scr, "cap": f"It still runs {r['card']['name']} ({word} in the TCG).",
+                              "lines": [sl(pick("meta-lim-hook", ["{x} is " + word + ".", "{x}. Still " + word + " today."]), r["card"]["name"]),
+                                        sl(f"And the list that {verb} {{ev}} still made room for it.", ev=ev_say)]})
+    eng_names = {c["card"]["name"] for c in engine}
+    many = sorted([c for c in pool if c["n"] == (4 if OP else 3) and c["card"]["name"] in eng_names], key=lambda c: -c["each"])
+    if many:
+        c = many[0]
+        scr = fact_screen(f"{w(c['n']).upper()} COPIES OF", c["card"]["name"], place_full, first_body([f"DECK: {src_up} · {when_up}"]), c["card"], "gold")
+        if scr:
+            facts.append({"id": "copies", "screen": scr, "cap": f"{c['n']} copies of {c['card']['name']}.",
+                          "lines": [sl(pick("meta-copies-hook", ["{n} copies of {x}.", "This list maxes out {x}."]), c["card"]["name"], n=cap(w(c["n"]))),
+                                    sl(f"That's how {{d}} {verb2}.", d=Ds)]})
+    tech = sorted([c for c in pool if c["n"] == 1 and c["card"]["name"] not in eng_names and not STAPLES_ANY.search(c["card"]["name"])
+                   and c["card"]["name"] != "DON!!"], key=lambda c: -c["each"])
+    if tech:
+        c = tech[0]
+        scr = fact_screen("THE ONE-OF TECH", c["card"]["name"], "1 COPY", first_body([f"DECK: {src_up} · {when_up}"]), c["card"], "gold")
+        if scr:
+            facts.append({"id": "tech", "screen": scr, "cap": f"The one-of tech: {c['card']['name']}.",
+                          "lines": [sl(pick("meta-tech-hook", ["Just one copy of {x}.", "One {x}. That's the tech."]), c["card"]["name"]),
+                                    sl(f"In the {{d}} list that {verb} {{ev}}.", d=Ds, ev=ev_say)]})
     res = [f"{cap(pf)}, out of {pl_w} players." if players else f"{cap(pf)}, {ev_say}.", f"{cap(pf)} at {ev_say}."]
     r = pick("meta-result", res)
-    v.append(line("result", r, r, "resStamp"))
+    result_line = line("result", r, r, "resStamp")
+    v = []
     for i, c in enumerate(engine):
         nm = c["card"]["name"]
         if OP and i == 0:
-            t = pick("op-meta-engine", ["Leader {x},", "{x} leads,", "The leader, {x},"])
+            t = pick("op-meta-engine", ["Leader {x}.", "{x} leads.", "The leader, {x}."])
             v.append(line("engine", t.format(x=say_name(nm)), t.format(x=nm), "engine0", [nm]))
             continue
         sp, sh = count_phrase(c["n"], nm, say_name(nm))
         pre = "and " if i == len(engine) - 1 else ""
         end = "." if i == len(engine) - 1 else ","
         v.append(line("engine", pre + sp + end, pre + sh + end, f"engine{i}", [nm]))
+    lst = []
     if OP:
         li = pick("op-list", ["Here's all fifty cards, and the ten DON.", "All fifty cards, plus ten DON.", "The full fifty, and ten DON."])
-        v.append(line("list", li, li, "listMain"))
+        lst.append(line("list", li, li, "listMain"))
     else:
         li = pick("ygo-list", [f"Here's all {w(len(main_ids))} cards.", f"All {w(len(main_ids))} cards in the main deck.", f"The full {w(len(main_ids))}."])
-        v.append(line("list", li, li, "listMain"))
+        lst.append(line("list", li, li, "listMain"))
         if extra_ids:
             ex = pick("ygo-extra", [f"And {w(len(extra_ids))} in the extra deck.", f"Plus {w(len(extra_ids))} in the extra deck."])
-            v.append(line("list", ex, ex, "listExtra"))
-    intro = pick("meta-cost-intro", ["Now, where the money goes.", "Now the price tag.", "Here's what it costs.", ""])
-    if intro:
-        v.append(line("cost", intro))
-    for i, c in enumerate(ep["cost"]["rows"]):
-        sp, sh = count_phrase(c["n"], c["card"]["name"], say_name(c["card"]["name"]))
-        m = money_say(c["n"] * c["each"])
-        v.append(line("cost", f"{sp}, {m}.", f"{sh}, {m}.", f"cost{i}", [c["card"]["name"]]))
-    tot = pick("meta-total", ["The whole deck, {m}!", "All of it, {m}!", "Every card, {m}!"])
-    v.append(line("cost", tot.format(m=money_say(total)), None, "costTotal"))
-    en = pick("meta-end", [f"{Ds}. {cap(pf)} at {ev_say}.", f"{Ds}, {pf}.", f"That's {Ds}. {cap(pf)}."])
-    v.append(line("end", en, en.replace(Ds, D), "endSlam", [D]))
-    ep["voice"] = v
+            lst.append(line("list", ex, ex, "listExtra"))
+    strip = lambda c: {k_: c[k_] for k_ in ("card", "n", "each")}
+    rest = sorted([c for c in pool if c["card"]["name"] != boss["card"]["name"]], key=lambda c: -val(c))[:2]
+    order, flag, cost_lines, twist_cap = twist([strip(boss)] + [strip(c) for c in rest], boss_word, total, "the")
+    for x in cost_lines:   # "All the cards together" reads fine; the count is on screen
+        x["say"] = x["say"].replace("All the cards together", "Every card together")
+        x["show"] = x["show"].replace("All the cards together", "Every card together")
+    ep["cost"] = {"title": pick("twist-title", ["THE TWIST", "PLOT TWIST", "WAIT FOR IT"]), "rows": order, "total": total, "flag": flag,
+                  "note": ep["cost"]["note"]}
+    mv = sorted([c for c in engine[1 if OP else 0:] if c["card"]["img"] != hk["img"]] or engine, key=lambda c: -c["n"])[0]
+    end_t, kicker = pick("meta-end2", [
+        ("And everyone who sat across from it remembers {x}.", "THE REAL MVP"),
+        ("If you played against it, you already know {x}.", "TABLE TERROR"),
+        ("{n} copies of {x}. Everyone at the table saw it coming.", "THE REAL MVP")])
+    et = sl(end_t, mv["card"]["name"], n=cap(w(mv["n"])))
+    ep["end"] = end_screen([D, mv["card"]["name"]] if not OP else [D, leader_name], first_fit([f"{place_full} · {event}", place_full], 34,
+                           CHIP(34) + width(kicker, 34) + CHIP(34) + 20, 2), kicker, mv["card"])
+    F = assemble(facts, ("op" if OP else "ygo") + "-meta-fact", result_line, v, cost_lines, lst,
+                 line("end", et[0], et[1], "endSlam", et[2]), extra=bool(not OP and extra_ids))
     game = "One Piece" if OP else "Yu-Gi-Oh!"
     title = pick("meta-title", [f"{D} Deck List: {pf.title()} at {event}", f"{D} {pf.title()} Deck List ({event})", f"{D}: The {pf.title()} List from {event}"])
     if len(title) > 60:
@@ -745,13 +1041,13 @@ if args.kind.endswith("meta"):
     eng = " · ".join(f"{c['card']['name']} x{c['n']}" for c in engine)
     money = " · ".join(f"{c['card']['name']} x{c['n']} (${c['n'] * c['each']:.2f})" for c in ep["cost"]["rows"])
     if OP:
-        caption = (first + "\n\n" + f"Leader + key cards: {eng}\nWhere the money goes: {money}\nWhole deck: about ${round(total)} with the cheapest copies.\n\n"
+        caption = (first + "\n\n" + (F["cap"] + "\n" if F["cap"] else "") + twist_cap + "\n" + f"Leader + key cards: {eng}\nWhere the money goes: {money}\nWhole deck: about ${round(total)} with the cheapest copies.\n\n"
                    + f"Deck: OnePieceTopDecks. Prices: TCGplayer, cheapest printing, {today_note}.\n"
                    + "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n#onepiecetcg #onepiececardgame #optcg #tcg #optcgdecklist")
         place_tag = {1: "1st", 2: "2nd", 4: "Top 4", 8: "Top 8"}[place]
         info["label"] = f"Deck List: {D} {event} {place_tag} (One Piece meta)"
     else:
-        caption = (first + "\n\n" + f"Engine: {eng}\nWhere the money goes: {money}\nWhole deck: about ${round(total)} with the cheapest copies.\n\n"
+        caption = (first + "\n\n" + (F["cap"] + "\n" if F["cap"] else "") + twist_cap + "\n" + f"Engine: {eng}\nWhere the money goes: {money}\nWhole deck: about ${round(total)} with the cheapest copies.\n\n"
                    + f"Deck: YGOPRODeck Tournament Meta Decks (TCG). Prices: TCGplayer, cheapest printing, {today_note}.\n"
                    + "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg")
         place_tag = {1: "1st", 2: "2nd", 4: "Top 4"}[place]
@@ -759,15 +1055,28 @@ if args.kind.endswith("meta"):
     info["slug"] = ("op-meta-" if OP else "ygo-meta-") + re.sub(r"[^a-z0-9]+", "-", D.lower()).strip("-")
 
 # ---------- safe box + text checks ----------
-for k, size, extra, sp in [("hook.after", 58, CHIP(58), 2), ("result.when", 44, CHIP(44), 2), ("end.line", 36, CHIP(36), 2), ("engine.label", 40, CHIP(40), 2)]:
+for k, size, extra, sp in [("result.when", 44, CHIP(44), 2), ("engine.label", 40, CHIP(40), 2)]:
     a, b = k.split(".")
     t = ep[a].get(b) or ""
     if t and not fits(t, size, extra, sp):
         SAFE_PROBLEMS.append(f"{k} '{t}' is wider than the safe box")
-for k, size, lines in [("hook.big", 170, 1), ("hook.small", 60, 1), ("end.name", 118, 2), ("result.event", 104, 3)]:
+for k, size, lines in [("end.name", 104, ep["end"].get("lines", 2)), ("result.event", 104, 3)]:
     a, b = k.split(".")
     if not wrap_ok(ep[a][b], size, lines):
         SAFE_PROBLEMS.append(f"{k} '{ep[a][b]}' does not fit the safe box")
+for sc in ("hook", "fact"):   # new look: headline, stamp and source line measured again (fact_screen chose sizes that fit)
+    F_ = ep.get(sc)
+    if not F_:
+        continue
+    if not wrap_ok(F_["small"], 58, 1) or (F_.get("big") and not wrap_ok(F_["big"], F_["bigSize"], F_["lines"])):
+        SAFE_PROBLEMS.append(f"{sc} headline does not fit the safe box")
+    if not fits(F_["stamp"], F_["stampSize"], 2 * 30 + 20 + 40, 4) or not body_fits(F_["proof"]):
+        SAFE_PROBLEMS.append(f"{sc} stamp or source line wider than the safe box")
+if width(ep["end"]["line"], 34) + width(ep["end"]["kicker"], 34) + 2 * CHIP(34) + 20 > SAFE_W:
+    SAFE_PROBLEMS.append("end chips wider than the safe box")
+if any(len(c["card"]["name"]) > 0 and not wrap_ok(c["card"]["name"], 46, 2) for c in ep["engine"]["cards"]):
+    SAFE_PROBLEMS.append("an engine card name does not fit two lines")
+ep["card3d_px"] = 900   # big cards are up to ~930 px tall now: Blender renders them at 900 px so they stay sharp
 if not fits(ep["result"]["stamp"], 130, 80, 4):
     SAFE_PROBLEMS.append(f"stamp '{ep['result']['stamp']}' is wider than the safe box")
 if not fits(ep["chip"], 44, CHIP(44), 2):
