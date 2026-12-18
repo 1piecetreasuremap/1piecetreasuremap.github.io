@@ -387,9 +387,12 @@ def twist(rows, boss_word, total, n_cards):
     if top is not boss and val(top) > val(boss) * 1.15 and val(top) >= 1:
         flag = f"BEATS THE {boss_word.upper()}"
         them = "them both" if len(order) == 3 else "it"
-        t = pick("twist-beats", ["But {x} beats {them}. {m}!", "And {x} costs more than the {b}. {m}!", "But the priciest one is {x}. {m}!"])
+        clear = all(val(top) >= val(r) * 1.15 for r in rows if r is not top)   # "beats them both" / "priciest" only when it really does
+        t = pick("twist-beats", ["But {x} beats {them}. {m}!", "And {x} costs more than the {b}. {m}!", "But the priciest one is {x}. {m}!"]
+                 if clear else ["And {x} costs more than the {b}. {m}!"])
         nm = top["card"]["name"]   # the name alone ("four copies of X costs" reads wrong; the count is on screen)
-        lines.append(line("cost", t.format(x=say_name(nm), them=them, m=m, b=boss_word), t.format(x=nm, them=them, m=m, b=boss_word), f"cost{k}", [nm]))
+        pre = "the character card " if nm == boss["card"]["name"] else ""   # ST-15: a character shares the leader's name
+        lines.append(line("cost", t.format(x=pre + say_name(nm), them=them, m=m, b=boss_word), t.format(x=pre + nm, them=them, m=m, b=boss_word), f"cost{k}", [nm]))
         cap_s = f"The twist: {top['card']['name']} (${val(top):.2f}) is worth more than the {boss_word} ({boss['card']['name']}, ${val(boss):.2f})."
     elif pct >= 15:
         flag = f"{pct}% OF THE DECK"
@@ -437,6 +440,9 @@ def assemble(facts, fact_beat, result_line, engine_lines, cost_lines, list_lines
         ep["fact"] = F["second"]["screen"]
         v.append(line("fact", *F["second"]["line"][:2], "factStamp", F["second"]["line"][2]))   # stamp lands with the name
     if result_line:
+        words = lambda t: set(re.findall(r"[a-z0-9]+", t.lower())) - {"this", "is", "the", "a", "and", "deck", "starter", "structure"}
+        if l2 and words(v[1]["say"]) <= words(result_line["say"]):   # never name the deck twice in a row (SD6, ST-15)
+            v.pop(1)
         v.append(result_line)
     v += engine_lines + cost_lines + list_lines + [end_line]
     for drop in ("costHead", "result", "fact", "listExtraLine", "hook2", "engineShort", "costShort"):
@@ -729,7 +735,7 @@ elif args.kind == "ygo-starter":
                           first_body([f"{code.upper()} · TCG RELEASE {year} · TCGPLAYER"]), ref(key1), "gold")
         if scr:
             facts.append({"id": "age", "screen": scr, "cap": f"Released {year}, {age} years ago.",
-                          "lines": [sl(pick("ygo-age-hook", ["{a} years ago, this was the deck to buy.", "This box is {a} years old."]), a=cap(w(age)) if True else ""),
+                          "lines": [sl(pick("ygo-age-hook", ["{a} years ago, this was the deck to buy.", "This box is {a} years old."]), a=w(age)),
                                     sl("Structure deck {n}, {d}.", n=nw, d=say_name(short))]})
     if not facts:
         facts.append({"id": "deck", "screen": fact_screen("STRUCTURE DECK", code.upper(), f"{size} CARDS", first_body([f"{code.upper()} · {DATE_UP}"]), ref(key1), "gold"),
