@@ -51,7 +51,9 @@ def run():
     channel = social._kit_id()
     msgs = sorted(bot.call("GET", "/channels/%s/messages?limit=100" % channel) or [], key=lambda m: int(m["id"]))
     q = social._load()
-    live = [i for i in q if i.get("ig") and i.get("th")]
+    # A post whose TikTok draft is still pending keeps its pictures (TikTok pulls them from the site): 2026-12-18,
+    # a ✅ removed 20261218-031143-product's picture before its draft went out.
+    live = [i for i in q if i.get("ig") and i.get("th") and not social._tt_pending(i)]
     gone_msgs, gone_files = 0, 0
     for group in _groups(msgs):
         if not any(_ticked(channel, m) for m in group):
