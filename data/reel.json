@@ -1,75 +1,84 @@
 {
- "made": "2026-12-17",
+ "made": "2026-12-18",
  "input": {
-  "then": "Dec 16",
-  "now": "Dec 17",
+  "then": "Dec 17",
+  "now": "Dec 18",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Shanks (065) (Alternate Art)",
-    "number": "OP13-065",
-    "percent": 94.95268138801262,
-    "before": 6.34,
-    "now": 12.36,
-    "pid": 657328,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657328_in_1000x1000.jpg"
-   },
-   {
-    "name": "Gol.D.Roger (003) (Alternate Art)",
-    "number": "OP13-003",
-    "percent": 93.83289124668435,
-    "before": 15.08,
-    "now": 29.23,
-    "pid": 657255,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657255_in_1000x1000.jpg"
-   },
-   {
-    "name": "Buggy (Premium Card Collection -Best Selection Vol. 6-)",
-    "number": "OP13-072",
-    "percent": 87.01298701298701,
-    "before": 6.16,
-    "now": 11.52,
-    "pid": 694879,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694879_in_1000x1000.jpg"
-   }
-  ],
-  "down": [
-   {
-    "name": "Event Pack Vol. 8",
-    "number": "",
-    "percent": -28.346080305927345,
-    "before": 20.92,
-    "now": 14.99,
-    "pid": 675734,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/675734_in_1000x1000.jpg"
-   },
-   {
     "name": "Brook (111)",
     "number": "OP09-111",
-    "percent": -27.659574468085104,
-    "before": 2.82,
-    "now": 2.04,
+    "percent": 38.23529411764705,
+    "before": 2.04,
+    "now": 2.82,
     "pid": 600754,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/600754_in_1000x1000.jpg"
    },
    {
-    "name": "Pica",
-    "number": "OP14-071",
-    "percent": -27.52475247524752,
-    "before": 5.05,
-    "now": 3.66,
-    "pid": 671869,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/671869_in_1000x1000.jpg"
+    "name": "Buggy (Premium Card Collection -Best Selection Vol. 6-)",
+    "number": "OP13-072",
+    "percent": 36.80555555555556,
+    "before": 11.52,
+    "now": 15.76,
+    "pid": 694879,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694879_in_1000x1000.jpg"
    },
    {
-    "name": "Vinsmoke Reiju (Gift Collection -ONE PIECE Heroines- Set)",
-    "number": "OP12-063",
-    "percent": -27.36572890025576,
-    "before": 3.91,
-    "now": 2.84,
-    "pid": 735318,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735318_in_1000x1000.jpg"
+    "name": "Gol.D.Roger (Store Tournament 2025 Vol. 4)",
+    "number": "P-107",
+    "percent": 35.83724569640063,
+    "before": 6.39,
+    "now": 8.68,
+    "pid": 668182,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668182_in_1000x1000.jpg"
+   },
+   {
+    "name": "Gina",
+    "number": "OP07-065",
+    "percent": 34.123222748815174,
+    "before": 8.44,
+    "now": 11.32,
+    "pid": 552116,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/552116_in_1000x1000.jpg"
+   }
+  ],
+  "down": [
+   {
+    "name": "Monkey.D.Luffy (016)",
+    "number": "OP18-016",
+    "percent": -25.20661157024793,
+    "before": 2.42,
+    "now": 1.81,
+    "pid": 733303,
+    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-016_EN.webp"
+   },
+   {
+    "name": "Nami (English Version 1st Anniversary Set)",
+    "number": "OP01-016",
+    "percent": -20.109336126751344,
+    "before": 305.48,
+    "now": 244.05,
+    "pid": 557286,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/557286_in_1000x1000.jpg"
+   },
+   {
+    "name": "Nami",
+    "number": "EB02-017",
+    "percent": -18.317653569452133,
+    "before": 18.07,
+    "now": 14.76,
+    "pid": 629110,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/629110_in_1000x1000.jpg"
+   },
+   {
+    "name": "Starter Deck 37: The Desert Princess and the Pirates Display",
+    "number": "",
+    "percent": -17.18172408694366,
+    "before": 135.26,
+    "now": 112.02,
+    "pid": 735363,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735363_in_1000x1000.jpg"
    }
   ]
  },
