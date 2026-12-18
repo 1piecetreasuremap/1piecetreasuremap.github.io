@@ -105,7 +105,8 @@
   "market-watch-ygo-2026-12-16.mp4",
   "market-watch-2026-12-16.mp4",
   "market-watch-ygo-2026-12-17.mp4",
-  "market-watch-2026-12-17.mp4"
+  "market-watch-2026-12-17.mp4",
+  "market-watch-ygo-2026-12-18.mp4"
  ],
  "posted": "2026-12-17",
  "ygo": {
@@ -193,25 +194,26 @@
    ]
   },
   "done": {
-   "ig": "2026-12-17",
+   "ig": "2026-12-18",
    "th": "2026-12-17",
    "kit": "2026-12-17"
   },
   "posted": "2026-12-17",
   "youtube": {
-   "day": "2026-12-17",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-17.mp4",
-   "title": "Hanewata · 1st Edition SURGES +81% to $9.27 | Yu-Gi-Oh! TCG Market Watch",
-   "caption": "📈 Yu-Gi-Oh! Market Watch · Dec 17\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 16:\n\n🟢 Hanewata · 1st Edition (CSOC-EN034): $5.13 → $9.27 (+81%)\n🟢 Raigeki (RP01-EN005): $5.19 → $8.99 (+73%)\n🟢 Phoenix Wing Wind Blast (DR3-EN173): $5.88 → $8.91 (+52%)\n🟢 Yu-Gi-Oh! World Superstars Booster Box: $84.99 → $114.98 (+35%)\n🔴 The Flute of Summoning Kuriboh · 1st Edition (AC19-EN020): $4.02 → $1.98 (-51%)\n🔴 Apoqliphort Skybase (SECE-EN023): $2.98 → $1.64 (-45%)\n🔴 Transcendent Wings · 1st Edition (LCGX-EN079): $4.57 → $2.64 (-42%)\n🔴 Serpent Night Dragon (MRL-E130): $18.99 → $11.00 (-42%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #tcg #cardprices #yugiohcards",
+   "day": "2026-12-18",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-18.mp4",
+   "title": "Token: Ojama SURGES +122% to $26 | Yu-Gi-Oh! TCG Market Watch",
+   "caption": "📈 Yu-Gi-Oh! Market Watch · Dec 18\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 17:\n\n🟢 Token: Ojama (TKN2-EN001): $11.82 → $26.24 (+122%)\n🟢 Guardian Eatos · 1st Edition (SOVR-EN097): $151.00 → $299.98 (+99%)\n🟢 Blade Knight (DL09-EN007): $4.08 → $7.52 (+84%)\n🟢 Black Rose Moonlight Dragon · 1st Edition (LDS2-EN112): $2.71 → $3.96 (+46%)\n🔴 Doomkaiser Dragon/Assault Mode · 1st Edition (CRMS-EN019): $13.45 → $3.76 (-72%)\n🔴 Raiza the Storm Monarch (FOTB-EN026): $199.99 → $111.33 (-44%)\n🔴 Maiden with Eyes of Blue (LCKC-EN012): $3.00 → $1.81 (-40%)\n🔴 Torrential Tribute (DL18-EN016): $23.32 → $15.15 (-35%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #tcg #cardprices #yugiohcards",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
-   "ok": false,
-   "why": "sway clip skipped: TimeoutExpired; time ran out: 5 card(s) stayed flat",
+   "ok": true,
+   "why": "sway clip skipped: TimeoutExpired; time ran out: 6 card(s) used the quick browser 3D",
    "upscaled": 8,
-   "clips": 3,
+   "clips": 2,
+   "quick2x": 5,
    "seconds": 600,
-   "day": "2026-12-17"
+   "day": "2026-12-18"
   }
  },
  "card3d": {
