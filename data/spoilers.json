@@ -1,5 +1,20 @@
 {
  "seen": [
+  "konami|27PP-JP001se-red",
+  "konami|MVB1-JP001pse-of",
+  "konami|MVB1-JP002-of",
+  "konami|MVB1-JP003-of",
+  "konami|MVB1-JP004-of",
+  "konami|MVB1-JP005",
+  "konami|MVB1-JP006",
+  "konami|MVB1-JP007",
+  "konami|MVB1-JP008",
+  "konami|MVB1-JP009",
+  "konami|MVB1-JP011-of",
+  "konami|MVB1-JP013-of",
+  "konami|MVB1-JP017-of",
+  "konami|MVB1-JP033-of",
+  "konami|MVB1-JP040-of",
   "konami|PASO-JP027pse-of",
   "op|ST37-001",
   "op|ST37-001_p1",
@@ -91,17 +106,56 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "game": "ygo",
+   "key": "konami|MVB1-JP017-of",
+   "number": "MVB1-JP017",
+   "name": "Deep-Eyes White Dragon",
+   "rarity": "",
+   "art": "Overframe",
+   "img": "https://www.yugioh-card.com/japan/products/mvb1/images/mvb1017-of.jpg",
+   "region": "OCG",
+   "set": "Yu-Gi-Oh! THE DARK SIDE OF DIMENSIONS 10th ANNIVERSARY MOVIE",
+   "date": "December 19, 2026"
+  },
+  {
+   "game": "ygo",
+   "key": "konami|MVB1-JP033-of",
+   "number": "MVB1-JP033",
+   "name": "Lemon Magician Girl",
+   "rarity": "",
+   "art": "Overframe",
+   "img": "https://www.yugioh-card.com/japan/products/mvb1/images/mvb1033-of.jpg",
+   "region": "OCG",
+   "set": "Yu-Gi-Oh! THE DARK SIDE OF DIMENSIONS 10th ANNIVERSARY MOVIE",
+   "date": "December 19, 2026"
+  },
+  {
+   "game": "ygo",
+   "key": "konami|MVB1-JP040-of",
+   "number": "MVB1-JP040",
+   "name": "Apple Magician Girl",
+   "rarity": "",
+   "art": "Overframe",
+   "img": "https://www.yugioh-card.com/japan/products/mvb1/images/mvb1040-of.jpg",
+   "region": "OCG",
+   "set": "Yu-Gi-Oh! THE DARK SIDE OF DIMENSIONS 10th ANNIVERSARY MOVIE",
+   "date": "December 19, 2026"
+  }
+ ],
  "posted": [
-  "2026-12-17"
+  "2026-12-17",
+  "2026-12-18",
+  "2026-12-18"
  ],
  "live": false,
- "checked": "2026-12-18T07:12:12+00:00",
+ "checked": "2026-12-18T07:33:38+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-18T07:12:12+00:00",
-  "yugioh": "2026-12-18T07:12:12+00:00",
-  "spoilers": "2026-12-18T07:12:12+00:00",
-  "konami": "2026-12-18T07:12:12+00:00"
+  "products": "2026-12-18T07:33:38+00:00",
+  "yugioh": "2026-12-18T07:33:38+00:00",
+  "spoilers": "2026-12-18T07:33:38+00:00",
+  "konami": "2026-12-18T07:32:14+00:00"
  }
 }
