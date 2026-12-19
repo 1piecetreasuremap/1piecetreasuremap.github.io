@@ -120,86 +120,86 @@
  ],
  "posted": "2026-12-18",
  "ygo": {
-  "made": "2026-12-18",
+  "made": "2026-12-19",
   "input": {
-   "then": "Dec 17",
-   "now": "Dec 18",
+   "then": "Dec 18",
+   "now": "Dec 19",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Token: Ojama (Green)",
-     "number": "TKN2-EN001",
-     "percent": 121.99661590524532,
-     "before": 11.82,
-     "now": 26.24,
-     "pid": 71276,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/71276_in_1000x1000.jpg"
+     "name": "Solemn Warning (Red)",
+     "number": "DL18-EN019",
+     "percent": 150.0,
+     "before": 1.0,
+     "now": 2.5,
+     "pid": 94970,
+     "image": "https://images.ygoprodeck.com/images/cards/84749824.jpg"
     },
     {
-     "name": "Guardian Eatos · 1st Edition",
-     "number": "SOVR-EN097",
-     "percent": 98.66225165562915,
-     "before": 151.0,
-     "now": 299.98,
-     "pid": 33734,
-     "image": "https://images.ygoprodeck.com/images/cards/34022290.jpg"
+     "name": "Raigeki Bottle · 1st Edition",
+     "number": "GENF-EN079",
+     "percent": 75.75757575757576,
+     "before": 1.65,
+     "now": 2.9,
+     "pid": 48098,
+     "image": "https://images.ygoprodeck.com/images/cards/11741041.jpg"
     },
     {
-     "name": "Blade Knight (Green)",
-     "number": "DL09-EN007",
-     "percent": 84.31372549019606,
-     "before": 4.08,
-     "now": 7.52,
-     "pid": 77696,
-     "image": "https://images.ygoprodeck.com/images/cards/39507162.jpg"
+     "name": "Elemental Hero Neos (Purple)",
+     "number": "DL12-EN001",
+     "percent": 55.223880597014926,
+     "before": 3.35,
+     "now": 5.2,
+     "pid": 80360,
+     "image": "https://images.ygoprodeck.com/images/cards/89943723.jpg"
     },
     {
-     "name": "Black Rose Moonlight Dragon · 1st Edition",
-     "number": "LDS2-EN112",
-     "percent": 46.125461254612546,
-     "before": 2.71,
-     "now": 3.96,
-     "pid": 230357,
-     "image": "https://images.ygoprodeck.com/images/cards/33698022.jpg"
+     "name": "Drop Off",
+     "number": "LOD-097",
+     "percent": 51.509769094138534,
+     "before": 5.63,
+     "now": 8.53,
+     "pid": 21935,
+     "image": "https://images.ygoprodeck.com/images/cards/55773067.jpg"
     }
    ],
    "down": [
     {
-     "name": "Doomkaiser Dragon/Assault Mode · 1st Edition",
-     "number": "CRMS-EN019",
-     "percent": -72.04460966542752,
-     "before": 13.45,
-     "now": 3.76,
-     "pid": 28988,
-     "image": "https://images.ygoprodeck.com/images/cards/1764972.jpg"
+     "name": "Magicians' Defense",
+     "number": "MVP1-ENG28",
+     "percent": -58.15899581589958,
+     "before": 2.39,
+     "now": 1.0,
+     "pid": 126668,
+     "image": "https://images.ygoprodeck.com/images/cards/89448140.jpg"
     },
     {
-     "name": "Raiza the Storm Monarch (UTR)",
-     "number": "FOTB-EN026",
-     "percent": -44.33221661083055,
-     "before": 199.99,
-     "now": 111.33,
-     "pid": 58609,
-     "image": "https://images.ygoprodeck.com/images/cards/73125233.jpg"
+     "name": "Valkyrion the Magna Warrior",
+     "number": "LCYW-EN021",
+     "percent": -45.72649572649572,
+     "before": 2.34,
+     "now": 1.27,
+     "pid": 66821,
+     "image": "https://images.ygoprodeck.com/images/cards/75347539.jpg"
     },
     {
-     "name": "Maiden with Eyes of Blue",
-     "number": "LCKC-EN012",
-     "percent": -39.666666666666664,
-     "before": 3.0,
-     "now": 1.81,
-     "pid": 161938,
-     "image": "https://images.ygoprodeck.com/images/cards/88241506.jpg"
+     "name": "Black Luster Soldier - Sacred Soldier · 1st Edition",
+     "number": "BOSH-EN097",
+     "percent": -36.08445297504799,
+     "before": 5.21,
+     "now": 3.33,
+     "pid": 111196,
+     "image": "https://images.ygoprodeck.com/images/cards/92510265.jpg"
     },
     {
-     "name": "Torrential Tribute (Blue)",
-     "number": "DL18-EN016",
-     "percent": -35.03430531732418,
-     "before": 23.32,
-     "now": 15.15,
-     "pid": 94910,
-     "image": "https://images.ygoprodeck.com/images/cards/53582587.jpg"
+     "name": "Flying Kamakiri 1 (Purple)",
+     "number": "DL13-EN003",
+     "percent": -34.53815261044178,
+     "before": 2.49,
+     "now": 1.63,
+     "pid": 80423,
+     "image": "https://images.ygoprodeck.com/images/cards/84834865.jpg"
     }
    ]
   },
