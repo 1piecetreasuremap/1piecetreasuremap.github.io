@@ -83,7 +83,7 @@
   ]
  },
  "done": {
-  "ig": "2026-12-18",
+  "ig": "2026-12-19",
   "th": "2026-12-18",
   "kit": "2026-12-18"
  },
@@ -117,7 +117,8 @@
   "market-watch-2026-12-17.mp4",
   "market-watch-ygo-2026-12-18.mp4",
   "market-watch-2026-12-18.mp4",
-  "market-watch-ygo-2026-12-19.mp4"
+  "market-watch-ygo-2026-12-19.mp4",
+  "market-watch-2026-12-19.mp4"
  ],
  "posted": "2026-12-18",
  "ygo": {
@@ -229,18 +230,18 @@
  },
  "card3d": {
   "ok": true,
-  "why": "sway clip skipped: TimeoutExpired; time ran out: 6 card(s) used the quick browser 3D",
+  "why": "sway clip skipped: TimeoutExpired; time ran out: 5 card(s) used the quick browser 3D",
   "upscaled": 8,
-  "clips": 2,
-  "quick2x": 3,
+  "clips": 3,
+  "quick2x": 2,
   "seconds": 600,
-  "day": "2026-12-18"
+  "day": "2026-12-19"
  },
  "youtube": {
-  "day": "2026-12-18",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-18.mp4",
-  "title": "Brook SURGES +38% to $2.82 | One Piece TCG Market Watch",
-  "caption": "📈 Market Watch · Dec 18\n\nThe biggest One Piece TCG price moves since Dec 17:\n\n🟢 Brook (OP09-111): $2.04 → $2.82 (+38%)\n🟢 Buggy (OP13-072): $11.52 → $15.76 (+37%)\n🟢 Gol.D.Roger (P-107): $6.39 → $8.68 (+36%)\n🟢 Gina (OP07-065): $8.44 → $11.32 (+34%)\n🔴 Monkey.D.Luffy (OP18-016): $2.42 → $1.81 (-25%)\n🔴 Nami (OP01-016): $305.48 → $244.05 (-20%)\n🔴 Nami (EB02-017): $18.07 → $14.76 (-18%)\n🔴 Starter Deck 37: The Desert Princess and the Pirates Display: $135.26 → $112.02 (-17%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "day": "2026-12-19",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-19.mp4",
+  "title": "Mr.2.Bon.Kurei CRASHES -64% to $8.93 | One Piece TCG Market Watch",
+  "caption": "📈 Market Watch · Dec 19\n\nThe biggest One Piece TCG price moves since Dec 18:\n\n🟢 Stick-Stickem Meteora (OP05-039): $24.53 → $32.31 (+32%)\n🟢 Nefeltari Vivi (EB04-025): $3.32 → $4.24 (+28%)\n🟢 Mr. 1 (EB01-027): $16.99 → $21.61 (+27%)\n🟢 Riku Doldo III (OP05-090): $10.32 → $12.69 (+23%)\n🔴 Mr.2.Bon.Kurei (ST38-010): $25.00 → $8.93 (-64%)\n🔴 Mr.0 (ST38-001): $5.65 → $2.17 (-62%)\n🔴 Nefeltari Vivi & Karoo (ST37-013): $3.15 → $1.39 (-56%)\n🔴 Monkey.D.Luffy (ST37-001): $5.00 → $2.47 (-51%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
   "label": "Market Watch reel"
  }
 }
