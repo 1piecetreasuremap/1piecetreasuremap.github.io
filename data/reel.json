@@ -1,84 +1,84 @@
 {
- "made": "2026-12-18",
+ "made": "2026-12-19",
  "input": {
-  "then": "Dec 17",
-  "now": "Dec 18",
+  "then": "Dec 18",
+  "now": "Dec 19",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Brook (111)",
-    "number": "OP09-111",
-    "percent": 38.23529411764705,
-    "before": 2.04,
-    "now": 2.82,
-    "pid": 600754,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/600754_in_1000x1000.jpg"
+    "name": "Stick-Stickem Meteora",
+    "number": "OP05-039",
+    "percent": 31.71626579698329,
+    "before": 24.53,
+    "now": 32.31,
+    "pid": 530912,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530912_in_1000x1000.jpg"
    },
    {
-    "name": "Buggy (Premium Card Collection -Best Selection Vol. 6-)",
-    "number": "OP13-072",
-    "percent": 36.80555555555556,
-    "before": 11.52,
-    "now": 15.76,
-    "pid": 694879,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694879_in_1000x1000.jpg"
+    "name": "Nefeltari Vivi",
+    "number": "EB04-025",
+    "percent": 27.71084337349399,
+    "before": 3.32,
+    "now": 4.24,
+    "pid": 668670,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668670_in_1000x1000.jpg"
    },
    {
-    "name": "Gol.D.Roger (Store Tournament 2025 Vol. 4)",
-    "number": "P-107",
-    "percent": 35.83724569640063,
-    "before": 6.39,
-    "now": 8.68,
-    "pid": 668182,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668182_in_1000x1000.jpg"
+    "name": "Mr. 1 (Daz.Bonez)",
+    "number": "EB01-027",
+    "percent": 27.192466156562695,
+    "before": 16.99,
+    "now": 21.61,
+    "pid": 544557,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/544557_in_1000x1000.jpg"
    },
    {
-    "name": "Gina",
-    "number": "OP07-065",
-    "percent": 34.123222748815174,
-    "before": 8.44,
-    "now": 11.32,
-    "pid": 552116,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/552116_in_1000x1000.jpg"
+    "name": "Riku Doldo III",
+    "number": "OP05-090",
+    "percent": 22.965116279069758,
+    "before": 10.32,
+    "now": 12.69,
+    "pid": 530946,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530946_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Monkey.D.Luffy (016)",
-    "number": "OP18-016",
-    "percent": -25.20661157024793,
-    "before": 2.42,
-    "now": 1.81,
-    "pid": 733303,
-    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-016_EN.webp"
+    "name": "Mr.2.Bon.Kurei(Bentham) (Full Art)",
+    "number": "ST38-010",
+    "percent": -64.28,
+    "before": 25.0,
+    "now": 8.93,
+    "pid": 739383,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739383_in_1000x1000.jpg"
    },
    {
-    "name": "Nami (English Version 1st Anniversary Set)",
-    "number": "OP01-016",
-    "percent": -20.109336126751344,
-    "before": 305.48,
-    "now": 244.05,
-    "pid": 557286,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/557286_in_1000x1000.jpg"
+    "name": "Mr.0(Crocodile) (001)",
+    "number": "ST38-001",
+    "percent": -61.59292035398231,
+    "before": 5.65,
+    "now": 2.17,
+    "pid": 738552,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/738552_in_1000x1000.jpg"
    },
    {
-    "name": "Nami",
-    "number": "EB02-017",
-    "percent": -18.317653569452133,
-    "before": 18.07,
-    "now": 14.76,
-    "pid": 629110,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/629110_in_1000x1000.jpg"
+    "name": "Nefeltari Vivi & Karoo",
+    "number": "ST37-013",
+    "percent": -55.87301587301587,
+    "before": 3.15,
+    "now": 1.39,
+    "pid": 738547,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/738547_in_1000x1000.jpg"
    },
    {
-    "name": "Starter Deck 37: The Desert Princess and the Pirates Display",
-    "number": "",
-    "percent": -17.18172408694366,
-    "before": 135.26,
-    "now": 112.02,
-    "pid": 735363,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735363_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (001)",
+    "number": "ST37-001",
+    "percent": -50.599999999999994,
+    "before": 5.0,
+    "now": 2.47,
+    "pid": 738535,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/738535_in_1000x1000.jpg"
    }
   ]
  },
