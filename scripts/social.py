@@ -574,10 +574,10 @@ def _kit_id():
     return made["id"]
 
 
-TT_IN_KIT = False  # owner Dec 17: "Yes, drafts only" (drafts found in TikTok Inbox messages)
+TT_IN_KIT = True  # owner 2026-12-20: "turn it on but send me to discord as well": drafts AND the TikTok text in every kit
 # TikTok drafts paused (owner, 2026-12-18: "stop sending drafts so they do not backlog"; TikTok refused new ones:
 # spam_risk_too_many_pending_share). While False: no drafts are sent and every picture kit carries the TikTok text.
-TT_DRAFTS = False
+TT_DRAFTS = True  # back on 2026-12-20 (owner: "turn it on but send me to discord as well")
 
 
 def send_kit(item):
@@ -597,7 +597,8 @@ def send_kit(item):
         elif tt:
             note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube · TikTok: it's in your TikTok drafts"
         else:
-            note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok"
+            note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok" + (
+                " (also sent to your TikTok drafts)" if TT_DRAFTS and item.get("made", "") >= TT_START else "")
         bot.send_files(channel, paths[i:i + 10], note)
     bot.call("POST", "/channels/%s/messages" % channel, {"content": x_text(item["caption"]), "allowed_mentions": {"parse": []}})
     bot.call("POST", "/channels/%s/messages" % channel, {"content": youtube_post_text(item["caption"]), "allowed_mentions": {"parse": []}})
@@ -801,7 +802,7 @@ def refresh_threads():
 
 
 TIKTOK = "https://open.tiktokapis.com"
-TT_START = "20261214-06"  # TikTok photo drafts for EVERY picture post (all kinds: Market Watch, spoilers, products, pulls) from here on (owner, 2026-12-14: "generalize that to everything"; was -07, which missed the 1:32 AM spoiler post)
+TT_START = "20261220-065"  # 2026-12-20: restarted from here so the posts made while paused do not flood TikTok (was "20261214-06")  # TikTok photo drafts for EVERY picture post (all kinds: Market Watch, spoilers, products, pulls) from here on (owner, 2026-12-14: "generalize that to everything"; was -07, which missed the 1:32 AM spoiler post)
 
 
 def _tt_pending(item):
