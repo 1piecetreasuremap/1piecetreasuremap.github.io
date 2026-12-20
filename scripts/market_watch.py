@@ -21,6 +21,14 @@ MIN_PRICE, MIN_CHANGE, MIN_PERCENT, SHOW = 2.0, 0.5, 10, 5
 # A price that moves more than 4x up or down in one day is a TCGplayer data glitch, not a real move
 # (Dec 17: manga Ace OP02-013 "$54.56 -> $1,336.67, +2350%" went out). Skip it, both games.
 MAX_RATIO = 4.0
+# A printing with very few listings has a market price that one odd sale can move (Dec 16: Trial of Hell LOB-012
+# Unlimited "$9.00 -> $95.37, +960%" while most copies sell for ~$12; listings ran up to $3,500). When the middle
+# listing price is more than 5x the market price, the market is too thin to trust: leave that printing out (2026-12-20).
+THIN_RATIO = 5.0
+
+
+def trusted(p):
+    return (p["marketPrice"] or 0) >= 1 and not (p.get("midPrice") and p["midPrice"] > THIN_RATIO * p["marketPrice"])
 
 
 def get(url):
@@ -47,7 +55,7 @@ def today_prices():
     for group in json.loads(get(BASE + "/groups"))["results"]:
         time.sleep(0.15)
         for p in json.loads(get("%s/%d/prices" % (BASE, group["groupId"])))["results"]:
-            if (p["marketPrice"] or 0) >= 1:
+            if trusted(p):
                 key = "%d%s" % (p["productId"], "" if p["subTypeName"] == "Normal" else "f")
                 prices[key] = p["marketPrice"]
         time.sleep(0.15)
@@ -189,7 +197,7 @@ def ygo_prices():
     for group in json.loads(get(YGO_BASE + "/groups"))["results"]:
         time.sleep(0.05)
         for p in json.loads(get("%s/%d/prices" % (YGO_BASE, group["groupId"])))["results"]:
-            if (p["marketPrice"] or 0) >= 1:
+            if trusted(p):
                 prices["%d%s" % (p["productId"], EDITION.get(p["subTypeName"], "x" + p["subTypeName"][:1].lower()))] = p["marketPrice"]
                 group_of[p["productId"]] = group["groupId"]
     return prices, group_of
@@ -227,6 +235,10 @@ def ygo_maybe_post(force=False):
                 name, number = names.get(pid(m[4]), ("Unknown product", ""))
                 if m[4].endswith("e"):
                     name += " · 1st Edition"
+                elif m[4].endswith("l"):
+                    name += " · Limited"
+                elif re.fullmatch(r"\d+", m[4]) and m[4] + "e" in prices:  # say which printing (Dec 16 Trial of Hell: no label read as 1st Edition)
+                    name += " · Unlimited"
                 return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid(m[4]))
             nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
             state["pending"] = {"for": today if state.get("day") != today else "next",
