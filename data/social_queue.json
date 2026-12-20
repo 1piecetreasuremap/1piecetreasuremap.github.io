@@ -1135,7 +1135,7 @@
   "th": true,
   "kit": true,
   "tries": 0,
-  "tt": false,
+  "tt": true,
   "tt_tries": 0
  }
 ]
