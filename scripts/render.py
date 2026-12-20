@@ -396,7 +396,8 @@ def hype_card_html(r, rank, then_day, now_day, img, game="op"):
 <div class='price' style='right:40px;top:640px'><div class='l' style='background:%s'>NOW</div><div class='v'>%s</div><div class='d'>%s</div></div>
 <div class='name' style='top:1000px'>%s <span style='opacity:.6'>%s</span></div>
 <div class='pct' style='top:1066px'><span>%+d%%</span></div>
-<div class='legal'>Card image © __ART__ · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
+<div style='position:absolute;bottom:70px;left:0;right:0;text-align:center;font:400 30px/1 Anton;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000'>SOURCE: TCGPLAYER MARKET PRICE · THIS EXACT PRINTING</div>
+<div class='legal'>Card image © __ART__ · Prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
 """ % (rank, "RISER" if up else "DROP", word, "-12deg" if up else "12deg", "2deg" if up else "-2deg",
        ("<img src='%s'%s>" % (esc(img), "" if r.get("number") else  # sealed products are wide: keep them card-width,
          " style='width:490px;height:auto;max-height:680px;object-fit:contain;background:#fff'")) if img else "",  # never over the prices (2026-12-17)
@@ -433,7 +434,8 @@ def hype_cover_html(up, down, then_day, now_day, img_for, game="op"):
 <div style='position:absolute;top:842px;left:64px' class='kicker'><span style='color:#ff3b3b'>▼ BIGGEST DROPS</span></div>
 %s
 <div style='position:absolute;bottom:66px;right:60px' class='swipe'>Swipe for every card ➜</div>
-<div class='legal'>Card images © __ART__ · Fan-made, not affiliated</div>
+<div style='position:absolute;bottom:72px;left:60px;font:400 30px/1 Anton;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000'>SOURCE: TCGPLAYER MARKET PRICE</div>
+<div class='legal'>Card images © __ART__ · Prices via TCGCSV · Fan-made, not affiliated</div>
 """ % (esc(then_day), esc(now_day), fan(up, "#19d36b", 470), fan(down, "#ff3b3b", 890))
     return _hype(body.replace("__CHIP__", GAME_CHIP[game]).replace("__ART__", GAME_ART[game]), "#ffd23f", img_for(hero))
 

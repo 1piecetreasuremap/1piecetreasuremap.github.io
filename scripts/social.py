@@ -26,7 +26,7 @@ W, H = 1080, 1350
 DEEP, WATER, SAND, SAND2, INK, GOLD = (7, 33, 43), (13, 70, 86), (242, 217, 162), (220, 183, 113), (46, 27, 13), (242, 187, 69)
 UP, DOWN = (45, 138, 75), (179, 32, 28)
 TAGS = "#onepiecetcg #onepiececardgame #optcg #tcg"
-NOTE = "Prices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice."
+NOTE = "Source: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice."
 CREDIT = "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
 DRY = os.environ.get("DRY_RUN") == "1"
 IMAGE_HOSTS = ("tcgplayer-cdn.tcgplayer.com", "en.onepiece-cardgame.com")
@@ -718,7 +718,7 @@ def x_text(caption, title="", video=False):
         downs = sorted([r for r in rows if int(r[4]) < 0 and r is not top], key=lambda r: int(r[4]))
         body = ["🟢 %s %s%%" % (_short_name(r[0]), r[4]) for r in ups] + ["🔴 %s %s%%" % (_short_name(r[0]), r[4]) for r in downs]
         for n in range(len(body), -1, -1):  # no questions or calls to action (the user's rule)
-            text = "%s\n\nMore %s moves today:\n%s\n\n%s" % (hook, game, "\n".join(body[:n]), tags) if n else "%s\n\n%s" % (hook, tags)
+            text = "%s\n\nMore %s moves today:\n%s\n\nSource: TCGplayer\n%s" % (hook, game, "\n".join(body[:n]), tags) if n else "%s\n\nSource: TCGplayer\n%s" % (hook, tags)
             if _x_size(text) <= 280:
                 return text
         return _fit_text(caption, 280, 2, _x_size)

@@ -200,6 +200,11 @@ def ygo_prices():
             if trusted(p):
                 prices["%d%s" % (p["productId"], EDITION.get(p["subTypeName"], "x" + p["subTypeName"][:1].lower()))] = p["marketPrice"]
                 group_of[p["productId"]] = group["groupId"]
+    # TCGplayer's picture of an old card with two editions shows the 1st Edition copy, so only the 1st Edition price
+    # is used there: an Unlimited price under a 1st Edition picture is the wrong picture (owner 2026-12-20:
+    # "make sure to choose the right picture ... we can't afford mistakes").
+    for key in [k for k in prices if k.isdigit() and k + "e" in prices]:
+        del prices[key]
     return prices, group_of
 
 
