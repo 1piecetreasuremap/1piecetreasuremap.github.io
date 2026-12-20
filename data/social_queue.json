@@ -1,26 +1,5 @@
 [
  {
-  "id": "20261206-201305-market",
-  "images": [
-   "posts/20261206-201305-market-1.jpg",
-   "posts/20261206-201305-market-2.jpg",
-   "posts/20261206-201305-market-3.jpg",
-   "posts/20261206-201305-market-4.jpg",
-   "posts/20261206-201305-market-5.jpg",
-   "posts/20261206-201305-market-6.jpg",
-   "posts/20261206-201305-market-7.jpg",
-   "posts/20261206-201305-market-8.jpg",
-   "posts/20261206-201305-market-9.jpg"
-  ],
-  "caption": "\ud83d\udcc8 Market Watch \u00b7 Dec 6\n\nThe biggest One Piece TCG price moves since Dec 5:\n\n\ud83d\udfe2 Nico Robin (033) (O-Robi Misprint) (EB05-033): $12.50 \u2192 $19.16 (+53%)\n\ud83d\udfe2 Mr. 1 (Daz.Bonez) (EB01-027): $12.96 \u2192 $16.03 (+24%)\n\ud83d\udfe2 Ms. Wednesday - P-145 (Premium Card Collection -Live Action Edition Vol.2 Baroqu (P-145): $20.98 \u2192 $25.05 (+19%)\n\ud83d\udfe2 Happiness Punch (OP04-017): $22.98 \u2192 $27.42 (+19%)\n\ud83d\udd34 Nami (055) (EB05-055): $3.29 \u2192 $2.65 (-19%)\n\ud83d\udd34 Crocodile - P-143 (Premium Card Collection -Live Action Edition Vol.2 Baroque Wo (P-143): $10.97 \u2192 $9.19 (-16%)\n\ud83d\udd34 When Two Men Are Fighting the Last Thing I Need Is Some Half-Hearted Assistance! (OP11-079): $4.37 \u2192 $3.69 (-16%)\n\ud83d\udd34 Buggy (CS 26-27 Event Pack) (P-098): $42.83 \u2192 $36.35 (-15%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
-  "made": "20261206-201305",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0
- },
- {
   "id": "20261206-201443-market-ygo",
   "images": [
    "posts/20261206-201443-market-ygo-1.jpg",
@@ -1137,5 +1116,26 @@
   "tries": 0,
   "tt": true,
   "tt_tries": 0
+ },
+ {
+  "id": "20261220-201640-market-ygo",
+  "images": [
+   "posts/20261220-201640-market-ygo-1.jpg",
+   "posts/20261220-201640-market-ygo-2.jpg",
+   "posts/20261220-201640-market-ygo-3.jpg",
+   "posts/20261220-201640-market-ygo-4.jpg",
+   "posts/20261220-201640-market-ygo-5.jpg",
+   "posts/20261220-201640-market-ygo-6.jpg",
+   "posts/20261220-201640-market-ygo-7.jpg",
+   "posts/20261220-201640-market-ygo-8.jpg",
+   "posts/20261220-201640-market-ygo-9.jpg"
+  ],
+  "caption": "Cyber Kirin went from $2.00 to $3.54 in one day \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 20\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 19:\n\n\ud83d\udfe2 Cyber Kirin (DR04-EN188): $2.00 \u2192 $3.54 (+77%)\n\ud83d\udfe2 Mind Castlin \u00b7 1st Edition (MP24-EN149): $1.48 \u2192 $2.47 (+67%)\n\ud83d\udfe2 Gravekeeper's Spy (CP03-EN003): $350.33 \u2192 $500.00 (+43%)\n\ud83d\udfe2 Live Twin Lil-la Sweet \u00b7 1st Edition (ALIN-EN028): $4.38 \u2192 $6.11 (+39%)\n\ud83d\udd34 Legendary Jujitsu Master (CP07-EN002): $68.99 \u2192 $31.53 (-54%)\n\ud83d\udd34 Uzuhime the Manifested Mikanko \u00b7 1st Edition (MZMU-EN018): $2.07 \u2192 $1.25 (-40%)\n\ud83d\udd34 Trickstar Candina (Starfoil) \u00b7 1st Edition (SP18-EN020): $4.46 \u2192 $3.00 (-33%)\n\ud83d\udd34 Elder Entity Norden \u00b7 Limited (CT12-EN003): $2.55 \u2192 $1.85 (-27%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "made": "20261220-201640",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]

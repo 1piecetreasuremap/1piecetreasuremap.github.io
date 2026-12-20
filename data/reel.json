@@ -122,86 +122,86 @@
  ],
  "posted": "2026-12-19",
  "ygo": {
-  "made": "2026-12-19",
+  "made": "2026-12-20",
   "input": {
-   "then": "Dec 18",
-   "now": "Dec 19",
+   "then": "Dec 19",
+   "now": "Dec 20",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Solemn Warning (Red)",
-     "number": "DL18-EN019",
-     "percent": 150.0,
-     "before": 1.0,
-     "now": 2.5,
-     "pid": 94970,
-     "image": "https://images.ygoprodeck.com/images/cards/84749824.jpg"
+     "name": "Cyber Kirin",
+     "number": "DR04-EN188",
+     "percent": 77.0,
+     "before": 2.0,
+     "now": 3.54,
+     "pid": 80795,
+     "image": "https://images.ygoprodeck.com/images/cards/76986005.jpg"
     },
     {
-     "name": "Raigeki Bottle · 1st Edition",
-     "number": "GENF-EN079",
-     "percent": 75.75757575757576,
-     "before": 1.65,
-     "now": 2.9,
-     "pid": 48098,
-     "image": "https://images.ygoprodeck.com/images/cards/11741041.jpg"
+     "name": "Mind Castlin · 1st Edition",
+     "number": "MP24-EN149",
+     "percent": 66.89189189189192,
+     "before": 1.48,
+     "now": 2.47,
+     "pid": 579623,
+     "image": "https://images.ygoprodeck.com/images/cards/12172567.jpg"
     },
     {
-     "name": "Elemental Hero Neos (Purple)",
-     "number": "DL12-EN001",
-     "percent": 55.223880597014926,
-     "before": 3.35,
-     "now": 5.2,
-     "pid": 80360,
-     "image": "https://images.ygoprodeck.com/images/cards/89943723.jpg"
+     "name": "Gravekeeper's Spy",
+     "number": "CP03-EN003",
+     "percent": 42.72257585704907,
+     "before": 350.33,
+     "now": 500.0,
+     "pid": 26038,
+     "image": "https://images.ygoprodeck.com/images/cards/24317029.jpg"
     },
     {
-     "name": "Drop Off",
-     "number": "LOD-097",
-     "percent": 51.509769094138534,
-     "before": 5.63,
-     "now": 8.53,
-     "pid": 21935,
-     "image": "https://images.ygoprodeck.com/images/cards/55773067.jpg"
+     "name": "Live Twin Lil-la Sweet · 1st Edition",
+     "number": "ALIN-EN028",
+     "percent": 39.49771689497718,
+     "before": 4.38,
+     "now": 6.11,
+     "pid": 629407,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/629407_in_1000x1000.jpg"
     }
    ],
    "down": [
     {
-     "name": "Magicians' Defense",
-     "number": "MVP1-ENG28",
-     "percent": -58.15899581589958,
-     "before": 2.39,
-     "now": 1.0,
-     "pid": 126668,
-     "image": "https://images.ygoprodeck.com/images/cards/89448140.jpg"
+     "name": "Legendary Jujitsu Master",
+     "number": "CP07-EN002",
+     "percent": -54.2977243078707,
+     "before": 68.99,
+     "now": 31.53,
+     "pid": 33074,
+     "image": "https://images.ygoprodeck.com/images/cards/25773409.jpg"
     },
     {
-     "name": "Valkyrion the Magna Warrior",
-     "number": "LCYW-EN021",
-     "percent": -45.72649572649572,
-     "before": 2.34,
-     "now": 1.27,
-     "pid": 66821,
-     "image": "https://images.ygoprodeck.com/images/cards/75347539.jpg"
+     "name": "Uzuhime the Manifested Mikanko · 1st Edition",
+     "number": "MZMU-EN018",
+     "percent": -39.61352657004831,
+     "before": 2.07,
+     "now": 1.25,
+     "pid": 678924,
+     "image": "https://images.ygoprodeck.com/images/cards/57566760.jpg"
     },
     {
-     "name": "Black Luster Soldier - Sacred Soldier · 1st Edition",
-     "number": "BOSH-EN097",
-     "percent": -36.08445297504799,
-     "before": 5.21,
-     "now": 3.33,
-     "pid": 111196,
-     "image": "https://images.ygoprodeck.com/images/cards/92510265.jpg"
+     "name": "Trickstar Candina (Starfoil) · 1st Edition",
+     "number": "SP18-EN020",
+     "percent": -32.73542600896861,
+     "before": 4.46,
+     "now": 3.0,
+     "pid": 163972,
+     "image": "https://images.ygoprodeck.com/images/cards/61283655.jpg"
     },
     {
-     "name": "Flying Kamakiri 1 (Purple)",
-     "number": "DL13-EN003",
-     "percent": -34.53815261044178,
-     "before": 2.49,
-     "now": 1.63,
-     "pid": 80423,
-     "image": "https://images.ygoprodeck.com/images/cards/84834865.jpg"
+     "name": "Elder Entity Norden · Limited",
+     "number": "CT12-EN003",
+     "percent": -27.450980392156854,
+     "before": 2.55,
+     "now": 1.85,
+     "pid": 105133,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/105133_in_1000x1000.jpg"
     }
    ]
   },
