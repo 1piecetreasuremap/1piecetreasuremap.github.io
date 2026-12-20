@@ -15,7 +15,6 @@ Pick the next voice from the other gender than the last line here, at random. Ad
 | 2026-12-22 | Deck List - Fiendsmith Zenet Pumpking Aracaju WCQ Regional 1st | af_heart (F) |
 | 2026-12-23 | Deck List - ST-05 ONE PIECE FILM edition | am_puck (M) |
 | 2026-12-25 | Deck List - SD6 Spellcaster's Judgment | am_michael (M) |
-| 2026-12-18 | SAMPLE (lessons, not queued) - Deck List SD4 Fury from the Deep | af_bella (F) |
 | 2026-12-18 | Deck List - SD4 Fury from the Deep (rebuilt, new look) | af_bella (F) |
 | 2026-12-19 | Deck List - ST-04 Animal Kingdom Pirates (rebuilt, new look) | am_puck (M) |
 | 2026-12-21 | Deck List - SD5 Warrior's Triumph (rebuilt, new look) | af_heart (F) |
