@@ -1124,7 +1124,7 @@
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0
  },
  {
