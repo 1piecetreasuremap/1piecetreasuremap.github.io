@@ -94,7 +94,10 @@ def run_photos():
             print("Scheduled post already queued: %s" % i["id"])
             continue
         q.append({"id": i["id"], "images": i["images"], "caption": i["caption"][:2000], "made": i["id"],
-                  "ig": False, "fb": False, "th": False, "kit": False, "tries": 0})
+                  "ig": False, "fb": False, "th": False, "kit": False, "tries": 0,
+                  # every photo post goes to every platform, TikTok drafts too, however early it was made
+                  # (owner 2026-12-20: "always do any photo post to all platfotforms"; pulls made Dec 14 were skipped)
+                  "tt": False, "joined": datetime.now(ZoneInfo("UTC")).strftime("%Y%m%d-%H%M%S")})
         have.add(i["id"])
         print("Scheduled post queued: %s" % i["id"])
     social._save(q)

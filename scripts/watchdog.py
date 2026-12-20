@@ -69,12 +69,12 @@ def problems(now):
             found.append(("queue-" + item["id"], "a post (%s) failed 5 times on Instagram" % item["id"]))
         # TikTok photo draft (owner, 2026-12-14: "make sure everything is working for the future"): every picture post
         # that is live on Instagram must have its TikTok draft sent within an hour, or the watchdog says so.
-        made = str(item.get("made", ""))
+        made = str(item.get("joined") or item.get("made", ""))  # joined = when a timed photo post entered the queue
         try:
             age = (now - datetime.strptime(made[:13], "%Y%m%d-%H%M").replace(tzinfo=ZoneInfo("UTC"))).total_seconds() / 60
         except ValueError:
             age = -1
-        if (TT_DRAFTS and os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip() and made >= TT_START and item.get("ig")
+        if (TT_DRAFTS and os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip() and (str(item.get("made", "")) >= TT_START or "tt" in item) and item.get("ig")
                 and item.get("tt", False) is False and age >= 60):
             found.append(("tiktok-" + item["id"], "the TikTok draft for %s hasn't gone out" % item["id"]))
     for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:
