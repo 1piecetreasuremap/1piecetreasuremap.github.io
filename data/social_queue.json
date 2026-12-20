@@ -1,26 +1,5 @@
 [
  {
-  "id": "20261206-201443-market-ygo",
-  "images": [
-   "posts/20261206-201443-market-ygo-1.jpg",
-   "posts/20261206-201443-market-ygo-2.jpg",
-   "posts/20261206-201443-market-ygo-3.jpg",
-   "posts/20261206-201443-market-ygo-4.jpg",
-   "posts/20261206-201443-market-ygo-5.jpg",
-   "posts/20261206-201443-market-ygo-6.jpg",
-   "posts/20261206-201443-market-ygo-7.jpg",
-   "posts/20261206-201443-market-ygo-8.jpg",
-   "posts/20261206-201443-market-ygo-9.jpg"
-  ],
-  "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 6\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 5:\n\n\ud83d\udfe2 Stars of Raise Moon \u00b7 1st Edition (GLVI-EN024): $7.90 \u2192 $25.22 (+219%)\n\ud83d\udfe2 Suijin \u00b7 1st Edition (MRD-027): $20.42 \u2192 $59.90 (+193%)\n\ud83d\udfe2 Squeeze, the New Moon of Raise Moon \u00b7 1st Edition (GLVI-EN021): $10.44 \u2192 $24.71 (+137%)\n\ud83d\udfe2 Skilled Dark Magician (Green) (DL15-EN001): $1.43 \u2192 $3.00 (+110%)\n\ud83d\udd34 Dragon Knight Draco-Equiste (Ghost Rare) \u00b7 1st Edition (DREV-EN038): $122.29 \u2192 $43.14 (-65%)\n\ud83d\udd34 Exodia the Forbidden One \u00b7 1st Edition (LOB-124): $1,349.99 \u2192 $672.50 (-50%)\n\ud83d\udd34 Starlight Road (Green) (DL17-EN020): $29.95 \u2192 $14.95 (-50%)\n\ud83d\udd34 Zenet-Nakhte Sphinx \u00b7 1st Edition (GLVI-EN003): $2.19 \u2192 $1.20 (-45%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
-  "made": "20261206-201443",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0
- },
- {
   "id": "20261206-185322-photo",
   "images": [
    "posts/20261206-185322-photo.jpg"
@@ -1138,5 +1117,26 @@
   "kit": true,
   "tries": 0,
   "tt": true
+ },
+ {
+  "id": "20261220-205244-market",
+  "images": [
+   "posts/20261220-205244-market-1.jpg",
+   "posts/20261220-205244-market-2.jpg",
+   "posts/20261220-205244-market-3.jpg",
+   "posts/20261220-205244-market-4.jpg",
+   "posts/20261220-205244-market-5.jpg",
+   "posts/20261220-205244-market-6.jpg",
+   "posts/20261220-205244-market-7.jpg",
+   "posts/20261220-205244-market-8.jpg",
+   "posts/20261220-205244-market-9.jpg"
+  ],
+  "caption": "Mr.0 fell from $2.17 to $1.09 in one day \ud83d\udcc9\n\n\ud83d\udcc8 Market Watch \u00b7 Dec 20\nThe biggest One Piece TCG price moves since Dec 19:\n\n\ud83d\udfe2 Mr.0(Crocodile) (008) (Full Art) (ST38-008): $18.12 \u2192 $22.34 (+23%)\n\ud83d\udfe2 Gol.D.Roger (064) (Alternate Art) (OP13-064): $17.35 \u2192 $20.68 (+19%)\n\ud83d\udfe2 El Thor (OP05-114): $11.49 \u2192 $13.49 (+17%)\n\ud83d\udfe2 Ground Death (OP14-096): $7.54 \u2192 $8.76 (+16%)\n\ud83d\udd34 Mr.0(Crocodile) (001) (ST38-001): $2.17 \u2192 $1.09 (-50%)\n\ud83d\udd34 Mr.2.Bon.Kurei(Bentham) (Full Art) (ST38-010): $8.93 \u2192 $5.60 (-37%)\n\ud83d\udd34 Mr.5(Gem) (Full Art) (ST38-013): $5.46 \u2192 $3.51 (-36%)\n\ud83d\udd34 Monkey.D.Luffy (001) (ST37-001): $2.47 \u2192 $1.67 (-32%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "made": "20261220-205244",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0
  }
 ]

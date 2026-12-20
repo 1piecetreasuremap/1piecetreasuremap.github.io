@@ -1,82 +1,82 @@
 {
- "made": "2026-12-19",
+ "made": "2026-12-20",
  "input": {
-  "then": "Dec 18",
-  "now": "Dec 19",
+  "then": "Dec 19",
+  "now": "Dec 20",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Stick-Stickem Meteora",
-    "number": "OP05-039",
-    "percent": 31.71626579698329,
-    "before": 24.53,
-    "now": 32.31,
-    "pid": 530912,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530912_in_1000x1000.jpg"
+    "name": "Mr.0(Crocodile) (008) (Full Art)",
+    "number": "ST38-008",
+    "percent": 23.28918322295805,
+    "before": 18.12,
+    "now": 22.34,
+    "pid": 739381,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739381_in_1000x1000.jpg"
    },
    {
-    "name": "Nefeltari Vivi",
-    "number": "EB04-025",
-    "percent": 27.71084337349399,
-    "before": 3.32,
-    "now": 4.24,
-    "pid": 668670,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668670_in_1000x1000.jpg"
+    "name": "Gol.D.Roger (064) (Alternate Art)",
+    "number": "OP13-064",
+    "percent": 19.19308357348702,
+    "before": 17.35,
+    "now": 20.68,
+    "pid": 657326,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657326_in_1000x1000.jpg"
    },
    {
-    "name": "Mr. 1 (Daz.Bonez)",
-    "number": "EB01-027",
-    "percent": 27.192466156562695,
-    "before": 16.99,
-    "now": 21.61,
-    "pid": 544557,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/544557_in_1000x1000.jpg"
+    "name": "El Thor",
+    "number": "OP05-114",
+    "percent": 17.40644038294169,
+    "before": 11.49,
+    "now": 13.49,
+    "pid": 530961,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530961_in_1000x1000.jpg"
    },
    {
-    "name": "Riku Doldo III",
-    "number": "OP05-090",
-    "percent": 22.965116279069758,
-    "before": 10.32,
-    "now": 12.69,
-    "pid": 530946,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530946_in_1000x1000.jpg"
+    "name": "Ground Death",
+    "number": "OP14-096",
+    "percent": 16.18037135278514,
+    "before": 7.54,
+    "now": 8.76,
+    "pid": 671427,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/671427_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Mr.2.Bon.Kurei(Bentham) (Full Art)",
-    "number": "ST38-010",
-    "percent": -64.28,
-    "before": 25.0,
-    "now": 8.93,
-    "pid": 739383,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739383_in_1000x1000.jpg"
-   },
-   {
     "name": "Mr.0(Crocodile) (001)",
     "number": "ST38-001",
-    "percent": -61.59292035398231,
-    "before": 5.65,
-    "now": 2.17,
+    "percent": -49.76958525345621,
+    "before": 2.17,
+    "now": 1.09,
     "pid": 738552,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/738552_in_1000x1000.jpg"
    },
    {
-    "name": "Nefeltari Vivi & Karoo",
-    "number": "ST37-013",
-    "percent": -55.87301587301587,
-    "before": 3.15,
-    "now": 1.39,
-    "pid": 738547,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/738547_in_1000x1000.jpg"
+    "name": "Mr.2.Bon.Kurei(Bentham) (Full Art)",
+    "number": "ST38-010",
+    "percent": -37.29003359462486,
+    "before": 8.93,
+    "now": 5.6,
+    "pid": 739383,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739383_in_1000x1000.jpg"
+   },
+   {
+    "name": "Mr.5(Gem) (Full Art)",
+    "number": "ST38-013",
+    "percent": -35.71428571428572,
+    "before": 5.46,
+    "now": 3.51,
+    "pid": 739386,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739386_in_1000x1000.jpg"
    },
    {
     "name": "Monkey.D.Luffy (001)",
     "number": "ST37-001",
-    "percent": -50.599999999999994,
-    "before": 5.0,
-    "now": 2.47,
+    "percent": -32.38866396761134,
+    "before": 2.47,
+    "now": 1.67,
     "pid": 738535,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/738535_in_1000x1000.jpg"
    }
