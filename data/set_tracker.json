@@ -477,23 +477,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP018",
-  "set|PASO-JP019",
-  "set|PASO-JP020",
-  "set|PASO-JP032",
-  "set|PASO-JP044",
-  "set|PASO-JP045",
-  "set|PASO-JP046",
-  "set|PASO-JP059",
-  "set|PASO-JP060",
-  "set|PASO-JP061",
-  "set|PASO-JP066",
-  "set|PASO-JP068",
-  "set|PASO-JP069",
-  "set|PASO-JP076"
- ],
- "waiting_since": "2026-12-20T06:37:09+00:00",
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -502,6 +486,57 @@
     "RC05-JP008"
    ],
    "posted": "2026-12-20T06:55:11+00:00"
+  },
+  "Pride and Soul": {
+   "known": [
+    "PASO-JP001",
+    "PASO-JP002",
+    "PASO-JP003",
+    "PASO-JP004",
+    "PASO-JP010",
+    "PASO-JP011",
+    "PASO-JP012",
+    "PASO-JP013",
+    "PASO-JP014",
+    "PASO-JP015",
+    "PASO-JP016",
+    "PASO-JP017",
+    "PASO-JP018",
+    "PASO-JP019",
+    "PASO-JP020",
+    "PASO-JP022",
+    "PASO-JP024",
+    "PASO-JP027",
+    "PASO-JP029",
+    "PASO-JP031",
+    "PASO-JP032",
+    "PASO-JP036",
+    "PASO-JP037",
+    "PASO-JP038",
+    "PASO-JP039",
+    "PASO-JP040",
+    "PASO-JP044",
+    "PASO-JP045",
+    "PASO-JP046",
+    "PASO-JP049",
+    "PASO-JP050",
+    "PASO-JP051",
+    "PASO-JP054",
+    "PASO-JP055",
+    "PASO-JP056",
+    "PASO-JP057",
+    "PASO-JP059",
+    "PASO-JP060",
+    "PASO-JP061",
+    "PASO-JP066",
+    "PASO-JP068",
+    "PASO-JP069",
+    "PASO-JP071",
+    "PASO-JP074",
+    "PASO-JP075",
+    "PASO-JP076"
+   ],
+   "posted": "2026-12-20T07:15:26+00:00"
   }
  }
 }
