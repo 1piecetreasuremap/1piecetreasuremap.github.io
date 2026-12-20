@@ -491,10 +491,17 @@
   "set|PASO-JP066",
   "set|PASO-JP068",
   "set|PASO-JP069",
-  "set|PASO-JP076",
-  "set|RC05-JP001",
-  "set|RC05-JP007",
-  "set|RC05-JP008"
+  "set|PASO-JP076"
  ],
- "waiting_since": "2026-12-20T06:37:09+00:00"
+ "waiting_since": "2026-12-20T06:37:09+00:00",
+ "trackers": {
+  "Rarity Collection: Climax Scene Edition": {
+   "known": [
+    "RC05-JP001",
+    "RC05-JP007",
+    "RC05-JP008"
+   ],
+   "posted": "2026-12-20T06:55:11+00:00"
+  }
+ }
 }
