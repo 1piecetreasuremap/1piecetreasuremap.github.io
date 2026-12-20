@@ -335,7 +335,7 @@ def prep(props_file, public):
         done, failed = upscale_files(public, pics, timeout=max(30, budget * 0.4))
         status["upscaled"] = done
         status["quick2x"] = QUICK["n"]
-        if failed:
+        if failed:   # pictures upscaled by an earlier render of this run are skipped, not failed
             status.update(ok=False, why=f"{len(failed)} picture(s) not upscaled")
         from PIL import Image
         def fix_size(o):  # Market Watch keeps each picture's size: give it the new one
@@ -387,7 +387,9 @@ def prep(props_file, public):
                 n = {"sway": SWAY_N, "flip": FLIP_N, "spin": SPIN_N}[mv]
                 rel = f"3d/{key}/{mv}_"
                 out = os.path.join(public, rel)
-                if len(glob.glob(out + "*.png")) < n:
+                if len(glob.glob(out + "*.png")) >= n:
+                    status["cached"] = status.get("cached", 0) + 1   # made by an earlier render of this run: still a 3D clip
+                else:
                     t = time.time()
                     try:   # one clip may never run past the budget, and one failed card never takes the others flat
                         render(src, back, out, mv, n, timeout=budget - (time.time() - t0), px=px)
@@ -407,7 +409,7 @@ def prep(props_file, public):
             status["why"] = (status["why"] + "; " if status["why"] else "") + f"time ran out: {late} card(s) used the quick browser 3D"
         # every big card without a Blender clip sways in the browser instead (kit.tsx, 2026-12-17), so only a reel
         # with no Blender clip at all is a problem for the watchdog
-        status["ok"] = status["clips"] > 0 or not cards
+        status["ok"] = status["clips"] + status.get("cached", 0) > 0 or not cards
     except Exception as e:
         props["card3d"] = {}
         status.update(ok=False, why=(status["why"] + "; " if status["why"] else "") + f"3D: {type(e).__name__}: {e}"[:300])
