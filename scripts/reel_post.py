@@ -236,20 +236,38 @@ def instagram(url, caption, sound=None):
     return pub.get("id"), token
 
 
+def _threads_ready(box, token):
+    for _ in range(60):
+        status = social._graph("GET", "/" + box, base=social.THREADS, fields="status", access_token=token).get("status")
+        if status == "FINISHED":
+            return
+        if status == "ERROR":
+            raise RuntimeError("Threads could not process the video")
+        time.sleep(10)
+    raise RuntimeError("Threads took too long to process the video")
+
+
 def threads(url, caption):
+    """url = one video link, or a list of links (a video over Threads' 5-min limit, cut into parts):
+    a list posts as ONE Threads carousel, swipe for the next part (2026-12-20, Duel Part 2)."""
     user = os.environ.get("THREADS_ID", "").strip()
     token = social.refresh_threads() if user else ""
     if not token:
         return
-    box = social._graph("POST", "/%s/threads" % user, base=social.THREADS, media_type="VIDEO", video_url=url,
-                        text=social._threads_text(caption), access_token=token)["id"]
-    for _ in range(60):
-        status = social._graph("GET", "/" + box, base=social.THREADS, fields="status", access_token=token).get("status")
-        if status == "FINISHED":
-            break
-        if status == "ERROR":
-            raise RuntimeError("Threads could not process the video")
-        time.sleep(10)
+    text = social._threads_text(caption)
+    if isinstance(url, list) and len(url) > 1:
+        kids = []
+        for u in url:
+            kid = social._graph("POST", "/%s/threads" % user, base=social.THREADS, media_type="VIDEO", video_url=u,
+                                is_carousel_item="true", access_token=token)["id"]
+            _threads_ready(kid, token)
+            kids.append(kid)
+        box = social._graph("POST", "/%s/threads" % user, base=social.THREADS, media_type="CAROUSEL",
+                            children=",".join(kids), text=text, access_token=token)["id"]
+    else:
+        box = social._graph("POST", "/%s/threads" % user, base=social.THREADS, media_type="VIDEO",
+                            video_url=url[0] if isinstance(url, list) else url, text=text, access_token=token)["id"]
+    _threads_ready(box, token)
     social._graph("POST", "/%s/threads_publish" % user, base=social.THREADS, creation_id=box, access_token=token)
     print("Reel: posted to Threads.")
 

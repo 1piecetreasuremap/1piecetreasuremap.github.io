@@ -38,7 +38,7 @@ def run():
                 errors.append("Instagram: %s" % error)
         if not done.get("th"):
             try:
-                reel_post.threads(item["url"], item["caption"])
+                reel_post.threads(item.get("th_urls") or item["url"], item["caption"])  # th_urls: long video cut in parts
                 done["th"] = True
                 saveflag.mark_reel(item["at"], item["label"], "th", item)
             except Exception as error:
