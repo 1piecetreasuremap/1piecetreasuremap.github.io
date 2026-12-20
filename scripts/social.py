@@ -265,6 +265,11 @@ def _add(kind, caption, draw, count=1):
     except ImportError:
         print("Social: the picture tool is missing, so nothing was queued.")
         return None
+    # Never queue the same post twice (2026-12-20: a 2nd bot run queued the Pride and Soul card sheet and the Climax
+    # tracker again, word for word, minutes after they went live). Same kind + same caption = already queued or posted.
+    if any(i["id"].split("-", 2)[-1].rstrip("abcdefghij") == kind and i.get("caption") == caption[:2000] for i in _load()):
+        print("Social: same %s post is already queued or posted, so nothing was queued." % kind)
+        return []  # [] = already there (callers treat it as done); None = could not be made
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     taken = {i["id"] for i in _load()}
     base, n = stamp, 1

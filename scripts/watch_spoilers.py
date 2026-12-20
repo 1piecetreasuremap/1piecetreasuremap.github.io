@@ -540,7 +540,7 @@ def post_trackers(new_keys, room=1):
         except Exception as error:
             print("Tracker: %s could not be made (%s), will try again." % (t["page"], error))
             continue
-        if not paths:
+        if paths is None:
             continue
         data = load_sets()
         data.setdefault("trackers", {})[t["page"]] = {"known": sorted(t["cards"]), "posted": datetime.now(timezone.utc).isoformat(timespec="seconds")}
@@ -548,6 +548,8 @@ def post_trackers(new_keys, room=1):
         if not data["waiting_new"]:
             data.pop("waiting_since", None)
         save_sets(data)
+        if not paths:  # same tracker already queued or live: remembered above, no 2nd Discord post
+            continue
         state = load()
         state.setdefault("discord_todo", []).append({"game": "ygo", "text": ("🗺️ **%s set tracker** · %d of %d revealed" % (t["page"], len(t["cards"]), len(t["numbers"])))[:1900],
                                                      "images": [os.path.relpath(p, os.path.join(bot.DATA, "..")) for p in paths]})
@@ -714,6 +716,8 @@ def queue(cards):
     paths = social._add("spoiler", caption(cards), lambda paths: draw(cards, paths), count=len(cards))
     if paths is None:
         raise RuntimeError("nothing was queued")
+    if not paths:  # the same post is already queued or live (2026-12-20 duplicate fix): done, no 2nd Discord post
+        return
     state = load()  # Discord goes out from send_discord(), retried each run until it works
     state.setdefault("discord_todo", []).append({"game": cards[0]["game"], "text": discord_text(cards),
                                                  "images": [os.path.relpath(p, os.path.join(bot.DATA, "..")) for p in paths]})
