@@ -366,6 +366,12 @@
    "label": "Deck List: ST-15 RED Edward.Newgate (One Piece starter)",
    "asset": "deck-list-op-st-15-red-edward-newgate-2026-12-26.mp4",
    "voice": "text-only"
+  },
+  {
+   "at": "2026-12-21 14:00",
+   "label": "Top 10 Decks: One Piece 2026-12-21",
+   "asset": "top10-op-2026-12-21.mp4",
+   "voice": "text-only"
   }
  ],
  "ideas": {
