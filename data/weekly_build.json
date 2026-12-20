@@ -8,14 +8,14 @@
    "ok": true,
    "label": "Top 10 Decks: One Piece 2026-12-21",
    "why": null,
-   "voice": null,
+   "voice": "af_heart",
    "card3d": {
-    "ok": false,
-    "why": "",
-    "upscaled": 0,
-    "clips": 0,
+    "ok": true,
+    "why": "rebuilt on the Mac 2026-12-20 with voice",
+    "upscaled": 5,
+    "clips": 5,
     "quick2x": 0,
-    "seconds": 0
+    "seconds": 133
    }
   }
  ],
