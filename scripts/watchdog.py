@@ -223,9 +223,18 @@ def _more(now, today, hm, reels, tt_start):
             found.append(("scan-all", "the news and spoiler scanners haven't run for 3+ hours"))
         ok = spoil.get("ok", {})
         for key, what in (("products", "official One Piece site scanner"), ("yugioh", "Yu-Gi-Oh! site scanner"),
-                          ("spoilers", "new card reveal scanner"), ("konami", "Konami official reveal scanner")):
-            if ok and _ago(ok.get(key), now) >= 180:
+                          ("spoilers", "new card reveal scanner"), ("konami", "Konami official reveal scanner"),
+                          ("sets", "set list reveal scanner (Yugipedia)")):
+            if ok and key in ok and _ago(ok.get(key), now) >= 180:
                 found.append(("scan-" + key, "the %s hasn't worked for 3+ hours" % what))
+    # 3b. Set tracker (2026-12-20): new reveals must get their updated tracker post within 6 hours
+    try:
+        with open(os.path.join(DATA, "set_tracker.json"), encoding="utf-8") as h:
+            since = json.load(h).get("waiting_since")
+        if since and _ago(since, now) >= 360:
+            found.append(("set-tracker", "the set tracker post for new reveals has waited 6+ hours"))
+    except (FileNotFoundError, ValueError):
+        pass
     # 4. Timed reels: anything past its time by 30+ minutes and still not on Instagram
     for item in reels:
         try:

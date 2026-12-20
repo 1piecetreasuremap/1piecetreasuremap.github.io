@@ -324,10 +324,248 @@ def ygo_cards():
     return [c for c in cards.values() if c["name"]]
 
 
+# ---------- Yugipedia set lists (added 2026-12-20) ----------
+# The fullest list of what is revealed for an upcoming Japanese set, with the set's own official card picture (exact
+# printing) and the English text. Added after the scanner missed ~14 Pride and Soul reveals and Ka Diabound
+# (Rarity Collection: Climax Scene Edition, no Konami page yet): "again there was new release and spoiler but u posted nothing".
+# Read by the bot only; never ask Yugipedia for thumbnails (iiurlwidth answered 403), full files are fine.
+
+WIKI = YUGIPEDIA.split("?")[0]
+SETS = os.path.join(bot.DATA, "set_tracker.json")
+TRACKER_GAP_HOURS = 4  # Yugipedia lists fill in card by card: one tracker per set at most every 4 hours
+SET_ROW = re.compile(r"^([A-Z0-9]+-JP\d{3}); ([^;\n]*);([^\n]*)$", re.M)
+JAPANESE = re.compile(r"[\u3040-\u30ff\u4e00-\u9fff]")
+
+
+def wiki(**params):
+    params.setdefault("format", "json")
+    request = urllib.request.Request(WIKI + "?" + urllib.parse.urlencode(params), headers=BOT_UA)
+    with urllib.request.urlopen(request, timeout=30) as r:
+        return json.loads(r.read().decode("utf-8", "replace"))
+
+
+def wiki_pages(titles):
+    """{asked title: page source}, 40 pages a call, redirects followed."""
+    out, titles = {}, list(titles)
+    for i in range(0, len(titles), 40):
+        q = wiki(action="query", prop="revisions", rvprop="content", rvslots="main", redirects=1,
+                 titles="|".join(titles[i:i + 40])).get("query", {})
+        back = {}
+        for kind in ("normalized", "redirects"):
+            for r in q.get(kind, []):
+                back[r["to"]] = back.get(r["from"], r["from"])
+        for p in q.get("pages", {}).values():
+            text = ((p.get("revisions") or [{}])[0].get("slots", {}).get("main", {}) or {}).get("*")
+            if text is not None:
+                out[back.get(p["title"], p["title"])] = text
+        time.sleep(1)
+    return out
+
+
+def wiki_field(text, name):
+    m = re.search(r"^\|\s*%s\s*=[ \t]*(.*)$" % re.escape(name), text, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def wiki_block(text, name):
+    """A field that may run over several lines (| image = \n1; A.png\n2; B.png)."""
+    m = re.search(r"^\|\s*%s\s*=(.*?)(?=^\||^\}\}|\Z)" % re.escape(name), text, re.M | re.S)
+    return m.group(1).strip() if m else ""
+
+
+def wiki_plain(text):
+    text = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]*)\]\]", r"\1", text)
+    text = re.sub(r"\{\{[^{}]*\}\}", "", text)
+    text = re.sub(r"<br\s*/?>", "\n", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    return html.unescape(text.replace("'''", "").replace("''", "")).strip()
+
+
+def load_sets():
+    try:
+        with open(SETS, encoding="utf-8") as h:
+            return json.load(h)
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def save_sets(data):
+    with open(SETS + ".tmp", "w", encoding="utf-8") as h:
+        json.dump(data, h, indent=1, ensure_ascii=False)
+    os.replace(SETS + ".tmp", SETS)
+
+
+def _squash(text):
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def _sheet(text):
+    """Type line, stats and English text for the card sheet, from the card's Yugipedia page."""
+    get = lambda f: wiki_field(text, f)
+    kind = get("card_type")
+    if kind in ("Spell", "Trap"):
+        line, stats = "%s %s Card" % (get("property") or "Normal", kind), ""
+    else:
+        star = ("Level %s" % get("level")) if get("level") else ("Rank %s" % get("rank")) if get("rank") else \
+               ("Link-%s" % len([a for a in get("link_arrows").split(",") if a.strip()])) if get("link_arrows") else ""
+        line = " · ".join(x for x in (star, get("attribute"), get("types")) if x)
+        stats = "ATK %s" % get("atk") + ("  /  DEF %s" % get("def") if get("def") else "") if get("atk") else ""
+    lore = wiki_plain(wiki_block(text, "text") or wiki_block(text, "lore"))
+    pend = wiki_plain(get("pendulum_effect"))
+    if pend:
+        lore = "Pendulum Effect: %s\n\n%s" % (pend, lore)
+    return {"line": wiki_plain(line), "stats": stats, "text": lore}
+
+
+def setlist_cards():
+    """Every card revealed so far in Konami's Japanese products that are not out yet, from Yugipedia's set lists."""
+    today, data = ny_today(), load_sets()
+    data.setdefault("pages", {})
+    data.setdefault("cards", {})
+    data["sets"] = {}
+    cards = []
+    for m in re.finditer(r"p\[\d+\]=\{(.*?)\};", fetch(KONAMI)):
+        d = dict(re.findall(r'"([\w-]+)":"([^"]*)"', m.group(1)))
+        title = clean(d.get("title", ""), 80)
+        day, date = konami_date(d.get("release-date", ""))
+        if not title or JAPANESE.search(title) or not date:
+            continue
+        if day and day < today:
+            continue
+        if not day:  # "Late March 2027": skip months already over
+            try:
+                month = datetime.strptime(" ".join(date.split()[-2:]), "%B %Y").date()
+            except ValueError:
+                continue
+            if (month.year, month.month) < (today.year, today.month):
+                continue
+        known = data["pages"].get(title)
+        if not known or (not known.get("page") and known.get("day") != today.isoformat()):
+            hits = wiki(action="query", list="search", srsearch=title, srlimit=5).get("query", {}).get("search", [])
+            page = next((h["title"] for h in hits if _squash(h["title"]) == _squash(title)), "")
+            data["pages"][title] = known = {"page": page, "day": today.isoformat()}
+        page = known.get("page")
+        if not page:
+            continue
+        text = wiki_pages(["Set Card Lists:%s (OCG-JP)" % page]).get("Set Card Lists:%s (OCG-JP)" % page, "")
+        rows = {}
+        for number, name, rest in SET_ROW.findall(text):
+            if number not in rows or (name.strip() and not rows[number]):
+                rows[number] = name.strip()
+        if not rows:
+            continue
+        data["sets"][page] = {"date": date, "numbers": rows}
+        prefix = next(iter(rows)).split("-")[0]
+        need = sorted({n for n in rows.values() if n and not data["cards"].get("%s|%s" % (prefix, n), {}).get("img")})
+        if need:
+            files = {}
+            for name, src in wiki_pages(need).items():
+                pics = [re.sub(r"^\d+;\s*", "", p).strip() for p in wiki_block(src, "image").split("\n") if p.strip()]
+                pic = next((p for p in pics if "-%s-JP" % prefix in p and "-EA" not in p), "")
+                if pic:
+                    files[name] = (pic, _sheet(src))
+            titles = ["File:" + p for p, _ in files.values()]
+            urls = {}
+            for i in range(0, len(titles), 40):
+                q = wiki(action="query", prop="imageinfo", iiprop="url", titles="|".join(titles[i:i + 40])).get("query", {})
+                norm = {r["to"]: r["from"] for r in q.get("normalized", [])}
+                for p in q.get("pages", {}).values():
+                    url = (p.get("imageinfo") or [{}])[0].get("url")
+                    if url:
+                        urls[norm.get(p["title"], p["title"])] = url
+                time.sleep(1)
+            for name, (pic, sheet) in files.items():
+                if urls.get("File:" + pic) and sheet["text"]:
+                    data["cards"]["%s|%s" % (prefix, name)] = dict(sheet, img=urls["File:" + pic])
+        for number, name in rows.items():
+            info = data["cards"].get("%s|%s" % (prefix, name)) if name else None
+            if info:
+                cards.append({"game": "ygo", "key": "set|" + number, "number": number, "name": name, "rarity": "",
+                              "img": info["img"], "region": "OCG", "set": page, "date": date, "tracker": page,
+                              "sheet": {k: info[k] for k in ("line", "stats", "text")}})
+    save_sets(data)
+    return cards
+
+
+def tracker_due(new_keys):
+    """Sets whose list of revealed cards changed since their last tracker (and that last one is 4+ hours old)."""
+    data, out = load_sets(), []
+    now = datetime.now(timezone.utc)
+    for page, s in data.get("sets", {}).items():
+        prefix = next(iter(s["numbers"])).split("-")[0]
+        shown = sorted(n for n, name in s["numbers"].items() if name and data.get("cards", {}).get("%s|%s" % (prefix, name), {}).get("img"))
+        t = data.setdefault("trackers", {}).get(page)
+        if t is None:
+            fresh = [n for n in shown if "set|" + n in new_keys]
+            if not fresh:
+                continue
+        else:
+            if set(shown) <= set(t.get("known", [])):
+                continue
+            last = datetime.fromisoformat(t.get("posted", "2000-01-01T00:00:00+00:00"))
+            if (now - last).total_seconds() < TRACKER_GAP_HOURS * 3600:
+                continue
+            fresh = [n for n in shown if n not in t.get("known", [])]
+        cards = {n: dict(data["cards"]["%s|%s" % (prefix, s["numbers"][n])], name=s["numbers"][n]) for n in shown}
+        out.append({"page": page, "date": s["date"], "numbers": sorted(s["numbers"]), "cards": cards, "fresh": fresh})
+    return out
+
+
+def tracker_caption(t):
+    total, shown = len(t["numbers"]), len(t["cards"])
+    names = [t["cards"][n]["name"] for n in t["fresh"]]
+    new = ""
+    if names:
+        new = "New since the last update:\n" + "\n".join("• %s (%s)" % (t["cards"][n]["name"], n) for n in t["fresh"][:8]) \
+              + ("\n+ %d more" % (len(names) - 8) if len(names) > 8 else "") + "\n\n"
+    return ("🗺️ %s set tracker: %d of %d cards revealed, %d still hidden.\n\n%s📅 Japan release: %s\n\n"
+            "OCG is the Japanese release. It often comes out before the English TCG.\n\n%s\n\n%s" % (
+                t["page"], shown, total, total - shown, new, t["date"], YGO_CREDIT, YGO_TAGS))
+
+
+def post_trackers(new_keys, room=1):
+    """room: picture posts this run may still make (a bot run has 10 minutes in all); at most one tracker a run."""
+    import render
+    import social
+    data = load_sets()  # new reveals wait here until their set's first tracker is out (a run may have no room)
+    data["waiting_new"] = sorted(set(data.get("waiting_new", [])) | {k for k in new_keys if k.startswith("set|")})
+    if data["waiting_new"] and not data.get("waiting_since"):  # the watchdog alerts if a tracker waits 6+ hours
+        data["waiting_since"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    save_sets(data)
+    new_keys = set(data["waiting_new"])
+    for t in tracker_due(new_keys)[:max(0, min(1, room))]:
+        pages = render.tracker_pages(t)
+        try:
+            paths = social._add("tracker", tracker_caption(t), lambda p: _photo(pages, p), count=len(pages))
+        except Exception as error:
+            print("Tracker: %s could not be made (%s), will try again." % (t["page"], error))
+            continue
+        if not paths:
+            continue
+        data = load_sets()
+        data.setdefault("trackers", {})[t["page"]] = {"known": sorted(t["cards"]), "posted": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        data["waiting_new"] = [k for k in data.get("waiting_new", []) if k[4:] not in t["cards"]]
+        if not data["waiting_new"]:
+            data.pop("waiting_since", None)
+        save_sets(data)
+        state = load()
+        state.setdefault("discord_todo", []).append({"game": "ygo", "text": ("🗺️ **%s set tracker** · %d of %d revealed" % (t["page"], len(t["cards"]), len(t["numbers"])))[:1900],
+                                                     "images": [os.path.relpath(p, os.path.join(bot.DATA, "..")) for p in paths]})
+        save(state)
+        print("Tracker: queued %s (%d of %d revealed, %d new)." % (t["page"], len(t["cards"]), len(t["numbers"]), len(t["fresh"])))
+
+
+def _photo(pages, paths):
+    import render
+    paths = paths if isinstance(paths, list) else [paths]
+    if not render.render(pages, paths):
+        raise RuntimeError("the picture tool is missing")
+
+
 def scan():
     """Every card revealed so far, by source. A source that fails is left out, never guessed."""
     found, problems = [], []
-    for name, source in (("One Piece", op_cards), ("Konami", konami_cards), ("Yu-Gi-Oh!", ygo_cards)):
+    for name, source in (("One Piece", op_cards), ("Konami", konami_cards), ("Yu-Gi-Oh!", ygo_cards), ("Sets", setlist_cards)):
         try:
             found += source()
         except Exception as error:  # one game never blocks the other
@@ -335,6 +573,10 @@ def scan():
     official = {c["name"].lower() for c in found if c["key"].startswith("konami|")}
     for c in found:  # the same card in YGOPRODeck: Konami's official picture wins
         if c["key"].startswith("ygo|") and c["name"].lower() in official:
+            c["dupe"] = True
+    listed = {c["name"].lower() for c in found if c["key"].startswith("set|")}
+    for c in found:  # the set list has the exact printing's picture and the English text: it wins over both
+        if (c["key"].startswith("ygo|") or (c["key"].startswith("konami|") and not c.get("art"))) and c["name"].lower() in listed:
             c["dupe"] = True
     return found, problems
 
@@ -446,7 +688,8 @@ def looks_like_back(card):
 def draw(cards, paths):
     """Photographs one slide per card. Raises if any card picture does not load: nothing is queued then."""
     import render
-    pages = [render.hype_spoiler_html(c) for c in cards]
+    # non-English cards with their English text: the card sheet (owner, 2026-12-20: "i want the text effect translated")
+    pages = [render.card_sheet_html(c) if c.get("sheet") else render.hype_spoiler_html(c) for c in cards]
     paths = paths if isinstance(paths, list) else [paths]
     if not render.render(pages, paths):
         raise RuntimeError("the picture tool is missing")
@@ -535,6 +778,10 @@ def check(yes):
     for c in found:  # a card already handled through YGOPRODeck is not posted again from Konami's page
         if c["key"].startswith("konami|") and not c.get("art") and c["name"].lower() in old_names:
             seen.add(c["key"])
+    seen_names = {c["name"].lower() for c in found if c["key"] in seen and not c.get("art")}
+    for c in found:  # nor from a set list, when it was already posted from any source
+        if c["key"].startswith("set|") and c["name"].lower() in seen_names:
+            seen.add(c["key"])
     found = [c for c in found if not c.get("dupe") or c["key"] in seen]
     new = [c for c in found if c["key"] not in seen]
     if len(new) > MAX_NEW_AT_ONCE:
@@ -562,6 +809,8 @@ def check(yes):
     state["posted"] = [d for d in state.get("posted", []) if d >= (today - timedelta(days=3)).isoformat()]
     if not any(p.startswith("Konami") for p in problems):
         state.setdefault("ok", {})["konami"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if not any(p.startswith("Sets") for p in problems):
+        state.setdefault("ok", {})["sets"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     save(state)
     if not (LIVE or state.get("live")):
         print("Spoilers: not live yet (waiting for the owner's go). %d waiting." % len(state["pending"]))
@@ -584,6 +833,10 @@ def check(yes):
         made += 1
         print("Spoilers: queued %d card(s) from %s." % (len(cards), cards[0].get("set", "")))
     print("Spoilers: %d post(s) queued, %d card(s) still waiting." % (made, len(state["pending"])))
+    try:  # the set tracker: one updated picture post per set whenever its revealed cards change (owner, 2026-12-20)
+        post_trackers({c["key"] for c in new} | set(load_sets().get("waiting_new", [])), MAX_POSTS_PER_RUN - made)
+    except Exception as error:
+        print("Tracker: skipped this run (%s)." % error)
     send_discord()
 
 

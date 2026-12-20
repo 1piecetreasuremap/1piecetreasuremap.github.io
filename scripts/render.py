@@ -528,3 +528,107 @@ def hype_product_html(product):
 <div class='legal'>%s</div>
 """ % (news, color, kicker, color, headline, esc(img or ""), "rgba(179,136,255,.6)" if ygo else "rgba(255,210,63,.6)", esc(product["title"]), chips, legal)
     return _hype(body, color, img)
+
+
+# ---------- Card sheet + set tracker (owner, 2026-12-20; approved sample: Exports/Spoiler Cards) ----------
+
+SHEET = """
+@font-face { font-family: Anton; src: url("file://%(f)s/Anton-Regular.ttf"); }
+body { background: linear-gradient(180deg, #1a2242 0%%, #0c1020 100%%) !important; color: #f5f5f5; }
+.glow { position:absolute; left:10px; top:330px; width:560px; height:780px; border-radius:50%%;
+  background: radial-gradient(closest-side, rgba(60,140,220,.5), transparent); filter: blur(20px); }
+.kick { position:absolute; left:0; right:0; text-align:center; font:400 34px Kreon; color:#e8c46c; letter-spacing:1px; }
+.setname { position:absolute; left:30px; right:30px; text-align:center; font-family:Rye; white-space:nowrap; text-transform:uppercase; }
+.pill { position:absolute; left:50%%; transform:translateX(-50%%); background:#f5f5f5; color:#141828; border-radius:27px;
+  padding:4px 30px 6px; font:400 34px Kreon; white-space:nowrap; }
+.legal2 { position:absolute; bottom:40px; left:40px; right:40px; text-align:center; font:400 22px Kreon; color:#828aa0; }
+"""
+
+
+def _sheet_doc(body):
+    return ("<!doctype html><html><head><meta charset='utf-8'><style>" + CSS % {"f": FONTS} + SHEET % {"f": FONTS}
+            + "</style></head><body>%s</body></html>" % body)
+
+
+def _set_size(name, room=1000, top=92):
+    return min(top, int(room / (0.62 * max(len(name), 1))))
+
+
+def card_sheet_html(card):
+    """A non-English card: the official picture left, English name, type, stats and translated text right."""
+    sh = card["sheet"]
+    text = esc(sh["text"]).replace("\n", "<br>")
+    n = len(sh["text"])
+    size = 27 if n < 380 else 24 if n < 520 else 21 if n < 700 else 18
+    nm = card["name"]
+    nsize = 42 if len(nm) <= 26 else 36 if len(nm) <= 40 else 30 if len(nm) <= 56 else 26
+    region = "OCG (JAPAN)" if card.get("region", "OCG") == "OCG" else card["region"]
+    body = """
+<div class='glow'></div>
+<div class='kick' style='top:84px'>NEW CARD &nbsp;·&nbsp; %s</div>
+<div class='setname' style='top:%dpx;font-size:%dpx'>%s</div>
+<div class='pill' style='top:262px'>Japan release: %s</div>
+<div style='position:absolute;top:352px;left:60px;right:60px;height:2px;background:#5a6482'></div>
+<div style='position:absolute;left:46px;top:388px;width:478px;border:4px solid #f5f5f5;line-height:0'><img src='%s' style='width:470px;display:block'></div>
+<div style='position:absolute;left:548px;top:384px;width:484px;height:698px;background:#0a0c16;border:3px solid #c8cddc;border-radius:22px;padding:26px 28px'>
+  <div style='font:400 %dpx/1.2 Anton;text-align:center;color:#f5f5f5'>%s</div>
+  <div style='height:2px;background:#e8c46c;margin:16px 0 14px'></div>
+  <div style='font:400 26px/1.35 Kreon;color:#e8c46c'>%s</div>
+  <div style='font:400 26px/1.35 Kreon;color:#e8c46c;margin-bottom:12px'>%s</div>
+  <div style='font:400 %dpx/1.32 Kreon;color:#bec6d7'>%s</div>
+</div>
+<div style='position:absolute;left:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s &nbsp;·&nbsp; official Japanese card</div>
+<div style='position:absolute;right:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>English text translated from Japanese</div>
+<div class='legal2'>© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.</div>
+""" % (region, 136 + (92 - _set_size(card.get("set", ""))) // 2, _set_size(card.get("set", "")), esc(card.get("set", "")),
+       esc(card.get("date", "")), esc(card["img"]), nsize, esc(nm), esc(sh["line"]), esc(sh.get("stats", "")), size, text,
+       esc(card.get("number", "")))
+    return _sheet_doc(body)
+
+
+def tracker_pages(t):
+    """Set tracker carousel: an overview grid, then 20 big cards a slide (owner: "bigger and Very clear")."""
+    numbers, cards, fresh = t["numbers"], t["cards"], set(t["fresh"])
+    total, shown = len(numbers), len(cards)
+    new_tag = "<div style='position:absolute;top:%dpx;right:%dpx;background:#ff3b3b;color:#fff;font:400 %dpx/1 Anton;padding:5px 9px 3px;border-radius:7px'>NEW!</div>"
+
+    def tile(n, w, big):
+        h = round(w * 674 / 462)
+        if n in cards:
+            inner = "<img src='%s' style='width:%dpx;height:%dpx;display:block;border:%dpx solid #fff'>" % (esc(cards[n]["img"]), w, h, 2 if big else 1)
+            if n in fresh:
+                inner += new_tag % ((-10, -6, 24) if big else (-7, -4, 15))
+        else:
+            num = n.split("JP")[-1]
+            inner = ("<div style='width:%dpx;height:%dpx;border-radius:10px;background:#1c2032;border:3px solid #464e69;display:flex;"
+                     "flex-direction:column;align-items:center;justify-content:center;color:#7882a0;font:400 %dpx/1 Anton'>%s%s</div>"
+                     % (w, h, 52 if big else 24, num, "<div style='font:400 20px Kreon;color:#5f6987;margin-top:10px'>not revealed</div>" if big else ""))
+        return "<div style='position:relative'>%s</div>" % inner
+
+    def head(sub):
+        s = _set_size(t["page"], 1000, 78 if sub is None else 56)
+        return ("<div class='kick' style='top:%dpx;font-size:30px'>%s</div><div class='setname' style='top:%dpx;font-size:%dpx'>%s</div>"
+                % ((34, "SET TRACKER &nbsp;·&nbsp; OCG (JAPAN)", 70, s, esc(t["page"])) if sub is None else (104, sub, 26, s, esc(t["page"]))))
+    legal = "<div class='legal2' style='bottom:26px;font-size:19px'>Source: official Konami reveals &nbsp;·&nbsp; © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.</div>"
+    cols = 10
+    rows = -(-total // cols)
+    w = min(76, int((1080 - 104) / cols) - 8, int((1350 - 314 - 80) / max(rows, 1) / 1.459) - 8)
+    grid = "".join(tile(n, w, False) for n in numbers)
+    over = (head(None)
+            + "<div class='pill' style='top:168px;font-size:30px'>Japan release: %s</div>" % esc(t["date"])
+            + ("<div style='position:absolute;top:236px;left:0;right:0;text-align:center;font:400 40px/1 Anton;letter-spacing:1px'>"
+               "<span style='color:#19d36b'>%d REVEALED</span> <span style='color:#aab4c8;font:400 30px Kreon'>&nbsp;of %d&nbsp;</span> "
+               "<span style='color:#ff5a5a'>%d STILL HIDDEN</span></div>" % (shown, total, total - shown))
+            + "<div style='position:absolute;top:314px;left:0;right:0;display:grid;grid-template-columns:repeat(%d,%dpx);gap:8px;justify-content:center'>%s</div>" % (cols, w, grid)
+            + "<div style='position:absolute;bottom:50px;left:60px;font:400 22px Kreon;color:#aab4c8'><span style='background:#ff3b3b;color:#fff;font:400 15px Anton;padding:3px 6px;border-radius:5px'>NEW!</span> &nbsp;revealed since the last tracker &nbsp;·&nbsp; swipe for every card, big</div>"
+            + legal)
+    pages = [_sheet_doc(over)]
+    for i in range(0, total, 20):
+        part = numbers[i:i + 20]
+        if not any(n in cards for n in part):  # no slide of only empty tiles
+            continue
+        sub = "SET TRACKER · CARDS %s–%s · %d of %d revealed" % (part[0].split("JP")[-1], part[-1].split("JP")[-1], shown, total)
+        body = (head(sub) + "<div style='position:absolute;top:156px;left:0;right:0;display:grid;grid-template-columns:repeat(5,184px);gap:14px;justify-content:center'>%s</div>"
+                % "".join(tile(n, 184, True) for n in part) + legal)
+        pages.append(_sheet_doc(body))
+    return pages[:10]  # Instagram's carousel limit
