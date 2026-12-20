@@ -1,0 +1,500 @@
+{
+ "pages": {
+  "RARITY COLLECTION -CLIMAX SCENE EDITION-": {
+   "page": "Rarity Collection: Climax Scene Edition",
+   "day": "2026-12-20"
+  },
+  "PRIDE AND SOUL": {
+   "page": "Pride and Soul",
+   "day": "2026-12-20"
+  }
+ },
+ "cards": {
+  "RC05|Ka Diabound": {
+   "line": "Level 8 · DARK · Fiend / Effect",
+   "stats": "ATK 3000  /  DEF 2400",
+   "text": "This card that was Special Summoned from the GY gains 100 ATK for each monster in the GYs. You can only use each of the following effects of \"Ka Diabound\" once per turn. If this card is in your hand: You can target 1 monster on the field; destroy it, and if you do, Special Summon this card, also you cannot Special Summon for the rest of this turn, except Fiend or Zombie monsters. If this card is Special Summoned: You can add 1 \"Spiral Wave\" or \"Shadow Camouflage\" from your Deck to your hand.",
+   "img": "https://img.yugipedia.com/5/5d/KaDiabound-RC05-JP-OP.png"
+  },
+  "RC05|Shadow Camouflage": {
+   "line": "Continuous Trap Card",
+   "stats": "",
+   "text": "Once per turn: You can target 1 Level 8 Fiend monster you control; send it to the GY, then you can Special Summon it. If a Fiend monster(s) you control would be destroyed by an opponent's card effect, you can send this card to the GY instead. If this card is in your GY: You can place 1 of your banished Traps on the bottom of the Deck; Set this card. You can only use this effect of \"Shadow Camouflage\" once per turn.",
+   "img": "https://img.yugipedia.com/f/f1/ShadowCamouflage-RC05-JP-OP.png"
+  },
+  "RC05|Spiral Wave": {
+   "line": "Normal Trap Card",
+   "stats": "",
+   "text": "If you control a Level 8 Fiend monster: Destroy all face-up cards your opponent controls. You can banish this card from your GY, then target 1 Level 8 Fiend monster in your GY; Special Summon it, then you can discard 1 card, and if you do, destroy 1 card your opponent controls. You can only use 1 \"Spiral Wave\" effect per turn, and only once that turn.",
+   "img": "https://img.yugipedia.com/f/f5/SpiralWave-RC05-JP-OP.png"
+  },
+  "PASO|Agnus Dia the Sheep Sorcery": {
+   "line": "Level 2 · EARTH · Beast / Effect",
+   "stats": "ATK 600  /  DEF 600",
+   "text": "During your opponent's Standby Phase, if you control no monsters: You can Special Summon this card from your hand. You can only use this effect of \"Agnus Dia the Sheep Sorcery\" once per turn. Each time your opponent Summons a monster(s), place 1 Gallery Counter on this card (max. 3). When your opponent activates a monster effect on the field (Quick Effect): You can remove 3 Gallery Counters from this card; negate the activation, then you can change that monster to face-down Defense Position.",
+   "img": "https://img.yugipedia.com/6/67/AgnusDiatheSheepSorcery-PASO-JP-OP.png"
+  },
+  "PASO|Amazoness Pride": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "Fusion Summon 1 EARTH or WIND Fusion Monster from your Extra Deck, by shuffling its materials from your hand or field into the Deck. If you have an \"Amazoness\" monster in your field or GY, you can also use monsters in your GY and/or banishment. You can banish this card from your GY, then target 1 \"Amazoness\" monster you control; it gains 500 ATK for each \"Harpie Lady\" in your GY. You can only use each effect of \"Amazoness Pride\" once per turn.",
+   "img": "https://img.yugipedia.com/7/73/AmazonessPride-PASO-JP-OP.png"
+  },
+  "PASO|Assault Slash Wyvern": {
+   "line": "Level 4 · LIGHT · Dragon / Effect",
+   "stats": "ATK 1800  /  DEF 1000",
+   "text": "If this card is Normal or Special Summoned: You can send to the GY, or banish, 1 \"Blue-Eyes\" monster from your Deck. If you have a banished \"Blue-Eyes\" monster: You can Tribute this card; Special Summon 1 \"Blue-Eyes White Dragon\" or 1 monster that mentions \"Endless Darkness\", except \"Assault Slash Wyvern\", from your Deck or GY. You can only use each effect of \"Assault Slash Wyvern\" once per turn.",
+   "img": "https://img.yugipedia.com/3/30/AssaultSlashWyvern-PASO-JP-OP.png"
+  },
+  "PASO|Blue-Eyes Alternative White Dragon, the Guided Phantom Beast": {
+   "line": "Level 8 · LIGHT · Dragon / Effect",
+   "stats": "ATK 3000  /  DEF 2500",
+   "text": "If this card is in your hand: You can banish 1 \"Blue-Eyes White Dragon\" from your hand or Deck; Special Summon this card, then you can place 1 \"Endless Darkness\" from your hand, Deck, or GY, face-up in your Field Zone. If you have a banished \"Blue-Eyes\" monster: You can target 1 card your opponent controls; banish it, also this card cannot attack this turn. You can only use each effect of \"Blue-Eyes Alternative White Dragon, the Guided Phantom Beast\" once per turn.",
+   "img": "https://img.yugipedia.com/4/49/BlueEyesAlternativeWhiteDragontheGuidedPhantomBeast-PASO-JP-OP.png"
+  },
+  "PASO|Blue-Eyes Chaos MAXIMUM Dragon": {
+   "line": "Level 8 · DARK · Dragon / Ritual / Effect",
+   "stats": "ATK 4000  /  DEF 0",
+   "text": "You can Ritual Summon this card with \"Chaos Form\". Must be Ritual Summoned. You can banish this card from your hand; add 1 \"Neo Chaos Form\" from your Deck, GY, or banishment to your hand. You can only use this effect of \"Blue-Eyes Chaos MAXIMUM Dragon\" once per turn. If your monster that mentions \"Endless Darkness\" attacks a Defense Position monster, inflict piercing battle damage to your opponent. Any battle damage your opponent takes from battles involving this card is doubled.",
+   "img": "https://img.yugipedia.com/6/6f/BlueEyesChaosMAXIMUMDragon-PASO-JP-OP.png"
+  },
+  "PASO|Burn Stream of Destruction": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "(This card is always treated as \"Burst Stream of Destruction\".)\nShow any number of Monster Cards in your hand and/or face-up field, then destroy that many cards your opponent controls, or if you showed 1 Dragon Monster Card you control with 3000 or more ATK and 2500 or less DEF (and no other cards), you can destroy all monsters your opponent controls instead. You can only activate 1 \"Burn Stream of Destruction\" per turn.",
+   "img": "https://img.yugipedia.com/2/2d/BurnStreamofDestruction-PASO-JP-OP.png"
+  },
+  "PASO|Chaos Ultima": {
+   "line": "Quick-Play Spell Card",
+   "stats": "",
+   "text": "Activate 1 of these effects;\n● If you control a Level 8 monster that mentions \"Light and Darkness Ritual\": Banish (face-down) 1 card your opponent controls.\n● Add 1 monster that mentions \"Light and Darkness Ritual\" from your Deck to your hand.\n If this card is discarded, or if this card in its owner's possession is destroyed by an opponent's card: You can add 1 monster that mentions \"Light and Darkness Ritual\" from your Deck to your hand. You can only use 1 \"Chaos Ultima\" effect per turn, and only once that turn.",
+   "img": "https://img.yugipedia.com/9/95/ChaosUltima-PASO-JP-OP.png"
+  },
+  "PASO|Dark Tuner Infernity Nightmare": {
+   "line": "Level 10 · DARK · Warrior / Synchro / Tuner / Effect",
+   "stats": "ATK 0  /  DEF 0",
+   "text": "1 DARK Tuner + 1 non-Tuner\nMust first be either Synchro Summoned, or Special Summoned (from your Extra Deck) by Tributing 2 face-up \"Satisfaction\" monsters. Once per turn, if you have no cards in your hand (Quick Effect): You can Tribute both this face-up card and 1 face-up non-Tuner with a lower Level, and if you do, Special Summon 1 DARK Synchro Monster from your Extra Deck with a Level equal to the difference in Levels of those monsters (this is treated as a Synchro Summon).",
+   "img": "https://img.yugipedia.com/4/4e/DarkTunerInfernityNightmare-PASO-JP-OP.png"
+  },
+  "PASO|Dimensional Ascension": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "Special Summon 1 monster that mentions \"Endless Darkness\" from your GY or banishment, or if you activated this card the turn your opponent activated a card or effect, you can Special Summon from your Deck instead. At the start of the Battle Phase: You can banish this card from your GY; Special Summon 1 of your banished \"Blue-Eyes White Dragon\", but banish it at the end of the Battle Phase. You can only use each effect of \"Dimensional Ascension\" once per turn.",
+   "img": "https://img.yugipedia.com/f/f2/DimensionalAscension-PASO-JP-OP.png"
+  },
+  "PASO|Drillago, Drill Machine of the Sun God": {
+   "line": "Level 4 · DARK · Machine / Effect",
+   "stats": "ATK 1600  /  DEF 1100",
+   "text": "If this card is in your hand and you control a \"Sun God\" monster: You can Special Summon this card, and if you do, it can attack directly this turn. If this card is Normal or Special Summoned: You can Special Summon 1 \"Sun God\" monster from your hand, except \"Drillago, Drill Machine of the Sun God\". During the End Phase, if \"The Immortal Sun God\" was sent to your GY this turn: You can add this card from the GY to your hand. You can only use each effect of \"Drillago, Drill Machine of the Sun God\" once per turn.",
+   "img": "https://img.yugipedia.com/0/05/DrillagoDrillMachineoftheSunGod-PASO-JP-OP.png"
+  },
+  "PASO|Earthbound Titan Ccapac Apu": {
+   "line": "Level 12 · DARK · Fiend / Synchro / Effect",
+   "stats": "ATK 3500  /  DEF 3000",
+   "text": "1 DARK Tuner + 1+ non-Tuners\nWhile a card is in the Field Zone, this card can attack directly, also your opponent's monsters cannot target it for attacks. Unaffected by activated Spell/Trap effects while you have no cards in your hand. Once per turn (Quick Effect): You can target 1 face-up card on the field; destroy it, and if it was a monster, this card gains ATK equal to that monster's original ATK until the end of this turn.",
+   "img": "https://img.yugipedia.com/c/c8/EarthboundTitanCcapacApu-PASO-JP-OP.png"
+  },
+  "PASO|Endless Darkness": {
+   "line": "Field Spell Card",
+   "stats": "",
+   "text": "Monsters you control with 4000 or more original ATK cannot be destroyed by card effects, also your opponent cannot target them with card effects. You can only use each of the following effects of \"Endless Darkness\" once per turn. During your Main Phase: You can add 1 card that mentions \"Endless Darkness\" from your Deck to your hand, except \"Endless Darkness\", then banish 1 card from your hand. If this card in its owner's possession is destroyed by an opponent's card: You can add 1 Level 10 monster with 0 or 4000 ATK from your Deck to your hand.",
+   "img": "https://img.yugipedia.com/d/d9/EndlessDarkness-PASO-JP-OP.png"
+  },
+  "PASO|Evil★Twin's Techy Tikki": {
+   "line": "Link-2 · DARK · Fiend / Link / Effect",
+   "stats": "ATK 500",
+   "text": "2 monsters, including a \"Live☆Twin\" or \"Evil★Twin\" monster\nIf this card is Special Summoned: You can target 1 face-up card your opponent controls; negate its effects until the end of this turn. You can target 1 \"Ki-sikil\" or \"Lil-la\" monster in your GY; Special Summon it, also you cannot Special Summon from the Extra Deck for the rest of this turn, except \"Evil★Twin\" monsters. You can only use each effect of \"Evil★Twin's Techy Tikki\" once per turn.",
+   "img": "https://img.yugipedia.com/3/3b/EvilTwinsTechyTikki-PASO-JP-OP.png"
+  },
+  "PASO|Evil★Twin Legacy": {
+   "line": "Counter Trap Card",
+   "stats": "",
+   "text": "When a Spell/Trap Card, or monster effect, is activated and you control an \"Evil★Twin\" monster: Negate the activation, then you can apply any of these effects in sequence, based on the monsters you control.\n● \"Ki-sikil\" monster: Draw 1 card.\n● \"Lil-la\" monster: Destroy 1 card on the field.\nYou can only activate 1 \"Evil★Twin Legacy\" per turn.",
+   "img": "https://img.yugipedia.com/a/aa/EvilTwinLegacy-PASO-JP-OP.png"
+  },
+  "PASO|Evil★Twin Lil-la Jail": {
+   "line": "Link-1 · DARK · Fiend / Link / Effect",
+   "stats": "ATK 100",
+   "text": "1 \"Lil-la\" monster\nYou can only Link Summon \"Evil★Twin Lil-la Jail\" once per turn. You can send 1 \"Ki-sikil\" monster from your Deck or Extra Deck to the GY; during the End Phase of this turn, destroy 1 monster your opponent controls that was Special Summoned this turn. You can only use this effect of \"Evil★Twin Lil-la Jail\" once per turn.",
+   "img": "https://img.yugipedia.com/d/df/EvilTwinLillaJail-PASO-JP-OP.png"
+  },
+  "PASO|Evil★Twins Ki-sikil & Lil-la Lilitu": {
+   "line": "Link-4 · DARK · Fiend / Link / Effect",
+   "stats": "ATK 3300",
+   "text": "2+ monsters, including a \"Ki-sikil\" or \"Lil-la\" monster\nIf this card is Special Summoned: You can Set any number of \"Evil★Twin\" Traps with different names from your Deck and/or GY. (Quick Effect): You can banish 1 \"Evil★Twin\" card from your GY and Tribute this card; Special Summon 1 \"Evil★Twin\" Link Monster from your Extra Deck, except a Link-4 DARK monster. You can only use 1 \"Evil★Twins Ki-sikil & Lil-la Lilitu\" effect per turn, and only once that turn.",
+   "img": "https://img.yugipedia.com/2/21/EvilTwinsKisikilLillaLilitu-PASO-JP-OP.png"
+  },
+  "PASO|Happiña! Papaparade!!": {
+   "line": "Level 8 · DARK · Illusion / Synchro / Pendulum / Effect",
+   "stats": "ATK 2800  /  DEF 0",
+   "text": "Pendulum Effect: Gains these effects based on the number of \"Happiña Tokens\" on the field.\n● 3+: \"Piña\" Effect Monsters you control are unaffected by your opponent's activated effects, unless they target them.\n● 5+: Once per turn: You can target up to 2 cards on the field; destroy them.\n\n1 Tuner + 1+ non-Tuners\nIf this card is Synchro Summoned: You can target 1 other \"Piña\" card you control; add 1 \"Piña\" card with a different name from your Deck to your hand. When your opponent would Special Summon a monster(s) from the Extra Deck (Quick Effect): You can Tribute 1 Token; negate the Summon, and if you do, destroy that monster(s), then you can place this card in your Pendulum Zone. You can only use each effect of \"Happiña! Papaparade!!\" once per turn.",
+   "img": "https://img.yugipedia.com/e/e3/Happi%C3%B1aPapaparade-PASO-JP-OP.png"
+  },
+  "PASO|Happiña! Papaparty!!": {
+   "line": "Level 8 · DARK · Illusion / Fusion / Pendulum / Effect",
+   "stats": "ATK 2400  /  DEF 0",
+   "text": "Pendulum Effect: Gains these effects based on the number of \"Happiña Tokens\" on the field.\n● 2+: Your \"Piña\" Effect Monsters cannot be destroyed by battle.\n● 4+: Once per turn: You can add 1 \"Piña\" card from your Deck, GY, or banishment to your hand.\n\n1 \"Piña\" monster + 1+ Tokens\nIf this card is Fusion Summoned: You can target cards on the field up to the number of Tokens used as its material; return them to the hand. When your opponent activates a card or effect that does not target any cards in the field or GY (Quick Effect): You can Tribute 1 Token; negate that effect, then you can place this card in your Pendulum Zone. You can only use each effect of \"Happiña! Papaparty!!\" once per turn.",
+   "img": "https://img.yugipedia.com/0/08/Happi%C3%B1aPapaparty-PASO-JP-OP.png"
+  },
+  "PASO|Happiña! Pupupunicore!!": {
+   "line": "Rank 8 · LIGHT · Illusion / Xyz / Effect",
+   "stats": "ATK 3000  /  DEF 0",
+   "text": "2+ Level 8 monsters\nIf a Token is on the field, you can also Xyz Summon this card by using 1 Level 8 \"Piña\" monster you control. Once per turn: You can target up to 3 other \"Piña\" monsters you control; attach them to this card. Once per Chain, when your opponent activates a monster effect (Quick Effect): You can detach 1 material from this card; the activated effect becomes \"Destroy 1 \"Happiña Token\" on the field\".",
+   "img": "https://img.yugipedia.com/e/e4/Happi%C3%B1aPupupunicore-PASO-JP-OP.png"
+  },
+  "PASO|Hundred Eyes Dragon the Eyes of the Underworld": {
+   "line": "Level 8 · DARK · Dragon / Synchro / Effect",
+   "stats": "ATK 3000  /  DEF 2500",
+   "text": "1 DARK Tuner + 1+ non-Tuners\nIf this card is Synchro Summoned or destroyed: You can add 1 \"Satisfaction\" card or \"Infernity\" Trap from your Deck to your hand. Once while face-up on the field, if you have no cards in your hand: You can banish 1 DARK Fiend Synchro Monster from your Extra Deck; this card's name becomes that monster's original name, and replace this effect with that monster's original effects. You can only use each effect of \"Hundred Eyes Dragon the Eyes of the Underworld\" once per turn.",
+   "img": "https://img.yugipedia.com/a/ab/HundredEyesDragontheEyesoftheUnderworld-PASO-JP-OP.png"
+  },
+  "PASO|Infernity Archfiend ZERO": {
+   "line": "Level 4 · DARK · Fiend / Effect",
+   "stats": "ATK 0  /  DEF 0",
+   "text": "(This card is always treated as a \"Satisfaction\" card.)\nIf you control a DARK monster with 0 ATK/DEF: You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can Set 1 \"Satisfaction\" Spell/Trap from your Deck, then if you have no cards in your hand, you can add 1 \"Satisfaction\" card from your Deck to your hand. You can only use each effect of \"Infernity Archfiend ZERO\" once per turn.",
+   "img": "https://img.yugipedia.com/a/af/InfernityArchfiendZERO-PASO-JP-OP.png"
+  },
+  "PASO|Infernity Destroyer ZERO": {
+   "line": "Level 6 · DARK · Fiend / Effect",
+   "stats": "ATK 0  /  DEF 0",
+   "text": "(This card is always treated as a \"Satisfaction\" card.)\nDuring the Main Phase (Quick Effect): You can discard any number of cards, including this card; inflict 200 damage to your opponent for each card discarded, then if you have 4 or more \"Satisfaction\" cards in your GY, you can destroy 1 monster on the field. If you have no cards in your hand: You can Special Summon this card from your GY as a Tuner, and if you do, take 1600 damage. You can only use each effect of \"Infernity Destroyer ZERO\" once per turn.",
+   "img": "https://img.yugipedia.com/c/c3/InfernityDestroyerZERO-PASO-JP-OP.png"
+  },
+  "PASO|Infernity Dwarf ZERO": {
+   "line": "Level 2 · DARK · Warrior / Effect",
+   "stats": "ATK 0  /  DEF 0",
+   "text": "(This card is always treated as a \"Satisfaction\" card.)\nYou can discard this card; send 1 \"Satisfaction\" card from your Deck to the GY, except \"Infernity Dwarf ZERO\". If you have no cards in your hand: You can banish this card from your GY; Special Summon 1 \"Satisfaction\" monster from your Deck, except a Level 2 monster, also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can only use each effect of \"Infernity Dwarf ZERO\" once per turn.",
+   "img": "https://img.yugipedia.com/1/1a/InfernityDwarfZERO-PASO-JP-OP.png"
+  },
+  "PASO|Infernity Necromancer ZERO": {
+   "line": "Level 3 · DARK · Fiend / Effect",
+   "stats": "ATK 0  /  DEF 0",
+   "text": "(This card is always treated as a \"Satisfaction\" card.)\nYou can discard this card; immediately after this effect resolves, Normal Summon 1 DARK monster with 0 ATK/DEF. You can target 1 DARK monster with 0 ATK/DEF in your GY or banishment, or you can target 2 if you have no cards in your hand; Special Summon that monster(s), also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters. You can only use each effect of \"Infernity Necromancer ZERO\" once per turn.",
+   "img": "https://img.yugipedia.com/3/36/InfernityNecromancerZERO-PASO-JP-OP.png"
+  },
+  "PASO|Krystal Cloud Dragon": {
+   "line": "Level 6 · LIGHT · Dragon / Effect",
+   "stats": "ATK 2500  /  DEF 1000",
+   "text": "If you control no monsters, or all monsters you control mention \"Endless Darkness\": You can Special Summon this card from your hand. If this card is Normal or Special Summoned: You can add 1 monster that mentions \"Endless Darkness\" from your Deck to your hand, except a Level 6 monster, or if you have a banished \"Blue-Eyes\" monster, you can add 2 such monsters with different Attributes from each other instead. You can only use each effect of \"Krystal Cloud Dragon\" once per turn.",
+   "img": "https://img.yugipedia.com/0/04/KrystalCloudDragon-PASO-JP-OP.png"
+  },
+  "PASO|Last Time Magic": {
+   "line": "Quick-Play Spell Card",
+   "stats": "",
+   "text": "Fusion Summon 1 Fusion Monster that mentions \"Dark Time Wizard\" from your Extra Deck, using monsters from your hand or field. If this card was activated during your opponent's Battle Phase, you can also use 1 face-up monster your opponent controls, treating its name as \"Red-Eyes Black Dragon\". During your Main Phase: You can banish this card from your GY; roll a six-sided die twice, and if the total was 6 or higher, add 1 monster that mentions \"Dark Time Wizard\" or 1 \"Red-Eyes\" monster from your Deck to your hand.",
+   "img": "https://img.yugipedia.com/e/e7/LastTimeMagic-PASO-JP-OP.png"
+  },
+  "PASO|Live☆Twin Premium": {
+   "line": "Field Spell Card",
+   "stats": "",
+   "text": "When this card is activated: You lose 1000 LP, then you can Special Summon up to 2 \"Live☆Twin\" monsters from your hand. You can discard 1 \"Live☆Twin\" or \"Evil★Twin\" card; add 1 \"Live☆Twin\" or \"Evil★Twin\" card of a different type (Monster, Spell, Trap) from your Deck or GY to your hand. You can only use each effect of \"Live☆Twin Premium\" once per turn.",
+   "img": "https://img.yugipedia.com/3/3c/LiveTwinPremium-PASO-JP-OP.png"
+  },
+  "PASO|Live☆Twin feat. Magicaluna": {
+   "line": "Level 2 · LIGHT · Cyberse / Effect",
+   "stats": "ATK 500  /  DEF 0",
+   "text": "When a card or effect is activated and this card is in your hand or GY (Quick Effect): You can Tribute 1 LIGHT or DARK monster; Special Summon this card, but if you Summon it from the GY, banish it when it leaves the field. If this card is Normal or Special Summoned: You can add 1 \"Secret Password\" from your Deck or GY to your hand. You can only use each effect of \"Live☆Twin feat. Magicaluna\" once per turn.",
+   "img": "https://img.yugipedia.com/d/d0/LiveTwinfeatMagicaluna-PASO-JP-OP.png"
+  },
+  "PASO|Live☆Twins Ki-sikil & Lil-la": {
+   "line": "Level 8 · LIGHT · Cyberse / Effect",
+   "stats": "ATK 2200  /  DEF 2200",
+   "text": "If this card is in your hand: You can target 1 \"Ki-sikil\" or \"Lil-la\" monster in your GY or banishment; shuffle it into the Deck, and if you do, Special Summon this card. During the Main Phase (Quick Effect): You can banish 1 \"Live☆Twin\" Spell or \"Secret Password\" from your GY and Tribute this card; Special Summon 1 \"Evil★Twin\" monster from your hand, Deck, or GY, ignoring its Summoning conditions. You can only use each effect of \"Live☆Twins Ki-sikil & Lil-la\" once per turn.",
+   "img": "https://img.yugipedia.com/c/c7/LiveTwinsKisikilLilla-PASO-JP-OP.png"
+  },
+  "PASO|Loyal Servant Harpie's Pet Dragon": {
+   "line": "Level 7 · WIND · Dragon / Fusion / Effect",
+   "stats": "ATK 2000  /  DEF 2500",
+   "text": "1 \"Harpie Lady\" monster + 1 Dragon or WIND monster\nFor each \"Harpie Lady\" in your field and GY, this card gains 300 ATK, also it can make up to that many attacks on monsters during each Battle Phase. Other WIND and EARTH monsters you control cannot be destroyed by card effects. If this face-up Fusion Summoned card in its owner's control leaves the field by an opponent's card: You can Special Summon 1 \"Harpie Lady\" from your GY. You can only use this effect of \"Loyal Servant Harpie's Pet Dragon\" once per turn.",
+   "img": "https://img.yugipedia.com/6/60/LoyalServantHarpiesPetDragon-PASO-JP-OP.png"
+  },
+  "PASO|Max Satisfaction": {
+   "line": "Normal Trap Card",
+   "stats": "",
+   "text": "If you have less cards in your hand than your opponent: Special Summon \"Satisfaction\" monsters and/or DARK Synchro Monsters from your hand and/or GY up to the difference between the number of cards in the hands, also you cannot Special Summon from the Extra Deck until the end of your next turn after this card resolves, except Synchro Monsters. If this card is in your GY and you have no cards in your hand: You can Set this card. You can only use 1 \"Max Satisfaction\" effect per turn, and only once that turn.",
+   "img": "https://img.yugipedia.com/6/61/MaxSatisfaction-PASO-JP-OP.png"
+  },
+  "PASO|Neo Blue-Eyes Hyper Ultimate Dragon": {
+   "line": "Level 12 · LIGHT · Dragon / Fusion / Effect",
+   "stats": "ATK 4500  /  DEF 3800",
+   "text": "\"Blue-Eyes White Dragon\" + 2 monsters that are \"Blue-Eyes White Dragon\" and/or mention \"Endless Darkness\"\nCan make up to 3 attacks on monsters during each Battle Phase. You can only use each of the following effects of \"Neo Blue-Eyes Hyper Ultimate Dragon\" once per turn. During your Main Phase: You can Set 1 Spell/Trap that mentions \"Endless Darkness\" from your Deck or GY. When your opponent activates a monster effect on the field (Quick Effect): You can banish that monster.",
+   "img": "https://img.yugipedia.com/5/52/NeoBlueEyesHyperUltimateDragon-PASO-JP-OP.png"
+  },
+  "PASO|Neo Chaos Form": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "Activate 1 of these effects (but you can only use each effect of \"Neo Chaos Form\" once per turn);\n● Fusion Summon 1 \"Blue-Eyes\" Fusion Monster from your Extra Deck, by shuffling its materials from your hand, GY, and/or banishment into the Deck.\n● Ritual Summon 1 \"Chaos\" or \"Black Luster Soldier\" Ritual Monster from your hand or banishment, by banishing monsters that are \"Blue-Eyes White Dragon\" and/or mention \"Endless Darkness\" from your hand, field, and/or GY whose total Levels equal or exceed its Level.",
+   "img": "https://img.yugipedia.com/7/7c/NeoChaosForm-PASO-JP-OP.png"
+  },
+  "PASO|Pandemic Infection": {
+   "line": "Normal Trap Card",
+   "stats": "",
+   "text": "Target 1 monster in your field or GY that mentions \"Endless Darkness\"; you lose LP equal to its ATK, and if you do, monsters your opponent controls lose an equal amount of ATK this turn. You can banish this card from your GY, then target 1 monster your opponent controls with 0 ATK; banish it. You can only use each effect of \"Pandemic Infection\" once per turn.",
+   "img": "https://img.yugipedia.com/7/77/PandemicInfection-PASO-JP-OP.png"
+  },
+  "PASO|Piña Circle": {
+   "line": "Quick-Play Spell Card",
+   "stats": "",
+   "text": "Target 1 monster on the field; Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to its controller's field in Defense Position. During your Main Phase: You can banish this card from your GY; Fusion Summon 1 Illusion Fusion Monster from your Extra Deck, using monsters you control, including a Token, and/or Tokens your opponent controls. You can only use each effect of \"Piña Circle\" once per turn.",
+   "img": "https://img.yugipedia.com/d/d0/Pi%C3%B1aCircle-PASO-JP-OP.png"
+  },
+  "PASO|Piña Dive": {
+   "line": "Normal Trap Card",
+   "stats": "",
+   "text": "Target face-up cards on the field up to the number of \"Happiña Tokens\" you control; negate their effects until the end of this turn. If a face-up \"Piña\" Xyz Monster(s) you control leaves the field by an opponent's card while this card is in your GY, even during the Damage Step: You can banish this card; Special Summon as many \"Piña\" monsters from your GY as possible. You can only use each effect of \"Piña Dive\" once per turn.",
+   "img": "https://img.yugipedia.com/a/a7/Pi%C3%B1aDive-PASO-JP-OP.png"
+  },
+  "PASO|Piña Peroro": {
+   "line": "Level 4 · WATER · Illusion / Effect",
+   "stats": "ATK 0  /  DEF 2000",
+   "text": "Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0), also you cannot use Tokens as Link Material for the rest of this turn. You can only use each of the following effects of \"Piña Peroro\" once per turn. If your opponent controls a card: You can Special Summon this card from your hand. During your Main Phase: You can add 1 non-WATER \"Piña\" monster from your Deck to your hand.",
+   "img": "https://img.yugipedia.com/6/66/Pi%C3%B1aPeroro-PASO-JP-OP.png"
+  },
+  "PASO|Piña Planet": {
+   "line": "Field Spell Card",
+   "stats": "",
+   "text": "When this card is activated: You can add 1 \"Piña\" card from your Deck to your hand, except \"Piña Planet\". Once per turn: You can target 1 Illusion monster you control; it gains 400 ATK for each \"Piña\" monster currently on the field. Once per turn, during the End Phase, if the turn player controls a \"Happiña Token\": They can draw 1 card. You can only activate 1 \"Piña Planet\" per turn.",
+   "img": "https://img.yugipedia.com/5/5b/Pi%C3%B1aPlanet-PASO-JP-OP.png"
+  },
+  "PASO|Piña Poppom": {
+   "line": "Level 4 · WIND · Illusion / Tuner / Effect",
+   "stats": "ATK 0  /  DEF 1700",
+   "text": "You can target 1 non-WIND \"Piña\" monster on the field; Special Summon 1 \"Piña\" monster with a different Attribute from your Deck, also you cannot Special Summon for the rest of this turn, except Illusion monsters. You can only use this effect of \"Piña Poppom\" once per turn. Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to your opponent's field in Defense Position.",
+   "img": "https://img.yugipedia.com/1/10/Pi%C3%B1aPoppom-PASO-JP-OP.png"
+  },
+  "PASO|Piña Punicore": {
+   "line": "Level 8 · EARTH · Illusion / Effect",
+   "stats": "ATK 0  /  DEF 3000",
+   "text": "During the Main Phase, if this card is in your hand or GY (Quick Effect): You can target 1 \"Piña\" monster you control; Special Summon this card (but banish it when it leaves the field), and if you do, return that monster to the hand. You can only use this effect of \"Piña Punicore\" once per turn. Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Place 1 \"Piña\" Pendulum Monster from your Extra Deck in your Pendulum Zone.",
+   "img": "https://img.yugipedia.com/d/d9/Pi%C3%B1aPunicore-PASO-JP-OP.png"
+  },
+  "PASO|Piña Rapapan": {
+   "line": "Level 4 · FIRE · Illusion / Tuner / Effect",
+   "stats": "ATK 0  /  DEF 1800",
+   "text": "Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to your opponent's field in Defense Position. You can only use each of the following effects of \"Piña Rapapan\" once per turn. You can target 1 non-FIRE \"Piña\" monster on the field; Special Summon this card from your hand, and if you do, change that monster's battle position. During your Main Phase: You can add 1 \"Piña\" Spell/Trap from your Deck to your hand.",
+   "img": "https://img.yugipedia.com/d/d4/Pi%C3%B1aRapapan-PASO-JP-OP.png"
+  },
+  "PASO|Saggi the Dark Clown of Sacrifice": {
+   "line": "Level 3 · DARK · Spellcaster / Effect",
+   "stats": "ATK 600  /  DEF 1500",
+   "text": "If this card is Normal or Special Summoned: You can add 1 Spell/Trap that mentions \"Endless Darkness\" or 1 \"Dark Sacrifice\" from your Deck to your hand. During your opponent's turn, if you have a banished \"Blue-Eyes\" monster (Quick Effect): You can Tribute this card, then target 1 monster on the field; destroy it. If a Dragon monster(s) you control would be destroyed by card effect, you can banish this card from your hand or field instead. You can only use each effect of \"Saggi the Dark Clown of Sacrifice\" once per turn.",
+   "img": "https://img.yugipedia.com/d/d9/SaggitheDarkClownofSacrifice-PASO-JP-OP.png"
+  },
+  "PASO|Satisfaction Pride": {
+   "line": "Field Spell Card",
+   "stats": "",
+   "text": "For the Synchro Summon of a DARK Synchro Monster, you can treat 1 \"Satisfaction\" monster you control as a Tuner. You can only use each of the following effects of \"Satisfaction Pride\" once per turn. If you have no cards in your hand: You can add 1 \"Satisfaction\" monster from your Deck to your hand. You can discard 1 card; Special Summon 2 \"Satisfaction Tokens\" (Fiend/DARK/Level 2/ATK 0/DEF 0), also you cannot Special Summon from the Extra Deck for the rest of this turn, except Synchro Monsters.",
+   "img": "https://img.yugipedia.com/c/ce/SatisfactionPride-PASO-JP-OP.png"
+  },
+  "PASO|Sun God Deunification": {
+   "line": "Quick-Play Spell Card",
+   "stats": "",
+   "text": "Activate 1 of these effects;\n● Tribute 1 \"The Winged Dragon of Ra\" monster; gain LP equal to the ATK it had on the field, then you can Special Summon 1 \"The Winged Dragon of Ra\" from your GY, ignoring its Summoning conditions, and if you do, its ATK/DEF become 4000.\n● Fusion Summon 1 \"Sun God\" Fusion Monster from your Extra Deck, by shuffling its materials from your GY into the Deck, but send it to the GY during the End Phase.\nYou can only activate 1 \"Sun God Deunification\" per turn.",
+   "img": "https://img.yugipedia.com/b/b0/SunGodDeunification-PASO-JP-OP.png"
+  },
+  "PASO|White-Horned Buster Dragon": {
+   "line": "Level 10 · DARK · Dragon / Effect",
+   "stats": "ATK 4000  /  DEF 1400",
+   "text": "Cannot be Normal Summoned/Set. Must be Special Summoned (from your hand) while the total ATK of your banished monsters is 4000 or higher, or while you have 5 or more face-down banished cards. You can only Special Summon \"White-Horned Buster Dragon\" once per turn this way. When your opponent activates a monster effect, or Spell Card or effect, on the field (Quick Effect): You can banish 1 card of the same type (Monster or Spell) from your GY; negate the activation, then this card gains 600 ATK. You can only use this effect of \"White-Horned Buster Dragon\" once per turn.",
+   "img": "https://img.yugipedia.com/3/3b/WhiteHornedBusterDragon-PASO-JP-OP.png"
+  },
+  "PASO|Zero Satisfaction": {
+   "line": "Continuous Spell Card",
+   "stats": "",
+   "text": "During your Main Phase: You can Special Summon 1 DARK monster with 0 ATK/DEF from your hand or GY. You can send this face-up card from your Spell & Trap Zone to the GY; discard your entire hand, then add \"Satisfaction\" cards with different names from each other from your Deck to your hand, except \"Zero Satisfaction\", up to the number of cards discarded. You can only use each effect of \"Zero Satisfaction\" once per turn, also you cannot Special Summon from the Extra Deck the turn you activate either of this card's effects, except Synchro Monsters.",
+   "img": "https://img.yugipedia.com/6/66/ZeroSatisfaction-PASO-JP-OP.png"
+  }
+ },
+ "sets": {
+  "Rarity Collection: Climax Scene Edition": {
+   "date": "February 27, 2027",
+   "numbers": {
+    "RC05-JP001": "Ka Diabound",
+    "RC05-JP002": "",
+    "RC05-JP003": "",
+    "RC05-JP004": "",
+    "RC05-JP005": "",
+    "RC05-JP006": "",
+    "RC05-JP007": "Spiral Wave",
+    "RC05-JP008": "Shadow Camouflage",
+    "RC05-JP009": "",
+    "RC05-JP010": "",
+    "RC05-JP011": "",
+    "RC05-JP012": "",
+    "RC05-JP013": "",
+    "RC05-JP014": "",
+    "RC05-JP015": "",
+    "RC05-JP016": "",
+    "RC05-JP017": "",
+    "RC05-JP018": "",
+    "RC05-JP019": "",
+    "RC05-JP020": "",
+    "RC05-JP021": "",
+    "RC05-JP022": "",
+    "RC05-JP023": "Bystial Magnamhut",
+    "RC05-JP024": "",
+    "RC05-JP025": "",
+    "RC05-JP026": "",
+    "RC05-JP027": "Salamangreat Raging Phoenix",
+    "RC05-JP028": "",
+    "RC05-JP029": "Mulcharmy Purulia",
+    "RC05-JP030": "",
+    "RC05-JP031": "",
+    "RC05-JP032": "",
+    "RC05-JP033": "",
+    "RC05-JP034": "",
+    "RC05-JP035": "Cyber Dragon Infinity",
+    "RC05-JP036": "",
+    "RC05-JP037": "",
+    "RC05-JP038": "",
+    "RC05-JP039": "",
+    "RC05-JP040": "Ghost Ogre & Snow Rabbit",
+    "RC05-JP041": "",
+    "RC05-JP042": "Noh-P.U.N.K. Ze Amin",
+    "RC05-JP043": "",
+    "RC05-JP044": "",
+    "RC05-JP045": "",
+    "RC05-JP046": "",
+    "RC05-JP047": "",
+    "RC05-JP048": "",
+    "RC05-JP049": "",
+    "RC05-JP050": "",
+    "RC05-JP051": "",
+    "RC05-JP052": "",
+    "RC05-JP053": "",
+    "RC05-JP054": "",
+    "RC05-JP055": "",
+    "RC05-JP056": "",
+    "RC05-JP057": "",
+    "RC05-JP058": "",
+    "RC05-JP059": "",
+    "RC05-JP060": "",
+    "RC05-JP061": "",
+    "RC05-JP062": "",
+    "RC05-JP063": "",
+    "RC05-JP064": "",
+    "RC05-JP065": "",
+    "RC05-JP066": "",
+    "RC05-JP067": "",
+    "RC05-JP068": "",
+    "RC05-JP069": "",
+    "RC05-JP070": "",
+    "RC05-JP071": "",
+    "RC05-JP072": "",
+    "RC05-JP073": "",
+    "RC05-JP074": "",
+    "RC05-JP075": "",
+    "RC05-JP076": "",
+    "RC05-JP077": "",
+    "RC05-JP078": "",
+    "RC05-JP079": "",
+    "RC05-JP080": ""
+   }
+  },
+  "Pride and Soul": {
+   "date": "January 23, 2027",
+   "numbers": {
+    "PASO-JP001": "Blue-Eyes Alternative White Dragon, the Guided Phantom Beast",
+    "PASO-JP002": "Krystal Cloud Dragon",
+    "PASO-JP003": "Assault Slash Wyvern",
+    "PASO-JP004": "Saggi the Dark Clown of Sacrifice",
+    "PASO-JP005": "",
+    "PASO-JP006": "",
+    "PASO-JP007": "",
+    "PASO-JP008": "",
+    "PASO-JP009": "",
+    "PASO-JP010": "Infernity Dwarf ZERO",
+    "PASO-JP011": "Infernity Necromancer ZERO",
+    "PASO-JP012": "Infernity Archfiend ZERO",
+    "PASO-JP013": "Infernity Destroyer ZERO",
+    "PASO-JP014": "Piña Punicore",
+    "PASO-JP015": "Piña Peroro",
+    "PASO-JP016": "Piña Rapapan",
+    "PASO-JP017": "Piña Poppom",
+    "PASO-JP018": "Live☆Twin feat. Magicaluna",
+    "PASO-JP019": "Live☆Twins Ki-sikil & Lil-la",
+    "PASO-JP020": "Drillago, Drill Machine of the Sun God",
+    "PASO-JP021": "",
+    "PASO-JP022": "White-Horned Buster Dragon",
+    "PASO-JP023": "",
+    "PASO-JP024": "Agnus Dia the Sheep Sorcery",
+    "PASO-JP025": "",
+    "PASO-JP026": "",
+    "PASO-JP027": "Blue-Eyes Chaos MAXIMUM Dragon",
+    "PASO-JP028": "",
+    "PASO-JP029": "Neo Blue-Eyes Hyper Ultimate Dragon",
+    "PASO-JP030": "",
+    "PASO-JP031": "Happiña! Papaparty!!",
+    "PASO-JP032": "Loyal Servant Harpie's Pet Dragon",
+    "PASO-JP033": "",
+    "PASO-JP034": "",
+    "PASO-JP035": "",
+    "PASO-JP036": "Hundred Eyes Dragon the Eyes of the Underworld",
+    "PASO-JP037": "Dark Tuner Infernity Nightmare",
+    "PASO-JP038": "Earthbound Titan Ccapac Apu",
+    "PASO-JP039": "Happiña! Papaparade!!",
+    "PASO-JP040": "Happiña! Pupupunicore!!",
+    "PASO-JP041": "",
+    "PASO-JP042": "",
+    "PASO-JP043": "",
+    "PASO-JP044": "Evil★Twin Lil-la Jail",
+    "PASO-JP045": "Evil★Twin's Techy Tikki",
+    "PASO-JP046": "Evil★Twins Ki-sikil & Lil-la Lilitu",
+    "PASO-JP047": "",
+    "PASO-JP048": "",
+    "PASO-JP049": "Endless Darkness",
+    "PASO-JP050": "Neo Chaos Form",
+    "PASO-JP051": "Dimensional Ascension",
+    "PASO-JP052": "",
+    "PASO-JP053": "",
+    "PASO-JP054": "Satisfaction Pride",
+    "PASO-JP055": "Zero Satisfaction",
+    "PASO-JP056": "Piña Planet",
+    "PASO-JP057": "Piña Circle",
+    "PASO-JP058": "",
+    "PASO-JP059": "Live☆Twin Premium",
+    "PASO-JP060": "Sun God Deunification",
+    "PASO-JP061": "Amazoness Pride",
+    "PASO-JP062": "",
+    "PASO-JP063": "",
+    "PASO-JP064": "",
+    "PASO-JP065": "",
+    "PASO-JP066": "Last Time Magic",
+    "PASO-JP067": "",
+    "PASO-JP068": "Chaos Ultima",
+    "PASO-JP069": "Burn Stream of Destruction",
+    "PASO-JP070": "",
+    "PASO-JP071": "Pandemic Infection",
+    "PASO-JP072": "",
+    "PASO-JP073": "",
+    "PASO-JP074": "Max Satisfaction",
+    "PASO-JP075": "Piña Dive",
+    "PASO-JP076": "Evil★Twin Legacy",
+    "PASO-JP077": "",
+    "PASO-JP078": "",
+    "PASO-JP079": "",
+    "PASO-JP080": ""
+   }
+  }
+ },
+ "waiting_new": [
+  "set|PASO-JP018",
+  "set|PASO-JP019",
+  "set|PASO-JP020",
+  "set|PASO-JP032",
+  "set|PASO-JP044",
+  "set|PASO-JP045",
+  "set|PASO-JP046",
+  "set|PASO-JP059",
+  "set|PASO-JP060",
+  "set|PASO-JP061",
+  "set|PASO-JP066",
+  "set|PASO-JP068",
+  "set|PASO-JP069",
+  "set|PASO-JP076",
+  "set|RC05-JP001",
+  "set|RC05-JP007",
+  "set|RC05-JP008"
+ ],
+ "waiting_since": "2026-12-20T06:37:09+00:00"
+}
