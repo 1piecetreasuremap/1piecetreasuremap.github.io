@@ -228,10 +228,17 @@ def _more(now, today, hm, reels, tt_start):
             if ok and key in ok and _ago(ok.get(key), now) >= 180:
                 found.append(("scan-" + key, "the %s hasn't worked for 3+ hours" % what))
         # 3a. Card sheets (2026-12-21): a Yu-Gi-Oh! reveal waits for its English text; 12+ hours = alert
-        stuck = [c for c in spoil.get("pending", []) if c.get("game") == "ygo" and not c.get("sheet") and _ago(c.get("since"), now) >= 720]
+        stuck = [c for c in spoil.get("pending", []) if not c.get("sheet") and _ago(c.get("since"), now) >= 720]
         if stuck:
-            found.append(("card-sheet", "%d new Yu-Gi-Oh! card(s) waited 12+ hours for English text (card sheet), e.g. %s"
+            found.append(("card-sheet", "%d new card(s) waited 12+ hours for English text (card sheet), e.g. %s"
                           % (len(stuck), stuck[0].get("name") or stuck[0].get("number", "?"))))
+    # 3a2. One Piece (2026-12-21): Bandai list tracker waiting 6+ h; Japanese text waiting 3+ h for the cloud Claude translation
+    op = _read("op_lists.json")
+    if op and op.get("waiting_since") and _ago(op["waiting_since"], now) >= 360:
+        found.append(("op-tracker", "the One Piece set tracker for a new set has waited 6+ hours"))
+    todo = _read("translate_todo.json")
+    if isinstance(todo, list) and todo and min(_ago(t.get("since"), now) for t in todo) >= 180:
+        found.append(("translate", "%d card(s) waited 3+ hours for Claude's translation (cloud timer 'Treasure Map: card translations')" % len(todo)))
     # 3b. Set tracker (2026-12-20): new reveals must get their updated tracker post within 6 hours
     try:
         with open(os.path.join(DATA, "set_tracker.json"), encoding="utf-8") as h:

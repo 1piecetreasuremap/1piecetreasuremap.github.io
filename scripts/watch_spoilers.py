@@ -623,7 +623,9 @@ def scan():
     """Every card revealed so far, by source. A source that fails is left out, never guessed."""
     found, problems = [], []
     _KONAMI_PICS.clear()
-    for name, source in (("One Piece", op_cards), ("Konami", konami_cards), ("Yu-Gi-Oh!", ygo_cards), ("Sets", setlist_cards)):
+    import op_lists  # Bandai's official card lists, Japanese + English (2026-12-21)
+    for name, source in (("One Piece", op_cards), ("Bandai lists", op_lists.scan), ("Konami", konami_cards), ("Yu-Gi-Oh!", ygo_cards),
+                         ("Sets", setlist_cards)):
         try:
             got = source()
         except Exception as error:  # one game never blocks the other
@@ -637,6 +639,10 @@ def scan():
         add_texts([c for c in found if c["game"] == "ygo" and not c.get("sheet")])
     except Exception as error:
         problems.append("Texts: %s" % error)
+    try:  # One Piece card sheets: English list text, else Japanese text + Claude's translation
+        op_lists.attach([c for c in found if c["game"] == "op"])
+    except Exception as error:
+        problems.append("OP texts: %s" % error)
     official = {c["name"].lower() for c in found if c["key"].startswith("konami|")}
     for c in found:  # the same card in YGOPRODeck: Konami's official picture wins
         if c["key"].startswith("ygo|") and c["name"].lower() in official:
@@ -757,8 +763,8 @@ def draw(cards, paths):
     import render
     # non-English cards with their English text: the card sheet (owner, 2026-12-20: "i want the text effect translated")
     # every Yu-Gi-Oh! reveal, any source: the card sheet, never another look (owner, 2026-12-21)
-    if any(c["game"] == "ygo" and not c.get("sheet") for c in cards):
-        raise RuntimeError("a Yu-Gi-Oh! card has no English text for its card sheet yet")
+    if any(not c.get("sheet") for c in cards):  # both games (owner, 2026-12-21: one template for every spoiler)
+        raise RuntimeError("a card has no English text for its card sheet yet")
     pages = [render.card_sheet_html(c) if c.get("sheet") else render.hype_spoiler_html(c) for c in cards]
     paths = paths if isinstance(paths, list) else [paths]
     if not render.render(pages, paths):
@@ -858,17 +864,21 @@ def check(yes):
     # a card already posted is never posted again, from any source or version (owner, 2026-12-21: Ka Diabound's
     # Overframe repeated: "You didn't need to repost it again with the new, released cards")
     if "names" not in state:
-        state["names"] = sorted({c["name"].lower() for c in found if c["key"] in seen})
+        state["names"] = sorted({c["name"].lower() for c in found if c["key"] in seen and c["game"] == "ygo"})
     names = set(state["names"])
     new, again = [], []
     for c in sorted((c for c in found if c["key"] not in seen), key=lambda c: (bool(c.get("art")), c["key"])):
-        if c["name"].lower() in names or any(c["name"].lower() == n["name"].lower() for n in new):
+        if c.get("quiet"):  # the rest of a whole new set: in its tracker, never posted one by one (owner: "Tracker + top cards")
+            again.append(c)
+            continue
+        if c["game"] == "ygo" and (c["name"].lower() in names or any(c["name"].lower() == n["name"].lower() for n in new if n["game"] == "ygo")):
             again.append(c)
         else:
             new.append(c)
     seen |= {c["key"] for c in again}
     for c in again:
-        print("Spoilers: %s %s already posted, not posted again." % (c.get("number", ""), c["name"]))
+        if not c.get("quiet"):
+            print("Spoilers: %s %s already posted, not posted again." % (c.get("number", ""), c["name"]))
     if len(new) > MAX_NEW_AT_ONCE:
         print("Spoilers: %d new cards at once, probably a source changed. Nothing saved." % len(new))
         return
@@ -904,7 +914,7 @@ def check(yes):
         return
     made = 0
     # Yu-Gi-Oh! cards wait for their English text (card sheet only); card backs / unreadable pictures wait
-    ready = [c for c in state["pending"] if (c["game"] != "ygo" or c.get("sheet")) and not looks_like_back(c)]
+    ready = [c for c in state["pending"] if c.get("sheet") and not looks_like_back(c)]  # both games: card sheet only
     for cards in group(ready):
         if made >= MAX_POSTS_PER_RUN or posted_today(state) >= MAX_POSTS_PER_DAY:
             break
@@ -916,7 +926,7 @@ def check(yes):
         done = {c["key"] for c in cards}
         state = load()
         state["pending"] = [c for c in state["pending"] if c["key"] not in done]
-        state["names"] = sorted(set(state.get("names", [])) | {c["name"].lower() for c in cards})
+        state["names"] = sorted(set(state.get("names", [])) | {c["name"].lower() for c in cards if c["game"] == "ygo"})
         state.setdefault("posted", []).append(today.isoformat())
         save(state)  # saved after each post so a failure never repeats one
         made += 1
@@ -928,6 +938,11 @@ def check(yes):
         post_trackers(reveal | set(load_sets().get("waiting_new", [])), MAX_POSTS_PER_RUN - made)
     except Exception as error:
         print("Tracker: skipped this run (%s)." % error)
+    try:  # One Piece set tracker for a whole new set on Bandai's lists (owner, 2026-12-21: "Tracker + top cards")
+        import op_lists
+        op_lists.post_trackers(1)
+    except Exception as error:
+        print("One Piece tracker: skipped this run (%s)." % error)
     send_discord()
 
 

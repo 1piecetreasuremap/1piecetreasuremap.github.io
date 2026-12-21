@@ -5,6 +5,7 @@ social.py falls back to its simpler pictures.
 """
 import html
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -212,10 +213,50 @@ def _sharpen(pages, budget=150):  # the bot run has 10 minutes in all
         return pages
 
 
+LOCAL_ONLY = re.compile(r"https://(?:www|en)\.onepiece-cardgame\.com/images/[^'\"\s)]+")
+
+
+def _local_pictures(pages):
+    """Bandai's card list pictures refuse to show inside another page (cross-origin-resource-policy: same-site,
+    2026-12-21): download them once and draw from the local copy. The source link itself stays in the post data."""
+    import hashlib
+    import urllib.request
+    urls = sorted({u for doc in pages for u in LOCAL_ONLY.findall(doc)})
+    if not urls:
+        return pages, []
+    folder = os.path.join(FONTS, "pics")
+    os.makedirs(folder, exist_ok=True)
+    swap, made = {}, []
+    for u in urls:
+        f = os.path.join(folder, hashlib.md5(u.encode()).hexdigest() + os.path.splitext(u.split("?")[0])[1])
+        req = urllib.request.Request(u, headers={"User-Agent": "TreasureMapSpoilerScanner/1.0 (fan community bot)"})
+        with urllib.request.urlopen(req, timeout=40) as r, open(f, "wb") as h:
+            h.write(r.read())
+        swap[u], made = "file://" + f, made + [f]
+    out = []
+    for doc in pages:
+        for u, f in swap.items():
+            doc = doc.replace(html.escape(u, quote=True), f).replace(u, f)
+        out.append(doc)
+    return out, made
+
+
 def render(pages, paths, size=(1080, 1350)):
     """Photographs each HTML page into the matching JPEG path. False if the browser is missing."""
     if not _browser():
         return False
+    pages, local = _local_pictures(list(pages))
+    try:
+        return _render(pages, paths, size)
+    finally:
+        for f in local:
+            try:
+                os.remove(f)
+            except OSError:
+                pass
+
+
+def _render(pages, paths, size):
     pages = _sharpen(list(pages))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
@@ -570,13 +611,15 @@ def card_sheet_html(card):
     size = 27 if n < 380 else 24 if n < 520 else 21 if n < 700 else 18
     nm = card["name"]
     nsize = 42 if len(nm) <= 26 else 36 if len(nm) <= 40 else 30 if len(nm) <= 56 else 26
-    ocg = card.get("region", "OCG") == "OCG"
-    region = "OCG (JAPAN)" if ocg else card["region"]  # TCG (English) cards: no "translated" note (2026-12-21)
+    op = card.get("game") == "op"
+    ocg = card.get("region", "OCG") in ("OCG", "JP")  # Japanese card, English text translated
+    region = ("ONE PIECE (JAPAN)" if ocg else "ONE PIECE") if op else ("OCG (JAPAN)" if ocg else card["region"])
+    pill = ("<div class='pill' style='top:262px'>%s: %s</div>" % ("Japan release" if ocg else "Release", esc(card["date"]))) if card.get("date") else ""
     body = """
 <div class='glow'></div>
 <div class='kick' style='top:84px'>NEW CARD &nbsp;·&nbsp; %s</div>
 <div class='setname' style='top:%dpx;font-size:%dpx'>%s</div>
-<div class='pill' style='top:262px'>%s: %s</div>
+%s
 <div style='position:absolute;top:352px;left:60px;right:60px;height:2px;background:#5a6482'></div>
 <div style='position:absolute;left:46px;top:388px;width:478px;border:4px solid #f5f5f5;line-height:0'><img src='%s' style='width:470px;display:block'></div>
 <div style='position:absolute;left:548px;top:384px;width:484px;height:698px;background:#0a0c16;border:3px solid #c8cddc;border-radius:22px;padding:26px 28px'>
@@ -588,12 +631,13 @@ def card_sheet_html(card):
 </div>
 <div style='position:absolute;left:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s</div>
 <div style='position:absolute;right:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s</div>
-<div class='legal2'>© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.</div>
+<div class='legal2'>%s</div>
 """ % (region, 136 + (92 - _set_size(card.get("set", ""))) // 2, _set_size(card.get("set", "")), esc(card.get("set", "")),
-       "Japan release" if ocg else "Release", esc(card.get("date", "")), esc(card["img"]), nsize, esc(nm), esc(sh["line"]),
+       pill, esc(card["img"]), nsize, esc(nm), esc(sh["line"]),
        esc(sh.get("stats", "")), size, text,
        " &nbsp;·&nbsp; ".join(x for x in (esc(card.get("number", "")), "official Japanese card" if ocg else "") if x),
-       "English text translated from Japanese" if ocg else "Official English text")
+       "Official English text" if card.get("text_from") == "en" or not ocg else "English text translated from Japanese",
+       "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated." if op else "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.")
     return _sheet_doc(body)
 
 
@@ -603,14 +647,17 @@ def tracker_pages(t):
     total, shown = len(numbers), len(cards)
     new_tag = "<div style='position:absolute;top:%dpx;right:%dpx;background:#ff3b3b;color:#fff;font:400 %dpx/1 Anton;padding:5px 9px 3px;border-radius:7px'>NEW!</div>"
 
+    op = t.get("game") == "op"
+    ratio = 838 / 600 if op else 674 / 462
+
     def tile(n, w, big):
-        h = round(w * 674 / 462)
+        h = round(w * ratio)
         if n in cards:
             inner = "<img src='%s' style='width:%dpx;height:%dpx;display:block;border:%dpx solid #fff'>" % (esc(cards[n]["img"]), w, h, 2 if big else 1)
             if n in fresh:
                 inner += new_tag % ((-10, -6, 24) if big else (-7, -4, 15))
         else:
-            num = n.split("JP")[-1]
+            num = n[-3:]
             inner = ("<div style='width:%dpx;height:%dpx;border-radius:10px;background:#1c2032;border:3px solid #464e69;display:flex;"
                      "flex-direction:column;align-items:center;justify-content:center;color:#7882a0;font:400 %dpx/1 Anton'>%s%s</div>"
                      % (w, h, 52 if big else 24, num, "<div style='font:400 20px Kreon;color:#5f6987;margin-top:10px'>not revealed</div>" if big else ""))
@@ -619,14 +666,15 @@ def tracker_pages(t):
     def head(sub):
         s = _set_size(t["page"], 1000, 78 if sub is None else 56)
         return ("<div class='kick' style='top:%dpx;font-size:30px'>%s</div><div class='setname' style='top:%dpx;font-size:%dpx'>%s</div>"
-                % ((34, "SET TRACKER &nbsp;·&nbsp; OCG (JAPAN)", 70, s, esc(t["page"])) if sub is None else (104, sub, 26, s, esc(t["page"]))))
-    legal = "<div class='legal2' style='bottom:26px;font-size:19px'>Source: official Konami reveals &nbsp;·&nbsp; © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.</div>"
+                % ((34, "SET TRACKER &nbsp;·&nbsp; " + ("ONE PIECE" + (" (JAPAN)" if t.get("lang") == "jp" else "") if op else "OCG (JAPAN)"), 70, s, esc(t["page"])) if sub is None else (104, sub, 26, s, esc(t["page"]))))
+    legal = "<div class='legal2' style='bottom:26px;font-size:19px'>Source: official %s &nbsp;·&nbsp; %s</div>" % (
+        ("Bandai card list", "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.") if op else ("Konami reveals", "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."))
     cols = 10
     rows = -(-total // cols)
-    w = min(76, int((1080 - 104) / cols) - 8, int((1350 - 314 - 80) / max(rows, 1) / 1.459) - 8)
+    w = min(76, int((1080 - 104) / cols) - 8, int((1350 - 314 - 80) / max(rows, 1) / ratio) - 8)
     grid = "".join(tile(n, w, False) for n in numbers)
     over = (head(None)
-            + "<div class='pill' style='top:168px;font-size:30px'>Japan release: %s</div>" % esc(t["date"])
+            + ("<div class='pill' style='top:168px;font-size:30px'>%s: %s</div>" % ("Release" if t.get("lang") == "en" else "Japan release", esc(t["date"])) if t.get("date") else "")
             + ("<div style='position:absolute;top:236px;left:0;right:0;text-align:center;font:400 40px/1 Anton;letter-spacing:1px'>"
                "<span style='color:#19d36b'>%d REVEALED</span> <span style='color:#aab4c8;font:400 30px Kreon'>&nbsp;of %d&nbsp;</span> "
                "<span style='color:#ff5a5a'>%d STILL HIDDEN</span></div>" % (shown, total, total - shown))
@@ -638,7 +686,7 @@ def tracker_pages(t):
         part = numbers[i:i + 20]
         if not any(n in cards for n in part):  # no slide of only empty tiles
             continue
-        sub = "SET TRACKER · CARDS %s–%s · %d of %d revealed" % (part[0].split("JP")[-1], part[-1].split("JP")[-1], shown, total)
+        sub = "SET TRACKER · CARDS %s–%s · %d of %d revealed" % (part[0][-3:], part[-1][-3:], shown, total)
         body = (head(sub) + "<div style='position:absolute;top:156px;left:0;right:0;display:grid;grid-template-columns:repeat(5,184px);gap:14px;justify-content:center'>%s</div>"
                 % "".join(tile(n, 184, True) for n in part) + legal)
         pages.append(_sheet_doc(body))
