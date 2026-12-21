@@ -124,86 +124,86 @@
  ],
  "posted": "2026-12-20",
  "ygo": {
-  "made": "2026-12-20",
+  "made": "2026-12-21",
   "input": {
-   "then": "Dec 19",
-   "now": "Dec 20",
+   "then": "Dec 20",
+   "now": "Dec 21",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Cyber Kirin",
-     "number": "DR04-EN188",
-     "percent": 77.0,
-     "before": 2.0,
-     "now": 3.54,
-     "pid": 80795,
-     "image": "https://images.ygoprodeck.com/images/cards/76986005.jpg"
+     "name": "Dark Blade the Dragon Knight",
+     "number": "DR3-EN095",
+     "percent": 52.165725047081,
+     "before": 5.31,
+     "now": 8.08,
+     "pid": 25890,
+     "image": "https://images.ygoprodeck.com/images/cards/86805855.jpg"
     },
     {
-     "name": "Mind Castlin · 1st Edition",
-     "number": "MP24-EN149",
-     "percent": 66.89189189189192,
-     "before": 1.48,
-     "now": 2.47,
-     "pid": 579623,
-     "image": "https://images.ygoprodeck.com/images/cards/12172567.jpg"
+     "name": "Macro Cosmos",
+     "number": "DR04-EN237",
+     "percent": 45.09019607843138,
+     "before": 127.5,
+     "now": 184.99,
+     "pid": 80849,
+     "image": "https://images.ygoprodeck.com/images/cards/30241314.jpg"
     },
     {
-     "name": "Gravekeeper's Spy",
-     "number": "CP03-EN003",
-     "percent": 42.72257585704907,
-     "before": 350.33,
-     "now": 500.0,
-     "pid": 26038,
-     "image": "https://images.ygoprodeck.com/images/cards/24317029.jpg"
+     "name": "Mirror Gate (UTR) · 1st Edition",
+     "number": "TAEV-EN063",
+     "percent": 42.27581009796533,
+     "before": 13.27,
+     "now": 18.88,
+     "pid": 58536,
+     "image": "https://images.ygoprodeck.com/images/cards/43452193.jpg"
     },
     {
-     "name": "Live Twin Lil-la Sweet · 1st Edition",
-     "number": "ALIN-EN028",
-     "percent": 39.49771689497718,
-     "before": 4.38,
-     "now": 6.11,
-     "pid": 629407,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/629407_in_1000x1000.jpg"
+     "name": "Trap Master · 1st Edition",
+     "number": "SDK-044",
+     "percent": 34.34343434343435,
+     "before": 1.98,
+     "now": 2.66,
+     "pid": 22700,
+     "image": "https://images.ygoprodeck.com/images/cards/46461247.jpg"
     }
    ],
    "down": [
     {
-     "name": "Legendary Jujitsu Master",
-     "number": "CP07-EN002",
-     "percent": -54.2977243078707,
-     "before": 68.99,
-     "now": 31.53,
-     "pid": 33074,
-     "image": "https://images.ygoprodeck.com/images/cards/25773409.jpg"
+     "name": "Jar of Greed",
+     "number": "LON-EN047",
+     "percent": -36.0,
+     "before": 15.0,
+     "now": 9.6,
+     "pid": 476515,
+     "image": "https://images.ygoprodeck.com/images/cards/83968380.jpg"
     },
     {
-     "name": "Uzuhime the Manifested Mikanko · 1st Edition",
-     "number": "MZMU-EN018",
-     "percent": -39.61352657004831,
-     "before": 2.07,
-     "now": 1.25,
-     "pid": 678924,
-     "image": "https://images.ygoprodeck.com/images/cards/57566760.jpg"
+     "name": "Mystical Space Typhoon",
+     "number": "LDK2-ENJ32",
+     "percent": -35.714285714285715,
+     "before": 2.1,
+     "now": 1.35,
+     "pid": 123598,
+     "image": "https://images.ygoprodeck.com/images/cards/5318639.jpg"
     },
     {
-     "name": "Trickstar Candina (Starfoil) · 1st Edition",
-     "number": "SP18-EN020",
-     "percent": -32.73542600896861,
-     "before": 4.46,
-     "now": 3.0,
-     "pid": 163972,
-     "image": "https://images.ygoprodeck.com/images/cards/61283655.jpg"
+     "name": "Mystical Space Typhoon · 1st Edition",
+     "number": "SDSA-EN033",
+     "percent": -34.44976076555023,
+     "before": 2.09,
+     "now": 1.37,
+     "pid": 217724,
+     "image": "https://images.ygoprodeck.com/images/cards/5318639.jpg"
     },
     {
-     "name": "Elder Entity Norden · Limited",
-     "number": "CT12-EN003",
-     "percent": -27.450980392156854,
-     "before": 2.55,
-     "now": 1.85,
-     "pid": 105133,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/105133_in_1000x1000.jpg"
+     "name": "Cyber Valley · 1st Edition",
+     "number": "PTDN-EN010",
+     "percent": -33.198380566801625,
+     "before": 22.23,
+     "now": 14.85,
+     "pid": 26611,
+     "image": "https://images.ygoprodeck.com/images/cards/3657444.jpg"
     }
    ]
   },
