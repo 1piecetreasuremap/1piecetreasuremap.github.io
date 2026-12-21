@@ -121,7 +121,7 @@ def process():
         for tap in d["waiting"]:
             files = [f for f in tap.get("files", []) if f not in removed and os.path.exists(os.path.join(SITE, "posts", f))]
             if not files and not tap.get("videos"):
-                d["mac"].append({"at": tap["at"], "names": tap.get("done", []) + [f for f in tap.get("files", [])]})
+                d["mac"].append({"at": tap["at"], "names": tap.get("done", []) + tap.get("files", []) + tap.get("videos_done", [])})
             elif tap["at"] < give_up:
                 print("Done tap from %s dropped after %d days (nothing deleted): %s" % (tap["at"], GIVE_UP_DAYS, files + tap.get("videos", [])))
             else:
