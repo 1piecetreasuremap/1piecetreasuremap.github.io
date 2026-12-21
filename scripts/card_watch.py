@@ -887,6 +887,9 @@ def shop_links(cards):
 def event(box=None, p=None):
     state = load()
     p = p or open_box(box or os.environ.get("CW_BOX", ""), state)
+    if p.get("custom_id") == "kitdone":  # #post-kit Done tap: only records the names (kit_done.py cleans strictly, later)
+        import kit_done
+        return kit_done.record(p.get("files"), p.get("videos"))
     if not str(p.get("custom_id", "")).startswith("setpage:"):
         state = newest()
     uid, kind, cid, mid = str(p["user"]), p["kind"], p.get("custom_id", ""), str(p.get("message", ""))
