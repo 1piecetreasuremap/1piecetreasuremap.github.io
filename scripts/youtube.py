@@ -178,6 +178,12 @@ def describe(title, caption):
 def upload(token, item, state):
     topic = _topic(item)
     top, common = niche(token, topic)
+    try:  # + title words the niche's winners share now (scout feed, owner 2026-12-21 "let's give it a try")
+        import scout
+        g = "ygo" if topic.startswith("yugioh") else "op"
+        common = list(dict.fromkeys(list(common) + scout._read(scout.FEED, {}).get("summary", {}).get(g, {}).get("title_words", [])))
+    except Exception:
+        pass
     own = own_style(token)
     title = max(sorted(options(item)), key=lambda t: score(t, common, own))
     description, tags = describe(title, item["caption"])

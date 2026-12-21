@@ -53,11 +53,30 @@ HONEST = {"User-Agent": "TreasureMapWeekly/1.0 (fan project)"}
 used_variants = {}
 
 
+def _scout_words():
+    """Title words the niche's winning Shorts share right now (data/scout_feed.json, made by scripts/scout.py).
+    Owner, 2026-12-21: "let's give it a try" = the build leans toward the wording that is winning. Empty = old behaviour."""
+    try:
+        feed = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "scout_feed.json"), encoding="utf-8"))
+        return {w for g in (feed.get("summary") or {}).values() for w in g.get("title_words", [])}
+    except Exception:
+        return set()
+
+
+SCOUT = _scout_words()
+
+
 def pick(beat, options):
-    """Rotates wording: never the variant used the last 2 times for this beat, else random (seeded per slot)."""
+    """Rotates wording: never the variant used the last 2 times for this beat. Among the fresh ones, the one sharing the
+    most words with what wins in the niche now (scout); a tie (or no scout data) = random (seeded per slot)."""
     ids = list(range(len(options)))
     recent = RECENT.get(beat, [])[-2:]
     fresh = [i for i in ids if i not in recent] or ids
+    if SCOUT:
+        hit = lambda i: len(set(re.findall(r"[a-z0-9$%'-]+", str(options[i]).lower())) & SCOUT)
+        best = max(hit(i) for i in fresh)
+        if best:
+            fresh = [i for i in fresh if hit(i) == best]
     i = rng.choice(fresh)
     used_variants[beat] = i
     return options[i]
