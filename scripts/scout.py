@@ -67,6 +67,23 @@ def hashtags(text):
     return [h.lower() for h in re.findall(r"#(\w+)", text or "", re.U) if h.lower() not in GENERIC and len(h) > 2]
 
 
+OTHER = re.compile(r"pok[eé]mon|\bmtg\b|magic the gathering|lorcana|digimon|dragon ?ball|flesh and blood|star wars unlimited|weiss", re.I)
+ADS = re.compile(r"link in (my )?bio|use code|discount|giveaway|\bshop\b|merch|slippers|hoodie|t-?shirt", re.I)
+KEY = {"op": re.compile(r"one ?piece|optcg|\bop-?\d\d|\bst-?\d\d|\beb-?\d\d", re.I),
+       "ygo": re.compile(r"yu-?gi-?oh|\bygo\b|\bmaster duel\b", re.I)}
+
+
+def on_topic(v):
+    """Owner, 2026-12-21: filter out off-topic videos (other card games, ads/merch). The title must name our game;
+    a title about another game or an ad/merch line is out."""
+    title = v.get("title", "")
+    if ADS.search(title + " " + v.get("description", "")[:200]):
+        return False
+    if OTHER.search(title) and not KEY[v.get("game", "op")].search(title.split("#")[0]):
+        return False
+    return bool(KEY[v.get("game", "op")].search(" ".join([title, v.get("description", ""), " ".join(v.get("tags", []))])))
+
+
 def _score(v):
     """Views / followers: 3+ means it beat the channel's usual reach. Small channels count from 1,000 followers."""
     return round(v.get("views", 0) / max(v.get("followers") or 0, 1000), 2)
@@ -164,7 +181,7 @@ def _summary(feed, now):
     for game in ("op", "ygo"):
         rows = []
         for k, v in items.items():
-            if v.get("game") != game:
+            if v.get("game") != game or not on_topic(v):
                 continue
             try:
                 days = max((now - datetime.fromisoformat(v["posted"].replace("Z", "+00:00"))).total_seconds() / 86400, 0.5)
@@ -184,7 +201,7 @@ def _summary(feed, now):
                 by["tag:" + t].add(v.get("creator"))
         tags = sorted(((t, len(c)) for t, c in by.items() if len(c) >= 3), key=lambda x: -x[1])
         stop = {"the", "a", "an", "of", "for", "to", "in", "on", "and", "or", "is", "this", "my", "i", "you", "your", "it", "with", "shorts", "one", "piece", "tcg", "onepiece", "onepiecetcg", "optcg",
-                "yugioh", "yu-gi-oh", "ygo", "card", "cards", "game"}
+                "yugioh", "yu-gi-oh", "ygo", "card", "cards", "game", "link", "bio", "new"}
         words = Counter(w for _, v in top for w in set(re.findall(r"[a-z0-9$%'-]+", v.get("title", "").lower())) if w not in stop and len(w) > 2)
         out[game] = {
             "winners": [{"key": k, **{f: v.get(f) for f in ("platform", "url", "title", "creator", "views", "per_day", "beats", "posted")}} for k, v in top[:12]],
