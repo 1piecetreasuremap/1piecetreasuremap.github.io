@@ -311,6 +311,72 @@
    "stats": "",
    "text": "During your Main Phase: You can Special Summon 1 DARK monster with 0 ATK/DEF from your hand or GY. You can send this face-up card from your Spell & Trap Zone to the GY; discard your entire hand, then add \"Satisfaction\" cards with different names from each other from your Deck to your hand, except \"Zero Satisfaction\", up to the number of cards discarded. You can only use each effect of \"Zero Satisfaction\" once per turn, also you cannot Special Summon from the Extra Deck the turn you activate either of this card's effects, except Synchro Monsters.",
    "img": "https://img.yugipedia.com/6/66/ZeroSatisfaction-PASO-JP-OP.png"
+  },
+  "RC05|Bystial Magnamhut": {
+   "line": "Level 6 · DARK · Dragon / Effect",
+   "stats": "ATK 2500  /  DEF 2000",
+   "text": "You can target 1 LIGHT or DARK monster in either GY; banish it, and if you do, Special Summon this card from your hand. This is a Quick Effect if your opponent controls a monster. If this card is Special Summoned: You can activate this effect; during the End Phase of this turn, add 1 Dragon monster from your Deck or GY to your hand, except \"Bystial Magnamhut\". You can only use each effect of \"Bystial Magnamhut\" once per turn.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05023-alt.jpg"
+  },
+  "RC05|Chaos Ruler, the Chaotic Magical Dragon": {
+   "line": "Level 8 · DARK · Dragon / Synchro / Effect",
+   "stats": "ATK 3000  /  DEF 2500",
+   "text": "1 Tuner + 1+ non-Tuner monsters\nIf this card is Synchro Summoned: You can excavate the top 5 cards of your Deck, and if you do, you can add 1 excavated LIGHT or DARK monster to your hand, also send the remaining cards to the GY. You can banish 1 LIGHT and 1 DARK monster from your hand and/or GY, except this card; Special Summon this card from your GY, but banish it when it leaves the field. You can only use each effect of \"Chaos Ruler, the Chaotic Magical Dragon\" once per turn.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05066.jpg"
+  },
+  "RC05|Cyber-Stein": {
+   "line": "Level 2 · DARK · Machine / Effect",
+   "stats": "ATK 700  /  DEF 500",
+   "text": "(This card is not treated as a \"Cyber\" card.)\nYou can pay 5000 LP; Special Summon 1 Fusion Monster from your Extra Deck in Attack Position.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05050.jpg"
+  },
+  "RC05|Cyber Dragon Infinity": {
+   "line": "Rank 6 · LIGHT · Machine / Xyz / Effect",
+   "stats": "ATK 2100  /  DEF 1600",
+   "text": "3 Level 6 LIGHT Machine monsters\nOnce per turn, you can also Xyz Summon \"Cyber Dragon Infinity\" by using \"Cyber Dragon Nova\" you control as material. (Transfer its materials to this card.) Gains 200 ATK for each material attached to it. Once per turn: You can target 1 face-up Attack Position monster on the field; attach it to this card as material. Once per turn, when a card or effect is activated (Quick Effect): You can detach 1 material from this card; negate the activation, and if you do, destroy it.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05035-of.jpg"
+  },
+  "RC05|Dandylion": {
+   "line": "Level 3 · EARTH · Plant / Effect",
+   "stats": "ATK 300  /  DEF 300",
+   "text": "If this card is sent to the GY: Special Summon 2 \"Fluff Tokens\" (Plant/WIND/Level 1/ATK 0/DEF 0) in Defense Position. These Tokens cannot be Tributed for a Tribute Summon during the turn they are Special Summoned.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05051.jpg"
+  },
+  "RC05|Fishborg Blaster": {
+   "line": "Level 1 · WATER · Fish / Tuner / Effect",
+   "stats": "ATK 100  /  DEF 200",
+   "text": "If you control a face-up Level 3 or lower WATER monster: You can discard 1 card; Special Summon this card from your GY. If this card is used as Synchro Material, all other Synchro Materials must be WATER.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05052.jpg"
+  },
+  "RC05|Ghost Ogre & Snow Rabbit": {
+   "line": "Level 3 · LIGHT · Psychic / Tuner / Effect",
+   "stats": "ATK 0  /  DEF 1800",
+   "text": "When a monster on the field activates its effect, or when a Spell/Trap that is already face-up on the field activates its effect (Quick Effect): You can send this card from your hand or field to the GY; destroy that card on the field. You can only use this effect of \"Ghost Ogre & Snow Rabbit\" once per turn.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05040-ukiyoe.jpg"
+  },
+  "RC05|Level Eater": {
+   "line": "Level 1 · DARK · Insect / Effect",
+   "stats": "ATK 600  /  DEF 0",
+   "text": "If this card is in your Graveyard: You can target 1 Level 5 or higher monster you control; reduce its Level by 1, and if you do, Special Summon this card. This face-up card on the field cannot be Tributed, except for a Tribute Summon.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05054.jpg"
+  },
+  "RC05|Mulcharmy Purulia": {
+   "line": "Level 4 · WATER · Aqua / Effect",
+   "stats": "ATK 100  /  DEF 600",
+   "text": "If you control no cards (Quick Effect): You can discard this card; apply these effects this turn.\n● Each time your opponent Normal or Special Summons a monster(s) from the hand, immediately draw 1 card.\n● Once, during this End Phase, if the number of cards in your hand is more than the number of cards your opponent controls +6, you must randomly shuffle cards from your hand into the Deck so the number in your hand equals the number your opponent controls +6.\nYou can only activate 1 other \"Mulcharmy\" monster effect, the turn you activate this effect.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05029-of.jpg"
+  },
+  "RC05|Noh-P.U.N.K. Ze Amin": {
+   "line": "Level 3 · EARTH · Psychic / Tuner / Effect",
+   "stats": "ATK 600  /  DEF 600",
+   "text": "You can pay 600 LP; add 1 \"P.U.N.K.\" monster from your Deck to your hand, except \"Noh-P.U.N.K. Ze Amin\". If this card is sent to the GY: You can target 1 \"P.U.N.K.\" monster you control; it gains 600 ATK. You can only use each effect of \"Noh-P.U.N.K. Ze Amin\" once per turn.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05042-ukiyoe.jpg"
+  },
+  "RC05|Salamangreat Raging Phoenix": {
+   "line": "Link-4 · FIRE · Cyberse / Link / Effect",
+   "stats": "ATK 2800",
+   "text": "2+ FIRE Effect Monsters\nIf this card is Link Summoned using \"Salamangreat Raging Phoenix\" as material: You can add 1 \"Salamangreat\" card from your Deck to your hand. If a face-up FIRE monster(s) you control is destroyed by battle or card effect while this card is in your GY: You can target 1 of those monsters; Special Summon this card, and if you do, this card gains ATK equal to that monster's ATK. You can only use each effect of \"Salamangreat Raging Phoenix\" once per turn.",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05027-alt.jpg"
   }
  },
  "sets": {
@@ -491,9 +557,20 @@
    "known": [
     "RC05-JP001",
     "RC05-JP007",
-    "RC05-JP008"
+    "RC05-JP008",
+    "RC05-JP023",
+    "RC05-JP027",
+    "RC05-JP029",
+    "RC05-JP035",
+    "RC05-JP040",
+    "RC05-JP042",
+    "RC05-JP050",
+    "RC05-JP051",
+    "RC05-JP052",
+    "RC05-JP054",
+    "RC05-JP066"
    ],
-   "posted": "2026-12-20T06:55:11+00:00"
+   "posted": "2026-12-21T21:34:24+00:00"
   },
   "Pride and Soul": {
    "known": [
@@ -546,5 +623,6 @@
    ],
    "posted": "2026-12-20T07:15:26+00:00"
   }
- }
+ },
+ "texts": {}
 }
