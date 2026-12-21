@@ -8,6 +8,17 @@ import urllib.request
 GUILD_ID = "1574850799199068343"  # the only server allowed
 API = "https://discord.com/api/v10"
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+# Every bot message in #post-kit gets a "Done" button: one tap deletes only that message, at once
+# (the Cloudflare helper card-watch-worker/worker.js does it). Owner, 2026-12-21: "Add the button".
+KIT = "1577917492481753122"
+DONE_BUTTON = [{"type": 1, "components": [{"type": 2, "style": 2, "label": "Done", "emoji": {"name": "✅"},
+                                            "custom_id": "kitdone"}]}]
+
+
+def _with_done(path, body):
+    if path == "/channels/%s/messages" % KIT and isinstance(body, dict) and "components" not in body:
+        body = dict(body, components=DONE_BUTTON)
+    return body
 
 
 class BotError(Exception):
@@ -18,6 +29,8 @@ def call(method, path, body=None):
     token = os.environ.get("DISCORD_TOKEN", "").strip()
     if not token:
         raise BotError("The DISCORD_TOKEN secret is missing.")
+    if method == "POST":
+        body = _with_done(path, body)
     data = None if body is None else json.dumps(body).encode()
     for _ in range(3):
         request = urllib.request.Request(API + path, data=data, method=method, headers={
@@ -66,8 +79,9 @@ def send_files(channel_id, paths, content=""):
         raise BotError("The DISCORD_TOKEN secret is missing.")
     edge = uuid.uuid4().hex
     names = [os.path.basename(p) for p in paths]
-    payload = json.dumps({"content": content, "allowed_mentions": {"parse": []},
-                          "attachments": [{"id": i, "filename": n} for i, n in enumerate(names)]})
+    payload = json.dumps(_with_done("/channels/%s/messages" % channel_id, {
+        "content": content, "allowed_mentions": {"parse": []},
+        "attachments": [{"id": i, "filename": n} for i, n in enumerate(names)]}))
     body = ("--%s\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n%s\r\n"
             % (edge, payload)).encode()
     for i, (path, name) in enumerate(zip(paths, names)):
