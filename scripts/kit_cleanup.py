@@ -30,7 +30,11 @@ def run():
     q = social._load()
     # A post whose TikTok draft is still pending keeps its pictures (TikTok pulls them from the site): 2026-12-18,
     # a ✅ removed 20261218-031143-product's picture before its draft went out.
-    live = [i for i in q if i.get("ig") and i.get("th") and not social._tt_pending(i)]
+    # 2026-12-21 (watchman): also kept while a draft that ran out of tries is not sent yet, so a retry can still pull them
+    # (the Climax tracker's pictures went at 23:02 UTC, a minute before its tries were reset).
+    def _tt_unsent(i):
+        return social.TT_DRAFTS and i.get("tt", False if i.get("made", "") >= social.TT_START else True) is False
+    live = [i for i in q if i.get("ig") and i.get("th") and not social._tt_pending(i) and not _tt_unsent(i)]
     gone_msgs, gone_files = 0, 0
     for m in msgs:
         if not _ticked(channel, m):
