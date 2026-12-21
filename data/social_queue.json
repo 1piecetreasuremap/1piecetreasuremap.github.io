@@ -1136,12 +1136,16 @@
    "posts/20261221-205254-market-8.jpg",
    "posts/20261221-205254-market-9.jpg"
   ],
-  "caption": "Up 44% overnight: Sabo, now $9.26 \ud83d\udcc8\n\n\ud83d\udcc8 Market Watch \u00b7 Dec 21\nThe biggest One Piece TCG price moves since Dec 20:\n\n\ud83d\udfe2 Sabo (Alternate Art) (OP15-046): $6.42 \u2192 $9.26 (+44%)\n\ud83d\udfe2 Gol.D.Roger (064) (Alternate Art) (OP13-064): $20.68 \u2192 $24.66 (+19%)\n\ud83d\udfe2 Nefeltari Vivi (EB04-025): $4.61 \u2192 $5.47 (+19%)\n\ud83d\udfe2 Lucy (Alternate Art) (OP15-002): $17.05 \u2192 $19.86 (+16%)\n\ud83d\udd34 Love-Love Mellow (ST03-017): $13.69 \u2192 $9.55 (-30%)\n\ud83d\udd34 Merry Go (Premium Card Collection\u2026) (P-142): $6.45 \u2192 $4.84 (-25%)\n\ud83d\udd34 Nico Robin (OP18-031): $2.23 \u2192 $1.72 (-23%)\n\ud83d\udd34 Ms. All Sunday (ST38-003): $2.83 \u2192 $2.25 (-20%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "caption": "Up 44% overnight: Sabo, now $9.26 \ud83d\udcc8\n\n\ud83d\udcc8 Market Watch \u00b7 Dec 21\nThe biggest One Piece TCG price moves since Dec 20:\n\n\ud83d\udfe2 Sabo (Alternate Art) (OP15-046): $6.42 \u2192 $9.26 (+44%)\n\ud83d\udfe2 Gol.D.Roger (064) (Alternate Art) (OP13-064): $20.68 \u2192 $24.66 (+19%)\n\ud83d\udfe2 Nefeltari Vivi (EB04-025): $4.61 \u2192 $5.47 (+19%)\n\ud83d\udfe2 Lucy (Alternate Art) (OP15-002): $17.05 \u2192 $19.86 (+16%)\n\ud83d\udd34 Love-Love Mellow (ST03-017): $13.69 \u2192 $9.55 (-30%)\n\ud83d\udd34 Merry Go (Premium Card Collection\u2026) (P-142): $6.45 \u2192 $4.84 (-25%)\n\ud83d\udd34 Nico Robin (OP18-031): $2.23 \u2192 $1.72 (-23%)\n\ud83d\udd34 Ms. All Sunday (ST38-003): $2.83 \u2192 $2.25 (-20%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\nCard images \u00a9 Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices #onepiece #op18",
   "made": "20261221-205254",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
-  "tries": 0
+  "kit": true,
+  "tries": 0,
+  "trend_tags": [
+   "onepiece",
+   "op18"
+  ]
  }
 ]
