@@ -292,6 +292,11 @@ def main():
             watch_products.main(["check", "--yes"])
     except (Exception, SystemExit) as error:  # never stop the map
         print("Product/spoiler scan will be tried again: %s" % type(error).__name__)
+    try:  # niche scout (owner, 2026-12-21): what works in the niche, every 4 h, last so it never delays a post
+        import scout
+        scout.run()
+    except Exception as error:  # never stop the map
+        print("Scout will be tried again: %s" % type(error).__name__)
 
 
 if __name__ == "__main__":

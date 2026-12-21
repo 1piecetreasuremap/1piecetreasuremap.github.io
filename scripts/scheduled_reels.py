@@ -33,6 +33,12 @@ def run():
         import reel_post
         import saveflag
         errors = []
+        if not any(done.values()):
+            try:  # trending niche hashtags from the scout feed, once, before the first platform (owner, 2026-12-21)
+                import scout
+                scout.enrich(item)
+            except Exception as error:
+                print("Scout hashtags skipped: %s" % type(error).__name__)
         if not done.get("ig"):
             try:
                 media, token = reel_post.instagram(item["ig_url"], item["caption"], None if item.get("no_sound") else reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]), ai=not real_footage(item))

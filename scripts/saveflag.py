@@ -66,6 +66,8 @@ def mark_queue(item_id, key, item):
                 if x.get(key) is True:
                     return None
                 x[key] = True
+                if item.get("trend_tags") is not None:  # scout hashtags: every platform keeps the same caption
+                    x["caption"], x["trend_tags"] = item["caption"], item["trend_tags"]
                 return q
         q.append(dict(item))
         return q
@@ -82,6 +84,8 @@ def mark_reel(at, label, key, item):
                 if x.setdefault("done", {}).get(key):
                     return None
                 x["done"][key] = True
+                if item.get("trend_tags") is not None:  # scout hashtags: every platform keeps the same caption
+                    x["caption"], x["trend_tags"] = item["caption"], item["trend_tags"]
                 return items
         items.append(dict(item))
         return items

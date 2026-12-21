@@ -982,6 +982,12 @@ def publish():
         urls = [BASE_URL + r for r in item.get("images") or [item["image"]]]
         if not all(_live(u) for u in urls):
             continue  # the site has not published every picture yet
+        if not item.get("ig") and not item.get("th") and item.get("kit") is not True:
+            try:  # trending niche hashtags from the scout feed, once, before the first platform (owner, 2026-12-21)
+                import scout
+                scout.enrich(item)
+            except Exception as error:
+                print("Scout hashtags skipped: %s" % type(error).__name__)
         if kit and item.get("kit") is False:
             try:
                 send_kit(item)

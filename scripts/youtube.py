@@ -161,7 +161,18 @@ def describe(title, caption):
     """yt-seo rules via social.youtube_text: two search-facing lines first, then the caption, then tags."""
     text = social.youtube_text(title, caption)
     body, _, tags = text.partition("\n\nTags: ")
-    return body.split("\n\n", 1)[1] if "\n\n" in body else body, [t for t in tags.split(", ") if t][:15]
+    tags = [t for t in tags.split(", ") if t]
+    try:  # tags the niche's winning Shorts share right now (scout feed, owner 2026-12-21), after our own
+        import scout
+        game = "ygo" if ("yu-gi-oh" in caption.lower() or "yugioh" in caption.lower()) else "op"
+        for t in scout._read(scout.FEED, {}).get("summary", {}).get(game, {}).get("tags", []):
+            if len(tags) >= 15:
+                break
+            if t not in tags and len(t) <= 30:
+                tags.append(t)
+    except Exception:
+        pass
+    return body.split("\n\n", 1)[1] if "\n\n" in body else body, tags[:15]
 
 
 def upload(token, item, state):

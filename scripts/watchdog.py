@@ -235,6 +235,14 @@ def _more(now, today, hm, reels, tt_start):
             found.append(("set-tracker", "the set tracker post for new reveals has waited 6+ hours"))
     except (FileNotFoundError, ValueError):
         pass
+    # 3c. Niche scout (owner, 2026-12-21: "this is really important"): the feed must refresh every 4 h and YouTube must read
+    scout = _read("scout_feed.json")
+    if not scout:
+        found.append(("scout-file", "the niche scout feed (data/scout_feed.json) is missing"))
+    elif _ago(scout.get("checked"), now) >= 600:
+        found.append(("scout-late", "the niche scout hasn't run for 10+ hours"))
+    elif _ago(scout.get("ok", {}).get("youtube"), now) >= 24 * 60:
+        found.append(("scout-youtube", "the niche scout couldn't read YouTube for a day"))
     # 4. Timed reels: anything past its time by 30+ minutes and still not on Instagram
     for item in reels:
         try:
