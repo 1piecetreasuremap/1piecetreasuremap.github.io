@@ -1137,12 +1137,16 @@
    "posts/20261221-213213-tracker-4.jpg",
    "posts/20261221-213213-tracker-5.jpg"
   ],
-  "caption": "\ud83d\uddfa\ufe0f Rarity Collection: Climax Scene Edition set tracker: 14 of 80 cards revealed, 66 still hidden.\n\nNew since the last update:\n\u2022 Bystial Magnamhut (RC05-JP023)\n\u2022 Salamangreat Raging Phoenix (RC05-JP027)\n\u2022 Mulcharmy Purulia (RC05-JP029)\n\u2022 Cyber Dragon Infinity (RC05-JP035)\n\u2022 Ghost Ogre & Snow Rabbit (RC05-JP040)\n\u2022 Noh-P.U.N.K. Ze Amin (RC05-JP042)\n\u2022 Cyber-Stein (RC05-JP050)\n\u2022 Dandylion (RC05-JP051)\n+ 3 more\n\n\ud83d\udcc5 Japan release: February 27, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\nCard image \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "\ud83d\uddfa\ufe0f Rarity Collection: Climax Scene Edition set tracker: 14 of 80 cards revealed, 66 still hidden.\n\nNew since the last update:\n\u2022 Bystial Magnamhut (RC05-JP023)\n\u2022 Salamangreat Raging Phoenix (RC05-JP027)\n\u2022 Mulcharmy Purulia (RC05-JP029)\n\u2022 Cyber Dragon Infinity (RC05-JP035)\n\u2022 Ghost Ogre & Snow Rabbit (RC05-JP040)\n\u2022 Noh-P.U.N.K. Ze Amin (RC05-JP042)\n\u2022 Cyber-Stein (RC05-JP050)\n\u2022 Dandylion (RC05-JP051)\n+ 3 more\n\n\ud83d\udcc5 Japan release: February 27, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\nCard image \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohcommunity #yugiohcards",
   "made": "20261221-213213",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
-  "tries": 0
+  "kit": true,
+  "tries": 0,
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
+  ]
  }
 ]
