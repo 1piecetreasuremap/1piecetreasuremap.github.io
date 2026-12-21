@@ -65,6 +65,19 @@ def problems(now):
         helper_ok = False
     if not helper_ok:
         found.append(("kit-done-button", "the Cloudflare helper isn't answering: #post-kit Done buttons and Card Watch taps won't work"))
+    try:  # the Cloudflare on-time timer (bot-timer/) starts the bot at :00/:10/:20...; GitHub's clock is only the backup now
+        import urllib.request
+        head = {"User-Agent": "watchdog", "Accept": "application/vnd.github+json"}
+        if os.environ.get("GH_TOKEN"):
+            head["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+        runs = json.load(urllib.request.urlopen(urllib.request.Request(
+            "https://api.github.com/repos/1piecetreasuremap/1piecetreasuremap.github.io/actions/workflows/bot.yml/runs"
+            "?event=workflow_dispatch&per_page=20", headers=head), timeout=20))["workflow_runs"]
+        since = (datetime.utcnow() - timedelta(minutes=45)).strftime("%Y-%m-%dT%H:%M")
+        if not any(r["created_at"][:16] >= since and int(r["created_at"][15]) == 0 for r in runs):
+            found.append(("cloudflare-timer", "the Cloudflare on-time timer hasn't started the bot in 45 minutes (GitHub's backup clock still runs)"))
+    except Exception:
+        pass  # GitHub didn't answer: check again next run
     cw = _read("card_watch.json")  # Card Watch alerts: should follow the prices within ~1 hour
     if landed_today and after >= 60 and cw.get("watching") and cw.get("stamp") != stamp:
         found.append(("card-watch", "Card Watch price alerts haven't gone out after today's prices"))
