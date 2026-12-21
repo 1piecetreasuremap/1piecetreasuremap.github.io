@@ -1143,6 +1143,7 @@
   "th": true,
   "kit": true,
   "tries": 0,
-  "trend_tags": []
+  "trend_tags": [],
+  "tt": true
  }
 ]
