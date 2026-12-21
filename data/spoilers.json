@@ -174,32 +174,7 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "game": "ygo",
-   "key": "konami|RC05-JP054",
-   "number": "RC05-JP054",
-   "name": "Level Eater",
-   "rarity": "",
-   "art": "",
-   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05054.jpg",
-   "region": "OCG",
-   "set": "RARITY COLLECTION -CLIMAX SCENE EDITION-",
-   "date": "February 27, 2027"
-  },
-  {
-   "game": "ygo",
-   "key": "konami|RC05-JP066",
-   "number": "RC05-JP066",
-   "name": "Chaos Ruler, the Chaotic Magical Dragon",
-   "rarity": "",
-   "art": "",
-   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05066.jpg",
-   "region": "OCG",
-   "set": "RARITY COLLECTION -CLIMAX SCENE EDITION-",
-   "date": "February 27, 2027"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-18",
   "2026-12-18",
@@ -209,16 +184,17 @@
   "2026-12-20",
   "2026-12-20",
   "2026-12-21",
+  "2026-12-21",
   "2026-12-21"
  ],
  "live": false,
- "checked": "2026-12-21T09:07:21+00:00",
+ "checked": "2026-12-21T09:12:52+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-21T09:07:21+00:00",
-  "yugioh": "2026-12-21T09:07:21+00:00",
-  "spoilers": "2026-12-21T09:07:21+00:00",
-  "konami": "2026-12-21T09:05:43+00:00",
-  "sets": "2026-12-21T09:05:43+00:00"
+  "products": "2026-12-21T09:12:52+00:00",
+  "yugioh": "2026-12-21T09:12:52+00:00",
+  "spoilers": "2026-12-21T09:12:52+00:00",
+  "konami": "2026-12-21T09:12:12+00:00",
+  "sets": "2026-12-21T09:12:12+00:00"
  }
 }
