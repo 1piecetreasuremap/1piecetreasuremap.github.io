@@ -1,8 +1,8 @@
 {
  "note": "Scout feed (scripts/scout.py, every 4 h on GitHub). Inspiration only, never copy. summary.<game> = what the niche's winners share right now; items = every video seen (30 days). beats = views / followers.",
  "ok": {
-  "youtube": "2026-12-21T17:49+00:00",
-  "links": "2026-12-21T17:49+00:00"
+  "youtube": "2026-12-21T21:49+00:00",
+  "links": "2026-12-21T21:49+00:00"
  },
  "items": {
   "yt:qt7HHWANpL8": {
@@ -22,7 +22,7 @@
    "hashtags": [],
    "description": "Was It Worth It? 😶\n\nOne Piece TCG Heroines Gift Collection found in the wild at Target! Can’t wait to see all the epic new artworks up close and to hunt for the Hancock and Pudding SPs again. \n\nLmk if you’re excited for the new One Piece anime coming to Netflix? (I am) 🏴‍☠️",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 103371,
+   "per_day": 100318,
    "beats": 1.04
   },
   "yt:6Wa3OmiPW8g": {
@@ -62,7 +62,7 @@
    ],
    "description": "Schmugis Freundin zwingt ihn zum ultimativen Lügendetektortest – und bei Kim Kardashian und Megan Fox läuft noch alles wie geschmiert! 🚨❤️ Doch kaum tauchen Nami aus One Piece, das Dunkle Magier-Mädchen und am Ende sogar der Blauäugige Weiße Drache auf, schlägt der Lügendetektor gnadenlos aus… und Schmugi kassiert direkt Booster-Pack-Verbot! 😭🐉🃏\nBei welcher Karte hätte euer Lügendetektor auch sofo",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 31161,
+   "per_day": 30731,
    "beats": 4.94
   },
   "yt:k-YyaOP2aO0": {
@@ -109,7 +109,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 10224,
+   "per_day": 10106,
    "beats": 1.0
   },
   "yt:Zgl0zoPzCmY": {
@@ -129,7 +129,7 @@
    "hashtags": [],
    "description": "",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 11833,
+   "per_day": 11571,
    "beats": 29.13
   },
   "yt:zz7_UcvHZlM": {
@@ -159,7 +159,7 @@
    ],
    "description": "#onepiecetcg #optcg\n---------------------------------------------------------------------------------------------------------------------------------------- MY WEBSITE!\nhttps://akemitcg.com\n----------------------------------------------------------------------------------------------------------------------------------------\nWHATNOT SIGN UP LINK!\n- Looking to move your cards/product OR snag great ",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 9533,
+   "per_day": 9355,
    "beats": 1.39
   },
   "yt:DadssZvwq2o": {
@@ -179,20 +179,20 @@
    "hashtags": [],
    "description": "Was It Worth It? 😯\n\nOne Piece Heroine’s Edition Vol 2. spotted in the wild at Target. Had requests for months to open OP again, so here we go. \n\nToday my goal is the Boa Hancock or Charlotte Pudding SPs! \n\nLmk if you’re excited for the new One Piece Remake series on Netflix next year? 👇",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 5049,
+   "per_day": 4992,
    "beats": 0.13
   },
   "yt:l--_j6MyAKc": {
    "platform": "youtube",
    "url": "https://youtube.com/shorts/l--_j6MyAKc",
    "game": "op",
-   "query": "one piece tcg",
+   "query": "one piece card game pull",
    "title": "Getting lucky on the new One Piece Illustration Boxes! # #onepiece # #onepiececardgame # #tcg #optcg",
    "creator": "Zorugon",
    "creator_id": "UCyx87zwz4i8qqXT_w9X-8KQ",
    "posted": "2026-12-11T18:00:20Z",
-   "views": 63124,
-   "likes": 2293,
+   "views": 64343,
+   "likes": 2336,
    "comments": 60,
    "followers": 1550,
    "tags": [],
@@ -202,9 +202,9 @@
     "optcg"
    ],
    "description": "",
-   "seen": "2026-12-21T05:32+00:00",
-   "per_day": 6317,
-   "beats": 40.73
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 6333,
+   "beats": 41.51
   },
   "yt:vQoszmpYgEY": {
    "platform": "youtube",
@@ -225,19 +225,19 @@
    ],
    "description": "How Well Does a Pokémon TCG Expert Know the One Piece Card Game?\n#pokemontcg   \n\nRare pokemon cards. Extremely expensive Pokemon cards. The most insane pokémon trading card game tcg TCG cards ever ripped and pulled in person at a store or on video on a livestream live rip and ship. Pokémon card store near me. Pokémon cards in my area. Game show guess who board game guess the imposter what am i thi",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 4837,
+   "per_day": 4750,
    "beats": 2.49
   },
   "yt:bkYmULK03Mg": {
    "platform": "youtube",
    "url": "https://youtube.com/shorts/bkYmULK03Mg",
    "game": "op",
-   "query": "one piece tcg",
+   "query": "one piece card game pull",
    "title": "10% CHANCE YOU SAY? #onepiece #optcg #onepiececards #luffy #onepiecetcg",
    "creator": "Danireon | Danireon Cards",
    "creator_id": "UC6PSVUj7qWYpagU_3j5z04w",
    "posted": "2026-12-08T15:33:22Z",
-   "views": 45283,
+   "views": 45388,
    "likes": 1415,
    "comments": 33,
    "followers": 142000,
@@ -250,8 +250,8 @@
     "onepiecetcg"
    ],
    "description": "",
-   "seen": "2026-12-21T05:32+00:00",
-   "per_day": 3458,
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 3422,
    "beats": 0.32
   },
   "yt:j5SQnV00FhQ": {
@@ -277,7 +277,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 21077,
+   "per_day": 19635,
    "beats": 46.08
   },
   "yt:VSXU1nRIdR0": {
@@ -300,7 +300,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 5582,
+   "per_day": 5466,
    "beats": 0.49
   },
   "yt:9dyulcqEySw": {
@@ -362,7 +362,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 2863,
+   "per_day": 2812,
    "beats": 26.39
   },
   "yt:UQqxavD9SXI": {
@@ -387,7 +387,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 15923,
+   "per_day": 14504,
    "beats": 27.18
   },
   "yt:LctjcXwRNCI": {
@@ -461,7 +461,7 @@
    "hashtags": [],
    "description": "One Piece just became his favorite TCG 😱\n\nThis collector spotted One Piece packs at the store and opened his first ever pack. Every card had unique full card artwork, which made him wonder what he was really looking at.\n\nHe had no idea but every One Piece fan does - this is an ultra-rare god pack.\n\n(via asian_kevin/IG)",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 2611,
+   "per_day": 2576,
    "beats": 0.29
   },
   "yt:maA-QOG2R3I": {
@@ -481,7 +481,7 @@
    "hashtags": [],
    "description": "",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 4960,
+   "per_day": 4842,
    "beats": 0.38
   },
   "yt:JfGkn53gm48": {
@@ -538,7 +538,7 @@
    ],
    "description": "Bandai put a Nike logo on a Luffy card, and it's not in any booster pack.\nIt's the participation prize of the ONE PIECE CARD GAME NIKE Collaboration Tournament: local stores, February 1 to April 30, 2027. Participants receive Monkey.D.Luffy P-099 plus Nike DON!! cards (Ace, Law and Luffy designs). Registration for the February events opens January 18, 2027, first come, first served. Bandai's page ",
    "seen": "2026-12-21T05:32+00:00",
-   "per_day": 4486,
+   "per_day": 4364,
    "beats": 26.68
   },
   "yt:aiWLG4sisIA": {
@@ -562,7 +562,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1721,
+   "per_day": 1700,
    "beats": 2.57
   },
   "yt:M3m42--5d8Y": {
@@ -597,7 +597,7 @@
    ],
    "description": "This One Piece TCG event won't let you bring the deck you built.\nThe ST-37 & ST-38 Release Event runs at local stores from December 18, 2026 to January 10, 2027, and only the two new Starter Decks are legal: The Desert Princess and the Pirates (Luffy, Red/Blue) and Baroque Works (Crocodile, Blue/Black), MSRP $16.99 each. The prize list: Ms. Wednesday OP14-083 and Nami EB03-006, plus a WINNER-stamp",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 4239,
+   "per_day": 4141,
    "beats": 30.16
   },
   "yt:XFFgf6kCfOw": {
@@ -656,7 +656,7 @@
    ],
    "description": "70 players, 6 rounds of OP-18, and only one deck finished undefeated. Its Leader is from OP-10.\n\nChinoizeCup #146 (Dec 8, 2026): the runner-up played Xebec, the cheapest list in the top 8, and no other copy of the winning Leader made the cut that night or the next.\n\nWould you have tested against it?\n\nResults: ChinoizeCup #146 standings and top 8 decklists, Dec 8, 2026.\n\nMore decks on Discord: http",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 2878,
+   "per_day": 2825,
    "beats": 25.76
   },
   "yt:e45ze_G_8ZI": {
@@ -688,7 +688,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 107096,
+   "per_day": 105377,
    "beats": 34.14
   },
   "yt:lfJB6h3eHU8": {
@@ -759,7 +759,7 @@
    ],
    "description": "Part 445 | Knuckles Rates Yu-Gi-Oh! OCG / TCG Duelist Homage Cards – Part 5\n\nFeatured Cards: \n- Bujin Yamato\n- Bujin Mikazuchi\n- Bujin Arasuda\n- Bujin Hirume\n- Bujin Mahitotsu\n\nThe featured cards belong to the Bujin archetype and were designed as homage cards inspired by duelists from the Yu-Gi-Oh! GX and Yu-Gi-Oh! Duel Monsters anime series.\n\n☕ Support the Channel\n► Buy Yu-Gi-Oh! TCG cards here: ",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 44120,
+   "per_day": 43584,
    "beats": 53.0
   },
   "yt:wns2pf0r__M": {
@@ -779,7 +779,7 @@
    "hashtags": [],
    "description": "Old School Yu-Gi-Oh! Duel! - Yu-Gi-Oh's 4th set, Pharaoh's Servant is on the menu today! Join Taylor and Johnny in today's deckbuilding challenge as they go back to the playground to crack open 12 packs each and Duel like their life depends on it! Building the best possible decks straight from these packs won't be easy, but it's sure to be a ton of old-school Yu-Gi-Oh! fun! You asked for more Old ",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 37890,
+   "per_day": 37411,
    "beats": 6.49
   },
   "yt:6gJNEHGH3Zg": {
@@ -810,7 +810,7 @@
    ],
    "description": "予約したい…ｗ\n\n●出典：Vジャンプ2月特大号掲載記事：第1回　Vジャンプ2月特大号付録『OCG』カード＆応募者全員サービスの収録カードを公開！\nhttps://yu-gi-oh.jp/news/16l3churc/\n\n【Twitter】\nhttps://twitter.com/TV57059554\n\n\n【チャンネル登録はこちらから】\nhttps://www.youtube.com/channel/UCdBU4qCDToP-H_ImP1kqkKg/sub_confirmation=1\n\n\n【遊戯王】\nhttps://www.youtube.com/channel/UCdBU4qCDToP-H_ImP1kqkKg\n\n\n【ゲーム】\nhttps://youtube.com/channel/UCzdnt6pCpFqje3Y1NDtxvfA",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 26206,
+   "per_day": 25902,
    "beats": 24.1
   },
   "yt:ajiNsSw9FwI": {
@@ -842,7 +842,7 @@
    ],
    "description": "Le Duel le plus court de Yu-Gi-Oh! #tcg #shorts #yugioh #cards",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 26204,
+   "per_day": 25775,
    "beats": 1.11
   },
   "yt:grYuIo4WrgU": {
@@ -925,7 +925,7 @@
    ],
    "description": "Voilà le duel le plus long de Yu-Gi-Oh \n\nEssaye de gagner un Magicien Sombre en 3D ICI : https://www.instagram.com/p/DhGR2FUDZPv/?utm_source=ig_web_copy_link&bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 78337,
+   "per_day": 74239,
    "beats": 1.0
   },
   "yt:3lowE18gtjg": {
@@ -967,7 +967,7 @@
    ],
    "description": "Check out these Links if you want to watch/follow me on other platforms!\n► Twitch: https://www.twitch.tv/joshuaschmidtygo\n► Twitter: https://twitter.com/gamebreak0r\n► Discord: https://discord.gg/YPUPUN2Nkn\n► Clips & Highlights: https://youtube.com/@JoshuaSchmidtPlus\n► VOD Channel: https://www.youtube.com/@JoshuaSchmidtVOD\n\nCheck out these Links if you want to support my content\n► Channel Membershi",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 20620,
+   "per_day": 20338,
    "beats": 2.16
   },
   "yt:wQgRBSJSLEU": {
@@ -1008,7 +1008,7 @@
    ],
    "description": "credit : \n__________________________________________________\n[BGM]\n▶ Tonight You Belong To Me Acapella (FULL VERSION)\n__________________________________________________\n\nSend your epic/ big brain/ funny/ cringe moments in my link in the channel's description :\n\nhttps://www.youtube.com/redirect?event=channel_description&redir_token=QUFFLUhqa1FmZnhYenk2YUF2UGJzS1B3ZzMtLUJGZF9rQXxBQ3Jtc0tsZTZaOEUtRXJ",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 18311,
+   "per_day": 18097,
    "beats": 1.81
   },
   "yt:JqMYzFrlIts": {
@@ -1065,7 +1065,7 @@
    ],
    "description": "R$100 para escolher apenas 4 cartas de Yu-Gi-Oh! Exodia, Kuriboh, Dragão Negro de Olhos Vermelhos e Maga Negra estão entre as opções. Quem montará o deck mais poderoso? 🔥\n\n#YuGiOh #Anime #Exodia #CardGame #Desafio #ProjetoTrivia",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 20630,
+   "per_day": 20328,
    "beats": 2.03
   },
   "yt:2gPOfJKpnU4": {
@@ -1112,7 +1112,7 @@
    ],
    "description": "🔥TODOS os meus Links:\n🔗 https://linktr.ee/Ismalakoi\n\n😍 UM SALVE PRA TODOS OS MEMBROS!!\n\nSeja membro e participe da nossa comunidade MALUQUINHA DA SILVA, além de concorrer a prêmios EXCLUSIVOS todo mês!\n🔗 Acesse: www.youtube.com/@Ismalakoi/join\n\n#yugioh #tcgcommunity #curiosidades",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 27569,
+   "per_day": 26906,
    "beats": 0.87
   },
   "yt:cXdqWQXfRSY": {
@@ -1153,7 +1153,7 @@
    ],
    "description": "It’s time to Duel! \nWatch all of your favorite Yu-Gi-Oh! series on the ‪@yugioh‬  Official Channel.\n\nYu-Gi-Oh! Links:\nhttps://youtube.com/@yugioh?sub_confi...\nhttps://twitch.tv/YuGiOh_Official\nhttps://linktr.ee/officialyugioh\n\nYu-Gi-Oh! \n© 1996 Kazuki Takahashi\n\nYu-Gi-Oh! GX\n© 1996 Kazuki Takahashi\n© 2004 NAS • TV TOKYO\n\nYu-Gi-Oh! 5D's\n© 1996 Kazuki Takahashi\n© 2008 NAS • TV TOKYO\n\nYu-Gi-Oh! ZEXAL",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 19422,
+   "per_day": 19149,
    "beats": 0.22
   },
   "yt:lBLT4B0klF4": {
@@ -1193,7 +1193,7 @@
    ],
    "description": "城之内が「一番つえぇカード」と呼んだ炎の剣士。原作での活躍と新しい姿を振り返ります。\n\nチャンネル登録はこちら→ @kay_trade\n\n#shorts #遊戯王 #遊戯王OCG #覚えてる",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 91322,
+   "per_day": 84993,
    "beats": 17.35
   },
   "yt:M9QWSbrCK6c": {
@@ -1243,7 +1243,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 59613,
+   "per_day": 57121,
    "beats": 228.19
   },
   "yt:Z0wDMzP_xiU": {
@@ -1331,7 +1331,7 @@
    ],
    "description": "It’s time to Duel! \nWatch all of your favorite Yu-Gi-Oh! series on the @yugioh  Official Channel.\n\nYu-Gi-Oh! Links:\nhttps://youtube.com/@yugioh?sub_confirmation=1\nhttps://twitch.tv/YuGiOh_Official\nhttps://linktr.ee/officialyugioh\n\nYu-Gi-Oh! \n© 1996 Kazuki Takahashi\n\nYu-Gi-Oh! GX\n© 1996 Kazuki Takahashi\n© 2004 NAS • TV TOKYO\n\nYu-Gi-Oh! 5D's\n© 1996 Kazuki Takahashi\n© 2008 NAS • TV TOKYO\n\nYu-Gi-Oh! Z",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 28137,
+   "per_day": 27467,
    "beats": 0.19
   },
   "yt:BOJfQ0Cv7yk": {
@@ -1351,7 +1351,7 @@
    "hashtags": [],
    "description": "",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 13851,
+   "per_day": 13690,
    "beats": 6.4
   },
   "yt:9OCMCuceRe4": {
@@ -1374,7 +1374,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 9820,
+   "per_day": 9704,
    "beats": 68.17
   },
   "yt:nv-gvix2sAU": {
@@ -1398,7 +1398,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 125445,
+   "per_day": 109774,
    "beats": 5.35
   },
   "yt:CPm17yqvWAQ": {
@@ -1422,7 +1422,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 45806,
+   "per_day": 43975,
    "beats": 4.99
   },
   "yt:VfRQGQt0mVY": {
@@ -1456,7 +1456,7 @@
    ],
    "description": "¡Es hora del duelo! Mira todas tus series favoritas de Yu-Gi-Oh! en el canal oficial @Yu-Gi-OhEspañolOficial \n\nEnlaces de Yu-Gi-Oh!:\nhttps://www.youtube.com/@Yu-Gi-OhEspa%C3%B1olOficial\nhttps://twitch.tv/YuGiOh_Official\nhttps://linktr.ee/officialyugioh\n\nYu-Gi-Oh! \n© 1996 Kazuki Takahashi\n\nYu-Gi-Oh! GX\n© 1996 Kazuki Takahashi\n© 2004 NAS • TV TOKYO\n\nYu-Gi-Oh! 5D's\n© 1996 Kazuki Takahashi\n© 2008 NAS ",
    "seen": "2026-12-21T09:33+00:00",
-   "per_day": 14001,
+   "per_day": 13804,
    "beats": 0.37
   },
   "yt:aDMdXgkX4F4": {
@@ -1493,7 +1493,7 @@
    ],
    "description": "I took my OP18 Green Luffy deck to a store Treasure Cup. Can Green Luffy take first place??? Let’s find out together!\n\n#onepiece #onepiecetcg #optcg #tcg",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 3914,
+   "per_day": 3790,
    "beats": 19.87
   },
   "yt:JXTc4gOwOBI": {
@@ -1542,7 +1542,7 @@
    ],
    "description": "Watch Green luffy take all my life! 🥲#tcg #tcggaming #tcggameplay #tcgcommunity #optcg #onepiece #luffy #sabo #onepiececardgame #onepiecetcg #tcgonepiece",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 2756,
+   "per_day": 2694,
    "beats": 19.79
   },
   "yt:XBKk_8ncYBw": {
@@ -1565,7 +1565,7 @@
    ],
    "description": "Is this the best Gunko Tech?\n#onepiecetcg #tcg #onepiece",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1637,
+   "per_day": 1618,
    "beats": 9.38
   },
   "yt:HF9z3lIRpkw": {
@@ -1614,7 +1614,7 @@
    ],
    "description": "Opening the new One Piece Illustration Boxes 9 and 10, and the EB05 Gift Collection Box! Can we get lucky ripping 10 packs?!\n\n*FOLLOW ME ON SOCIAL MEDIA! 👇*\n\n📸 INSTAGRAM\nhttps://www.instagram.com/HappyHitsTCG\n\n🎵 TIKTOK\nhttps://www.tiktok.com/@HappyHitsTCG\n\n▶️ YOUTUBE\nhttps://www.youtube.com/@HappyHitsTCG\n\nWhether it's Pokémon, One Piece, Dragon Ball, or any other TCG, remember...\n\n💙 Collect What M",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 2414,
+   "per_day": 2369,
    "beats": 14.02
   },
   "yt:ImHo9klfSOs": {
@@ -1653,7 +1653,7 @@
    ],
    "description": "If you want to pick up any cards, pick them up using my affiliate link!\n\nTCGplayer affiliate link:\nhttps://partner.tcgplayer.com/7X9vDr\n\n#ad",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 2669,
+   "per_day": 2615,
    "beats": 18.63
   },
   "yt:woGebyHfnEg": {
@@ -1676,7 +1676,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1926,
+   "per_day": 1894,
    "beats": 0.17
   },
   "yt:8U-KdmVgdV4": {
@@ -1713,7 +1713,7 @@
    ],
    "description": "Lim's newest support might be an absolute game changer! Is this the card that finally makes Lim a competitive threat?\n\nLet me know what you think in the comments!\n\n#OnePieceTCG #OnePieceCardGame #OPTCG #Shorts #MrPowTCG",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 3616,
+   "per_day": 3500,
    "beats": 1.43
   },
   "yt:QoB_ysvoqgE": {
@@ -1808,7 +1808,7 @@
    ],
    "description": "Please like, comment and subscribe for more videos.\n------------------------------------------------------------------------------------------------\nInstagram: https://www.instagram.com/absoluteduelist/\n\nFacebook: https://www.facebook.com/Robertbat1Duelist/\n\nTiktok: https://www.tiktok.com/@absoluteduelist?lang=en\n\nTwitch: https://www.twitch.tv/absoluteduelist\n\nMy Discord Server: https://discord.gg",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 4706,
+   "per_day": 4513,
    "beats": 3.36
   },
   "yt:zk9L_tZ_1yY": {
@@ -1863,7 +1863,7 @@
    ],
    "description": "Linktree\nhttps://linktr.ee/metagamesgx\n\nWhat happens when a Toon deck makes it to the final of the first Duel Links World Championship in Tokyo? We go through the format, three decks per player, and the player who took the title.\n\nMusic: Blooming Villain -Scramble- [P5S] (Persona Motivational Music/Mix [Workout/Gym] [P5, P4, P3 + more]) - Atlus / Shoji Meguro et al.; upload macespray\n\n#yugioh #sho",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1174,
+   "per_day": 1157,
    "beats": 0.41
   },
   "yt:UiarQkGKxMQ": {
@@ -1919,7 +1919,7 @@
    ],
    "description": "🎯 NEW: I now offer 1-on-1 coaching (Red Law & any deck) on Metafy: https://metafy.gg/@diamondoptcg/sessions/1-hour-live-coaching-red-law-and-any-deck-9Da6UozgD6g\n\nA 10 DON Red Law lethal against Spandam in OP18, right after he Buster Calls: 10 into the leader, Jewelry Bonney draws 2, Stussy and Cavendish come out, Stussy takes the bottom life, then the leader effect goes for 10 and you finish with",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1080,
+   "per_day": 1066,
    "beats": 13.76
   },
   "yt:lN6eSLZTocU": {
@@ -1990,7 +1990,7 @@
    ],
    "description": "One Luffy turns the Gunko leader into a 7K on your opponent's turn 😳 Did it throw Rocks off?\n\nFull match: [OP18] Gunko VS Xebec, 13th Don!! Showdown 👉 \n\nhttps://youtu.be/xjL-s6jcrq4\n\n🔔 Subscribe: \n\nhttps://www.youtube.com/@shawndontcg?sub_confirmation=1\n\n-------------------------------------------------------------------\n\nFOLLOW ME\n\nAll my links: https://tinyurl.com/shawndontcg\nYouTube:  https://w",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1435,
+   "per_day": 1417,
    "beats": 18.48
   },
   "yt:9ncqxkNfRbY": {
@@ -2086,7 +2086,7 @@
    ],
    "description": "Please like, comment and subscribe for more videos.\n------------------------------------------------------------------------------------------------\nInstagram: https://www.instagram.com/absoluteduelist/\n\nFacebook: https://www.facebook.com/Robertbat1Duelist/\n\nTiktok: https://www.tiktok.com/@absoluteduelist?lang=en\n\nTwitch: https://www.twitch.tv/absoluteduelist\n\nMy Discord Server: https://discord.gg",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1887,
+   "per_day": 1846,
    "beats": 2.56
   },
   "yt:1ndHzaVBNTI": {
@@ -2112,7 +2112,7 @@
    ],
    "description": "Right after the ban, Red Law won the Flame Flame Fruit Coliseum in Malaysia 14-1, beating Rocks in the top four and red/purple Luffy in the final. Another Red Law made 9th at the Osaka CS.\n\nIs Red Law the deck to beat right now?\n\nWant to buy any of these cards? Link in the first comment.\n\n#OnePieceTCG #RedLaw #OP14 #OPTCG #TrafalgarLaw",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1283,
+   "per_day": 1264,
    "beats": 11.41
   },
   "yt:9SqmCqfKkGU": {
@@ -2151,7 +2151,7 @@
    ],
    "description": "EB06 is bringing some exciting new support for Brook, and this could be exactly what the deck needed!\n\nWe're checking out the new support, how it works with the Brook leader, and whether this upgrade can make Brook a serious contender in the One Piece Card Game meta.\n\nCan Brook become a deck to watch in EB06? Let's find out!\n\n👇 Let me know what you think about the new Brook support in the comments",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 3108,
+   "per_day": 2985,
    "beats": 0.98
   },
   "yt:Xi7PelvZSW4": {
@@ -2246,7 +2246,7 @@
    ],
    "description": "Please like, comment and subscribe for more videos.\n------------------------------------------------------------------------------------------------\nInstagram: https://www.instagram.com/absoluteduelist/\n\nFacebook: https://www.facebook.com/Robertbat1Duelist/\n\nTiktok: https://www.tiktok.com/@absoluteduelist?lang=en\n\nTwitch: https://www.twitch.tv/absoluteduelist\n\nMy Discord Server: https://discord.gg",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 2538,
+   "per_day": 2456,
    "beats": 2.31
   },
   "yt:ERgf9WXKm5k": {
@@ -2278,7 +2278,7 @@
    ],
    "description": "Here it is! The Budget Franky list the SobaFrank GP list! This is list is a ton of fun! especially when it starts gaining crazy board tempo! Im ngl the sanji pud list is more aggro and id say better, BUT for a defensive and wallet friendly version this list is pretty gas! so many blockers, and so many stages allows us to be very defensive throughout the game. We still get really good lethal turns!",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 916,
+   "per_day": 903,
    "beats": 10.75
   },
   "yt:On7R35yMGWM": {
@@ -2401,7 +2401,7 @@
    ],
    "description": "Please like, comment and subscribe for more videos.\n------------------------------------------------------------------------------------------------\nInstagram: https://www.instagram.com/absoluteduelist/\n\nFacebook: https://www.facebook.com/Robertbat1Duelist/\n\nTiktok: https://www.tiktok.com/@absoluteduelist?lang=en\n\nTwitch: https://www.twitch.tv/absoluteduelist\n\nMy Discord Server: https://discord.gg",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 2056,
+   "per_day": 1989,
    "beats": 1.87
   },
   "yt:oRW8a1OCgww": {
@@ -2427,7 +2427,7 @@
    ],
    "description": "#BROOK #holybrook #onepiececards #onepiececardgame #optcg",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 833,
+   "per_day": 821,
    "beats": 2.95
   },
   "yt:nPgs8f5FJQc": {
@@ -2458,7 +2458,7 @@
    ],
    "description": "Here's the list for the Store TC Win earlier last week! I actually was going to play GP Franky but last second decided to switch over to All Sunday. Very glad i went with my gut and switched decks! Matchups below, but i dont remember dice except for rocks game. if you want a mini guide so i can explain some choices and some plays lmk! lets go Kouzuki Clan! \n1. GY Robin\n2. Gy Robin Thriller bark\n3.",
    "seen": "2026-12-21T13:47+00:00",
-   "per_day": 1640,
+   "per_day": 1594,
    "beats": 9.43
   },
   "yt:S49FkF5ajRE": {
@@ -2599,7 +2599,7 @@
    ],
    "description": "6-year-old me staring at the Yugi Starter Deck and Kaiba Starter Deck like it was the most serious duel of my entire life! 😂🃏 When you're a kid growing up with Yu-Gi-Oh!, picking just one deck feels like a massive life decision—do you go with Yugi's classic magic and Dark Magician vibes, or Kaiba's bold rivalry and Blue-Eyes White Dragon energy?\nIn this video, we break down the classic Yugi vs. Ka",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 18270,
+   "per_day": 18002,
    "beats": 205.29
   },
   "yt:qwP7bTUxPLo": {
@@ -2834,7 +2834,7 @@
    ],
    "description": "Part 448 | Knuckles Rates Yu-Gi-Oh! OCG / TCG Duelist Homage Cards – Part 6\n\nFeatured Cards: \n- Gravekeeper's Descendant\n- Gravekeeper's Priestess\n- Gravekeeper's Recruiter\n- Gravekeeper's Heretic\n- Gravekeeper's Headman\n\nThe featured cards belong to the Gravekeeper's archetype, with some of them designed as homage cards inspired by the Egyptian duelists in the Yu-Gi-Oh! Duel Monsters anime series",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 22563,
+   "per_day": 22005,
    "beats": 13.13
   },
   "yt:gR4AHMp2hLU": {
@@ -2857,7 +2857,7 @@
    ],
    "description": "Uh 😯\n\nMagnificent Maestros has landed! \n\nToday my goal is to hunt all the new toon staples, extended arts, starlight rares, and more from this all new (Pegasus approved) YuGiOh! set.\n\nLmk what your fave card that I pulled was in the comments? 👇\n\nA massive thank you to my friends at @OfficialYuGiOhTCG for sponsoring today’s video! \n\n#Yugioh #MagnificentMaestros #Ad",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 10359,
+   "per_day": 10184,
    "beats": 0.19
   },
   "yt:oCVaZgF4vAs": {
@@ -2905,7 +2905,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 9289,
+   "per_day": 9151,
    "beats": 4.84
   },
   "yt:6izDqtcZUDw": {
@@ -2990,7 +2990,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 31526,
+   "per_day": 30378,
    "beats": 0.26
   },
   "yt:gcl9EBiFLN8": {
@@ -3014,7 +3014,7 @@
    ],
    "description": "",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 23566,
+   "per_day": 22814,
    "beats": 3.24
   },
   "yt:FkRCVBFSzRs": {
@@ -3066,7 +3066,7 @@
    ],
    "description": "Linktree\nhttps://linktr.ee/metagamesgx\n\nWhy did Kaiba's first Ultimate Dragon never make it into the real card game? We go through the Blue-Eyes card from the 1999 Yu-Gi-Oh movie that Bandai handed out in theaters and Konami skipped, and what it could do in a Blue-Eyes deck today.\n\nCustom card \"Wicked Chain - Blue-Eyes Chained Dragon\" by CharoGaming99: https://www.deviantart.com/charogaming99/art/",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 9471,
+   "per_day": 9332,
    "beats": 3.37
   },
   "yt:6TB5lUmEWV0": {
@@ -3090,13 +3090,764 @@
     "rarity collection: climax scene edition"
    ],
    "hashtags": [],
-   "description": "https://yugipedia.com/wiki/Ka_Diabound\nhttps://yugipedia.com/wiki/Spiral_Wave\nhttps://yugipedia.com/wiki/Shadow_Camouflage\n\nhttps://patreon.com/c/dpygo\nhttps://discord.gg/Qsjb3ea\nPayPal/email: dpisawesome@gmail.com\nPSN: nonfictiondp\nSteam: dpisawesome",
+   "description": "https://yugipedia.com/wiki/Ka_Diabound\nhttps://yugipedia.com/wiki/Spiral_Wave\nhttps://yugipedia.com/wiki/Shadow_Camouflage\n\nhttps://patreon.com/c/dpygo\nhttps://discord.gg/Qsjb3ea\nPayPal/email: [email]\nPSN: nonfictiondp\nSteam: dpisawesome",
    "seen": "2026-12-21T17:49+00:00",
-   "per_day": 21090,
+   "per_day": 18375,
    "beats": 0.17
+  },
+  "yt:Vyt9cUpCecc": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/Vyt9cUpCecc",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "ONE PIECE OP-18 TRADING CARD GAME KELUAR SP EDWARD.NEWGATE‼️#cardsmaniac #alipniboss",
+   "creator": "AlipNiBoss",
+   "creator_id": "UCjUZeihNtku3-1NO1TnabYQ",
+   "posted": "2026-12-10T22:17:15Z",
+   "views": 98506,
+   "likes": 1298,
+   "comments": 19,
+   "followers": 146000,
+   "tags": [],
+   "hashtags": [
+    "cardsmaniac",
+    "alipniboss"
+   ],
+   "description": "",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 8970,
+   "beats": 0.67
+  },
+  "yt:y0LVzAAZPkk": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/y0LVzAAZPkk",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "J'ACHÈTE 10.000€ DE POKÉMON 30 ANS Enfin une MEW RGB ?!💸",
+   "creator": "Alex Yedder +",
+   "creator_id": "UCdnYhaFMI78RirmzR799BEg",
+   "posted": "2026-12-14T17:00:09Z",
+   "views": 30281,
+   "likes": 869,
+   "comments": 23,
+   "followers": 13500,
+   "tags": [
+    "david laffarge",
+    "pokémon",
+    "god pack pokémon",
+    "ouverture pokémon",
+    "meilleure ouverture pokémon",
+    "collection pokémon",
+    "tcg",
+    "tcg pokémon",
+    "valouzz",
+    "pikachu",
+    "master pokémon",
+    "pikachu",
+    "30 ans pokémon",
+    "coffret 30 ans pokémon",
+    "restock pokémon",
+    "restock pokémon 30 ans",
+    "upc 30 ans",
+    "mew rgb",
+    "upc pokémon",
+    "master set",
+    "vlog pokémon",
+    "collaboration mcdo pokémon",
+    "coffret pokémon 30 ans",
+    "mew rgb",
+    "pokémon 30 ans",
+    "la meilleure ouverture de ma vie",
+    "lugia 30 ans",
+    "pikachu 30 ans",
+    "regne delta",
+    "one piece"
+   ],
+   "hashtags": [],
+   "description": "Abonne toi et Active la cloche pour ne rien rater  ► https://youtube.com/@alexyedder?si=3mfrmPz7IfU3lvd4\n\nMon eBay ► https://ebay.io/m/Ekt1WZ\nEn live Lundi 20h ► https://www.ebay.fr/ebaylive/sellers/ytoxiqwiqjs \n\nJ'ai acheté tout les coffrets Pokémon 30 ans sortie a ce jour ! \nCoffret Nymphali , Amphinobi , Meétamorph , Coffret Mew et Mewtwo , Tripack , Duopack , Bundle 6 boosters , Pokebox , Deck",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:023Gq59Ggmo": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/023Gq59Ggmo",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "Pulling One Of The BEST GOD PACKS EVER?!",
+   "creator": "iPokeTCG",
+   "creator_id": "UCY7KnTnb-AZPZE4vfDEJ5tQ",
+   "posted": "2026-12-08T21:30:06Z",
+   "views": 28102,
+   "likes": 1335,
+   "comments": 24,
+   "followers": 314000,
+   "tags": [
+    "pokemon",
+    "pokemon cards",
+    "pokemon tcg",
+    "pokemon packs",
+    "pokemon pack opening",
+    "packs",
+    "pack pulls",
+    "tcg",
+    "ipoketcg",
+    "best pokemon packs",
+    "best pokemon cards",
+    "pokemon cards vintage",
+    "pack opening",
+    "booster box",
+    "sleeve packs",
+    "etb",
+    "vintage packs",
+    "charizard",
+    "mewtwo",
+    "sword and shield",
+    "1st edition",
+    "base set",
+    "vintage",
+    "pokemon trading cards",
+    "booster packs",
+    "psa",
+    "pokemon tcg trading",
+    "pokemontcg live"
+   ],
+   "hashtags": [],
+   "description": "LIVE STREAMS: http://TikTok.com/@ipoketcg\nJOIN THE DISCORD FAM: https://discord.gg/tyKwE8vBHZ\nSHOP BEST PRICES: http://www.iPokeTCG.com",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:ij2_XAWY4Cg": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/ij2_XAWY4Cg",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "I've Spent Thousands Chasing The Red Manga Luffy!",
+   "creator": "TCGTORO",
+   "creator_id": "UCdaoPvmMpkjr1KvIunG22QQ",
+   "posted": "2026-12-16T22:50:51Z",
+   "views": 24936,
+   "likes": 410,
+   "comments": 37,
+   "followers": 385,
+   "tags": [],
+   "hashtags": [
+    "onepiecetcg",
+    "op13",
+    "carryingonhiswill",
+    "onepiececardgame",
+    "onepiece"
+   ],
+   "description": "Everyone in the One Piece TCG tells you to buy sealed cases if you want to pull the OP-13 Red Manga Luffy. I ignored that advice, spent $2,200 on loose boxes from fresh cases, and today we're putting it all on the line with another Carrying on His Will booster box opening.\n\nTo make this box opening actually hurt, we're running The Blind Sweat—meaning for the middle packs, I'm showing the hit slot ",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 5030,
+   "beats": 24.94
+  },
+  "yt:Zw5tClJ_nCk": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/Zw5tClJ_nCk",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "Day 167 Opening 3 PACKS To Pull The GOLD CHARIZARD!",
+   "creator": "iPokeTCG",
+   "creator_id": "UCY7KnTnb-AZPZE4vfDEJ5tQ",
+   "posted": "2026-12-10T20:50:56Z",
+   "views": 19212,
+   "likes": 472,
+   "comments": 11,
+   "followers": 314000,
+   "tags": [
+    "pokemon",
+    "pokemon cards",
+    "pokemon tcg",
+    "pokemon packs",
+    "pokemon pack opening",
+    "packs",
+    "pack pulls",
+    "tcg",
+    "ipoketcg",
+    "best pokemon packs",
+    "best pokemon cards",
+    "pokemon cards vintage",
+    "pack opening",
+    "booster box",
+    "sleeve packs",
+    "etb",
+    "vintage packs",
+    "charizard",
+    "mewtwo",
+    "sword and shield",
+    "1st edition",
+    "base set",
+    "vintage",
+    "pokemon trading cards",
+    "booster packs",
+    "psa",
+    "pokemon tcg trading",
+    "pokemontcg live"
+   ],
+   "hashtags": [],
+   "description": "LIVE STREAMS: http://TikTok.com/@ipoketcg\nJOIN THE DISCORD FAM: https://discord.gg/tyKwE8vBHZ\nSHOP BEST PRICES: http://www.iPokeTCG.com",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:0_EKcP11zwk": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/0_EKcP11zwk",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "Is this a One Piece god pack?",
+   "creator": "Taz Skylar",
+   "creator_id": "UCMpU46PYs7fLVsEO2JVMtWA",
+   "posted": "2026-12-15T13:52:19Z",
+   "views": 19497,
+   "likes": 641,
+   "comments": 12,
+   "followers": 314000,
+   "tags": [
+    "one piece tcg",
+    "one piece",
+    "one piece cards",
+    "one piece tcg gameplay",
+    "pack opening",
+    "op tcg",
+    "one piece pack opening",
+    "one piece tcg market",
+    "one piece god pack",
+    "trading cards",
+    "nico card",
+    "manga pull"
+   ],
+   "hashtags": [],
+   "description": "Is this a One Piece god pack? Let’s find out.\n\nI’m opening a new batch of trading cards to see if I can pull something rare. Things get interesting when a camel card and a Nico card appears...",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 3079,
+   "beats": 0.06
+  },
+  "yt:UeuQmqJR1ZY": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/UeuQmqJR1ZY",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "OPENING THE 30TH CELEBRATION UPC CLASSIC COLLECTION PACK?! 🎉🃏🔥",
+   "creator": "RNG Therapy",
+   "creator_id": "UC4f8bZueHGoDff6AHwGjBPw",
+   "posted": "2026-12-20T01:08:32Z",
+   "views": 9956,
+   "likes": 247,
+   "comments": 1,
+   "followers": 1290,
+   "tags": [
+    "30th celebration upc",
+    "classic collection pack opening",
+    "one piece tcg",
+    "pokemon 30th anniversary cards",
+    "pokemon tcg",
+    "rng therapy",
+    "riftbound",
+    "card shop",
+    "celebration upc opening",
+    "local game store"
+   ],
+   "hashtags": [
+    "cardcollector",
+    "pokemon30th",
+    "classiccollection",
+    "pokemontcg"
+   ],
+   "description": "Cracking open the Classic Collection pack from the 30th Celebration UPC behind the counter! 🎉🃏🔥 Major celebration vibes at RNG Therapy right alongside our Pokémon, One Piece, Riftbound, Hololive TCG, and custom art accessories.\n\nMilestone packs and Classic Collection pulls always bring extra nostalgia and high stakes to the rip. Watch until the end to see what came out of this pack!\n\nWhat’s your f",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 5347,
+   "beats": 7.72
+  },
+  "yt:oCzTv_QYBDg": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/oCzTv_QYBDg",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "I Spent $350 Chasing Pirate Crew Luffy in OP-17",
+   "creator": "TCGTORO",
+   "creator_id": "UCdaoPvmMpkjr1KvIunG22QQ",
+   "posted": "2026-12-09T15:03:59Z",
+   "views": 10190,
+   "likes": 163,
+   "comments": 22,
+   "followers": 385,
+   "tags": [],
+   "hashtags": [
+    "onepiecetcg",
+    "onepiececardgame",
+    "op17",
+    "piratecrewluffy",
+    "monkeydluffy"
+   ],
+   "description": "I spent $350 on ONE booster box of One Piece OP-17 chasing the Pirate Crew Monkey D. Luffy grail card watch to see if 24 packs was enough to pull it!\n\n👉 Watch the FULL 10-minute box opening + see every pull go into the binder here:\nhttps://youtu.be/AGCIUFiXs8c\n\n📩 Business & Sponsorship Inquiries: [email]\n\n#OnePieceTCG #OnePieceCardGame #OP17 #PirateCrewLuffy #MonkeyDLuffy #shorts",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 829,
+   "beats": 10.19
+  },
+  "yt:AV7lgglmu1U": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/AV7lgglmu1U",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "TROVA IL TOP PULL DA €1.000 NELLE MYSTERY BOX DI CICCIO GAMER TCG! 😱🔥 #pokemon #pokemoncards #mgw",
+   "creator": "Angi - NERDS PLUG",
+   "creator_id": "UCNUtIjf_tn6u_9G_4UotpGA",
+   "posted": "2026-12-16T13:00:29Z",
+   "views": 8840,
+   "likes": 0,
+   "comments": 3,
+   "followers": 49200,
+   "tags": [
+    "milan games week 2026",
+    "mgw 2026",
+    "vlog milan games week",
+    "vlog milan games week 2026",
+    "carte pokemon",
+    "one piece tcg",
+    "carte one piece",
+    "carte naruto",
+    "carte dragon ball",
+    "nerds plug",
+    "crazy d monkey56",
+    "collezionismo carte",
+    "acquisti milan games week",
+    "fiera fumetti milano",
+    "carte sketchate",
+    "action figure",
+    "tcg italia",
+    "pokemon italia",
+    "one piece italia",
+    "challenge pokemon",
+    "fiera nerd",
+    "milan games week carte",
+    "vlog fiera",
+    "carte collezionabili",
+    "spacchettamento fiera",
+    "games week 2026"
+   ],
+   "hashtags": [
+    "pokemon",
+    "pokemoncards",
+    "mgw"
+   ],
+   "description": "Il video completo è disponibile sul canale o nei video correlati! 🔥👀",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:2WnCZt6MM54": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/2WnCZt6MM54",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "HE FOUND AN INCREDIBLE ONE PIECE GOD PACK! 🔥 A DREAM PULL THAT LEFT HIM AND HIS FRIENDS SPEECHLESS!",
+   "creator": "Pikachu Illustrator Card",
+   "creator_id": "UC09Ykt3FdEspvZwoXahClSw",
+   "posted": "2026-12-09T18:22:05Z",
+   "views": 8079,
+   "likes": 0,
+   "comments": 1,
+   "followers": 26200,
+   "tags": [],
+   "hashtags": [],
+   "description": "",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 665,
+   "beats": 0.31
+  },
+  "yt:VuASM1PFGeQ": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/VuASM1PFGeQ",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "THIS PULL SHOULD BE ILLEGAL! 😭 @BackyardBreaks #backyardbreaks #bbpulls #whatnot",
+   "creator": "Backyard Breaks Clips",
+   "creator_id": "UCnXSJRThbiXF0ptbSH0UtCQ",
+   "posted": "2026-12-12T14:38:02Z",
+   "views": 6683,
+   "likes": 28,
+   "comments": 0,
+   "followers": 768,
+   "tags": [],
+   "hashtags": [
+    "backyardbreaks",
+    "bbpulls26",
+    "whatnot",
+    "shaigilgeousalexander",
+    "backyardbreaks",
+    "bbpulls",
+    "whatnot"
+   ],
+   "description": "This pull should be against the law! @BackyardBreaks just delivered an absolutely insane basketball card moment featuring one of the NBA’s biggest stars. And the card’s incredible details make this reveal even crazier.\n\nIt’s a Shai Gilgeous-Alexander Bowman Chrome autograph card, shown with a red parallel numbered to just 5 copies. The video displays an estimated value of $10,000. A signed, extrem",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:57oQGUMtEQE": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/57oQGUMtEQE",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "Your Best Pulls Usually End Up Sitting In A Box #shorts #pokemon #lorcana #riftbound #mtg #gaming",
+   "creator": "Relicol - Trading Card Scanner",
+   "creator_id": "UCw6n9w_-W-4znwdbop7-oeA",
+   "posted": "2026-12-09T23:30:24Z",
+   "views": 48113,
+   "likes": 7,
+   "comments": 0,
+   "followers": 1,
+   "tags": [
+    "relicol",
+    "tcg",
+    "trading card games",
+    "card collecting",
+    "pokemon tcg",
+    "magic the gathering",
+    "one piece tcg",
+    "disney lorcana",
+    "riftbound",
+    "gundam card game",
+    "card scanner",
+    "3d card showcase",
+    "skyharbor arena"
+   ],
+   "hashtags": [
+    "tcgcommunity",
+    "cardcollecting",
+    "pokemontcg",
+    "magicthegathering",
+    "onepiecetcg",
+    "relicol",
+    "pokemon",
+    "lorcana",
+    "riftbound",
+    "mtg",
+    "gaming"
+   ],
+   "description": "Your best pulls usually end up sitting in a box where nobody ever sees them. Whether you are winning physical Star Trek boxes through MTG Arena Direct or picking up Lorcana Infinity Constructed promos at your local store this week, Relicol gives your favorite cards a real room to live in.\n\nScan cards to verify ownership with multi-angle photos or guided slab checks, mount your favorites inside a 3",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:r6YcYmWsUCw": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/r6YcYmWsUCw",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "Kinn'emon lets you pull off amazing combos with Brook",
+   "creator": "BrownwoodzTCG",
+   "creator_id": "UCUUdDQbMQzr-zuVvpt2fEFg",
+   "posted": "2026-12-08T08:00:32Z",
+   "views": 8771,
+   "likes": 68,
+   "comments": 13,
+   "followers": 3500,
+   "tags": [],
+   "hashtags": [
+    "onepiece",
+    "optcg",
+    "onepiececardgame",
+    "op18",
+    "holybrook"
+   ],
+   "description": "#onepiece #optcg #onepiececardgame #op18 #holybrook",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 646,
+   "beats": 2.51
+  },
+  "yt:gEgt_uoDnh0": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/gEgt_uoDnh0",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "ST29-001 Luffy Card Pull! 🔥 ONE PIECE Magazine Vol.21",
+   "creator": "Hobby Genki",
+   "creator_id": "UCZfQl_GVYyYILw1qaBu8DSg",
+   "posted": "2026-12-08T12:51:42Z",
+   "views": 6524,
+   "likes": 39,
+   "comments": 10,
+   "followers": 125000,
+   "tags": [
+    "one piece",
+    "one piece magazine",
+    "one piece magazine vol 21",
+    "one piece heroines",
+    "one piece card game",
+    "one piece tcg",
+    "st29-001",
+    "monkey d luffy promo card",
+    "luffy leader card",
+    "one piece promo card",
+    "one piece magazine bonus card",
+    "one piece tcg unboxing",
+    "one piece manga",
+    "shueisha",
+    "nami",
+    "nico robin",
+    "boa hancock",
+    "nefertari vivi",
+    "japanese tcg",
+    "anime magazine unboxing",
+    "hobby genki",
+    "one piece collectibles",
+    "one piece card pull",
+    "japanese one piece cards",
+    "luffy card",
+    "optcg",
+    "anime merch"
+   ],
+   "hashtags": [],
+   "description": "Fresh off the press at Hobby Genki! \nUnboxing ONE PIECE Magazine Special Feature: Heroines Vol. 2, and pulling the exclusive ONE PIECE Card Game ST29-001 Monkey D. Luffy promo card featuring the classic ONE PIECE Magazine Vol. 2 cover motif",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 487,
+   "beats": 0.05
+  },
+  "yt:6xPVzxnje-U": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/6xPVzxnje-U",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "Ripping Until I pull Diet Luffy LIVE Tonight on Whatnot #optcg (pray it’s less than 100 packs)",
+   "creator": "BigAceTrading",
+   "creator_id": "UCo2WD21uVI_WR5Y5xgM0oJw",
+   "posted": "2026-12-16T23:48:35Z",
+   "views": 5412,
+   "likes": 76,
+   "comments": 12,
+   "followers": 5540,
+   "tags": [],
+   "hashtags": [
+    "optcg"
+   ],
+   "description": "",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 1100,
+   "beats": 0.98
+  },
+  "yt:xCXOwiyumXs": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/xCXOwiyumXs",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "pulled one of only 5 copies made! a Manu Ginóbili Card! #backyardbreaks #bbpulls #whatnot",
+   "creator": "BackyardBreakRipzs",
+   "creator_id": "UCsOnj0MMuT2nlSdaylnO3iw",
+   "posted": "2026-12-11T15:33:01Z",
+   "views": 5522,
+   "likes": 20,
+   "comments": 0,
+   "followers": 682,
+   "tags": [],
+   "hashtags": [
+    "backyardbreaks",
+    "sportscards",
+    "baseballcards",
+    "tradingcards",
+    "basketballcards",
+    "nbacards",
+    "cardbreaks",
+    "cardopening",
+    "packopening",
+    "cardbreaks",
+    "oneofone",
+    "superfractor",
+    "backyardbreaks",
+    "bbpulls",
+    "whatnot"
+   ],
+   "description": "What an incredible collectible featuring Manu Ginóbili, one of the most unique and influential players of his generation! Known for his creativity, fearless style of play, incredible court vision, and clutch performances, Manu became a key part of the San Antonio Spurs dynasty. His international success, unforgettable playing style, and championship legacy have earned him a special place among bas",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:u1A2P3UIYxI": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/u1A2P3UIYxI",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "5 mins after pulling Nami Manga from PRB-01",
+   "creator": "BigAceTrading",
+   "creator_id": "UCo2WD21uVI_WR5Y5xgM0oJw",
+   "posted": "2026-12-14T05:55:39Z",
+   "views": 5941,
+   "likes": 51,
+   "comments": 2,
+   "followers": 5540,
+   "tags": [],
+   "hashtags": [],
+   "description": "",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:RlaDoUlPLFo": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/RlaDoUlPLFo",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "🔥 One Piece OP-18: The Dominance of God Unboxing! 4th Anniversary Edition! Will we pull a rare card",
+   "creator": "Hot wheels sb ",
+   "creator_id": "UCIxVVq6K-v8VHtD7Nmgzb-g",
+   "posted": "2026-12-18T03:41:23Z",
+   "views": 5769,
+   "likes": 23,
+   "comments": 0,
+   "followers": 19400,
+   "tags": [],
+   "hashtags": [],
+   "description": "",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 1536,
+   "beats": 0.3
+  },
+  "yt:gyA4cURCWhk": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/gyA4cURCWhk",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "Guy pulls a $500+ One Piece Manga on the phone…📞 #onepiece #manga #anime #onepiececardgame #bandai",
+   "creator": "Lord Rush",
+   "creator_id": "UCRy1lwJJw-cktSSgW0NkIhg",
+   "posted": "2026-12-17T19:26:49Z",
+   "views": 3256,
+   "likes": 135,
+   "comments": 1,
+   "followers": 7370,
+   "tags": [],
+   "hashtags": [
+    "onepiece",
+    "onepiececardgame",
+    "bandai"
+   ],
+   "description": "",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 794,
+   "beats": 0.44
+  },
+  "yt:KYwrlJsr42Q": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/KYwrlJsr42Q",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "This OP18 Leader Chose Me #onepiece #onepiecetcg #optcg #tcg",
+   "creator": "Choppers Closet",
+   "creator_id": "UCTKjE5srLlz4viKqxwg7kWA",
+   "posted": "2026-12-09T17:26:48Z",
+   "views": 4398,
+   "likes": 38,
+   "comments": 3,
+   "followers": 234,
+   "tags": [
+    "one piece",
+    "one piece trading card game",
+    "op18",
+    "optcg",
+    "green luffy",
+    "op18 green luffy",
+    "one piece card game"
+   ],
+   "hashtags": [
+    "onepiece",
+    "onepiecetcg",
+    "optcg",
+    "onepiece",
+    "onepiecetcg",
+    "optcg"
+   ],
+   "description": "Today I finally pull my first alt art leader of OP18, and this means whatever I pull I play!!! #onepiece #onepiecetcg #optcg #tcg",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 361,
+   "beats": 4.4
+  },
+  "yt:1ageXibTBHc": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/1ageXibTBHc",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "【絶対当てる】（最新）ワンピースカード！スタートデッキでリーパラを目指す！（#７０５）",
+   "creator": "興奮依存症",
+   "creator_id": "UCtwI0PGY6aonvEJrVU4Gc_A",
+   "posted": "2026-12-21T03:00:15Z",
+   "views": 4918,
+   "likes": 44,
+   "comments": 11,
+   "followers": 14400,
+   "tags": [
+    "ワンピース",
+    "スタートデッキ",
+    "ワンピースカード",
+    "ワンピースカードゲーム",
+    "ワンピ",
+    "one piece",
+    "神回",
+    "神引き",
+    "神パック",
+    "興奮",
+    "興奮依存症"
+   ],
+   "hashtags": [
+    "７０５",
+    "７０５"
+   ],
+   "description": "【絶対当てる】（最新）ワンピースカード！スタートデッキでリーパラを目指す！（#７０５）",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 6271,
+   "beats": 0.34
+  },
+  "yt:JZJSFdVPGSE": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/JZJSFdVPGSE",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "MESSI BLACK AUTO /10 IS AN ABSOLUTE MONSTER PULL! 🐐🔥@BackyardBreaks",
+   "creator": "Backyard Breaks Pulls",
+   "creator_id": "UC2Jx_PiyPHAsOoils2r5org",
+   "posted": "2026-12-19T01:33:30Z",
+   "views": 2736,
+   "likes": 8,
+   "comments": 0,
+   "followers": 11,
+   "tags": [],
+   "hashtags": [
+    "backyardbreaks",
+    "bbpulls",
+    "whatnot"
+   ],
+   "description": "@BackyardBreaks pulls an incredible Lionel Messi Black Autograph numbered to just 10 copies! A rare piece featuring one of the greatest footballers of all time. 🤯⚽Would you keep this legendary card or sell it?\n\n#BackyardBreaks #BBPulls #Whatnot",
+   "seen": "2026-12-21T21:49+00:00"
+  },
+  "yt:V4ZTMu-oERE": {
+   "platform": "youtube",
+   "url": "https://youtube.com/shorts/V4ZTMu-oERE",
+   "game": "op",
+   "query": "one piece card game pull",
+   "title": "First Ever One Piece TCG Alt Art Pack Pull",
+   "creator": "Patlanta Collects",
+   "creator_id": "UCPf38-H9IUAX8r7jf-mTFGg",
+   "posted": "2026-12-11T16:00:27Z",
+   "views": 2446,
+   "likes": 19,
+   "comments": 7,
+   "followers": 601,
+   "tags": [
+    "one piece tcg",
+    "opening one piece packs",
+    "one piece card game",
+    "op17",
+    "pack pulls",
+    "opening op17 packs",
+    "one piece packs",
+    "one piece cards",
+    "collecting one piece card game",
+    "one piece pack pulls",
+    "loki",
+    "one piece loki",
+    "trading cards",
+    "trading card game"
+   ],
+   "hashtags": [
+    "onepiece",
+    "onepiececardgame",
+    "onepiecetcg",
+    "op17",
+    "onepiececards"
+   ],
+   "description": "I have been getting extremely lucky and scoring One Piece TCG packs for MSRP!  So I decided that I wanted to open some.  The majority of the packs that I have been ripping are nothing, but every once in a while you hit something like this sweet Alternate Art pack pull of Loki.  I love knowing that cards are pack fresh and in Mint condition because I love to grade cards too with PSA.  This card is ",
+   "seen": "2026-12-21T21:49+00:00",
+   "per_day": 238,
+   "beats": 2.45
   }
  },
- "query_turn": 4,
+ "query_turn": 5,
  "links": {},
  "summary": {
   "op": {
@@ -3108,7 +3859,7 @@
      "title": "WE ACTUALLY PULLED THE ST37 GOD DECK?! 🤯🔥 #OnePieceTCG #ST37 #GodDeck #OnePieceCardGame #TCGPulls",
      "creator": "Mr Tofu",
      "views": 47926,
-     "per_day": 21077,
+     "per_day": 19635,
      "beats": 46.08,
      "posted": "2026-12-19T11:14:47Z"
     },
@@ -3119,7 +3870,7 @@
      "title": "Accurate Spandam gameplay #onepiecetcg #onepiecetcg #optcg #onepiece",
      "creator": "CursedCrew",
      "views": 27181,
-     "per_day": 15923,
+     "per_day": 14504,
      "beats": 27.18,
      "posted": "2026-12-20T00:51:02Z"
     },
@@ -3130,7 +3881,7 @@
      "title": "A WHOLE CASE AND ZERO SPs 😭I opened an entire One Piece TCG booster case and pulled the worst",
      "creator": "Trade Shop",
      "views": 87400,
-     "per_day": 11833,
+     "per_day": 11571,
      "beats": 29.13,
      "posted": "2026-12-14T08:33:17Z"
     },
@@ -3140,10 +3891,32 @@
      "url": "https://youtube.com/shorts/l--_j6MyAKc",
      "title": "Getting lucky on the new One Piece Illustration Boxes! # #onepiece # #onepiececardgame # #tcg #optcg",
      "creator": "Zorugon",
-     "views": 63124,
-     "per_day": 6317,
-     "beats": 40.73,
+     "views": 64343,
+     "per_day": 6333,
+     "beats": 41.51,
      "posted": "2026-12-11T18:00:20Z"
+    },
+    {
+     "key": "yt:UeuQmqJR1ZY",
+     "platform": "youtube",
+     "url": "https://youtube.com/shorts/UeuQmqJR1ZY",
+     "title": "OPENING THE 30TH CELEBRATION UPC CLASSIC COLLECTION PACK?! 🎉🃏🔥",
+     "creator": "RNG Therapy",
+     "views": 9956,
+     "per_day": 5347,
+     "beats": 7.72,
+     "posted": "2026-12-20T01:08:32Z"
+    },
+    {
+     "key": "yt:ij2_XAWY4Cg",
+     "platform": "youtube",
+     "url": "https://youtube.com/shorts/ij2_XAWY4Cg",
+     "title": "I've Spent Thousands Chasing The Red Manga Luffy!",
+     "creator": "TCGTORO",
+     "views": 24936,
+     "per_day": 5030,
+     "beats": 24.94,
+     "posted": "2026-12-16T22:50:51Z"
     },
     {
      "key": "yt:QoB_ysvoqgE",
@@ -3152,7 +3925,7 @@
      "title": "Scopper Gaban! || #EB06 Card #Reveal || #onepiece #onepiecetcg #optcg",
      "creator": "AbsoluteDuelist!",
      "views": 18388,
-     "per_day": 4706,
+     "per_day": 4513,
      "beats": 3.36,
      "posted": "2026-12-17T20:03:01Z"
     },
@@ -3163,7 +3936,7 @@
      "title": "Do you need Nikes to get this Luffy x Nike promo?",
      "creator": "Hieratico_OPTCG",
      "views": 26682,
-     "per_day": 4486,
+     "per_day": 4364,
      "beats": 26.68,
      "posted": "2026-12-15T19:05:41Z"
     },
@@ -3174,7 +3947,7 @@
      "title": "Win with Luffy, take home a card he can't use?",
      "creator": "Hieratico_OPTCG",
      "views": 30155,
-     "per_day": 4239,
+     "per_day": 4141,
      "beats": 30.16,
      "posted": "2026-12-14T15:05:40Z"
     },
@@ -3185,7 +3958,7 @@
      "title": "Can Green Luffy Win a Store Treasure Cup??? #onepiece #onepiecetcg #optcg #tcg",
      "creator": "Choppers Closet",
      "views": 19870,
-     "per_day": 3914,
+     "per_day": 3790,
      "beats": 19.87,
      "posted": "2026-12-16T16:00:12Z"
     },
@@ -3196,7 +3969,7 @@
      "title": "A Leader from 8 sets ago went 6-0 against 70 players",
      "creator": "Hieratico_OPTCG",
      "views": 25757,
-     "per_day": 2878,
+     "per_day": 2825,
      "beats": 25.76,
      "posted": "2026-12-12T19:04:54Z"
     },
@@ -3207,37 +3980,15 @@
      "title": "Am I getting cancelled chat? #onepiecetcg #onepiece #optcg #onepiececardgame",
      "creator": "CursedCrew",
      "views": 26388,
-     "per_day": 2863,
+     "per_day": 2812,
      "beats": 26.39,
      "posted": "2026-12-12T12:37:52Z"
-    },
-    {
-     "key": "yt:JXTc4gOwOBI",
-     "platform": "youtube",
-     "url": "https://youtube.com/shorts/JXTc4gOwOBI",
-     "title": "OP18 Luffy has so much early pressure! #optcg #tcg #op18 #luffy #shorts #onepiececardgame #sabo",
-     "creator": "BurgeeTCG! ",
-     "views": 19785,
-     "per_day": 2756,
-     "beats": 19.79,
-     "posted": "2026-12-14T13:34:41Z"
-    },
-    {
-     "key": "yt:ImHo9klfSOs",
-     "platform": "youtube",
-     "url": "https://youtube.com/shorts/ImHo9klfSOs",
-     "title": "This tech card SAVES Gunko in OP18! #OnePiece #Shorts #OnePieceCardGame #OnePieceTCG",
-     "creator": "DarkshowTCG",
-     "views": 21616,
-     "per_day": 2669,
-     "beats": 18.63,
-     "posted": "2026-12-13T15:30:18Z"
     }
    ],
    "hashtags": [
     "onepiecetcg",
-    "optcg",
     "onepiececardgame",
+    "optcg",
     "onepiece",
     "op18",
     "luffy"
@@ -3253,7 +4004,9 @@
     "onepiececardgame",
     "luffy",
     "op18",
-    "spandam"
+    "spandam",
+    "collection",
+    "red"
    ]
   },
   "ygo": {
@@ -3265,7 +4018,7 @@
      "title": "Don’t tell Kaiba 🤣 #yugioh #anime #lifemotivation #darkmagician",
      "creator": "joshjamesofficial",
      "views": 146719,
-     "per_day": 125445,
+     "per_day": 109774,
      "beats": 5.35,
      "posted": "2026-12-20T13:44:53Z"
     },
@@ -3276,7 +4029,7 @@
      "title": "Kuriboh Keycap DF #yugioh",
      "creator": "DCLIX",
      "views": 1095782,
-     "per_day": 107096,
+     "per_day": 105377,
      "beats": 34.14,
      "posted": "2026-12-11T12:15:25Z"
     },
@@ -3287,7 +4040,7 @@
      "title": "【覚えてる？】城之内の「一番つえぇカード」炎の剣士｜#shorts #遊戯王OCG",
      "creator": "ケイトレード",
      "views": 204777,
-     "per_day": 91322,
+     "per_day": 84993,
      "beats": 17.35,
      "posted": "2026-12-19T12:00:06Z"
     },
@@ -3298,7 +4051,7 @@
      "title": "Yes I Am 30 #nostalgia #youtubeshorts #yugioh #konami  #anime",
      "creator": "Dueling Academia 101  ",
      "views": 228191,
-     "per_day": 59613,
+     "per_day": 57121,
      "beats": 228.19,
      "posted": "2026-12-17T21:56:58Z"
     },
@@ -3309,7 +4062,7 @@
      "title": "WE FINALLY GOT KAIBA'S TRUE BOSS MONSTER #yugioh #yugiohcommunity #yugiohtcg",
      "creator": "Multiversal Studios",
      "views": 183651,
-     "per_day": 45806,
+     "per_day": 43975,
      "beats": 4.99,
      "posted": "2026-12-17T17:35:46Z"
     },
@@ -3320,7 +4073,7 @@
      "title": "Part 445 | Duelist Homage Cards 5",
      "creator": "Nepheskhaim",
      "views": 598956,
-     "per_day": 44120,
+     "per_day": 43584,
      "beats": 53.0,
      "posted": "2026-12-08T04:00:25Z"
     },
@@ -3331,7 +4084,7 @@
      "title": "Old School Yu-Gi-Oh! Duel!",
      "creator": "Cardmarket - Yu-Gi-Oh!",
      "views": 493771,
-     "per_day": 37890,
+     "per_day": 37411,
      "beats": 6.49,
      "posted": "2026-12-08T17:03:45Z"
     },
@@ -3342,7 +4095,7 @@
      "title": "Lügendetektor: Freundin vs. Yu-Gi-Oh! vs. One Piece Nami",
      "creator": "Schmugi",
      "views": 372034,
-     "per_day": 31161,
+     "per_day": 30731,
      "beats": 4.94,
      "posted": "2026-12-09T19:17:05Z"
     },
@@ -3353,7 +4106,7 @@
      "title": "ついにオシリスの天空竜が環境に！？ #遊戯王 #トレカ #yugioh #最新情報 #shorts #vジャンプ #ocg #short #1分遊戯王解説 #オバフレ #武藤遊戯 #vジャンプ",
      "creator": "タイヘイ@サウスTV【遊戯王解説】",
      "views": 373531,
-     "per_day": 26206,
+     "per_day": 25902,
      "beats": 24.1,
      "posted": "2026-12-07T11:44:00Z"
     },
@@ -3364,7 +4117,7 @@
      "title": "I WAS WRONG ABOUT OBELISK THE TORMENTER #yugioh #yugiohcommunity #yugiohtcg",
      "creator": "Multiversal Studios",
      "views": 119332,
-     "per_day": 23566,
+     "per_day": 22814,
      "beats": 3.24,
      "posted": "2026-12-16T16:17:29Z"
     },
@@ -3375,7 +4128,7 @@
      "title": "Part 448 | Duelist Homage Cards 6",
      "creator": "Nepheskhaim",
      "views": 148366,
-     "per_day": 22563,
+     "per_day": 22005,
      "beats": 13.13,
      "posted": "2026-12-15T04:00:31Z"
     },
@@ -3386,7 +4139,7 @@
      "title": "6-Year-Old Me Staring at Yugi vs. Kaiba Decks Like a Life-or-Death Choice 😭🃏 #yugioh #kaiba",
      "creator": "HUSSEIN ",
      "views": 205290,
-     "per_day": 18270,
+     "per_day": 18002,
      "beats": 205.29,
      "posted": "2026-12-10T12:08:57Z"
     }
@@ -3411,5 +4164,5 @@
    ]
   }
  },
- "checked": "2026-12-21T17:49+00:00"
+ "checked": "2026-12-21T21:49+00:00"
 }
