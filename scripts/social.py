@@ -910,6 +910,11 @@ def tiktok_diag(token):
         print("TikTok: check not sent: %s" % type(error).__name__)
 
 
+def _u16(text):
+    """Length the way TikTok counts it (UTF-16 units)."""
+    return len(text.encode("utf-16-le")) // 2
+
+
 def tiktok_parts(caption):
     """TikTok photo post: the hook as the bold title (max 90), the rest as the caption, nothing said twice."""
     lines = caption.strip().split("\n")
@@ -919,8 +924,12 @@ def tiktok_parts(caption):
         title, rest = market_hook(rows), caption
     else:
         title, rest = first, "\n".join(lines[1:]).strip()
-    if len(title) > 90:
-        title = title[:89].rstrip() + "…"
+    if _u16(title) > 90:  # TikTok counts UTF-16 units (an emoji is 2-3), not Python letters: Dec 21 a 🗺️ title was 91 and got invalid_params
+        while _u16(title + "…") > 90:
+            title = title[:-1]
+        if " " in title[40:]:  # end on a whole word
+            title = title[:title.rfind(" ")]
+        title = title.rstrip(" ,:;-") + "…"
     return title, tiktok_text(rest)
 
 
