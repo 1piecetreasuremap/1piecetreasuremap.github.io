@@ -207,7 +207,8 @@
   "no_sound": true,
   "done": {
    "ig": true,
-   "th": true
+   "th": true,
+   "kit": true
   },
   "no_youtube": true,
   "th_urls": [
