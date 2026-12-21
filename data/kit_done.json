@@ -1,13 +1,11 @@
 {
- "waiting": [
+ "waiting": [],
+ "mac": [
   {
-   "id": "20261221234813-2351",
    "at": "2026-12-21T23:48:13Z",
-   "files": [
+   "names": [
     "kit-done-test.png"
-   ],
-   "videos": []
+   ]
   }
- ],
- "mac": []
+ ]
 }
