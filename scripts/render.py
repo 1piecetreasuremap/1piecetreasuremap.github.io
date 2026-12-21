@@ -547,7 +547,15 @@ body { background: linear-gradient(180deg, #1a2242 0%%, #0c1020 100%%) !importan
 
 def _sheet_doc(body):
     return ("<!doctype html><html><head><meta charset='utf-8'><style>" + CSS % {"f": FONTS} + SHEET % {"f": FONTS}
-            + "</style></head><body>%s</body></html>" % body)
+            + "</style></head><body>%s%s</body></html>" % (body, FIT_SETNAME))
+
+
+# a set name never runs off the picture (2026-12-21: "IMMORTAL PHOENIX" was cut off at both edges)
+FIT_SETNAME = """<script>document.fonts.ready.then(() => { for (const el of document.querySelectorAll('.setname')) {
+  let size = parseFloat(getComputedStyle(el).fontSize), top = parseFloat(getComputedStyle(el).top);
+  const r = document.createRange(); r.selectNodeContents(el);
+  while (r.getBoundingClientRect().width > el.clientWidth - 40 && size > 20) { size -= 2; top += 1; el.style.fontSize = size + 'px'; el.style.top = top + 'px'; }
+} });</script>"""
 
 
 def _set_size(name, room=1000, top=92):
@@ -562,12 +570,13 @@ def card_sheet_html(card):
     size = 27 if n < 380 else 24 if n < 520 else 21 if n < 700 else 18
     nm = card["name"]
     nsize = 42 if len(nm) <= 26 else 36 if len(nm) <= 40 else 30 if len(nm) <= 56 else 26
-    region = "OCG (JAPAN)" if card.get("region", "OCG") == "OCG" else card["region"]
+    ocg = card.get("region", "OCG") == "OCG"
+    region = "OCG (JAPAN)" if ocg else card["region"]  # TCG (English) cards: no "translated" note (2026-12-21)
     body = """
 <div class='glow'></div>
 <div class='kick' style='top:84px'>NEW CARD &nbsp;·&nbsp; %s</div>
 <div class='setname' style='top:%dpx;font-size:%dpx'>%s</div>
-<div class='pill' style='top:262px'>Japan release: %s</div>
+<div class='pill' style='top:262px'>%s: %s</div>
 <div style='position:absolute;top:352px;left:60px;right:60px;height:2px;background:#5a6482'></div>
 <div style='position:absolute;left:46px;top:388px;width:478px;border:4px solid #f5f5f5;line-height:0'><img src='%s' style='width:470px;display:block'></div>
 <div style='position:absolute;left:548px;top:384px;width:484px;height:698px;background:#0a0c16;border:3px solid #c8cddc;border-radius:22px;padding:26px 28px'>
@@ -577,12 +586,14 @@ def card_sheet_html(card):
   <div style='font:400 26px/1.35 Kreon;color:#e8c46c;margin-bottom:12px'>%s</div>
   <div style='font:400 %dpx/1.32 Kreon;color:#bec6d7'>%s</div>
 </div>
-<div style='position:absolute;left:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s &nbsp;·&nbsp; official Japanese card</div>
-<div style='position:absolute;right:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>English text translated from Japanese</div>
+<div style='position:absolute;left:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s</div>
+<div style='position:absolute;right:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s</div>
 <div class='legal2'>© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.</div>
 """ % (region, 136 + (92 - _set_size(card.get("set", ""))) // 2, _set_size(card.get("set", "")), esc(card.get("set", "")),
-       esc(card.get("date", "")), esc(card["img"]), nsize, esc(nm), esc(sh["line"]), esc(sh.get("stats", "")), size, text,
-       esc(card.get("number", "")))
+       "Japan release" if ocg else "Release", esc(card.get("date", "")), esc(card["img"]), nsize, esc(nm), esc(sh["line"]),
+       esc(sh.get("stats", "")), size, text,
+       " &nbsp;·&nbsp; ".join(x for x in (esc(card.get("number", "")), "official Japanese card" if ocg else "") if x),
+       "English text translated from Japanese" if ocg else "Official English text")
     return _sheet_doc(body)
 
 

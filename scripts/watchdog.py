@@ -227,6 +227,11 @@ def _more(now, today, hm, reels, tt_start):
                           ("sets", "set list reveal scanner (Yugipedia)")):
             if ok and key in ok and _ago(ok.get(key), now) >= 180:
                 found.append(("scan-" + key, "the %s hasn't worked for 3+ hours" % what))
+        # 3a. Card sheets (2026-12-21): a Yu-Gi-Oh! reveal waits for its English text; 12+ hours = alert
+        stuck = [c for c in spoil.get("pending", []) if c.get("game") == "ygo" and not c.get("sheet") and _ago(c.get("since"), now) >= 720]
+        if stuck:
+            found.append(("card-sheet", "%d new Yu-Gi-Oh! card(s) waited 12+ hours for English text (card sheet), e.g. %s"
+                          % (len(stuck), stuck[0].get("name") or stuck[0].get("number", "?"))))
     # 3b. Set tracker (2026-12-20): new reveals must get their updated tracker post within 6 hours
     try:
         with open(os.path.join(DATA, "set_tracker.json"), encoding="utf-8") as h:

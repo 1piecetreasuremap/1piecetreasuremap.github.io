@@ -36,6 +36,14 @@ GENERIC = {"fyp", "foryou", "foryoupage", "viral", "shorts", "short", "youtubesh
            "fypシ", "explorepage", "tcg", "anime", "manga"}
 
 
+
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+
+
+def _clean_desc(text):
+    """Other creators' emails are never stored (2026-12-21: one in a description blocked publishing)."""
+    return EMAIL.sub("[email]", text)
+
 def _now():
     return datetime.now(timezone.utc)
 
@@ -49,8 +57,9 @@ def _read(path, default):
 
 
 def _write(path, data):
+    text = _clean_desc(json.dumps(data, ensure_ascii=False, indent=1))  # old saved items cleaned too
     with open(path + ".tmp", "w", encoding="utf-8") as h:
-        json.dump(data, h, ensure_ascii=False, indent=1)
+        h.write(text)
     os.replace(path + ".tmp", path)
 
 
@@ -116,7 +125,7 @@ def _youtube(feed, now):
             "posted": sn["publishedAt"], "views": int(st.get("viewCount", 0) or 0), "likes": int(st.get("likeCount", 0) or 0),
             "comments": int(st.get("commentCount", 0) or 0), "followers": chans.get(sn["channelId"], 0),
             "tags": [t.lower() for t in sn.get("tags", [])][:30], "hashtags": hashtags(sn.get("description", "") + " " + sn["title"]),
-            "description": (sn.get("description") or "")[:400], "seen": now.isoformat(timespec="minutes")}
+            "description": _clean_desc(sn.get("description") or "")[:400], "seen": now.isoformat(timespec="minutes")}
     feed["query_turn"] = i + 1
     return "%s: %d videos" % (query, len(vids))
 
@@ -163,7 +172,7 @@ def _links(feed, now, most=3):
             "creator": d.get("uploader") or d.get("channel") or "", "posted": datetime.fromtimestamp(posted, timezone.utc).isoformat() if posted else "",
             "views": d.get("view_count") or 0, "likes": d.get("like_count") or 0, "comments": d.get("comment_count") or 0,
             "followers": d.get("channel_follower_count") or 0, "seconds": d.get("duration"), "tags": [t.lower() for t in d.get("tags") or []][:30],
-            "hashtags": hashtags(text), "description": text[:400], "note": x.get("note", ""), "seen": now.isoformat(timespec="minutes")}
+            "hashtags": hashtags(text), "description": _clean_desc(text)[:400], "note": x.get("note", ""), "seen": now.isoformat(timespec="minutes")}
         st["done"] = now.isoformat(timespec="minutes")
         said.append("ok")
     return "links: " + ", ".join(said)
