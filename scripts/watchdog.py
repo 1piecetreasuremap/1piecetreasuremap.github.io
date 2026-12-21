@@ -56,6 +56,15 @@ def problems(now):
         found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today"))
     if landed_today and after >= 140 and reel.get("made") == today and reel.get("posted") != today:
         found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
+    try:  # the Cloudflare helper behind Card Watch AND the #post-kit Done button must answer (owner, 2026-12-21: "Add the button")
+        import urllib.request
+        with urllib.request.urlopen(urllib.request.Request("https://card-watch.cloudfare-9bb.workers.dev",
+                                                           headers={"User-Agent": "watchdog"}), timeout=20) as r:
+            helper_ok = r.read().decode().startswith("Card Watch")
+    except Exception:
+        helper_ok = False
+    if not helper_ok:
+        found.append(("kit-done-button", "the Cloudflare helper isn't answering: #post-kit Done buttons and Card Watch taps won't work"))
     cw = _read("card_watch.json")  # Card Watch alerts: should follow the prices within ~1 hour
     if landed_today and after >= 60 and cw.get("watching") and cw.get("stamp") != stamp:
         found.append(("card-watch", "Card Watch price alerts haven't gone out after today's prices"))
