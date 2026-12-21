@@ -1138,7 +1138,8 @@
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
-  "tries": 0
+  "kit": true,
+  "tries": 0,
+  "trend_tags": []
  }
 ]
