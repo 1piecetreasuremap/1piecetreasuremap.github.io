@@ -583,6 +583,71 @@ def post_trackers(new_keys, room=1):
 
 _KONAMI_PICS = {}  # printing number -> Konami's official picture, filled by scan()
 
+# ---------- YGOrganization (added 2026-12-21, speed job) ----------
+# Fan pages posted OCG reveals ~10 hours before us (owner: "Why are we late?"). YGOrganization posts every reveal (card picture +
+# printing number) within minutes; it is the first place the English-speaking fans see them. We take the card picture, number
+# and name only: the English text on our card sheet is our own (Claude translates it from the Japanese card), never theirs.
+# robots.txt allows normal readers on articles (it blocks /api/ only). The Cloudflare timer peeks at the feed every minute.
+YGORG_FEED = "https://ygorganization.com/feed/"
+YGORG_NUM = re.compile(r"\b([A-Z0-9]{2,6}-(?:JP|EN|SC|KR|AE)\d{3})\b")
+
+
+def ygorg_cards():
+    """New Yu-Gi-Oh! cards from YGOrganization's articles of the last 3 days (not Rush Duel). First run: only remembered."""
+    data = load_sets()
+    cache = data.setdefault("ygorg", {})  # article link -> its cards (an article is read once)
+    first = not data.get("ygorg_base")
+    feed = fetch(YGORG_FEED)
+    cutoff = datetime.now(timezone.utc) - timedelta(days=3)
+    cards = []
+    sets = {}  # printing prefix -> (set name, Japan release date) from the set lists
+    for page, info in data.get("sets", {}).items():
+        if info.get("numbers"):
+            sets[next(iter(info["numbers"])).split("-")[0]] = (page, info.get("date", ""))
+    for item in re.findall(r"<item>(.*?)</item>", feed, re.S):
+        title = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", (re.search(r"<title>(.*?)</title>", item, re.S) or [None, ""])[1]))
+        cats = " ".join(re.findall(r"<category>(.*?)</category>", item))
+        link = (re.search(r"<link>(.*?)</link>", item) or [None, ""])[1].strip()
+        try:
+            from email.utils import parsedate_to_datetime
+            when = parsedate_to_datetime((re.search(r"<pubDate>(.*?)</pubDate>", item) or [None, ""])[1].strip())
+        except (ValueError, TypeError):
+            continue
+        if when < cutoff or not link or "New Cards" not in cats or re.search(r"RUSH|RD/", title + " " + cats, re.I):
+            continue
+        if link not in cache:
+            time.sleep(1)
+            cache[link] = _ygorg_article(fetch(link))
+        code = (re.search(r"\[([A-Z0-9-]+)\]\s*$", title) or [None, ""])[1]
+        for c in cache[link]:
+            cards.append(dict(c, key="ygorg|" + c["number"], game="ygo", rarity="", region="TCG" if "-EN" in c["number"] else "OCG",
+                              set=(sets.get(c["number"].split("-")[0]) if "-JP" in c["number"] else None or (c["number"].split("-")[0] or code, ""))[0]
+                              if "-JP" in c["number"] and c["number"].split("-")[0] in sets else (c["number"].split("-")[0] or code),
+                              date=sets[c["number"].split("-")[0]][1] if "-JP" in c["number"] and c["number"].split("-")[0] in sets else "",
+                              quiet=first))
+    for link in [l for l in cache if l not in feed]:  # forget articles that left the feed
+        cache.pop(link)
+    data["ygorg_base"] = True
+    save_sets(data)
+    return cards
+
+
+def _ygorg_article(page):
+    """[{number, name, img}] for each card shown in one article: the picture, then the printing number + name under it."""
+    body = page.split("post-content", 1)[-1]
+    out = []
+    for block in body.split("cursor-zoom-in")[1:]:
+        img = re.search(r'<img src="(https://cdn\.ygorganization\.com/[^"]+)"', block)
+        num = YGORG_NUM.search(re.sub(r"<[^>]+>", " ", block[:4000]))
+        name = re.search(r"<strong>(.*?)</strong>", block)
+        if not (img and num and name):
+            continue
+        full = re.sub(r"/cdn-cgi/image/[^/]+/", "/", html.unescape(img.group(1)))  # the full picture, not a resized copy
+        nm = clean(html.unescape(re.sub(r"<[^>]+>", "", name.group(1))))
+        eng = re.search(r"\(([^()]+)\)\s*$", nm)  # "Amazoness no Hokori (Amazoness Pride)" -> the English name
+        out.append({"number": num.group(1), "name": eng.group(1).strip() if eng else nm, "img": full})
+    return out
+
 
 def add_texts(cards):
     """English name, type and effect for the card sheet of every Yu-Gi-Oh! card from any source (owner, 2026-12-21:
@@ -606,10 +671,25 @@ def add_texts(cards):
             texts[name] = sheet if sheet["text"] else {"asked": today}
         time.sleep(1)
     save_sets(data)
+    import op_lists
+    done = op_lists._read(op_lists.DONE, {})
+    todo = op_lists._read(op_lists.TODO, [])
+    have = {t.get("number") for t in todo}
+    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for c in cards:
         info = known.get(c["name"].lower()) or texts.get(c["name"], {})
+        if not info.get("text"):
+            info = done.get("ygo:" + c.get("number", ""), {})  # Claude's own translation from the card picture
+            if info.get("text"):
+                c["text_from"] = "translated"
         if info.get("text"):
             c["sheet"] = {k: info.get(k, "") for k in ("line", "stats", "text")}
+        elif c.get("number") and c.get("img") and not c.get("quiet") and "ygo:" + c["number"] not in have:
+            todo.append({"number": "ygo:" + c["number"], "game": "ygo", "kind": "YGO CARD", "name": c["name"], "image": c["img"], "since": stamp})
+            have.add("ygo:" + c["number"])
+    if len(have) != len({t.get("number") for t in op_lists._read(op_lists.TODO, [])}):
+        with open(op_lists.TODO, "w", encoding="utf-8") as h:
+            json.dump(todo, h, ensure_ascii=False, indent=1)
 
 
 def _photo(pages, paths):
@@ -624,7 +704,7 @@ def scan():
     found, problems = [], []
     _KONAMI_PICS.clear()
     import op_lists  # Bandai's official card lists, Japanese + English (2026-12-21)
-    for name, source in (("One Piece", op_cards), ("Bandai lists", op_lists.scan), ("Konami", konami_cards), ("Yu-Gi-Oh!", ygo_cards),
+    for name, source in (("One Piece", op_cards), ("Bandai lists", op_lists.scan), ("YGOrganization", ygorg_cards), ("Konami", konami_cards), ("Yu-Gi-Oh!", ygo_cards),
                          ("Sets", setlist_cards)):
         try:
             got = source()
@@ -632,8 +712,11 @@ def scan():
             problems.append("%s: %s" % (name, error))
             continue
         found += got
+        if name == "YGOrganization":
+            for c in got:
+                _KONAMI_PICS.setdefault(c["number"], c["img"])
         if name == "Konami":
-            for c in sorted(got, key=lambda c: bool(c.get("art")), reverse=True):  # the normal version wins
+            for c in sorted(got, key=lambda c: bool(c.get("art")), reverse=True):  # the normal version wins (over YGOrganization too)
                 _KONAMI_PICS[c["number"]] = c["img"]
     try:
         add_texts([c for c in found if c["game"] == "ygo" and not c.get("sheet")])
