@@ -624,5 +624,55 @@
    "posted": "2026-12-20T07:15:26+00:00"
   }
  },
- "texts": {}
+ "texts": {
+  "Cielo, the Heaven of Raise Moon - All In!": {
+   "asked": "2026-12-21"
+  },
+  "Nun of Eternal Decay": {
+   "line": "Level 2 · DARK · Illusion / Normal",
+   "stats": "ATK 0  /  DEF 0",
+   "text": "A shaman who speaks prophecy and divine providence with words strung together like chains. It is said that the beings who appear in their mysterious song are the pieces that carry the fate of the multiverse. It is a song that announces the end because it opens the way to a new dimension.\n- \"The beast of good luck\" \"The blazing dragon horse\" \"The visitor from outer space\" \"The aberrant poem\" \"The lightning-clad sword\" \"The sinister spirit of bird and man\" \"The cursed fate\" \"The angel of eternal silence\" \"The mysterious dog\" \"The observer of the void\" \"The awakening dragon\"\n...Shall come together and shout all things must change ♪"
+  },
+  "The Glittering Lights of Raise Moon": {
+   "asked": "2026-12-21"
+  }
+ },
+ "ygorg": {
+  "https://ygorganization.com/allin": [
+   {
+    "number": "PASO-SC041",
+    "name": "Cielo, the Heaven of Raise Moon - All In!",
+    "img": "https://cdn.ygorganization.com/2026/12/ALLIN.jpg"
+   },
+   {
+    "number": "PASCO-SC064",
+    "name": "The Glittering Lights of Raise Moon",
+    "img": "https://cdn.ygorganization.com/2026/12/NoPigsAllowed.jpg"
+   }
+  ],
+  "https://ygorganization.com/the-two-remaining-cards-26tp-jp4": [
+   {
+    "number": "26TP-JP401",
+    "name": "Nun of Eternal Decay",
+    "img": "https://cdn.ygorganization.com/2026/12/TheSoulOfChange.png"
+   }
+  ],
+  "https://ygorganization.com/pride-and-soul-token-card-paso": [],
+  "https://ygorganization.com/chaossceptershmacc": [],
+  "https://ygorganization.com/sun-god-support-paso": [],
+  "https://ygorganization.com/loyaltyandpride": [
+   {
+    "number": "PASO-JP032",
+    "name": "Loyal Servant Harpie's Pet Dragon",
+    "img": "https://cdn.ygorganization.com/2026/12/ForeverLoyal.png"
+   },
+   {
+    "number": "PASO-JP061",
+    "name": "Amazoness Pride",
+    "img": "https://cdn.ygorganization.com/2026/12/ToTheBitterEnd.png"
+   }
+  ],
+  "https://ygorganization.com/burningstreams": []
+ },
+ "ygorg_base": true
 }
