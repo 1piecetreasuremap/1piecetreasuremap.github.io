@@ -243,6 +243,16 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("scout-late", "the niche scout hasn't run for 10+ hours"))
     elif _ago(scout.get("ok", {}).get("youtube"), now) >= 24 * 60:
         found.append(("scout-youtube", "the niche scout couldn't read YouTube for a day"))
+    # 3d. Cloud scout (Claude, daily 6 AM): weekly/ideas/scout.md must carry a fresh "Updated: YYYY-MM-DD" line
+    try:
+        import re as _re
+        with open(os.path.join(DATA, "..", "weekly", "ideas", "scout.md"), encoding="utf-8") as h:
+            m = _re.search(r"Updated: (\d{4}-\d\d-\d\d)", h.read())
+        if not m or (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(m.group(1), "%Y-%m-%d")).days >= 2:
+            found.append(("scout-cloud", "the cloud scout (Claude timer 'Treasure Map: niche scout') hasn't written new ideas for 2+ days"))
+    except FileNotFoundError:
+        if today >= "2026-12-23":
+            found.append(("scout-cloud", "the cloud scout's ideas file (weekly/ideas/scout.md) is missing"))
     # 4. Timed reels: anything past its time by 30+ minutes and still not on Instagram
     for item in reels:
         try:

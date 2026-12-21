@@ -7,7 +7,7 @@ sub-agent and the bot itself can read: data/scout_feed.json.
   run, about 600 of the 10,000 free daily units), with views, likes, comments, views a day, "beats the channel"
   score (views / subscribers), hidden tags, title and the hashtags in the description.
 - TikTok / Instagram: single public links put in data/scout_inbox.json (by the cloud Claude scout, or the owner's
-  reels from the Mac). Read with yt-dlp, no login ever. A link that can't be read stays "failed" with the reason.
+  reels from the Mac; the bot never writes that file). Read with yt-dlp, no login ever. A link that can't be read stays "failed" with the reason.
 - Summary per game: hashtags, tags and title words the winners share (only ones used by 3+ different creators).
 
 Inspiration only: nothing here is copied or re-uploaded. Never logs in anywhere.
@@ -113,25 +113,29 @@ def _ytdlp():
 
 
 def _links(feed, now, most=3):
-    """Single TikTok / Instagram / YouTube links from the inbox (no login, no cookies, ever)."""
+    """Single TikTok / Instagram / YouTube links from the inbox (no login, no cookies, ever). Only the cloud scout and
+    the Mac write data/scout_inbox.json; the bot keeps each link's status in the feed ("links"), so the two never clash."""
     inbox = _read(INBOX, [])
-    todo = [x for x in inbox if not x.get("done") and x.get("tries", 0) < 3][:most]
+    seen = feed.setdefault("links", {})
+    todo = [x for x in inbox if isinstance(x, dict) and x.get("url") and not seen.get(x["url"], {}).get("done")
+            and seen.get(x["url"], {}).get("tries", 0) < 3][:most]
     if not todo:
         return "inbox empty"
     _ytdlp()
     items, said = feed.setdefault("items", {}), []
     for x in todo:
-        x["tries"] = x.get("tries", 0) + 1
+        st = seen.setdefault(x["url"], {})
+        st["tries"] = st.get("tries", 0) + 1
         try:
             r = subprocess.run([sys.executable, "-m", "yt_dlp", "-J", "--no-warnings", "--skip-download", x["url"]],
                                capture_output=True, text=True, timeout=40)
-            d = json.loads(r.stdout) if r.returncode == 0 else None
+            d, err = (json.loads(r.stdout) if r.returncode == 0 else None), (r.stderr or "").strip()
         except Exception as e:
-            d, r = None, type("R", (), {"stderr": type(e).__name__})()
+            d, err = None, type(e).__name__
         if not d:
-            x["why"] = (r.stderr or "").strip().splitlines()[-1][:160] if (r.stderr or "").strip() else "could not read"
-            if x["tries"] >= 3:
-                x["done"] = "failed"
+            st["why"] = err.splitlines()[-1][:160] if err else "could not read"
+            if st["tries"] >= 3:
+                st["done"] = "failed"
             said.append("failed")
             continue
         plat = "tiktok" if "tiktok" in x["url"] else "instagram" if "instagram" in x["url"] else "youtube"
@@ -143,9 +147,8 @@ def _links(feed, now, most=3):
             "views": d.get("view_count") or 0, "likes": d.get("like_count") or 0, "comments": d.get("comment_count") or 0,
             "followers": d.get("channel_follower_count") or 0, "seconds": d.get("duration"), "tags": [t.lower() for t in d.get("tags") or []][:30],
             "hashtags": hashtags(text), "description": text[:400], "note": x.get("note", ""), "seen": now.isoformat(timespec="minutes")}
-        x["done"] = now.isoformat(timespec="minutes")
+        st["done"] = now.isoformat(timespec="minutes")
         said.append("ok")
-    _write(INBOX, inbox)
     return "links: " + ", ".join(said)
 
 
@@ -246,6 +249,33 @@ def enrich(item):
             item["caption"] = new
     return item
 
+
+IDEAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "weekly", "ideas", "scout.md")
+
+
+def weekly_note(now_ny):
+    """Thursdays from 9 AM New York: the cloud scout's "## Top 3 ideas" go to #post-kit once (owner decides)."""
+    if now_ny.weekday() != 3 or now_ny.hour < 9:
+        return
+    feed = _read(FEED, {})
+    week = now_ny.strftime("%Y-%m-%d")
+    if feed.get("noted") == week:
+        return
+    try:
+        text = open(IDEAS, encoding="utf-8").read()
+    except FileNotFoundError:
+        return
+    part = text.split("## Top 3 ideas", 1)
+    if len(part) < 2:
+        return
+    ideas = part[1].split("\n## ", 1)[0].strip()
+    import bot
+    import social
+    bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
+        "content": ("🔭 **Scout: top 3 ideas this week** (from what works in the niche; nothing is built until you pick)\n" + ideas)[:1900],
+        "allowed_mentions": {"parse": []}})
+    feed["noted"] = week
+    _write(FEED, feed)
 
 if __name__ == "__main__":
     run(force="--force" in sys.argv)

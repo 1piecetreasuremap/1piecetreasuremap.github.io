@@ -295,6 +295,9 @@ def main():
     try:  # niche scout (owner, 2026-12-21): what works in the niche, every 4 h, last so it never delays a post
         import scout
         scout.run()
+        from datetime import datetime as _dt
+        from zoneinfo import ZoneInfo as _Z
+        scout.weekly_note(_dt.now(_Z("America/New_York")))
     except Exception as error:  # never stop the map
         print("Scout will be tried again: %s" % type(error).__name__)
 
