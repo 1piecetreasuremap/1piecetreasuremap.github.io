@@ -213,11 +213,13 @@ def _ig_wait(box, token):
 TRIAL = {"graduation_strategy": "SS_PERFORMANCE"}
 
 
-def instagram(url, caption, sound=None):
+def instagram(url, caption, sound=None, ai=True):
+    # ai=False for the owner's real footage (pack openings): no "AI content" label (owner, 2026-12-20: "Yes, turn it off").
+    # Reels the bot builds itself (AI voice: Market Watch, Deck Lists, Top 10) keep the label.
     token, ig = os.environ["META_PAGE_TOKEN"].strip(), os.environ["META_IG_ID"].strip()
     # Every reel is a trial reel (the user's rule, 2026-12-06): shown to non-followers first.
     # SS_PERFORMANCE = Instagram shares it with followers on its own if it does well (no tapping needed).
-    base = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", is_ai_generated="true",
+    base = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", is_ai_generated="true" if ai else "false",
                 trial_params=json.dumps(TRIAL), access_token=token)
     if sound and not _not_owners(sound, token, ig):
         print("Reel: that sound is the user's own (or unknown), so no added sound.")

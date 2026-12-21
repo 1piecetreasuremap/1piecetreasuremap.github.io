@@ -14,6 +14,11 @@ STATE = os.path.join(HERE, "..", "data", "scheduled_reels.json")
 NY = ZoneInfo("America/New_York")
 
 
+def real_footage(item):
+    """The owner's own filmed video (pack openings, or "real_footage": true): posts without the AI label."""
+    return bool(item.get("real_footage")) or item.get("label", "").startswith("Pack Opening")
+
+
 def run():
     try:
         with open(STATE, encoding="utf-8") as h:
@@ -30,7 +35,7 @@ def run():
         errors = []
         if not done.get("ig"):
             try:
-                media, token = reel_post.instagram(item["ig_url"], item["caption"], None if item.get("no_sound") else reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]))
+                media, token = reel_post.instagram(item["ig_url"], item["caption"], None if item.get("no_sound") else reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]), ai=not real_footage(item))
                 done["ig"] = True
                 saveflag.mark_reel(item["at"], item["label"], "ig", item)  # saved at once: never posted twice
                 social.share_nudge(media, token)
