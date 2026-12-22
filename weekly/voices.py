@@ -16,7 +16,7 @@ _m = {}
 
 
 def plain(text):
-    return re.sub(r"\[([^\]]+)\]\(/[^)]*/\)", lambda m: SAY.get(m.group(1).lower(), m.group(1)), text)
+    return re.sub(r"\[([^\]]+)\]\(/[^)]*/\)", lambda m: SAY.get(m.group(1).lower(), m.group(1)), text).replace("Yoo-ghee-oh!", "Yoo-ghee-oh.")  # with "!" Easton says U-G-O (2026-12-22)
 
 
 def takes(voice, speeds):

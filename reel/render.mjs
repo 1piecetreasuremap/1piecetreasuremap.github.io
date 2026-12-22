@@ -6,7 +6,7 @@
 // Input: {"then":"Dec 2","now":"Dec 3","up":[{name,number,before,now,percent,pid}],"down":[...]}
 // Optional input keys: "game" (default "One Piece"), "market" (top-left chip), "credit".
 // Env: TTS (kokoro | piper, default kokoro; Kokoro falls back to Piper on any error),
-//      KOKORO_VOICE (default am_puck), KOKORO_SPEED (default 1.08), PIPER_VOICE (default en_US-ryan-high),
+//      VOICE (default: today's turn in ROTATION, all 6 voices), KOKORO_SPEED (default 1.08), PIPER_VOICE (default en_US-ryan-high),
 //      MAX_PER_SIDE (default 4), PYTHON (default python3),
 //      CHROME_MODE (optional, e.g. chrome-for-testing when rendering on a Mac with the screen locked).
 // Needs: node 18+, python3 with `pip install -r requirements.txt`. ffmpeg/Chrome come with Remotion.
@@ -26,7 +26,6 @@ const out = path.resolve(outArg || path.join(ROOT, 'out', `market-watch-${new Da
 const PY = process.env.PYTHON || 'python3';
 const VOICE = process.env.PIPER_VOICE || 'en_US-ryan-high';
 const TTS = (process.env.TTS || 'kokoro').toLowerCase();
-const KOKORO_VOICE = process.env.KOKORO_VOICE || 'am_puck';
 const KOKORO_SPEED = Number(process.env.KOKORO_SPEED || 1.08);
 const MAX = Number(process.env.MAX_PER_SIDE || 4);
 const RUN = path.join(ROOT, 'public', 'run');
@@ -38,6 +37,13 @@ const today = new Date();
 const now = input.now || fmt(today);
 const then = input.then || fmt(new Date(today.getTime() - 864e5));
 const game = input.game || 'One Piece';
+// ---------- whose turn is it? (owner, 2026-12-22: "rotate all voices to all reels") ----------
+// Female, male, female, male... per game, day by day; the two games are 3 steps apart, so each game gets all 6 voices
+// in 6 days and the two reels of one day never share a voice. Same OK'd voices as weekly/voices.py.
+const ROTATION = ['af_heart', 'am_puck', 'af_bella', 'am_michael', 'Zoey', 'Easton'];
+const nyDay = Math.floor(Date.parse(new Date().toLocaleDateString('en-CA', {timeZone: 'America/New_York'}) + 'T00:00:00Z') / 864e5);
+const turn = process.env.VOICE || ROTATION[(nyDay + (game === 'One Piece' ? 3 : 0)) % 6];
+let usedVoice = turn;
 const ART = game === 'One Piece' ? 'Eiichiro Oda/Shueisha, Toei Animation, Bandai' : 'Studio Dice/SHUEISHA, TV TOKYO, KONAMI';
 
 // ---------- clean names ----------
@@ -72,7 +78,9 @@ const all = [...ups, ...downs];
 const MONTHS = {Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August',
   Sep: 'September', Sept: 'September', Oct: 'October', Nov: 'November', Dec: 'December'};
 const sayDate = (d) => d.replace(/\b([A-Z][a-z]{2,3})\.?(?=\s)/g, (m, k) => MONTHS[k] || m);
-const lines = [`The biggest ${game} card price moves, ${sayDate(then)} to ${sayDate(now)}.`,
+// Yu-Gi-Oh! is said "Yoo-ghee-oh" and opens the line (mid-sentence every voice said "U-G-O", 2026-12-22); captions show the real name (unsay)
+const GAME_SAID = 'Yoo-ghee-oh!';
+const lines = [`${game === 'Yu-Gi-Oh!' ? `${GAME_SAID} The biggest` : `The biggest ${game}`} card price moves, ${sayDate(then)} to ${sayDate(now)}.`,
   ...all.map((c) => `${c.spoken}, ${c.dir === 'up' ? 'up' : 'down'} ${sayPct(c.raw.percent)}, now ${sayMoney(c.raw.now)}.`)];
 
 // ---------- workspace ----------
@@ -87,14 +95,16 @@ const download = async (url, dest) => {
   await pipeline(Readable.fromWeb(r.body), fs.createWriteStream(dest + '.part'));
   fs.renameSync(dest + '.part', dest);
 };
-const speakKokoro = async () => {
+const jobs = lines.map((text, i) => ({text, file: path.join(RUN, `vo-${i}.wav`)}));
+const speakPhonon = () => execFileSync(PY, [path.join(ROOT, 'tts_phonon.py'), turn],
+  {input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit']});
+const speakKokoro = async (voice) => {
   const KOKORO = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/';
   fs.mkdirSync(VOICES, {recursive: true});
   for (const f of ['kokoro-v1.0.onnx', 'voices-v1.0.bin']) {
     if (!fs.existsSync(path.join(VOICES, f))) { console.log(`downloading ${f}...`); await download(KOKORO + f, path.join(VOICES, f)); }
   }
-  const jobs = lines.map((text, i) => ({text, file: path.join(RUN, `vo-${i}.wav`)}));
-  execFileSync(PY, [path.join(ROOT, 'tts_kokoro.py'), VOICES, KOKORO_VOICE, String(KOKORO_SPEED)],
+  execFileSync(PY, [path.join(ROOT, 'tts_kokoro.py'), VOICES, voice, String(KOKORO_SPEED)],
     {input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit']});
 };
 const speakPiper = () => {
@@ -107,8 +117,17 @@ const speakPiper = () => {
   lines.forEach((text, i) => execFileSync(PY, ['-m', 'piper', '-m', model, '-f', path.join(RUN, `vo-${i}.wav`), '--length-scale', '0.92'], {input: text}));
 };
 if (TTS === 'kokoro') {
-  try { await speakKokoro(); } catch (e) { console.warn(`Kokoro failed (${e.message.split('\n')[0]}), using Piper`); speakPiper(); }
-} else speakPiper();
+  let said = false;
+  if (['Easton', 'Zoey'].includes(turn)) {
+    try { speakPhonon(); said = true; } catch (e) {
+      usedVoice = turn === 'Zoey' ? 'af_heart' : 'am_puck';
+      console.warn(`${turn} failed (${e.message.split('\n')[0]}), using ${usedVoice}`);
+    }
+  }
+  if (!said) try { await speakKokoro(usedVoice); } catch (e) { console.warn(`Kokoro failed (${e.message.split('\n')[0]}), using Piper`); usedVoice = 'piper'; speakPiper(); }
+} else { usedVoice = 'piper'; speakPiper(); }
+console.log(`voice: ${usedVoice}`);
+if (process.env.VOICE_ONLY === '1') process.exit(0);  // test of the voice step, no video
 const wavDuration = (file) => {
   const b = fs.readFileSync(file);
   const byteRate = b.readUInt32LE(28);
@@ -123,7 +142,7 @@ const wavDuration = (file) => {
 // human pauses: each line gets its own breath before it (0-0.27 s on top of the base gap), never one fixed gap
 const BREATH = [0, 4, 7, 2, 6, 3, 8, 1, 5];
 // captions show the real names: respellings in SAY are only for the voice ("Loofy" is said, "Luffy" is shown)
-const unsay = (t) => Object.entries(SAY).reduce((x, [k, v]) => x.replace(new RegExp(`\\b${v}\\b`, 'g'), k), t);
+const unsay = (t) => Object.entries(SAY).reduce((x, [k, v]) => x.replace(new RegExp(`\\b${v}\\b`, 'g'), k), t.replace(GAME_SAID, 'Yu-Gi-Oh!'));
 const vo = lines.map((text, i) => ({file: `run/vo-${i}.wav`, text, show: unsay(text), dur: wavDuration(path.join(RUN, `vo-${i}.wav`)), lead: BREATH[i % BREATH.length]}));
 
 // ---------- sound effects, made here so there is nothing to download or license ----------
@@ -313,4 +332,5 @@ const caption = [
   game === 'One Piece' ? '#onepiecetcg #onepiececardgame #optcg #tcg #cardprices' : '#yugioh #yugiohtcg #tcg #cardprices #yugiohcards',
 ].join('\n');
 fs.writeFileSync(out.replace(/\.mp4$/, '.txt'), caption + '\n');
+fs.writeFileSync(out.replace(/\.mp4$/, '.voice'), usedVoice + '\n');  // reel_post.py logs it
 console.log(out);

@@ -351,11 +351,18 @@ def post(mp4):
     except (OSError, ValueError):
         c3 = {"ok": False, "why": "3D step did not run"}
     c3["day"] = today
+    try:  # which voice this reel used, so results can be compared (owner 2026-12-13; all 6 rotate since 2026-12-22)
+        with open(mp4[:-4] + ".voice") as h:
+            voice = h.read().strip()
+    except OSError:
+        voice = ""
 
     def mark(key):
         def change(state):
             p = _part(state, game)
             p["card3d"] = c3
+            if voice:
+                p["voices"] = dict(sorted({**p.get("voices", {}), today: voice}.items())[-90:])
             p.setdefault("done", {})[key] = today
             p["youtube"] = youtube
             state.setdefault("assets", [])
