@@ -75,16 +75,12 @@ const ups = pick(input.up, 'up');
 const downs = pick(input.down, 'down');
 if (!ups.length && !downs.length) { console.error('input has no movers'); process.exit(1); }
 const all = [...ups, ...downs];
+// the reel opens on the biggest price move, up or down, instead of a title (owner, 2026-12-22: "Yes, biggest move"); then the rest in order
+const opener = [...all].sort((a, b) => Math.abs(b.raw.percent) - Math.abs(a.raw.percent))[0];
+const seq = [opener, ...all.filter((c) => c !== opener)];
 
-// ---------- script: cover line, then one short line per card. No questions, no calls to action. ----------
-// say dates in full: "Dec 2" -> "December 2" (the voice reads "Dec" as "deck")
-const MONTHS = {Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August',
-  Sep: 'September', Sept: 'September', Oct: 'October', Nov: 'November', Dec: 'December'};
-const sayDate = (d) => d.replace(/\b([A-Z][a-z]{2,3})\.?(?=\s)/g, (m, k) => MONTHS[k] || m);
-// Yu-Gi-Oh! is said "Yoo-ghee-oh" and opens the line (mid-sentence every voice said "U-G-O", 2026-12-22); captions show the real name (unsay)
-const GAME_SAID = 'Yoo-ghee-oh!';
-const lines = [`${game === 'Yu-Gi-Oh!' ? `${GAME_SAID} The biggest` : `The biggest ${game}`} card price moves, ${sayDate(then)} to ${sayDate(now)}.`,
-  ...all.map((c) => `${c.spoken}, ${c.dir === 'up' ? 'up' : 'down'} ${sayPct(c.raw.percent)}, now ${sayMoney(c.raw.now)}.`)];
+// ---------- script: one short line per card, the biggest move first. No questions, no calls to action. ----------
+const lines = seq.map((c) => `${c.spoken}, ${c.dir === 'up' ? 'up' : 'down'} ${sayPct(c.raw.percent)}, now ${sayMoney(c.raw.now)}.`);
 
 // ---------- workspace ----------
 fs.rmSync(RUN, {recursive: true, force: true});
@@ -145,7 +141,7 @@ const wavDuration = (file) => {
 // human pauses: each line gets its own breath before it (0-0.27 s on top of the base gap), never one fixed gap
 const BREATH = [0, 4, 7, 2, 6, 3, 8, 1, 5];
 // captions show the real names: respellings in SAY are only for the voice ("Loofy" is said, "Luffy" is shown)
-const unsay = (t) => Object.entries(SAY).reduce((x, [k, v]) => x.replace(new RegExp(`\\b${v}\\b`, 'g'), k), t.replace(GAME_SAID, 'Yu-Gi-Oh!'));
+const unsay = (t) => Object.entries(SAY).reduce((x, [k, v]) => x.replace(new RegExp(`\\b${v}\\b`, 'g'), k), t);
 const vo = lines.map((text, i) => ({file: `run/vo-${i}.wav`, text, show: unsay(text), dur: wavDuration(path.join(RUN, `vo-${i}.wav`)), lead: BREATH[i % BREATH.length]}));
 
 // ---------- sound effects, made here so there is nothing to download or license ----------
@@ -281,7 +277,7 @@ const toCard = async (c) => {
 
 // ---------- render ----------
 const props = {
-  then, now,
+  then, now, open: all.indexOf(opener),
   market: input.market || (game === 'One Piece' ? 'OP TCG MARKET' : `${game} MARKET`.toUpperCase()),
   credit: input.credit || `Card image © ${ART} · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated`,
   ups: await Promise.all(ups.map(toCard)),

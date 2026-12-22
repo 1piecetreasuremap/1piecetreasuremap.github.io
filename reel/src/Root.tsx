@@ -1,7 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, Audio, CalculateMetadataFunction, Composition, Easing, Img, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, CalculateMetadataFunction, Composition, Easing, Sequence, spring, staticFile, useCurrentFrame} from 'remotion';
 import {
-  DOWN, FONT, FPS, HYPE, SAFE, SLATE, UP, Captions, Flash, HoloCard, HypeBg, Legal, SafeBox, TopRow, ease, impactAt, megaText, C3D,
+  DOWN, FONT, FPS, SAFE, SLATE, UP, Captions, Flash, HoloCard, HypeBg, Legal, SafeBox, TopRow, ease, impactAt, megaText, C3D,
 } from './kit';
 
 export type Card = {
@@ -11,7 +11,8 @@ export type Card = {
 export type Line = {file: string; text: string; show?: string; dur: number; lead?: number}; // lead: extra breath frames before the line
 export type Props = {
   then: string; now: string; market: string; credit: string;
-  ups: Card[]; downs: Card[]; lines: Line[]; // lines[0] = cover, then one per card (ups, then downs)
+  ups: Card[]; downs: Card[]; open: number; // place of the biggest move in ups + downs: the reel starts on it
+  lines: Line[]; // one per card: the opener, then the rest (ups, then downs)
   whoosh: string | null; hit: string | null;
   room?: string | null; // faint room tone under everything, so pauses are never digital silence
   debugSafe?: boolean;
@@ -63,17 +64,19 @@ const Tag: React.FC<{label: string; value: string; date: string; color: string; 
   );
 };
 
-const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; last: boolean}> = ({p, card, line, len, last}) => {
-  const f = useCurrentFrame() - WHIP;
+const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; first: boolean; last: boolean}> = ({p, card, line, len, first, last}) => {
+  const now = useCurrentFrame() - (first ? 0 : WHIP);
+  // the opening card is complete on the very first frame (card, both prices, %): nothing flies in, the % only punches when it is said
+  const f = first ? now + 1000 : now;
   const c = colorOf(card);
   const up = card.dir === 'up';
   const HEAD = 9, LAND = 19, THEN_AT = 25, NOW_AT = 32, PCT = pctAt(len), COUNT_END = PCT - 2;
-  const imp = impactAt(f, [[HEAD, 0.5], [LAND, 0.8], [PCT, 1.25]]);
+  const imp = impactAt(now, first ? [[1, 0.6], [PCT, 1.25]] : [[HEAD, 0.5], [LAND, 0.8], [PCT, 1.25]]);
 
   const head = ease(f, 2, HEAD, 0, 1, Easing.out(Easing.back(1.4)));
   const land = spring({frame: f - 8, fps: FPS, config: {damping: 12, stiffness: 120, mass: 0.9}});
   const shown = ease(f, NOW_AT + 2, COUNT_END, card.before, card.now, Easing.in(Easing.quad)); // speeds up with the cash counter
-  const hit = spring({frame: f - PCT, fps: FPS, config: {damping: 9, stiffness: 170}});
+  const hit = first && now < PCT ? 1 : spring({frame: now - PCT, fps: FPS, config: {damping: 9, stiffness: 170}});
   const float = f > LAND ? Math.sin((f - LAND) / 18) * 6 : 0;
 
   const name = card.name.toUpperCase();
@@ -86,7 +89,7 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; last: 
   const cardTop = CARD_TOP + (CARD_H - cardH) / 2;
 
   return (
-    <AbsoluteFill style={whip(f, len, false, last)}>
+    <AbsoluteFill style={whip(now, len, first, last)}>
       <HypeBg img={card.img} color={c} spin={card.rank * 17} />
       <AbsoluteFill style={{transform: `translate(${imp.x}px, ${imp.y}px) scale(${1 + imp.zoom})`}}>
         <TopRow left={p.market} right={`#${card.rank} ${up ? 'RISER' : 'DROP'}`} color={c} />
@@ -99,7 +102,7 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; last: 
           {cardH < CARD_H && <div style={{position: 'absolute', left: '50%', top: '50%', width: cardH * 1.15, height: cardH * 1.25,
             transform: 'translate(-50%, -50%)', borderRadius: 40, background: `radial-gradient(ellipse, ${c}66 0%, ${c}22 45%, transparent 72%)`,
             filter: 'blur(18px)'}} />}
-          <HoloCard img={card.img} name={card.name} h={cardH} color={c} ry={up ? -12 : 12} rz={up ? 2 : -2} glow={cardH < CARD_H ? 90 : 140} move="flip" />
+          <HoloCard img={card.img} name={card.name} h={cardH} color={c} ry={up ? -12 : 12} rz={up ? 2 : -2} glow={cardH < CARD_H ? 90 : 140} move={first ? undefined : 'flip'} />
         </div>
 
         <Tag label="THEN" value={money(card.before)} date={p.then} color={SLATE} left={SAFE.x + 8} f={f} at={THEN_AT} tilt={-4} />
@@ -119,69 +122,9 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; last: 
             boxShadow: `9px 9px 0 #000, 0 12px ${40 + 20 * Math.sin(f / 6)}px ${c}`}}>{pctText}</span>
         </div>
       </AbsoluteFill>
-      <Captions text={line.show || line.text} dur={line.dur} from={voIn(line) + WHIP} top={CAP_TOP} />
+      <Captions text={line.show || line.text} dur={line.dur} from={voIn(line) + (first ? 0 : WHIP)} top={CAP_TOP} />
       <Legal text={p.credit} />
       <Flash opacity={imp.flash} color={c} />
-    </AbsoluteFill>
-  );
-};
-
-// ---------- cover: all movers fanned out ----------
-const Fan: React.FC<{cards: Card[]; top: number; f: number; at: number}> = ({cards, top, f, at}) => {
-  const n = cards.length, w = 166, h = Math.round(w / 0.716), step = n > 1 ? Math.min(185, 560 / (n - 1)) : 0;
-  return (
-    <>
-      {cards.map((card, i) => {
-        const k = i - (n - 1) / 2;
-        const s = spring({frame: f - at - i * 3, fps: FPS, config: {damping: 13, stiffness: 150}});
-        const c = colorOf(card);
-        return (
-          <div key={i} style={{position: 'absolute', left: SAFE.cx + k * step - w / 2, top: top + Math.abs(k) * 10, width: w,
-            transform: `translateY(${(1 - s) * 700}px) rotate(${k * 5}deg)`, opacity: f >= at + i * 3 ? 1 : 0}}>
-            <div style={{height: h, borderRadius: 12, overflow: 'hidden', background: '#111',
-              boxShadow: `0 0 0 4px #fff, 0 0 0 8px #000, 0 24px 40px rgba(0,0,0,.6), 0 0 50px ${c}`}}>
-              {card.img && <Img src={staticFile(card.img)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}
-            </div>
-            <div style={{textAlign: 'center', marginTop: -26}}>
-              <span style={{display: 'inline-block', fontFamily: FONT, fontSize: 36, color: '#fff', background: c, padding: '6px 14px 0',
-                border: '4px solid #000', boxShadow: '5px 5px 0 #000', WebkitTextStroke: '2px #000', paintOrder: 'stroke fill'}}>{pct(card.percent)}</span>
-            </div>
-          </div>
-        );
-      })}
-    </>
-  );
-};
-
-const Label: React.FC<{text: string; color: string; top: number; show: number}> = ({text, color, top, show}) => (
-  <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top, textAlign: 'center', fontFamily: FONT, fontSize: 42, letterSpacing: 2,
-    color, WebkitTextStroke: '2px #000', paintOrder: 'stroke fill', textShadow: '0 4px 0 #000, 0 0 24px rgba(0,0,0,.8)',
-    opacity: show, transform: `scale(${0.6 + 0.4 * show})`}}>{text}</div>
-);
-
-const CoverScene: React.FC<{p: Props; line: Line; len: number; last: boolean}> = ({p, line, len, last}) => {
-  const f = useCurrentFrame();
-  const hero = [...p.ups, ...p.downs].sort((a, b) => Math.abs(b.percent) - Math.abs(a.percent))[0];
-  const both = p.ups.length > 0 && p.downs.length > 0;
-  const upTop = both ? 630 : 800, downTop = both ? 978 : 800;
-  const DOWN_AT = 16 + p.ups.length * 3;
-  const imp = impactAt(f, [[8, 0.7], [16, 0.4], [DOWN_AT, 0.4]]);
-  const head = ease(f, 1, 8, 0, 1, Easing.out(Easing.back(1.4)));
-  return (
-    <AbsoluteFill style={whip(f, len, true, last)}>
-      <HypeBg img={hero?.img ?? null} color={HYPE} />
-      <AbsoluteFill style={{transform: `translate(${imp.x}px, ${imp.y}px) scale(${1 + imp.zoom})`}}>
-        <TopRow left={p.market} right={`${p.then} → ${p.now}`} color={HYPE} show={ease(f, 0, 6, 0, 1)} />
-        <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 66, textAlign: 'center', fontSize: 104, lineHeight: 0.92,
-          ...megaText(HYPE), transform: `scale(${1.6 - 0.6 * head})`, opacity: f >= 1 ? 1 : 0}}>DAILY<br />MARKET WATCH</div>
-        {p.ups.length > 0 && <Label text="▲ BIGGEST RISERS" color={UP} top={upTop - 58} show={ease(f, 12, 18, 0, 1)} />}
-        <Fan cards={p.ups} top={upTop} f={f} at={16} />
-        {p.downs.length > 0 && <Label text="▼ BIGGEST DROPS" color={DOWN} top={downTop - 58} show={ease(f, DOWN_AT - 4, DOWN_AT + 2, 0, 1)} />}
-        <Fan cards={p.downs} top={downTop} f={f} at={DOWN_AT} />
-      </AbsoluteFill>
-      <Captions text={line.show || line.text} dur={line.dur} from={voIn(line)} top={CAP_TOP} />
-      <Legal text={p.credit} />
-      <Flash opacity={imp.flash} color={HYPE} />
     </AbsoluteFill>
   );
 };
@@ -191,7 +134,8 @@ export const MarketWatch: React.FC<Props> = (p) => {
   C3D.m = (p as any).card3d || {}; // 3D cards from weekly/card3d.py
   const lens = sceneLens(p);
   const starts = sceneStarts(lens);
-  const cards = [...p.ups, ...p.downs];
+  const all = [...p.ups, ...p.downs];
+  const cards = [all[p.open], ...all.filter((_, i) => i !== p.open)];
   const n = lens.length;
   return (
     <AbsoluteFill style={{background: '#05080e'}}>
@@ -201,9 +145,7 @@ export const MarketWatch: React.FC<Props> = (p) => {
         const dur = len + (first ? 0 : WHIP) + (last ? END_HOLD : 0);
         return (
           <Sequence key={i} from={from} durationInFrames={dur}>
-            {first
-              ? <CoverScene p={p} line={p.lines[0]} len={len} last={last} />
-              : <CardScene p={p} card={cards[i - 1]} line={p.lines[i]} len={len} last={last} />}
+            <CardScene p={p} card={cards[i]} line={p.lines[i]} len={len} first={first} last={last} />
           </Sequence>
         );
       })}
@@ -214,11 +156,11 @@ export const MarketWatch: React.FC<Props> = (p) => {
         <Sequence key={`w${i}`} from={Math.max(0, s - WHIP - 3)}><Audio src={staticFile(p.whoosh!)} volume={0.35} /></Sequence>
       ))}
       {/* cash counter under the NOW price count (frames NOW_AT+2 .. COUNT_END of each card scene) */}
-      {cards.map((c, i) => c.cash && (
-        <Sequence key={`c${i}`} from={starts[i + 1] + 34}><Audio src={staticFile(c.cash)} volume={0.24} /></Sequence>
+      {cards.map((c, i) => i > 0 && c.cash && (
+        <Sequence key={`c${i}`} from={starts[i] + 34}><Audio src={staticFile(c.cash)} volume={0.24} /></Sequence>
       ))}
-      {p.hit && starts.slice(1).map((s, i) => (
-        <Sequence key={`h${i}`} from={s + pctAt(lens[i + 1])}><Audio src={staticFile(p.hit!)} volume={0.5} /></Sequence>
+      {p.hit && starts.map((s, i) => (
+        <Sequence key={`h${i}`} from={s + pctAt(lens[i])}><Audio src={staticFile(p.hit!)} volume={0.5} /></Sequence>
       ))}
       {p.room && <Audio src={staticFile(p.room)} />}
       {p.debugSafe && <SafeBox />}
@@ -230,7 +172,7 @@ const calc: CalculateMetadataFunction<Props> = ({props}) => {
   const lens = sceneLens(props);
   return {durationInFrames: Math.max(30, lens.reduce((a, b) => a + b, 0) + END_HOLD)};
 };
-const EMPTY: Props = {then: '', now: '', market: 'OP TCG MARKET', credit: '', ups: [], downs: [], lines: [], whoosh: null, hit: null};
+const EMPTY: Props = {then: '', now: '', market: 'OP TCG MARKET', credit: '', open: 0, ups: [], downs: [], lines: [], whoosh: null, hit: null};
 
 export const Root: React.FC = () => (
   <Composition id="MarketWatch" component={MarketWatch} fps={FPS} width={1080} height={1920}
