@@ -1,26 +1,5 @@
 [
  {
-  "id": "20261212-205224-market",
-  "images": [
-   "posts/20261212-205224-market-1.jpg",
-   "posts/20261212-205224-market-2.jpg",
-   "posts/20261212-205224-market-3.jpg",
-   "posts/20261212-205224-market-4.jpg",
-   "posts/20261212-205224-market-5.jpg",
-   "posts/20261212-205224-market-6.jpg",
-   "posts/20261212-205224-market-7.jpg",
-   "posts/20261212-205224-market-8.jpg",
-   "posts/20261212-205224-market-9.jpg"
-  ],
-  "caption": "\ud83d\udcc8 Market Watch \u00b7 Dec 12\n\nThe biggest One Piece TCG price moves since Dec 11:\n\n\ud83d\udfe2 Monkey.D.Luffy (033) (OP07-033): $101.07 \u2192 $127.88 (+27%)\n\ud83d\udfe2 Sanji (OP06-119): $3.48 \u2192 $4.13 (+19%)\n\ud83d\udfe2 Brook (Round 1 Promo) (OP11-056): $11.31 \u2192 $13.04 (+15%)\n\ud83d\udfe2 Impel Down (OP02-092): $11.32 \u2192 $12.78 (+13%)\n\ud83d\udd34 Shanks (Illustration Box Vol.10) (OP16-006): $10.53 \u2192 $4.05 (-62%)\n\ud83d\udd34 Charlotte Pudding (Illustration Box Vol.9) (EB04-034): $7.55 \u2192 $3.66 (-52%)\n\ud83d\udd34 Vinsmoke Sanji (Illustration Box Vol.9) (OP10-063): $11.86 \u2192 $6.14 (-48%)\n\ud83d\udd34 Benn.Beckman (Illustration Box Vol.10) (OP16-012): $3.63 \u2192 $2.36 (-35%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
-  "made": "20261212-205224",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0
- },
- {
   "id": "20261213-142225-photo",
   "images": [
    "posts/20261213-142225-photo.jpg"
@@ -1227,5 +1206,37 @@
   "st4": true,
   "st5": true,
   "st": true
+ },
+ {
+  "id": "20261222-201554-market-ygo",
+  "images": [
+   "posts/20261222-201554-market-ygo-1.jpg",
+   "posts/20261222-201554-market-ygo-2.jpg",
+   "posts/20261222-201554-market-ygo-3.jpg",
+   "posts/20261222-201554-market-ygo-4.jpg",
+   "posts/20261222-201554-market-ygo-5.jpg",
+   "posts/20261222-201554-market-ygo-6.jpg",
+   "posts/20261222-201554-market-ygo-7.jpg",
+   "posts/20261222-201554-market-ygo-8.jpg",
+   "posts/20261222-201554-market-ygo-9.jpg"
+  ],
+  "caption": "Into The Void JUMPED 79% today, now $37.92 \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 22\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 21:\n\n\ud83d\udfe2 Into The Void (UTR) \u00b7 1st Edition (TSHD-EN049): $21.13 \u2192 $37.92 (+79%)\n\ud83d\udfe2 Metal Raiders Booster Pack - Worldwide English Unlimited Edition: $6.00 \u2192 $10.41 (+74%)\n\ud83d\udfe2 Justi-Break \u00b7 Limited (SP02-EN004): $26.95 \u2192 $45.34 (+68%)\n\ud83d\udfe2 Mucus Yolk \u00b7 1st Edition (PGD-011): $1.66 \u2192 $2.75 (+66%)\n\ud83d\udd34 Shadow-Imprisoning Mirror (AP07-EN026): $3.36 \u2192 $1.15 (-66%)\n\ud83d\udd34 Wiz, Sage Fur Hire \u00b7 1st Edition (DASA-EN022): $2.17 \u2192 $1.45 (-33%)\n\ud83d\udd34 Fossil Tusker \u00b7 1st Edition (TAEV-EN086): $3.62 \u2192 $2.49 (-31%)\n\ud83d\udd34 Tyrant's Throes \u00b7 1st Edition (PHSW-EN076): $3.66 \u2192 $2.52 (-31%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "made": "20261222-201554",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "stories": [
+   "posts/20261222-201554-market-ygo-story-1.jpg",
+   "posts/20261222-201554-market-ygo-story-2.jpg",
+   "posts/20261222-201554-market-ygo-story-3.jpg",
+   "posts/20261222-201554-market-ygo-story-4.jpg",
+   "posts/20261222-201554-market-ygo-story-5.jpg",
+   "posts/20261222-201554-market-ygo-story-6.jpg",
+   "posts/20261222-201554-market-ygo-story-7.jpg",
+   "posts/20261222-201554-market-ygo-story-8.jpg",
+   "posts/20261222-201554-market-ygo-story-9.jpg"
+  ]
  }
 ]

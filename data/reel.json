@@ -126,86 +126,86 @@
  ],
  "posted": "2026-12-21",
  "ygo": {
-  "made": "2026-12-21",
+  "made": "2026-12-22",
   "input": {
-   "then": "Dec 20",
-   "now": "Dec 21",
+   "then": "Dec 21",
+   "now": "Dec 22",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Dark Blade the Dragon Knight",
-     "number": "DR3-EN095",
-     "percent": 52.165725047081,
-     "before": 5.31,
-     "now": 8.08,
-     "pid": 25890,
-     "image": "https://images.ygoprodeck.com/images/cards/86805855.jpg"
+     "name": "Into The Void (UTR) · 1st Edition",
+     "number": "TSHD-EN049",
+     "percent": 79.46048272598203,
+     "before": 21.13,
+     "now": 37.92,
+     "pid": 58451,
+     "image": "https://images.ygoprodeck.com/images/cards/93946239.jpg"
     },
     {
-     "name": "Macro Cosmos",
-     "number": "DR04-EN237",
-     "percent": 45.09019607843138,
-     "before": 127.5,
-     "now": 184.99,
-     "pid": 80849,
-     "image": "https://images.ygoprodeck.com/images/cards/30241314.jpg"
+     "name": "Metal Raiders Booster Pack - Worldwide English Unlimited Edition",
+     "number": "",
+     "percent": 73.5,
+     "before": 6.0,
+     "now": 10.41,
+     "pid": 213511,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/213511_in_1000x1000.jpg"
     },
     {
-     "name": "Mirror Gate (UTR) · 1st Edition",
-     "number": "TAEV-EN063",
-     "percent": 42.27581009796533,
-     "before": 13.27,
-     "now": 18.88,
-     "pid": 58536,
-     "image": "https://images.ygoprodeck.com/images/cards/43452193.jpg"
+     "name": "Justi-Break · Limited",
+     "number": "SP02-EN004",
+     "percent": 68.2374768089054,
+     "before": 26.95,
+     "now": 45.34,
+     "pid": 26591,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/26591_in_1000x1000.jpg"
     },
     {
-     "name": "Trap Master · 1st Edition",
-     "number": "SDK-044",
-     "percent": 34.34343434343435,
-     "before": 1.98,
-     "now": 2.66,
-     "pid": 22700,
-     "image": "https://images.ygoprodeck.com/images/cards/46461247.jpg"
+     "name": "Mucus Yolk · 1st Edition",
+     "number": "PGD-011",
+     "percent": 65.66265060240966,
+     "before": 1.66,
+     "now": 2.75,
+     "pid": 22240,
+     "image": "https://images.ygoprodeck.com/images/cards/70307656.jpg"
     }
    ],
    "down": [
     {
-     "name": "Jar of Greed",
-     "number": "LON-EN047",
-     "percent": -36.0,
-     "before": 15.0,
-     "now": 9.6,
-     "pid": 476515,
-     "image": "https://images.ygoprodeck.com/images/cards/83968380.jpg"
+     "name": "Shadow-Imprisoning Mirror",
+     "number": "AP07-EN026",
+     "percent": -65.77380952380953,
+     "before": 3.36,
+     "now": 1.15,
+     "pid": 99940,
+     "image": "https://images.ygoprodeck.com/images/cards/99735427.jpg"
     },
     {
-     "name": "Mystical Space Typhoon",
-     "number": "LDK2-ENJ32",
-     "percent": -35.714285714285715,
-     "before": 2.1,
-     "now": 1.35,
-     "pid": 123598,
-     "image": "https://images.ygoprodeck.com/images/cards/5318639.jpg"
+     "name": "Wiz, Sage Fur Hire · 1st Edition",
+     "number": "DASA-EN022",
+     "percent": -33.17972350230415,
+     "before": 2.17,
+     "now": 1.45,
+     "pid": 167183,
+     "image": "https://images.ygoprodeck.com/images/cards/1527418.jpg"
     },
     {
-     "name": "Mystical Space Typhoon · 1st Edition",
-     "number": "SDSA-EN033",
-     "percent": -34.44976076555023,
-     "before": 2.09,
-     "now": 1.37,
-     "pid": 217724,
-     "image": "https://images.ygoprodeck.com/images/cards/5318639.jpg"
+     "name": "Fossil Tusker · 1st Edition",
+     "number": "TAEV-EN086",
+     "percent": -31.215469613259664,
+     "before": 3.62,
+     "now": 2.49,
+     "pid": 26128,
+     "image": "https://images.ygoprodeck.com/images/cards/17706537.jpg"
     },
     {
-     "name": "Cyber Valley · 1st Edition",
-     "number": "PTDN-EN010",
-     "percent": -33.198380566801625,
-     "before": 22.23,
-     "now": 14.85,
-     "pid": 26611,
-     "image": "https://images.ygoprodeck.com/images/cards/3657444.jpg"
+     "name": "Tyrant's Throes · 1st Edition",
+     "number": "PHSW-EN076",
+     "percent": -31.14754098360656,
+     "before": 3.66,
+     "now": 2.52,
+     "pid": 57336,
+     "image": "https://images.ygoprodeck.com/images/cards/55271628.jpg"
     }
    ]
   },
