@@ -25,6 +25,7 @@ from datetime import datetime, timedelta, timezone
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 FEED = os.path.join(DATA, "scout_feed.json")
 INBOX = os.path.join(DATA, "scout_inbox.json")
+OWNER_LINKS = os.path.join(os.path.dirname(INBOX), "owner_links.json")
 EVERY_H = 4
 KEEP_DAYS = 30
 # one query per run, in turn (each comes round about every 2.5 days)
@@ -138,12 +139,29 @@ def _ytdlp():
                        capture_output=True, timeout=120)
 
 
+def _first_words(d):
+    """The first words said in the video (its hook), when the site offers captions. Short on purpose: a study note, not a copy."""
+    try:
+        subs = d.get("subtitles") or d.get("automatic_captions") or {}
+        lang = next((k for k in subs if k.lower().startswith("en")), None)
+        sub = next((s for s in subs.get(lang, []) if s.get("ext") == "vtt"), None)
+        if not sub:
+            return ""
+        raw = sub.get("data") or urllib.request.urlopen(sub["url"], timeout=15).read().decode("utf-8", "replace")
+        lines = [re.sub(r"<[^>]+>", "", l).strip() for l in raw.splitlines() if l.strip() and "-->" not in l and not re.match(r"WEBVTT|Kind:|Language:|\d+$", l)]
+        return " ".join(dict.fromkeys(lines))[:200]
+    except Exception:
+        return ""
+
+
 def _links(feed, now, most=3):
     """Single TikTok / Instagram / YouTube links from the inbox (no login, no cookies, ever). Only the cloud scout and
     the Mac write data/scout_inbox.json; the bot keeps each link's status in the feed ("links"), so the two never clash."""
     inbox = _read(INBOX, [])
     seen = feed.setdefault("links", {})
-    todo = [x for x in inbox if isinstance(x, dict) and x.get("url") and not seen.get(x["url"], {}).get("done")
+    # links the owner drops in Mission Control (2026-12-22) go first; only Cloudflare writes data/owner_links.json
+    mine = [{"url": x["url"], "mine": True} for x in _read(OWNER_LINKS, {}).get("links", []) if x.get("url")]
+    todo = [x for x in mine + inbox if isinstance(x, dict) and x.get("url") and not seen.get(x["url"], {}).get("done")
             and seen.get(x["url"], {}).get("tries", 0) < 3][:most]
     if not todo:
         return "inbox empty"
@@ -167,6 +185,14 @@ def _links(feed, now, most=3):
         plat = "tiktok" if "tiktok" in x["url"] else "instagram" if "instagram" in x["url"] else "youtube"
         text = d.get("description") or d.get("title") or ""
         posted = d.get("timestamp")
+        if x.get("mine"):  # own shelf: never cleared by age, no creator name (public file)
+            feed.setdefault("mine", {})[x["url"]] = {
+                "title": _clean_desc(d.get("title") or "")[:150], "description": _clean_desc(text)[:400], "views": d.get("view_count") or 0,
+                "likes": d.get("like_count") or 0, "comments": d.get("comment_count") or 0, "followers": d.get("channel_follower_count") or 0,
+                "seconds": d.get("duration"), "hashtags": hashtags(text), "first_words": _first_words(d)}
+            st["done"] = now.isoformat(timespec="minutes")
+            said.append("ok")
+            continue
         items["%s:%s" % (plat, d.get("id"))] = {
             "platform": plat, "url": x["url"], "game": _game(text, x.get("game", "op")), "title": (d.get("title") or "")[:150],
             "creator": d.get("uploader") or d.get("channel") or "", "posted": datetime.fromtimestamp(posted, timezone.utc).isoformat() if posted else "",

@@ -345,6 +345,17 @@ def _more(now, today, hm, reels, tt_start):
     except FileNotFoundError:
         if today >= "2026-12-23":
             found.append(("scout-cloud", "the cloud scout's ideas file (weekly/ideas/scout.md) is missing"))
+    # 3e. Links the owner drops in Mission Control (2026-12-22): the daily cloud scout must have studied each within 2 mornings
+    try:
+        links = _read("owner_links.json")
+        path = os.path.join(DATA, "..", "weekly", "ideas", "links.json")
+        studied = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+        late = [x for x in (links.get("links", []) if isinstance(links, dict) else []) if x["url"] not in studied
+                and (now.astimezone(ZoneInfo("UTC")).replace(tzinfo=None) - datetime.strptime(x["added"], "%Y-%m-%dT%H:%M:%SZ")).total_seconds() > 49 * 3600]
+        if late:
+            found.append(("owner-links", "%d link(s) you saved in Mission Control haven't been studied for 2 days" % len(late)))
+    except Exception as error:
+        found.append(("owner-links", "the saved links couldn't be checked (%s)" % type(error).__name__))
     # 4. Timed reels: anything past its time by 30+ minutes and still not on Instagram
     for item in reels:
         try:
