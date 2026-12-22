@@ -889,6 +889,9 @@ def event(box=None, p=None):
     if p.get("custom_id") == "kitdone":  # #post-kit Done tap: only records the names (kit_done.py cleans strictly, later)
         import kit_done
         return kit_done.record(p.get("files"), p.get("videos"))
+    if p.get("custom_id") == "kitcheck":  # #post-kit alert "Check it" tap: saved for the Watchman
+        import kit_done
+        return kit_done.record_check(p.get("text"), p.get("message"))
     if not str(p.get("custom_id", "")).startswith("setpage:"):
         state = newest()
     uid, kind, cid, mid = str(p["user"]), p["kind"], p.get("custom_id", ""), str(p.get("message", ""))
