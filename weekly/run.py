@@ -241,7 +241,44 @@ def upload(mp4, asset):
     return up["browser_download_url"]
 
 
+def listener_ok():
+    """Does whisper-cli start on this computer? A crash (e.g. -4 = built for another CPU) or a missing program = no."""
+    import wave
+    wav = os.path.join(HERE, "out", "listen_test.wav")
+    os.makedirs(os.path.dirname(wav), exist_ok=True)
+    with wave.open(wav, "wb") as h:
+        h.setnchannels(1); h.setsampwidth(2); h.setframerate(16000); h.writeframes(b"\0\0" * 32000)
+    model = os.environ.get("WHISPER_MODEL", os.path.expanduser("~/.local/share/whisper.cpp/models/ggml-base.bin"))
+    try:
+        rc = subprocess.run([os.environ.get("WHISPER_BIN", "whisper-cli"), "-m", model, "-l", "en", "-np", "-nt", "-f", wav],
+                            capture_output=True, timeout=300).returncode
+    except (OSError, subprocess.TimeoutExpired) as e:
+        rc = type(e).__name__
+    print(f"listening tool (whisper): {'works' if rc == 0 else f'BROKEN ({rc})'}", flush=True)
+    return rc == 0
+
+
+def fix_listener():
+    """GitHub keeps one ready-made whisper-cli, built for the CPU of the machine that made it; on another CPU it crashes, hears
+    nothing, and every reel of that job came out silent (found 2026-12-22, test 50997400776). So test it first; broken = build one
+    here that runs on any CPU (GGML_NATIVE=OFF, ~2 min). Still broken = the job fails and is built again by the next run."""
+    if listener_ok() or not os.environ.get("GITHUB_ACTIONS"):
+        return
+    src, home = "/tmp/wcpp_any", os.path.expanduser("~/whisper_any")
+    os.makedirs(home, exist_ok=True)
+    for cmd in (["git", "clone", "-q", "--depth", "1", "--branch", "v1.9.6", "https://github.com/ggml-org/whisper.cpp", src],
+                ["cmake", "-S", src, "-B", src + "/build", "-DBUILD_SHARED_LIBS=OFF", "-DWHISPER_BUILD_TESTS=OFF", "-DCMAKE_BUILD_TYPE=Release", "-DGGML_NATIVE=OFF"],
+                ["cmake", "--build", src + "/build", "-j", "4", "--target", "whisper-cli"]):
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, timeout=900)
+    shutil.copy2(src + "/build/bin/whisper-cli", home)
+    os.environ["WHISPER_BIN"] = os.path.join(home, "whisper-cli")
+    os.environ["PATH"] = home + os.pathsep + os.environ["PATH"]   # Top 10 Decks calls it by name
+    if not listener_ok():
+        raise RuntimeError("the listening tool (whisper) does not work on this machine")
+
+
 def build(job):
+    fix_listener()
     if job["kind"] == "selftest-3d":  # dry-run check of the 3D cards + upscaler on GitHub (2026-12-17); queues nothing
         import card3d
         return {"ok": True, "selftest": card3d.selftest()}

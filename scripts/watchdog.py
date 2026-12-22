@@ -145,6 +145,10 @@ def _weekly_build(now, reels):
         if r.get("ok") and isinstance(c3, dict) and not c3.get("ok"):
             found.append(("card3d-" + str(r.get("id")), "the reel \"%s\" was built without all its 3D cards / sharper pictures (%s)"
                           % (r.get("label") or r.get("id"), c3.get("why", "")[:200])))
+        # every weekly reel is made with a voice; silent = the voice check failed 3 times (2026-12-22: a test build hid one)
+        if r.get("ok") and "voice" in r and not r["voice"]:
+            found.append(("silent-" + str(r.get("id")), "the reel \"%s\" was built WITHOUT a voice: tell the Social Agent to rebuild it before it posts"
+                          % (r.get("label") or r.get("id"))))
     reel = _read("reel.json")
     for name, part in (("One Piece", reel), ("Yu-Gi-Oh!", reel.get("ygo", {}) if isinstance(reel, dict) else {})):
         c3 = part.get("card3d") if isinstance(part, dict) else None
