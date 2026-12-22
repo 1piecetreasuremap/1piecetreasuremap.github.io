@@ -122,7 +122,8 @@
   "market-watch-ygo-2026-12-20.mp4",
   "market-watch-2026-12-20.mp4",
   "market-watch-ygo-2026-12-21.mp4",
-  "market-watch-2026-12-21.mp4"
+  "market-watch-2026-12-21.mp4",
+  "market-watch-ygo-2026-12-22.mp4"
  ],
  "posted": "2026-12-21",
  "ygo": {
@@ -210,16 +211,16 @@
    ]
   },
   "done": {
-   "ig": "2026-12-21",
+   "ig": "2026-12-22",
    "th": "2026-12-21",
    "kit": "2026-12-21"
   },
   "posted": "2026-12-21",
   "youtube": {
-   "day": "2026-12-21",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-21.mp4",
-   "title": "Dark Blade the Dragon Knight SURGES +52% to $8.08 | Yu-Gi-Oh! TCG Market Watch",
-   "caption": "📈 Yu-Gi-Oh! Market Watch · Dec 21\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 20:\n\n🟢 Dark Blade the Dragon Knight (DR3-EN095): $5.31 → $8.08 (+52%)\n🟢 Macro Cosmos (DR04-EN237): $127.50 → $184.99 (+45%)\n🟢 Mirror Gate · 1st Edition (TAEV-EN063): $13.27 → $18.88 (+42%)\n🟢 Trap Master · 1st Edition (SDK-044): $1.98 → $2.66 (+34%)\n🔴 Jar of Greed (LON-EN047): $15.00 → $9.60 (-36%)\n🔴 Mystical Space Typhoon (LDK2-ENJ32): $2.10 → $1.35 (-36%)\n🔴 Mystical Space Typhoon · 1st Edition (SDSA-EN033): $2.09 → $1.37 (-34%)\n🔴 Cyber Valley · 1st Edition (PTDN-EN010): $22.23 → $14.85 (-33%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #tcg #cardprices #yugiohcards",
+   "day": "2026-12-22",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-22.mp4",
+   "title": "Into The Void · 1st Edition SURGES +79% to $38 | Yu-Gi-Oh! TCG Market Watch",
+   "caption": "📈 Yu-Gi-Oh! Market Watch · Dec 22\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 21:\n\n🟢 Into The Void · 1st Edition (TSHD-EN049): $21.13 → $37.92 (+79%)\n🟢 Metal Raiders Booster Pack - Worldwide English Unlimited Edition: $6.00 → $10.41 (+74%)\n🟢 Justi-Break · Limited (SP02-EN004): $26.95 → $45.34 (+68%)\n🟢 Mucus Yolk · 1st Edition (PGD-011): $1.66 → $2.75 (+66%)\n🔴 Shadow-Imprisoning Mirror (AP07-EN026): $3.36 → $1.15 (-66%)\n🔴 Wiz, Sage Fur Hire · 1st Edition (DASA-EN022): $2.17 → $1.45 (-33%)\n🔴 Fossil Tusker · 1st Edition (TAEV-EN086): $3.62 → $2.49 (-31%)\n🔴 Tyrant's Throes · 1st Edition (PHSW-EN076): $3.66 → $2.52 (-31%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #tcg #cardprices #yugiohcards",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
@@ -227,9 +228,12 @@
    "why": "sway clip skipped: TimeoutExpired; time ran out: 4 card(s) used the quick browser 3D",
    "upscaled": 8,
    "clips": 4,
-   "quick2x": 4,
+   "quick2x": 3,
    "seconds": 600,
-   "day": "2026-12-21"
+   "day": "2026-12-22"
+  },
+  "voices": {
+   "2026-12-22": "am_puck"
   }
  },
  "card3d": {
