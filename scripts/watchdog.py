@@ -252,7 +252,8 @@ def _more(now, today, hm, reels, tt_start):
         ok = spoil.get("ok", {})
         for key, what in (("products", "official One Piece site scanner"), ("yugioh", "Yu-Gi-Oh! site scanner"),
                           ("spoilers", "new card reveal scanner"), ("konami", "Konami official reveal scanner"),
-                          ("sets", "set list reveal scanner (Yugipedia)")):
+                          ("sets", "set list reveal scanner (Yugipedia)"),
+                          ("ygorg", "YGOrganization reveal scanner (the fastest source)")):
             if ok and key in ok and _ago(ok.get(key), now) >= 180:
                 found.append(("scan-" + key, "the %s hasn't worked for 3+ hours" % what))
         # 3a. Card sheets (2026-12-21): a Yu-Gi-Oh! reveal waits for its English text; 12+ hours = alert

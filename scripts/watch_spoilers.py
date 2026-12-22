@@ -590,6 +590,7 @@ _KONAMI_PICS = {}  # printing number -> Konami's official picture, filled by sca
 # robots.txt allows normal readers on articles (it blocks /api/ only). The Cloudflare timer peeks at the feed every minute.
 YGORG_FEED = "https://ygorganization.com/feed/"
 YGORG_NUM = re.compile(r"\b([A-Z0-9]{2,6}-(?:JP|EN|SC|KR|AE)\d{3})\b")
+YGORG_READER = 2  # raise it when _ygorg_article changes: every article still in the feed is read again
 
 
 def ygorg_cards():
@@ -597,6 +598,9 @@ def ygorg_cards():
     data = load_sets()
     cache = data.setdefault("ygorg", {})  # article link -> its cards (an article is read once)
     first = not data.get("ygorg_base")
+    if data.get("ygorg_reader") != YGORG_READER:
+        cache.clear()
+        data["ygorg_reader"] = YGORG_READER
     feed = fetch(YGORG_FEED)
     cutoff = datetime.now(timezone.utc) - timedelta(days=3)
     cards = []
@@ -615,7 +619,8 @@ def ygorg_cards():
             continue
         if when < cutoff or not link or "New Cards" not in cats or re.search(r"RUSH|RD/", title + " " + cats, re.I):
             continue
-        if link not in cache:
+        # an article with no card read yet is looked at again for its first day (pictures and numbers get added later)
+        if link not in cache or (not cache[link] and when > datetime.now(timezone.utc) - timedelta(days=1)):
             time.sleep(1)
             cache[link] = _ygorg_article(fetch(link))
         code = (re.search(r"\[([A-Z0-9-]+)\]\s*$", title) or [None, ""])[1]
@@ -637,20 +642,47 @@ def ygorg_cards():
 
 
 def _ygorg_article(page):
-    """[{number, name, img}] for each card shown in one article: the picture, then the printing number + name under it."""
+    """[{number, name, img}] for each card shown in one article: the picture, then a line "<number> <name>" under it.
+    The name is bold in some articles and plain in others (2026-12-21: plain ones were missed, so 4 Pride and Soul cards were not read)."""
     body = page.split("post-content", 1)[-1]
     out = []
     for block in body.split("cursor-zoom-in")[1:]:
-        img = re.search(r'<img src="(https://cdn\.ygorganization\.com/[^"]+)"', block)
-        num = YGORG_NUM.search(re.sub(r"<[^>]+>", " ", block[:4000]))
-        name = re.search(r"<strong>(.*?)</strong>", block)
-        if not (img and num and name):
+        tag = re.search(r'<img [^>]*src="(https://cdn\.ygorganization\.com/[^"]+)"[^>]*>', block)
+        if not tag:
             continue
-        full = re.sub(r"/cdn-cgi/image/[^/]+/", "/", html.unescape(img.group(1)))  # the full picture, not a resized copy
-        nm = clean(html.unescape(re.sub(r"<[^>]+>", "", name.group(1))))
-        eng = re.search(r"\(([^()]+)\)\s*$", nm)  # "Amazoness no Hokori (Amazoness Pride)" -> the English name
-        out.append({"number": num.group(1), "name": eng.group(1).strip() if eng else nm, "img": full})
+        lines = [clean(re.sub(r"<[^>]+>", "", l), 300) for l in re.split(r"<br\s*/?>|</p>|</div>", block[tag.end():])]
+        heads = [l for l in lines if YGORG_NUM.match(l)]
+        if len({YGORG_NUM.match(l).group(1) for l in heads}) != 1:  # none, or one picture for several cards
+            continue
+        size = [re.search(r'\b%s="(\d+)"' % side, tag.group(0)) for side in ("width", "height")]
+        if all(size) and not 1.3 <= int(size[1].group(1)) / max(1, int(size[0].group(1))) <= 1.6:
+            continue  # not the shape of one card (a screenshot, two cards side by side): exact pictures only
+        number = YGORG_NUM.match(heads[0]).group(1)
+        name = _ygorg_name(heads[0][len(number):])
+        if name:
+            out.append({"number": number, "name": name, "img": _ygorg_full(html.unescape(tag.group(1)))})
     return out
+
+
+def _ygorg_name(line):
+    """The English name: "Amazoness no Hokori (Amazoness Pride)" or "Konton Ougi - Chaos Ultima / Chaos Ultima"."""
+    line = line.strip(" -:")
+    eng = re.search(r"\(([^()]+)\)$", line)
+    return (eng.group(1) if eng else line.rsplit(" / ", 1)[-1]).strip()[:90]
+
+
+def _ygorg_full(url):
+    """The full picture, not a resized copy ("/cdn-cgi/image/.../x-204x300.png" -> "/x.png")."""
+    url = re.sub(r"/cdn-cgi/image/[^/]+/", "/", url)
+    big = re.sub(r"-\d+x\d+(\.\w+)$", r"\1", url)
+    if big != url:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(big, headers=UA), timeout=30) as r:
+                if r.headers.get("Content-Type", "").startswith("image/"):
+                    return big
+        except (urllib.error.URLError, OSError):
+            pass
+    return url
 
 
 def add_texts(cards):
@@ -995,12 +1027,15 @@ def check(yes):
     if "names" not in state:
         state["names"] = sorted({c["name"].lower() for c in found if c["key"] in seen and c["game"] == "ygo"})
     names = set(state["names"])
+    waiting = {c["name"].lower() for c in state.get("pending", []) if c["game"] == "ygo"}  # found already, waiting for its text
+    # the same printing under another English name (a fan name first, the official one later) is the same card too
+    numbers = set(state.get("numbers", [])) | {c["number"] for c in state.get("pending", []) if c["game"] == "ygo" and c.get("number")}
     new, again = [], []
     for c in sorted((c for c in found if c["key"] not in seen), key=lambda c: (bool(c.get("art")), c["key"])):
         if c.get("quiet"):  # the rest of a whole new set: in its tracker, never posted one by one (owner: "Tracker + top cards")
             again.append(c)
             continue
-        if c["game"] == "ygo" and (c["name"].lower() in names or any(c["name"].lower() == n["name"].lower() for n in new if n["game"] == "ygo")):
+        if c["game"] == "ygo" and (c["name"].lower() in names | waiting or c.get("number") in numbers or any(c["name"].lower() == n["name"].lower() or (c.get("number") and c["number"] == n.get("number")) for n in new if n["game"] == "ygo")):
             again.append(c)
         else:
             new.append(c)
@@ -1022,6 +1057,10 @@ def check(yes):
     stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
     pending = {c["key"]: dict(fresh.get(c["key"], c), since=c.get("since") or stamp) for c in state.get("pending", [])}  # newest names, pictures, text
     pending.update({c["key"]: dict(c, since=stamp) for c in new})
+    try:  # a waiting card whose article already left the feed still gets its text
+        add_texts([c for c in pending.values() if c["game"] == "ygo" and not c.get("sheet") and c["key"] not in fresh])
+    except Exception as error:
+        print("Spoilers: texts for waiting cards: %s" % error, file=sys.stderr)
     state["seen"] = sorted(seen | {c["key"] for c in new})
     today = ny_today()
 
@@ -1035,6 +1074,8 @@ def check(yes):
     state["posted"] = [d for d in state.get("posted", []) if d >= (today - timedelta(days=3)).isoformat()]
     if not any(p.startswith("Konami") for p in problems):
         state.setdefault("ok", {})["konami"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    if not any(p.startswith("YGOrganization") for p in problems):
+        state.setdefault("ok", {})["ygorg"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     if not any(p.startswith("Sets") for p in problems):
         state.setdefault("ok", {})["sets"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     save(state)
@@ -1056,6 +1097,7 @@ def check(yes):
         state = load()
         state["pending"] = [c for c in state["pending"] if c["key"] not in done]
         state["names"] = sorted(set(state.get("names", [])) | {c["name"].lower() for c in cards if c["game"] == "ygo"})
+        state["numbers"] = sorted(set(state.get("numbers", [])) | {c["number"] for c in cards if c["game"] == "ygo" and c.get("number")})
         state.setdefault("posted", []).append(today.isoformat())
         save(state)  # saved after each post so a failure never repeats one
         made += 1
