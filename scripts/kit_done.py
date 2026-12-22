@@ -133,5 +133,25 @@ def process():
         print("Done taps: %d picture(s) removed (posted everywhere)." % len(removed))
 
 
+CHECKS = "data/check_requests.json"
+
+
+def record_check(text, message=""):
+    """A "Check it" tap on an alert: saved for the Watchman (Mac, every 2 h), which looks into it, fixes it and replies."""
+    import saveflag
+    text = str(text or "")[:900]
+    req = {"id": time.strftime("%Y%m%d%H%M%S", time.gmtime()), "at": _stamp(), "text": text, "message": str(message or "")[:30]}
+
+    def change(d):
+        d = dict(d or {})
+        d.setdefault("open", [])
+        if any(r.get("text") == text for r in d["open"]):
+            return None  # already asked
+        d["open"].append(req)
+        return d
+    saveflag.push_json(CHECKS, change, "Check it: request saved", _dump)
+    print("Check request saved.")
+
+
 if __name__ == "__main__" and sys.argv[1:2] == ["process"]:
     process()
