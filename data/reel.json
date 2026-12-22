@@ -83,7 +83,7 @@
   ]
  },
  "done": {
-  "ig": "2026-12-21",
+  "ig": "2026-12-22",
   "th": "2026-12-21",
   "kit": "2026-12-21"
  },
@@ -123,7 +123,8 @@
   "market-watch-2026-12-20.mp4",
   "market-watch-ygo-2026-12-21.mp4",
   "market-watch-2026-12-21.mp4",
-  "market-watch-ygo-2026-12-22.mp4"
+  "market-watch-ygo-2026-12-22.mp4",
+  "market-watch-2026-12-22.mp4"
  ],
  "posted": "2026-12-21",
  "ygo": {
@@ -237,19 +238,22 @@
   }
  },
  "card3d": {
-  "ok": true,
-  "why": "sway clip skipped: TimeoutExpired; time ran out: 5 card(s) used the quick browser 3D",
+  "ok": false,
+  "why": "sway clip skipped: TimeoutExpired; time ran out: 7 card(s) used the quick browser 3D",
   "upscaled": 8,
-  "clips": 3,
-  "quick2x": 4,
-  "seconds": 600,
-  "day": "2026-12-21"
+  "clips": 0,
+  "quick2x": 2,
+  "seconds": 614,
+  "day": "2026-12-22"
  },
  "youtube": {
-  "day": "2026-12-21",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-21.mp4",
-  "title": "Sabo SURGES +44% to $9.26 | One Piece TCG Market Watch",
-  "caption": "📈 Market Watch · Dec 21\n\nThe biggest One Piece TCG price moves since Dec 20:\n\n🟢 Sabo (OP15-046): $6.42 → $9.26 (+44%)\n🟢 Gol.D.Roger (OP13-064): $20.68 → $24.66 (+19%)\n🟢 Nefeltari Vivi (EB04-025): $4.61 → $5.47 (+19%)\n🟢 Lucy (OP15-002): $17.05 → $19.86 (+16%)\n🔴 Love-Love Mellow (ST03-017): $13.69 → $9.55 (-30%)\n🔴 Merry Go (P-142): $6.45 → $4.84 (-25%)\n🔴 Nico Robin (OP18-031): $2.23 → $1.72 (-23%)\n🔴 Ms. All Sunday (ST38-003): $2.83 → $2.25 (-20%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "day": "2026-12-22",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-22.mp4",
+  "title": "Mr.1 CRASHES -48% to $2.19 | One Piece TCG Market Watch",
+  "caption": "📈 Market Watch · Dec 22\n\nThe biggest One Piece TCG price moves since Dec 21:\n\n🟢 Gol.D.Roger (P-107): $10.38 → $14.35 (+38%)\n🟢 Kouzuki Oden (OP13-063): $10.48 → $14.44 (+38%)\n🟢 Nefeltari Vivi (EB04-025): $5.47 → $7.46 (+36%)\n🟢 Sabo (OP15-046): $9.26 → $11.19 (+21%)\n🔴 Mr.1 (ST38-009): $4.25 → $2.19 (-48%)\n🔴 Mr.3 (ST38-011): $2.76 → $2.18 (-21%)\n🔴 Fullalead (OP09-099): $3.09 → $2.56 (-17%)\n🔴 Monkey.D.Luffy (ST37-007): $3.87 → $3.28 (-15%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
   "label": "Market Watch reel"
+ },
+ "voices": {
+  "2026-12-22": "Zoey"
  }
 }
