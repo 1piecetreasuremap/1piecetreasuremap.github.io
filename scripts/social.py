@@ -789,7 +789,8 @@ def _threads_post(urls, caption, user, token):
             _threads_wait(k, token)
         box = _graph("POST", "/%s/threads" % user, base=THREADS, media_type="CAROUSEL", children=",".join(kids), text=text, access_token=token)["id"]
     _threads_wait(box, token)
-    _graph("POST", "/%s/threads_publish" % user, base=THREADS, creation_id=box, access_token=token)
+    import once
+    once.publish("th", user, token, box)
 
 
 def refresh_threads():
@@ -985,7 +986,10 @@ def tiktok_draft(urls, caption, token):
     pid = r["data"]["publish_id"]
     for _ in range(12):
         time.sleep(5)
-        st = _tt_call("/v2/post/publish/status/fetch/", {"publish_id": pid}, token=token).get("data", {})
+        try:
+            st = _tt_call("/v2/post/publish/status/fetch/", {"publish_id": pid}, token=token).get("data", {})
+        except (OSError, ValueError):  # TikTok has the draft already: a lost answer must not send it again
+            st = {}
         if st.get("status") == "FAILED":
             raise RuntimeError("TikTok draft failed: %s" % st.get("fail_reason"))
         if st.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
@@ -1094,8 +1098,12 @@ def publish():
 
 def _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, saveflag, others=None):
     """Instagram, Facebook and Threads for one queue item (unchanged; moved out of publish() 2026-12-14)."""
+    import once
     if True:
         try:
+            if not item["ig"] and once.live("ig", ig, token, item["caption"], retry=item["tries"] > 0):
+                item["ig"] = True
+                saveflag.mark_queue(item["id"], "ig", item)
             if not item["ig"]:
                 if len(urls) == 1:
                     box = _graph("POST", "/%s/media" % ig, image_url=urls[0], caption=item["caption"], access_token=token)["id"]
@@ -1105,7 +1113,7 @@ def _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, savefl
                         _wait(k, token)
                     box = _graph("POST", "/%s/media" % ig, media_type="CAROUSEL", children=",".join(kids), caption=item["caption"], access_token=token)["id"]
                 _wait(box, token)
-                pub = _graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
+                pub = once.publish("ig", ig, token, box)
                 item["ig"] = True
                 saveflag.mark_queue(item["id"], "ig", item)  # saved at once: never posted twice
                 print("Social: posted to Instagram (%s)." % item["id"])
@@ -1122,7 +1130,8 @@ def _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, savefl
                 saveflag.mark_queue(item["id"], "fb", item)
                 print("Social: posted to Facebook (%s)." % item["id"])
             if th_token and item.get("th") is False:
-                _threads_post(others or urls, item["caption"], th_user, th_token)
+                if not once.live("th", th_user, th_token, _threads_text(item["caption"]), retry=item["tries"] > 0):
+                    _threads_post(others or urls, item["caption"], th_user, th_token)
                 item["th"] = True
                 saveflag.mark_queue(item["id"], "th", item)
                 print("Social: posted to Threads (%s)." % item["id"])

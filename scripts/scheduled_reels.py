@@ -42,7 +42,7 @@ def run():
                 print("Scout hashtags skipped: %s" % type(error).__name__)
         if not done.get("ig"):
             try:
-                media, token = reel_post.instagram(item["ig_url"], item["caption"], None if item.get("no_sound") else reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]), ai=not real_footage(item))
+                media, token = reel_post.instagram(item["ig_url"], item["caption"], None if item.get("no_sound") else reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]), ai=not real_footage(item), retry=item.get("tries", 0) > 0)
                 done["ig"] = True
                 saveflag.mark_reel(item["at"], item["label"], "ig", item)  # saved at once: never posted twice
                 social.share_nudge(media, token)
@@ -50,7 +50,7 @@ def run():
                 errors.append("Instagram: %s" % error)
         if not done.get("th"):
             try:
-                reel_post.threads(item.get("th_urls") or item["url"], item["caption"])  # th_urls: long video cut in parts
+                reel_post.threads(item.get("th_urls") or item["url"], item["caption"], retry=item.get("tries", 0) > 0)  # th_urls: long video cut in parts
                 done["th"] = True
                 saveflag.mark_reel(item["at"], item["label"], "th", item)
             except Exception as error:

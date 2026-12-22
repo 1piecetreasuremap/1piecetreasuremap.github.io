@@ -213,10 +213,14 @@ def _ig_wait(box, token):
 TRIAL = {"graduation_strategy": "SS_PERFORMANCE"}
 
 
-def instagram(url, caption, sound=None, ai=True):
+def instagram(url, caption, sound=None, ai=True, retry=False):
     # ai=False for the owner's real footage (pack openings): no "AI content" label (owner, 2026-12-20: "Yes, turn it off").
     # Reels the bot builds itself (AI voice: Market Watch, Deck Lists, Top 10) keep the label.
     token, ig = os.environ["META_PAGE_TOKEN"].strip(), os.environ["META_IG_ID"].strip()
+    import once
+    up = once.live("ig", ig, token, caption, video=True, retry=retry)
+    if up:
+        return up, token
     # Every reel is a trial reel (the user's rule, 2026-12-06): shown to non-followers first.
     # SS_PERFORMANCE = Instagram shares it with followers on its own if it does well (no tapping needed).
     base = dict(media_type="REELS", video_url=url, caption=caption, share_to_feed="true", is_ai_generated="true" if ai else "false",
@@ -233,7 +237,7 @@ def instagram(url, caption, sound=None, ai=True):
     if not box:
         box = social._graph("POST", "/%s/media" % ig, **base)["id"]
     _ig_wait(box, token)
-    pub = social._graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
+    pub = once.publish("ig", ig, token, box)
     print("Reel: posted to Instagram.")
     return pub.get("id"), token
 
@@ -249,7 +253,7 @@ def _threads_ready(box, token):
     raise RuntimeError("Threads took too long to process the video")
 
 
-def threads(url, caption):
+def threads(url, caption, retry=False):
     """url = one video link, or a list of links (a video over Threads' 5-min limit, cut into parts):
     a list posts as ONE Threads carousel, swipe for the next part (2026-12-20, Duel Part 2)."""
     user = os.environ.get("THREADS_ID", "").strip()
@@ -257,6 +261,9 @@ def threads(url, caption):
     if not token:
         return
     text = social._threads_text(caption)
+    import once
+    if once.live("th", user, token, text, video=not (isinstance(url, list) and len(url) > 1), retry=retry):
+        return
     if isinstance(url, list) and len(url) > 1:
         kids = []
         for u in url:
@@ -270,7 +277,7 @@ def threads(url, caption):
         box = social._graph("POST", "/%s/threads" % user, base=social.THREADS, media_type="VIDEO",
                             video_url=url[0] if isinstance(url, list) else url, text=text, access_token=token)["id"]
     _threads_ready(box, token)
-    social._graph("POST", "/%s/threads_publish" % user, base=social.THREADS, creation_id=box, access_token=token)
+    once.publish("th", user, token, box)
     print("Reel: posted to Threads.")
 
 

@@ -59,6 +59,7 @@ def pending(item):
 
 def post(q, token, ig):
     """Puts up the stories that are due. Each one is saved at once, so none is ever posted twice."""
+    import once
     import saveflag
     changed = False
     for item in q:
@@ -82,7 +83,7 @@ def post(q, token, ig):
                     return changed
                 box = social._graph("POST", "/%s/media" % ig, media_type="STORIES", image_url=url, access_token=token)["id"]
                 social._wait(box, token)
-                social._graph("POST", "/%s/media_publish" % ig, creation_id=box, access_token=token)
+                once.publish("ig", ig, token, box)
                 left -= 1
                 item["st%d" % n] = True
                 saveflag.mark_queue(item["id"], "st%d" % n, item)
