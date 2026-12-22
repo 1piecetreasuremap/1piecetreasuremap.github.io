@@ -153,5 +153,45 @@ def record_check(text, message=""):
     print("Check request saved.")
 
 
+def post_answers():
+    """The cloud check (Claude task woken by each Check it tap) writes "answer" into a request; each bot run posts it in
+    #post-kit as "🔍 Checked: ..." (with Done) and removes the request. Requests without an answer stay for the next
+    run or the Watchman (Mac jobs)."""
+    import saveflag
+    try:
+        with open(os.path.join(SITE, CHECKS), encoding="utf-8") as h:
+            d = json.load(h)
+    except (OSError, ValueError):
+        return
+    done = [r for r in d.get("open", []) if str(r.get("answer", "")).strip()]
+    if not done:
+        return
+    import bot
+    import social
+    sent = set()
+    for r in done:
+        try:
+            bot.call("POST", "/channels/%s/messages" % social._kit_id(),
+                     {"content": ("🔍 **Checked:** " + str(r["answer"]).strip())[:1900], "allowed_mentions": {"parse": []}})
+            sent.add(r["id"])
+        except Exception as error:  # tried again next run
+            print("Check answer not sent yet: %s" % type(error).__name__)
+    if not sent:
+        return
+
+    def change(data):
+        data = dict(data or {})
+        left = [r for r in data.get("open", []) if r.get("id") not in sent]
+        if len(left) == len(data.get("open", [])):
+            return None
+        data["open"] = left
+        return data
+    saveflag.push_json(CHECKS, change, "Check it: %d answer(s) posted" % len(sent), _dump)
+    d["open"] = [r for r in d.get("open", []) if r.get("id") not in sent]
+    with open(os.path.join(SITE, CHECKS), "w", encoding="utf-8") as h:
+        h.write(_dump(d))
+    print("Check it: %d answer(s) posted in #post-kit." % len(sent))
+
+
 if __name__ == "__main__" and sys.argv[1:2] == ["process"]:
     process()
