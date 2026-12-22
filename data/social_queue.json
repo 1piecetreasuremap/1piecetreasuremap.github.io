@@ -1149,12 +1149,16 @@
    "posts/20261222-042222-spoiler-1.jpg",
    "posts/20261222-042222-spoiler-2.jpg"
   ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG cards revealed!\n\u2022 Nun of Eternal Decay (26TP-JP401)\n\u2022 Card of the Soul (26TP-JP402) \u00b7 Reprint\n\n\ud83d\udce6 Tournament Pack 2026 Vol.4\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG cards revealed!\n\u2022 Nun of Eternal Decay (26TP-JP401)\n\u2022 Card of the Soul (26TP-JP402) \u00b7 Reprint\n\n\ud83d\udce6 Tournament Pack 2026 Vol.4\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohcommunity #yugiohcards",
   "made": "20261222-042222",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
-  "tries": 0
+  "kit": true,
+  "tries": 0,
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
+  ]
  }
 ]
