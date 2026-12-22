@@ -104,8 +104,12 @@
   "set|RC05-JP066",
   "ygorg|26TP-JP401",
   "ygorg|PASCO-SC064",
+  "ygorg|PASO-JP020",
   "ygorg|PASO-JP032",
+  "ygorg|PASO-JP060",
   "ygorg|PASO-JP061",
+  "ygorg|PASO-JP068",
+  "ygorg|PASO-JP069",
   "ygorg|PASO-SC041",
   "ygo|100200300",
   "ygo|100295131",
@@ -204,14 +208,15 @@
   "2026-12-21"
  ],
  "live": false,
- "checked": "2026-12-22T01:42:15+00:00",
+ "checked": "2026-12-22T01:52:25+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-22T01:42:15+00:00",
-  "yugioh": "2026-12-22T01:42:15+00:00",
-  "spoilers": "2026-12-22T01:42:15+00:00",
-  "konami": "2026-12-22T01:42:15+00:00",
-  "sets": "2026-12-22T01:42:15+00:00"
+  "products": "2026-12-22T01:52:25+00:00",
+  "yugioh": "2026-12-22T01:52:25+00:00",
+  "spoilers": "2026-12-22T01:52:25+00:00",
+  "konami": "2026-12-22T01:52:25+00:00",
+  "sets": "2026-12-22T01:52:25+00:00",
+  "ygorg": "2026-12-22T01:52:25+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",

@@ -650,16 +650,27 @@
     "img": "https://cdn.ygorganization.com/2026/12/NoPigsAllowed.jpg"
    }
   ],
-  "https://ygorganization.com/the-two-remaining-cards-26tp-jp4": [
+  "https://ygorganization.com/the-two-remaining-cards-26tp-jp4": [],
+  "https://ygorganization.com/pride-and-soul-token-card-paso": [],
+  "https://ygorganization.com/chaossceptershmacc": [
    {
-    "number": "26TP-JP401",
-    "name": "Nun of Eternal Decay",
-    "img": "https://cdn.ygorganization.com/2026/12/TheSoulOfChange.png"
+    "number": "PASO-JP068",
+    "name": "Chaos Ultima",
+    "img": "https://cdn.ygorganization.com/2026/12/chaos-ultima.png"
    }
   ],
-  "https://ygorganization.com/pride-and-soul-token-card-paso": [],
-  "https://ygorganization.com/chaossceptershmacc": [],
-  "https://ygorganization.com/sun-god-support-paso": [],
+  "https://ygorganization.com/sun-god-support-paso": [
+   {
+    "number": "PASO-JP020",
+    "name": "Drillago, Drill Machine of the Sun God",
+    "img": "https://cdn.ygorganization.com/2026/12/DRILLAGO.png"
+   },
+   {
+    "number": "PASO-JP060",
+    "name": "Sun God Deunification",
+    "img": "https://cdn.ygorganization.com/2026/12/RA-THING.png"
+   }
+  ],
   "https://ygorganization.com/loyaltyandpride": [
    {
     "number": "PASO-JP032",
@@ -672,7 +683,14 @@
     "img": "https://cdn.ygorganization.com/2026/12/ToTheBitterEnd.png"
    }
   ],
-  "https://ygorganization.com/burningstreams": []
+  "https://ygorganization.com/burningstreams": [
+   {
+    "number": "PASO-JP069",
+    "name": "Burn Stream of Destruction",
+    "img": "https://cdn.ygorganization.com/2026/12/paso-jp069.png"
+   }
+  ]
  },
- "ygorg_base": true
+ "ygorg_base": true,
+ "ygorg_reader": 2
 }
