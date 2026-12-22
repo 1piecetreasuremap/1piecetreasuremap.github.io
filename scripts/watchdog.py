@@ -305,6 +305,18 @@ def _more(now, today, hm, reels, tt_start):
                 found.append(("idea-mac-" + x["id"], "the approved idea \"%s\" needs the Mac and has waited a day" % x["title"]))
         elif (x.get("stage") in ("new", "yes") and age >= 5 * 60) or (x.get("stage") == "sample" and not x.get("shown") and age >= 6 * 60):
             found.append(("idea-stuck-" + x["id"], "the approved idea \"%s\" hasn't moved for hours" % x["title"]))
+    # 3c5. Team boss on Discord (owner, 2026-12-22): this visit also wakes it if its own clock stopped
+    try:
+        import urllib.request
+        with urllib.request.urlopen(urllib.request.Request("https://team-boss.cloudfare-9bb.workers.dev",
+                                                           headers={"User-Agent": "watchdog"}), timeout=20) as r:
+            boss = json.load(r)
+    except Exception:
+        boss = {}
+    if boss.get("name") != "team-boss" or not 0 <= boss.get("minutes_since_ok", -1) <= 45:
+        found.append(("team-boss", "the Draw Phase boss on Discord isn't working (Cloudflare team-boss)"))
+    elif boss.get("stuck"):
+        found.append(("team-boss-stuck", "a job you started with the Draw Phase boss hasn't been finished for hours"))
     # 3d. Cloud scout (Claude, daily 6 AM): weekly/ideas/scout.md must carry a fresh "Updated: YYYY-MM-DD" line
     try:
         import re as _re
