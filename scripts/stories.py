@@ -9,7 +9,8 @@ import os
 
 import social
 
-ON = False  # True only after the owner has seen the sample
+ON = True  # owner, 2026-12-21, after the sample: "yeah, I think that makes sense ... just go ahead and do that"
+ALSO = ("20261222-042222-spoiler",)  # already live when this was switched on; the owner asked for its stories
 SIZE = (1080, 1920)
 KEEP_FREE = 25  # Instagram allows 100 posts a day, stories included: the last 25 are kept for the real posts
 
@@ -36,7 +37,7 @@ def prepare(q):
     """Makes the story pictures of posts still waiting for Instagram; they go online together with the post's pictures."""
     made = False
     for item in q if ON else []:
-        if item.get("ig") or item.get("stories") or item.get("tries", 0) >= 5:
+        if (item.get("ig") and item["id"] not in ALSO) or item.get("stories") or item.get("tries", 0) >= 5:
             continue
         # card carousels: the original uncropped photos, like Threads and TikTok
         pictures = item.get("images_other") or item.get("images") or [item.get("image", "")]
