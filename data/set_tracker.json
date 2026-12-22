@@ -710,20 +710,7 @@
     "reprint": false
    }
   ],
-  "https://ygorganization.com/loyaltyandpride": [
-   {
-    "number": "PASO-JP032",
-    "name": "Loyal Servant Harpie's Pet Dragon",
-    "img": "https://cdn.ygorganization.com/2026/12/ForeverLoyal.png",
-    "reprint": false
-   },
-   {
-    "number": "PASO-JP061",
-    "name": "Amazoness Pride",
-    "img": "https://cdn.ygorganization.com/2026/12/ToTheBitterEnd.png",
-    "reprint": false
-   }
-  ]
+  "https://ygorganization.com/thatinternisnotgonnahaveagoodtime": []
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
