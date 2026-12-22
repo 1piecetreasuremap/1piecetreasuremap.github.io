@@ -40,6 +40,19 @@ def run():
         done = item.setdefault("done", {})
         if item["at"] > now or (done.get("ig") and done.get("th") and done.get("kit")) or item.get("tries", 0) >= 3:
             continue
+        if any((item.get("pulled") or {}).get(k) for k in ("open", "dead")):
+            continue  # taken down (reel_watch.py)
+        if not item.get("checked") and not item.get("hold") and not any(done.values()):  # normally done days ahead
+            try:
+                import reel_watch
+                reel_watch.check_item(item)
+            except Exception as error:
+                print("Reel check: %s" % type(error).__name__)
+            if item.get("hold"):
+                _ask(item)
+                with open(STATE, "w", encoding="utf-8") as h:
+                    json.dump(items, h, indent=1, ensure_ascii=False)
+                continue
         import reel_post
         import saveflag
         errors = []

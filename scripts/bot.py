@@ -8,6 +8,7 @@ import urllib.request
 
 GUILD_ID = "1574850799199068343"  # the only server allowed
 API = "https://discord.com/api/v10"
+T0 = time.time()  # when this run started (reel_watch.py keeps inside the run's 10 minutes)
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 # Every bot message in #post-kit gets a "Done" button: one tap deletes only that message, at once
 # (the Cloudflare helper card-watch-worker/worker.js does it). Owner, 2026-12-21: "Add the button".
@@ -15,7 +16,7 @@ KIT = "1577917492481753122"
 # One place to talk (owner, 2026-12-22: "I could have just made one channel and talked to you from it"): alerts, answers, samples and
 # reminders go to #social-agent in the owner's private server; #post-kit only holds what they copy or share.
 TALK = "1584829185933971536"
-_TALK = re.compile(r"⚠️ \*\*|🔍 \*\*Checked|⏰ Reminder:|🔎 TikTok drafts|⏸️ \*\*|🔭 \*\*Scout|💡 \*\*")  # never a caption: those have no **
+_TALK = re.compile(r"⚠️ \*\*|🔍 \*\*Checked|⏰ Reminder:|🔎 TikTok drafts|⏸️ \*\*|🧹 \*\*|🔭 \*\*Scout|💡 \*\*")  # never a caption: those have no **
 
 
 def _is_talk(path, body):

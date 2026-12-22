@@ -150,7 +150,18 @@ def _weekly_build(now, reels):
             found.append(("silent-" + str(r.get("id")), "the reel \"%s\" was built WITHOUT a voice: tell the Social Agent to rebuild it before it posts"
                           % (r.get("label") or r.get("id"))))
     reel = _read("reel.json")
+    watch = _read("reel_watch.json")   # the reel checker (reel_watch.py, 2026-12-22): alive, and every live reel checked
+    if isinstance(watch, dict) and watch.get("ran"):
+        mins = lambda t: (now - datetime.strptime(t, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=ZoneInfo("UTC"))).total_seconds() / 60
+        if mins(watch["ran"]) > 90:
+            found.append(("reel-check-dead", "the reel checker hasn't run for %d min" % mins(watch["ran"])))
+        for key, r in watch.get("reels", {}).items():
+            if not r.get("done") and r.get("first") and 60 < mins(r["first"]) < 1440:
+                found.append(("reel-check-" + key, "a live reel could not be checked for over an hour (%s, %s)" % (key, r.get("why", ""))))
     for name, part in (("One Piece", reel), ("Yu-Gi-Oh!", reel.get("ygo", {}) if isinstance(reel, dict) else {})):
+        c3 = part.get("card3d") if isinstance(part, dict) else None
+        if isinstance(c3, dict) and str(c3.get("check", "ok")) != "ok" and c3.get("day") == now.strftime("%Y-%m-%d"):
+            found.append(("reel-check-mw-%s-%s" % (name, c3["day"]), "today's %s Market Watch reel posted without its check (%s)" % (name, c3["check"])))
         c3 = part.get("card3d") if isinstance(part, dict) else None
         if isinstance(c3, dict) and not c3.get("ok") and not c3.get("approved") and c3.get("day") == now.strftime("%Y-%m-%d"):
             found.append(("card3d-mw-%s-%s" % (name, c3["day"]), "today's %s Market Watch reel went out without all its 3D cards / sharper pictures (%s)"

@@ -261,6 +261,11 @@ def main():
         scheduled_reels.run_photos()
     except Exception as error:  # never stop the map
         print("Scheduled reels will be tried again: %s" % type(error).__name__)
+    try:  # before YouTube, so a bad reel never gets there
+        import reel_watch
+        reel_watch.run()
+    except Exception as error:  # never stop the map
+        print("Reel check will be tried again: %s: %s" % (type(error).__name__, error))
     try:
         import youtube
         youtube.run()

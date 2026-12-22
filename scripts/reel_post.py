@@ -110,6 +110,7 @@ def remember(up, down, then_day, now_day, game="op"):
     """Called when a daily Market Watch carousel is queued: keeps its moves for that game's reel."""
     state = _load()
     name, market, _ = GAME[game]
+    _part(state, game).pop("pulled", None)  # yesterday's takedown is closed
     _part(state, game).update(made=datetime.now(NY).strftime("%Y-%m-%d"),
                               input={"then": then_day, "now": now_day, "game": name, "market": market, "up": up[:4], "down": down[:4]})
     _save(state)
@@ -394,6 +395,18 @@ def post(mp4):
         wrong.append("3D cards missing (%s)" % (c3.get("why") or "no reason given"))
     if not voice:
         wrong.append("no voice")
+    bad = set()
+    if not approved:
+        try:  # the checker looks at the finished video itself: sound, black/frozen, prices, card pictures (2026-12-22)
+            import reel_check
+            found, notes = reel_check.faults(mp4, part["input"], game)
+            wrong += [f["what"] for f in found]
+            bad = {f["pid"] for f in found if f.get("pid")}
+            c3["check"] = "ok"
+            print("Reel check: %s %s" % (reel_check.words(found) or "good", notes or ""))
+        except Exception as error:  # can't check = posts as always; the live copy is checked after (reel_watch.py)
+            c3["check"] = "could not run: %s" % type(error).__name__
+            print("Reel check: could not run: %s: %s" % (type(error).__name__, error))
     if wrong and not approved and not any(part.get("done", {}).get(k) == today for k in ("ig", "th")):
         import hold
         tries, msg = held.get("tries", 0) + 1, held.get("msg")
@@ -405,6 +418,9 @@ def post(mp4):
                 tries = 1
 
         def keep(state):
+            if bad and tries == 1:  # a wrong card or price is left out of the rebuild
+                import reel_watch
+                reel_watch.drop(_part(state, game), bad)
             _part(state, game)["held"] = {"day": today, "tries": tries, "why": "; ".join(wrong), "url": url, "msg": msg,
                                           "card3d": c3, "voice": voice}
         _commit(keep, "%s on hold" % game)

@@ -146,10 +146,14 @@ def pending():
     reel = _read("reel.json", {})
     for part in (reel, reel.get("ygo", {})):
         y = part.get("youtube")
+        if any((part.get("pulled") or {}).get(k) for k in ("open", "dead")):  # taken down (reel_watch.py)
+            continue
         if y and y["day"] >= START and part.get("done", {}).get("ig") == y["day"]:
             out.append(dict(y, key=y["url"].rsplit("/", 1)[-1]))
     for item in _read("scheduled_reels.json", []):
         # duels never go to YouTube (owner, 2026-12-14, after Part 1 was blocked for the anime's audio: "never do it again")
+        if any((item.get("pulled") or {}).get(k) for k in ("open", "dead")):  # taken down (reel_watch.py)
+            continue
         if item.get("no_youtube") or item.get("label", "").startswith("Duel"):
             continue
         if item["at"][:10] >= START and item.get("done", {}).get("ig"):
