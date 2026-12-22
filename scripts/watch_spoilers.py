@@ -620,6 +620,10 @@ def ygorg_cards():
             cache[link] = _ygorg_article(fetch(link))
         code = (re.search(r"\[([A-Z0-9-]+)\]\s*$", title) or [None, ""])[1]
         for c in cache[link]:
+            # No Chinese printings (owner, 2026-12-21: "I would avoid this kind of posts" / "Drop it and clean up"): their
+            # pictures come from the Chinese Weibo account with a "最新情报 禁止转载" (no reposting) stamp.
+            if re.search(r"-(SC|TC)\d", c["number"]):
+                continue
             cards.append(dict(c, key="ygorg|" + c["number"], game="ygo", rarity="", region="TCG" if "-EN" in c["number"] else "OCG",
                               set=(sets.get(c["number"].split("-")[0]) if "-JP" in c["number"] else None or (c["number"].split("-")[0] or code, ""))[0]
                               if "-JP" in c["number"] and c["number"].split("-")[0] in sets else (c["number"].split("-")[0] or code),
