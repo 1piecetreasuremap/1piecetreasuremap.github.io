@@ -1185,7 +1185,7 @@
   "th": true,
   "kit": true,
   "tries": 0,
-  "tt": false,
+  "tt": true,
   "joined": "20261222-160237",
   "stories": [
    "posts/20261214-235549-photo-story-1.jpg"
