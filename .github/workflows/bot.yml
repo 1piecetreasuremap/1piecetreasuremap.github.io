@@ -14,6 +14,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # the newest save, not the one from when this run was queued (a waiting run reposted a card, 2026-12-22)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

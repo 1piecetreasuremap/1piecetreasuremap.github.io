@@ -268,6 +268,13 @@ def _save(q):
         json.dump(q[-60:], h, indent=1)
 
 
+def _plain(item):
+    """A queued caption without the trending hashtags scout.enrich() added later, so the same post is still recognised."""
+    cap = no_credit(item.get("caption")) or ""
+    tail = " ".join("#" + t for t in item.get("trend_tags") or [])
+    return cap[:-len(tail)].rstrip() if tail and cap.endswith(tail) else cap
+
+
 def _add(kind, caption, draw, count=1):
     try:
         import PIL  # noqa: F401
@@ -277,7 +284,7 @@ def _add(kind, caption, draw, count=1):
     # Never queue the same post twice (2026-12-20: a 2nd bot run queued the Pride and Soul card sheet and the Climax
     # tracker again, word for word, minutes after they went live). Same kind + same caption = already queued or posted.
     caption = no_credit(caption)
-    if any(i["id"].split("-", 2)[-1].rstrip("abcdefghij") == kind and no_credit(i.get("caption")) == caption[:2000] for i in _load()):
+    if any(i["id"].split("-", 2)[-1].rstrip("abcdefghij") == kind and _plain(i) == caption[:2000] for i in _load()):
         print("Social: same %s post is already queued or posted, so nothing was queued." % kind)
         return []  # [] = already there (callers treat it as done); None = could not be made
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
