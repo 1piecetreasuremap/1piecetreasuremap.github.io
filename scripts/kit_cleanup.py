@@ -58,5 +58,6 @@ def run():
     try:
         import kit_done
         kit_done.process()
+        kit_done.post_answers()
     except Exception as error:  # never stops the bot; tried again next run
         print("Done taps will be tried again: %s" % type(error).__name__)
