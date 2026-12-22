@@ -15,9 +15,17 @@ DONE_BUTTON = [{"type": 1, "components": [{"type": 2, "style": 2, "label": "Done
                                             "custom_id": "kitdone"}]}]
 
 
+# Alerts ("Tell the Social Agent") also get "Check it": one tap asks Claude to look into it; the Watchman picks it up on its
+# next run (within 2 h), fixes it and replies in #post-kit (owner, 2026-12-21: "put another button that sends back to you a
+# signal to check what's going on").
+ALERT_BUTTONS = [{"type": 1, "components": DONE_BUTTON[0]["components"] + [
+    {"type": 2, "style": 1, "label": "Check it", "emoji": {"name": "🔍"}, "custom_id": "kitcheck"}]}]
+
+
 def _with_done(path, body):
     if path == "/channels/%s/messages" % KIT and isinstance(body, dict) and "components" not in body:
-        body = dict(body, components=DONE_BUTTON)
+        alert = "Tell the Social Agent" in str(body.get("content", ""))
+        body = dict(body, components=ALERT_BUTTONS if alert else DONE_BUTTON)
     return body
 
 
