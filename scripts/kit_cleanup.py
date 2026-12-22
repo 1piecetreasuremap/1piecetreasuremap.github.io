@@ -61,3 +61,8 @@ def run():
         kit_done.post_answers()
     except Exception as error:  # never stops the bot; tried again next run
         print("Done taps will be tried again: %s" % type(error).__name__)
+    try:  # approved ideas (Mission Control): samples and answers from the cloud task go to #post-kit
+        import approved_ideas
+        approved_ideas.post()
+    except Exception as error:  # never stops the bot; tried again next run
+        print("Approved ideas will be tried again: %s" % type(error).__name__)

@@ -297,6 +297,14 @@ def _more(now, today, hm, reels, tt_start):
     checks = _read("check_requests.json") or {}
     if any(_ago(r.get("at"), now) >= 4 * 60 for r in checks.get("open", [])):
         found.append(("check-it-waiting", "a 🔍 Check it request has waited 4+ hours (is the Mac on? Watchman: check_requests.py)"))
+    # 3c4. Approved ideas (owner, 2026-12-22): the cloud task must pick each one up; a sample waiting for the owner is not late
+    for x in (_read("approved_ideas.json") or {}).get("open", []):
+        age = _ago(x.get("at"), now)
+        if x.get("cloud_note"):
+            if age >= 24 * 60:
+                found.append(("idea-mac-" + x["id"], "the approved idea \"%s\" needs the Mac and has waited a day" % x["title"]))
+        elif (x.get("stage") in ("new", "yes") and age >= 5 * 60) or (x.get("stage") == "sample" and not x.get("shown") and age >= 6 * 60):
+            found.append(("idea-stuck-" + x["id"], "the approved idea \"%s\" hasn't moved for hours" % x["title"]))
     # 3d. Cloud scout (Claude, daily 6 AM): weekly/ideas/scout.md must carry a fresh "Updated: YYYY-MM-DD" line
     try:
         import re as _re

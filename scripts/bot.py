@@ -79,7 +79,7 @@ def send_file(channel_id, path, content=""):
     return send_files(channel_id, [path], content)
 
 
-def send_files(channel_id, paths, content=""):
+def send_files(channel_id, paths, content="", components=None):
     """Post up to 10 pictures (with optional text) in one message."""
     import uuid
     token = os.environ.get("DISCORD_TOKEN", "").strip()
@@ -88,7 +88,7 @@ def send_files(channel_id, paths, content=""):
     edge = uuid.uuid4().hex
     names = [os.path.basename(p) for p in paths]
     payload = json.dumps(_with_done("/channels/%s/messages" % channel_id, {
-        "content": content, "allowed_mentions": {"parse": []},
+        "content": content, "allowed_mentions": {"parse": []}, **({"components": components} if components else {}),
         "attachments": [{"id": i, "filename": n} for i, n in enumerate(names)]}))
     body = ("--%s\r\nContent-Disposition: form-data; name=\"payload_json\"\r\nContent-Type: application/json\r\n\r\n%s\r\n"
             % (edge, payload)).encode()

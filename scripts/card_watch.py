@@ -889,6 +889,9 @@ def event(box=None, p=None):
     if p.get("custom_id") == "kitdone":  # #post-kit Done tap: only records the names (kit_done.py cleans strictly, later)
         import kit_done
         return kit_done.record(p.get("files"), p.get("videos"))
+    if re.fullmatch(r"idea(ok|no):\d{1,6}", str(p.get("custom_id", ""))):  # sample of an approved idea: Use it / Not this one
+        import approved_ideas
+        return approved_ideas.tap(p["custom_id"])
     if p.get("custom_id") == "kitcheck":  # #post-kit alert "Check it" tap: saved for the Watchman
         import kit_done
         return kit_done.record_check(p.get("text"), p.get("message"))

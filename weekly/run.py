@@ -243,6 +243,9 @@ def build(job):
     if job["kind"] == "selftest-3d":  # dry-run check of the 3D cards + upscaler on GitHub (2026-12-17); queues nothing
         import card3d
         return {"ok": True, "selftest": card3d.selftest()}
+    if job["kind"] == "idea-sample":  # sample of an idea the owner approved (2026-12-22); queues nothing
+        import idea_sample
+        return idea_sample.build(job["id"][5:])
     state = load(STATE_REL, {})
     kind, voice = job["kind"], job["voice"]
     c3f = os.path.join(HERE, "out", "card3d.json")  # written by card3d.py prep during the render (3D cards + upscale)
@@ -480,8 +483,11 @@ if __name__ == "__main__":
     if cmd == "due":
         print("yes" if due() else "no")
     elif cmd == "plan":
-        monday, jobs = plan(week)
         only = os.environ.get("ONLY", "").strip()
+        if re.fullmatch(r"idea-\d{1,6}", only):
+            monday, jobs = next_monday(now_ny().date()), [{"id": only, "kind": "idea-sample", "at": "", "date": "", "game": "", "voice": ""}]
+        else:
+            monday, jobs = plan(week)
         if only:
             jobs = [j for j in jobs if any(o.strip() in j["id"] for o in only.split(","))]
         if only == "selftest-3d":
