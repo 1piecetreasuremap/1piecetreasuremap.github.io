@@ -290,6 +290,10 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("kit-done-stuck", "a Done tap's files have waited a week (post not live everywhere yet?)"))
     if any(_ago(m.get("at"), now) >= 3 * 24 * 60 for m in taps.get("mac", [])):
         found.append(("kit-done-mac", "the Mac hasn't cleaned Done-tap copies for 3 days (Watchman: kit_done_mac.py)"))
+    # 3c3. "Check it" taps on alerts (owner, 2026-12-21): the Watchman (Mac, every 2 h) must answer them; 4 h open = it isn't
+    checks = _read("check_requests.json") or {}
+    if any(_ago(r.get("at"), now) >= 4 * 60 for r in checks.get("open", [])):
+        found.append(("check-it-waiting", "a 🔍 Check it request has waited 4+ hours (is the Mac on? Watchman: check_requests.py)"))
     # 3d. Cloud scout (Claude, daily 6 AM): weekly/ideas/scout.md must carry a fresh "Updated: YYYY-MM-DD" line
     try:
         import re as _re
