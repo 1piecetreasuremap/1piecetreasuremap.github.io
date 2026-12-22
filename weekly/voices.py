@@ -74,6 +74,9 @@ _SOUND = {"for": "four", "to": "two", "too": "two", "free": "three", "won": "one
 def digits(s, by_sound=False):
     """Every number in a text, words or digits, as one run of digits: "twenty-six hundred" = "2,600" = 2600, "four fifty-four" = "$4.54"."""
     s = re.sub(r"(?<=\d),(?=\d{3})", "", plain(s).lower())
+    # "three oh seven" = "$3.07" = "307": the oh was dropped, so good takes were refused (2026-12-22). Only between two numbers: never the Oh in Yu-Gi-Oh
+    s = re.sub(r"(?<=\d\.)0(?=[1-9]\b)", "0 ", s)
+    s = re.sub(r"\b(%s|\d+)([\s-]+)oh?(?=[\s-]+(?:%s|[1-9])\b)" % ("|".join([*_ONE, *_TEN]), "|".join(w for w in _ONE if 0 < _ONE[w] < 10)), r"\1\2zero", s)
     out, cur, last, base = [], None, "", 0
     for t in re.findall(r"\d+|[a-z]+", s):
         t = _ORD.get(t, t)
