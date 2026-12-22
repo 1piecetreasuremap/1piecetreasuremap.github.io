@@ -590,7 +590,7 @@ _KONAMI_PICS = {}  # printing number -> Konami's official picture, filled by sca
 # robots.txt allows normal readers on articles (it blocks /api/ only). The Cloudflare timer peeks at the feed every minute.
 YGORG_FEED = "https://ygorganization.com/feed/"
 YGORG_NUM = re.compile(r"\b([A-Z0-9]{2,6}-(?:JP|EN|SC|KR|AE)\d{3})\b")
-YGORG_READER = 2  # raise it when _ygorg_article changes: every article still in the feed is read again
+YGORG_READER = 3  # raise it when _ygorg_article changes: every article still in the feed is read again
 
 
 def ygorg_cards():
@@ -629,13 +629,19 @@ def ygorg_cards():
             # pictures come from the Chinese Weibo account with a "最新情报 禁止转载" (no reposting) stamp.
             if re.search(r"-(SC|TC)\d", c["number"]):
                 continue
-            cards.append(dict(c, key="ygorg|" + c["number"], game="ygo", rarity="", region="TCG" if "-EN" in c["number"] else "OCG",
+            if c.get("file"):  # cut from a picture with several cards ("|cut": seen apart from the time it was skipped)
+                c = dict(c, img="file://" + os.path.abspath(os.path.join(CUTS, c["file"])))
+            cards.append(dict(c, key="ygorg|" + c["number"] + ("|cut" if c.get("file") else ""), game="ygo", rarity="", region="TCG" if "-EN" in c["number"] else "OCG",
                               set=(sets.get(c["number"].split("-")[0]) if "-JP" in c["number"] else None or (c["number"].split("-")[0] or code, ""))[0]
-                              if "-JP" in c["number"] and c["number"].split("-")[0] in sets else (c["number"].split("-")[0] or code),
+                              if "-JP" in c["number"] and c["number"].split("-")[0] in sets else (_pack_name(c["number"]) or c["number"].split("-")[0] or code),
                               date=sets[c["number"].split("-")[0]][1] if "-JP" in c["number"] and c["number"].split("-")[0] in sets else "",
                               quiet=first))
     for link in [l for l in cache if l not in feed]:  # forget articles that left the feed
         cache.pop(link)
+    keep = {c["file"] for v in cache.values() for c in v if c.get("file")} | {c["file"] for c in load().get("pending", []) if c.get("file")}
+    for name in os.listdir(CUTS) if os.path.isdir(CUTS) else []:
+        if name not in keep:
+            os.remove(os.path.join(CUTS, name))
     data["ygorg_base"] = True
     save_sets(data)
     return cards
@@ -651,17 +657,131 @@ def _ygorg_article(page):
         if not tag:
             continue
         lines = [clean(re.sub(r"<[^>]+>", "", l), 300) for l in re.split(r"<br\s*/?>|</p>|</div>", block[tag.end():])]
-        heads = [l for l in lines if YGORG_NUM.match(l)]
-        if len({YGORG_NUM.match(l).group(1) for l in heads}) != 1:  # none, or one picture for several cards
+        heads = list({YGORG_NUM.match(l).group(1): l for l in lines if YGORG_NUM.match(l)}.values())
+        if not heads:
+            continue
+        if len(heads) > 1:  # one picture, several cards: cut apart (owner, 2026-12-21: "can't you just cut them and post them?")
+            group = [dict(zip(("number", "name", "reprint"), _ygorg_head(l))) for l in heads]
+            if all(c["name"] for c in group) and not any(re.search(r"-(SC|TC)\d", c["number"]) for c in group):
+                out += _cut_cards(group, _ygorg_full(html.unescape(tag.group(1))))
             continue
         size = [re.search(r'\b%s="(\d+)"' % side, tag.group(0)) for side in ("width", "height")]
         if all(size) and not 1.3 <= int(size[1].group(1)) / max(1, int(size[0].group(1))) <= 1.6:
-            continue  # not the shape of one card (a screenshot, two cards side by side): exact pictures only
-        number = YGORG_NUM.match(heads[0]).group(1)
-        name = _ygorg_name(heads[0][len(number):])
+            continue  # not the shape of one card (a screenshot): exact pictures only
+        number, name, reprint = _ygorg_head(heads[0])
         if name:
-            out.append({"number": number, "name": name, "img": _ygorg_full(html.unescape(tag.group(1)))})
+            out.append({"number": number, "name": name, "img": _ygorg_full(html.unescape(tag.group(1))), "reprint": reprint})
     return out
+
+
+def _ygorg_head(line):
+    """(number, English name, is it a reprint) from the line under a picture."""
+    number = YGORG_NUM.match(line).group(1)
+    rest, n = re.subn(r"\s*[\[(]\s*reprint\s*[\])]", "", line[len(number):], flags=re.I)
+    return number, _ygorg_name(rest), bool(n)
+
+
+CUTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "cut_pics")
+
+
+def _card_boxes(im, count):
+    """The boxes of `count` whole cards standing side by side on a plain background, left to right, or [] when it isn't
+    clearly that. The soft shadow around a card is left out."""
+    im = im.convert("RGB")
+    w, h = im.size
+    px = im.load()
+    ground = [px[2, y] for y in range(h)]  # the background, row by row (it can fade from top to bottom)
+
+    def off(x, y):
+        return sum(abs(a - b) for a, b in zip(px[x, y], ground[y]))
+
+    def runs(marks, least):
+        out, start = [], None
+        for i, on in enumerate(list(marks) + [False]):
+            if on and start is None:
+                start = i
+            elif not on and start is not None:
+                if i - start >= least:
+                    out.append((start, i))
+                start = None
+        return out
+
+    def trim(values):  # steps from the outside in to the card's real edge, past the shadow
+        peak, edge = 0, None
+        for i, v in enumerate(values):
+            if v > 250 and edge is None:
+                edge = i
+            if edge is not None and v < peak * .6:
+                return i  # shadow outside, then the card's thin light edge
+            peak = max(peak, v)
+        return edge
+    ys = range(h // 5, h * 4 // 5, 3)
+    boxes = []
+    for a, b in runs([sum(off(x, y) > 40 for y in ys) > .1 * len(ys) for x in range(w)], w * .08):
+        xs = range(a + (b - a) // 5, b - (b - a) // 5, 3)
+        tall = runs([sum(off(x, y) > 40 for x in xs) > .1 * len(xs) for y in range(h)], h * .3)
+        if len(tall) != 1:
+            return []
+        top, bottom = tall[0]
+        mid = lambda v: sorted(v)[len(v) // 2]
+        col, row = (lambda x: mid([off(x, y) for y in ys])), (lambda y: mid([off(x, y) for x in xs]))
+        n = max(4, round((b - a) * .035))
+        cut = [trim(v) for v in ([col(a + i) for i in range(n)], [row(top + i) for i in range(n)],
+                                 [col(b - 1 - i) for i in range(n)], [row(bottom - 1 - i) for i in range(n)])]
+        if None in cut:
+            return []
+        box = (a + cut[0], top + cut[1], b - cut[2], bottom - cut[3])
+        if not 1.40 <= (box[3] - box[1]) / (box[2] - box[0]) <= 1.52:
+            return []
+        boxes.append(box)
+    return boxes if len(boxes) == count else []
+
+
+def _cut_cards(group, url):
+    """Cuts one picture with several cards into one picture per card (data/cut_pics/). The article lists the cards in the
+    picture's order; every card that YGOPRODeck knows is also compared with its artwork. Any doubt = no card is used."""
+    import io
+    from PIL import Image
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "weekly"))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            im = Image.open(io.BytesIO(r.read())).convert("RGB")
+        boxes = _card_boxes(im, len(group))
+        if not boxes:
+            print("Spoilers: %s could not be cut apart safely, waiting for single pictures." % ", ".join(c["number"] for c in group))
+            return []
+        parts = [im.crop(b) for b in boxes]
+        from card_check import fingerprint, distance
+        for i, c in enumerate(group):
+            try:
+                info = json.loads(fetch("https://db.ygoprodeck.com/api/v7/cardinfo.php?misc=yes&name=" + urllib.parse.quote(c["name"])))["data"][0]
+            except (bot.BotError, KeyError, IndexError, ValueError):
+                continue  # a brand new card: nothing to compare with
+            if info.get("misc_info", [{}])[0].get("tcg_date", "9999") <= ny_today().isoformat():
+                c["text_from"], c["sheet"] = "en", _ygopro_sheet(info)  # already out in English: the official text
+            arts = []
+            for ci in info["card_images"]:
+                with urllib.request.urlopen(urllib.request.Request(ci["image_url"], headers=UA), timeout=30) as r:
+                    arts.append(fingerprint(Image.open(io.BytesIO(r.read()))))
+            score = [min(distance(fingerprint(p), a) for a in arts) for p in parts]
+            if score.index(min(score)) != i:
+                print("Spoilers: the cut picture of %s doesn't match its artwork, waiting for single pictures." % c["number"])
+                return []
+        os.makedirs(CUTS, exist_ok=True)
+        for c, p in zip(group, parts):
+            c["file"] = c["number"] + ".jpg"
+            p.save(os.path.join(CUTS, c["file"]), quality=97, subsampling=0)
+        print("Spoilers: cut one picture into %s." % ", ".join(c["number"] for c in group))
+        return group
+    except Exception as error:
+        print("Spoilers: %s not cut (%s), waiting." % (url.rsplit("/", 1)[-1], type(error).__name__))
+        return []
+
+
+def _pack_name(number):
+    """26TP-JP401 -> "Tournament Pack 2026 Vol.4" (these small packs have no set list)."""
+    m = re.match(r"(\d\d)(TP|WP)-JP(\d)\d\d$", number)
+    return "%s Pack 20%s Vol.%s" % ("Tournament" if m.group(2) == "TP" else "Winner's", m.group(1), m.group(3)) if m else ""
 
 
 def _ygorg_name(line):
@@ -863,7 +983,7 @@ def caption(cards):
         lines.append("📅 Release: " + first["date"])
 
     def one(c):
-        extra = [x for x in (c.get("rarity"), c.get("art") or ("Parallel art" if c.get("parallel") else "")) if x]
+        extra = [x for x in (c.get("rarity"), c.get("art") or ("Parallel art" if c.get("parallel") else ""), "Reprint" if c.get("reprint") else "") if x]
         num = " (%s)" % c["number"] if c.get("number") and c["number"] != c["name"] else ""
         return "%s%s%s" % (c["name"], num, " · " + ", ".join(extra) if extra else "")
     body = ("\n".join("• " + one(c) for c in cards)) if many else one(first)
@@ -1085,6 +1205,8 @@ def check(yes):
     made = 0
     # Yu-Gi-Oh! cards wait for their English text (card sheet only); card backs / unreadable pictures wait
     ready = [c for c in state["pending"] if c.get("sheet") and not looks_like_back(c)]  # both games: card sheet only
+    short = {c["set"] for c in state["pending"] if c.get("file") and c not in ready}  # cards cut from one picture post together
+    ready = [c for c in ready if not (c.get("file") and c["set"] in short)]
     for cards in group(ready):
         if made >= MAX_POSTS_PER_RUN or posted_today(state) >= MAX_POSTS_PER_DAY:
             break
@@ -1105,7 +1227,7 @@ def check(yes):
     print("Spoilers: %d post(s) queued, %d card(s) still waiting." % (made, len(state["pending"])))
     try:  # the set tracker: one updated picture post per set whenever its revealed cards change (owner, 2026-12-20)
         # reveals from any source count for the tracker (2026-12-21: Konami-only reveals got no tracker)
-        reveal = {"set|" + c["number"] for c in new if c["game"] == "ygo" and c.get("number")}
+        reveal = {"set|" + c["number"] for c in new if c["game"] == "ygo" and c.get("number") and not _pack_name(c["number"])}
         post_trackers(reveal | set(load_sets().get("waiting_new", [])), MAX_POSTS_PER_RUN - made)
     except Exception as error:
         print("Tracker: skipped this run (%s)." % error)

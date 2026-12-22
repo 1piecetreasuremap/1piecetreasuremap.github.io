@@ -615,7 +615,7 @@ def card_sheet_html(card):
     pill = ("<div class='pill' style='top:262px'>%s: %s</div>" % ("Japan release" if ocg else "Release", esc(card["date"]))) if card.get("date") else ""
     body = """
 <div class='glow'></div>
-<div class='kick' style='top:84px'>NEW CARD &nbsp;·&nbsp; %s</div>
+<div class='kick' style='top:84px'>%s &nbsp;·&nbsp; %s</div>
 <div class='setname' style='top:%dpx;font-size:%dpx'>%s</div>
 %s
 <div style='position:absolute;top:352px;left:60px;right:60px;height:2px;background:#5a6482'></div>
@@ -630,7 +630,7 @@ def card_sheet_html(card):
 <div style='position:absolute;left:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s</div>
 <div style='position:absolute;right:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s</div>
 <div class='legal2'>%s</div>
-""" % (region, 136 + (92 - _set_size(card.get("set", ""))) // 2, _set_size(card.get("set", "")), esc(card.get("set", "")),
+""" % ("REPRINT" if card.get("reprint") else "NEW CARD", region, 136 + (92 - _set_size(card.get("set", ""))) // 2, _set_size(card.get("set", "")), esc(card.get("set", "")),
        pill, esc(card["img"]), nsize, esc(nm), esc(sh["line"]),
        esc(sh.get("stats", "")), size, text,
        " &nbsp;·&nbsp; ".join(x for x in (esc(card.get("number", "")), "official Japanese card" if ocg else "") if x),
