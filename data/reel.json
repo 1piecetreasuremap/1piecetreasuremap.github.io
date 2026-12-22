@@ -1,84 +1,84 @@
 {
- "made": "2026-12-21",
+ "made": "2026-12-22",
  "input": {
-  "then": "Dec 20",
-  "now": "Dec 21",
+  "then": "Dec 21",
+  "now": "Dec 22",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Sabo (Alternate Art)",
-    "number": "OP15-046",
-    "percent": 44.23676012461059,
-    "before": 6.42,
-    "now": 9.26,
-    "pid": 685391,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685391_in_1000x1000.jpg"
+    "name": "Gol.D.Roger (Store Tournament 2025 Vol. 4)",
+    "number": "P-107",
+    "percent": 38.24662813102118,
+    "before": 10.38,
+    "now": 14.35,
+    "pid": 668182,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668182_in_1000x1000.jpg"
    },
    {
-    "name": "Gol.D.Roger (064) (Alternate Art)",
-    "number": "OP13-064",
-    "percent": 19.24564796905223,
-    "before": 20.68,
-    "now": 24.66,
-    "pid": 657326,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657326_in_1000x1000.jpg"
+    "name": "Kouzuki Oden (Premium Card Collection -Best Selection Vol. 5-)",
+    "number": "OP13-063",
+    "percent": 37.78625954198472,
+    "before": 10.48,
+    "now": 14.44,
+    "pid": 657824,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657824_in_1000x1000.jpg"
    },
    {
     "name": "Nefeltari Vivi",
     "number": "EB04-025",
-    "percent": 18.655097613882848,
-    "before": 4.61,
-    "now": 5.47,
+    "percent": 36.380255941499094,
+    "before": 5.47,
+    "now": 7.46,
     "pid": 668670,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/668670_in_1000x1000.jpg"
    },
    {
-    "name": "Lucy (Alternate Art)",
-    "number": "OP15-002",
-    "percent": 16.48093841642228,
-    "before": 17.05,
-    "now": 19.86,
-    "pid": 685339,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685339_in_1000x1000.jpg"
+    "name": "Sabo (Alternate Art)",
+    "number": "OP15-046",
+    "percent": 20.842332613390926,
+    "before": 9.26,
+    "now": 11.19,
+    "pid": 685391,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685391_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Love-Love Mellow",
-    "number": "ST03-017",
-    "percent": -30.241051862673476,
-    "before": 13.69,
-    "now": 9.55,
-    "pid": 421695,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/421695_in_1000x1000.jpg"
+    "name": "Mr.1(Daz.Bonez) (Full Art)",
+    "number": "ST38-009",
+    "percent": -48.470588235294116,
+    "before": 4.25,
+    "now": 2.19,
+    "pid": 739382,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739382_in_1000x1000.jpg"
    },
    {
-    "name": "Merry Go - P-142 (Premium Card Collection -Live Action Edition Vol.2 Straw Hat C",
-    "number": "P-142",
-    "percent": -24.961240310077525,
-    "before": 6.45,
-    "now": 4.84,
-    "pid": 690675,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/690675_in_1000x1000.jpg"
+    "name": "Mr.3(Galdino) (Full Art)",
+    "number": "ST38-011",
+    "percent": -21.014492753623177,
+    "before": 2.76,
+    "now": 2.18,
+    "pid": 739384,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739384_in_1000x1000.jpg"
    },
    {
-    "name": "Nico Robin",
-    "number": "OP18-031",
-    "percent": -22.869955156950674,
-    "before": 2.23,
-    "now": 1.72,
-    "pid": 712892,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712892_in_1000x1000.jpg"
+    "name": "Fullalead (Winner Pack 2026 Vol. 4)",
+    "number": "OP09-099",
+    "percent": -17.152103559870543,
+    "before": 3.09,
+    "now": 2.56,
+    "pid": 722632,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/722632_in_1000x1000.jpg"
    },
    {
-    "name": "Ms. All Sunday",
-    "number": "ST38-003",
-    "percent": -20.494699646643113,
-    "before": 2.83,
-    "now": 2.25,
-    "pid": 738554,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/738554_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (007)",
+    "number": "ST37-007",
+    "percent": -15.245478036175717,
+    "before": 3.87,
+    "now": 3.28,
+    "pid": 738541,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/738541_in_1000x1000.jpg"
    }
   ]
  },
