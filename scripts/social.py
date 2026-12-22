@@ -949,6 +949,29 @@ def tiktok_parts(caption):
     return title, tiktok_text(rest)
 
 
+def _tt_fit(item):
+    """TikTok photo drafts take at most 1080x1920 (Dec 22: 1125x2000 pictures got picture_size_check_failed 5 times).
+    Bigger pictures get a same-shape, smaller copy next to them (the original is never touched); returns site paths."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    out = []
+    for rel in item.get("images_other") or item.get("images") or [item["image"]]:
+        try:
+            from PIL import Image
+            with Image.open(os.path.join(root, rel)) as im:
+                w, h = im.size
+                if w <= 1080 and h <= 1920:
+                    out.append(rel)
+                    continue
+                fit = rel[:-4] + "-tt.jpg"
+                if not os.path.exists(os.path.join(root, fit)):
+                    s = min(1080 / w, 1920 / h)
+                    im.convert("RGB").resize((max(1, int(w * s)), max(1, int(h * s))), Image.LANCZOS).save(os.path.join(root, fit), "JPEG", quality=92)
+                out.append(fit)
+        except Exception:  # no local file or no Pillow: send the original as before
+            out.append(rel)
+    return out
+
+
 def tiktok_draft(urls, caption, token):
     """Sends the pictures to the TikTok inbox as a photo draft WITH title + caption; the owner taps Post
     (owner, 2026-12-14: "only post the cariusels and i will post the video")."""
@@ -1038,10 +1061,13 @@ def publish():
                     tt_token = tiktok_token()
                 if not tt_token:
                     raise RuntimeError("no TikTok key")
+                tt_urls = [BASE_URL + r for r in _tt_fit(item)]
                 if DRY:
-                    print("DRY_RUN would send a TikTok photo draft (%s): %d pictures, title %r" % (item["id"], len(others), tiktok_parts(item["caption"])[0]))
+                    print("DRY_RUN would send a TikTok photo draft (%s): %d pictures, title %r" % (item["id"], len(tt_urls), tiktok_parts(item["caption"])[0]))
+                elif not all(_live(u) for u in tt_urls):
+                    print("TikTok: waiting for the resized pictures to go online (%s)." % item["id"])  # not counted as a try
                 else:
-                    tiktok_draft(others, item["caption"], tt_token)
+                    tiktok_draft(tt_urls, item["caption"], tt_token)
                     item["tt"] = True
                     saveflag.mark_queue(item["id"], "tt", item)  # saved at once: never sent twice
                     print("TikTok: photo draft sent (%s)." % item["id"])

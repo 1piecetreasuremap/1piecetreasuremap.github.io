@@ -3,8 +3,9 @@
   {
    "id": "20261222175506",
    "at": "2026-12-22T17:55:06Z",
-   "text": "⚠️ TikTok draft failed (20261221-200906-photo), so here is the TikTok text. Tell the Social Agent.",
-   "message": "1584992473116180542"
+   "text": "\u26a0\ufe0f TikTok draft failed (20261221-200906-photo), so here is the TikTok text. Tell the Social Agent.",
+   "message": "1584992473116180542",
+   "answer": "TikTok turned down this post's pictures because they were a little bigger than its 1080 by 1920 limit \u2192 the bot now makes a TikTok-sized copy of any picture that is too big (same look, just smaller). The bot retries on its next run."
   }
  ]
 }
