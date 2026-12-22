@@ -687,9 +687,41 @@ def add_texts(cards):
         elif c.get("number") and c.get("img") and not c.get("quiet") and "ygo:" + c["number"] not in have:
             todo.append({"number": "ygo:" + c["number"], "game": "ygo", "kind": "YGO CARD", "name": c["name"], "image": c["img"], "since": stamp})
             have.add("ygo:" + c["number"])
-    if len(have) != len({t.get("number") for t in op_lists._read(op_lists.TODO, [])}):
+    _todo_pictures(todo)
+    if todo != op_lists._read(op_lists.TODO, []):
         with open(op_lists.TODO, "w", encoding="utf-8") as h:
             json.dump(todo, h, ensure_ascii=False, indent=1)
+
+
+PICS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "translate_pics")
+
+
+def _todo_pictures(todo):
+    """The cloud translator can't download pictures from outside sites (its network policy denied
+    cdn.ygorganization.com, 2026-12-21; owner: "Go ahead"). So the bot saves each Yu-Gi-Oh! todo picture in the repo
+    (data/translate_pics/, committed with data/) and the item's "file" points to it. Pictures of finished items go."""
+    os.makedirs(PICS, exist_ok=True)
+    keep = set()
+    for t in todo:
+        if t.get("kind") != "YGO CARD" or not t.get("image"):
+            continue
+        name = re.sub(r"[^A-Za-z0-9_-]+", "_", t["number"]) + ".jpg"
+        keep.add(name)
+        path = os.path.join(PICS, name)
+        if not os.path.exists(path):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(t["image"], headers=BOT_UA), timeout=30) as r:
+                    data = r.read()
+                if len(data) > 5000:
+                    with open(path, "wb") as h:
+                        h.write(data)
+            except Exception as error:
+                print("Translate picture not saved yet (%s): %s" % (t["number"], type(error).__name__))
+        if os.path.exists(path):
+            t["file"] = "data/translate_pics/" + name
+    for name in os.listdir(PICS):
+        if name not in keep:
+            os.remove(os.path.join(PICS, name))
 
 
 def _photo(pages, paths):
@@ -722,6 +754,16 @@ def scan():
         add_texts([c for c in found if c["game"] == "ygo" and not c.get("sheet")])
     except Exception as error:
         problems.append("Texts: %s" % error)
+    try:  # every run, even with no new cards: waiting Yu-Gi-Oh! todo items get their repo picture copy
+        import op_lists
+        todo = op_lists._read(op_lists.TODO, [])
+        before = json.dumps(todo)
+        _todo_pictures(todo)
+        if json.dumps(todo) != before:
+            with open(op_lists.TODO, "w", encoding="utf-8") as h:
+                json.dump(todo, h, ensure_ascii=False, indent=1)
+    except Exception as error:
+        problems.append("Translate pictures: %s" % error)
     try:  # One Piece card sheets: English list text, else Japanese text + Claude's translation
         op_lists.attach([c for c in found if c["game"] == "op"])
     except Exception as error:
