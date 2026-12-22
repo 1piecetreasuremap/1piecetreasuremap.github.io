@@ -103,6 +103,8 @@
   "set|RC05-JP054",
   "set|RC05-JP066",
   "ygorg|26TP-JP401",
+  "ygorg|26TP-JP401|cut",
+  "ygorg|26TP-JP402|cut",
   "ygorg|PASCO-SC064",
   "ygorg|PASO-JP020",
   "ygorg|PASO-JP032",
@@ -205,18 +207,19 @@
   "2026-12-20",
   "2026-12-21",
   "2026-12-21",
+  "2026-12-21",
   "2026-12-21"
  ],
  "live": false,
- "checked": "2026-12-22T04:12:10+00:00",
+ "checked": "2026-12-22T04:23:11+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-22T04:12:10+00:00",
-  "yugioh": "2026-12-22T04:12:10+00:00",
-  "spoilers": "2026-12-22T04:12:10+00:00",
-  "konami": "2026-12-22T04:12:10+00:00",
-  "sets": "2026-12-22T04:12:10+00:00",
-  "ygorg": "2026-12-22T04:12:10+00:00"
+  "products": "2026-12-22T04:23:11+00:00",
+  "yugioh": "2026-12-22T04:23:11+00:00",
+  "spoilers": "2026-12-22T04:23:11+00:00",
+  "konami": "2026-12-22T04:22:22+00:00",
+  "sets": "2026-12-22T04:22:22+00:00",
+  "ygorg": "2026-12-22T04:22:22+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -227,6 +230,7 @@
   "blue-eyes chaos maximum dragon",
   "burn stream of destruction",
   "bystial magnamhut",
+  "card of the soul",
   "chaos ruler, the chaotic magical dragon",
   "chaos ultima",
   "conviction of the unchained",
@@ -275,6 +279,7 @@
   "neo blue-eyes hyper ultimate dragon",
   "neo chaos form",
   "noh-p.u.n.k. ze amin",
+  "nun of eternal decay",
   "pandemic infection",
   "piña circle",
   "piña dive",
@@ -294,5 +299,9 @@
   "white-horned buster dragon",
   "wicked canon",
   "zero satisfaction"
+ ],
+ "numbers": [
+  "26TP-JP401",
+  "26TP-JP402"
  ]
 }

@@ -642,55 +642,82 @@
    {
     "number": "PASO-SC041",
     "name": "Cielo, the Heaven of Raise Moon - All In!",
-    "img": "https://cdn.ygorganization.com/2026/12/ALLIN.jpg"
+    "img": "https://cdn.ygorganization.com/2026/12/ALLIN.jpg",
+    "reprint": false
    },
    {
     "number": "PASCO-SC064",
     "name": "The Glittering Lights of Raise Moon",
-    "img": "https://cdn.ygorganization.com/2026/12/NoPigsAllowed.jpg"
+    "img": "https://cdn.ygorganization.com/2026/12/NoPigsAllowed.jpg",
+    "reprint": false
    }
   ],
-  "https://ygorganization.com/the-two-remaining-cards-26tp-jp4": [],
+  "https://ygorganization.com/the-two-remaining-cards-26tp-jp4": [
+   {
+    "number": "26TP-JP401",
+    "name": "Nun of Eternal Decay",
+    "reprint": false,
+    "file": "26TP-JP401.jpg"
+   },
+   {
+    "number": "26TP-JP402",
+    "name": "Card of the Soul",
+    "reprint": true,
+    "text_from": "en",
+    "sheet": {
+     "line": "Normal Spell Card",
+     "stats": "",
+     "text": "Look at your Deck, and if you do, you can add 1 monster from your Deck to your hand, whose sum of ATK and DEF equals your LP. You can only activate 1 \"Card of the Soul\" per turn."
+    },
+    "file": "26TP-JP402.jpg"
+   }
+  ],
   "https://ygorganization.com/pride-and-soul-token-card-paso": [],
   "https://ygorganization.com/chaossceptershmacc": [
    {
     "number": "PASO-JP068",
     "name": "Chaos Ultima",
-    "img": "https://cdn.ygorganization.com/2026/12/chaos-ultima.png"
+    "img": "https://cdn.ygorganization.com/2026/12/chaos-ultima.png",
+    "reprint": false
    }
   ],
   "https://ygorganization.com/sun-god-support-paso": [
    {
     "number": "PASO-JP020",
     "name": "Drillago, Drill Machine of the Sun God",
-    "img": "https://cdn.ygorganization.com/2026/12/DRILLAGO.png"
+    "img": "https://cdn.ygorganization.com/2026/12/DRILLAGO.png",
+    "reprint": false
    },
    {
     "number": "PASO-JP060",
     "name": "Sun God Deunification",
-    "img": "https://cdn.ygorganization.com/2026/12/RA-THING.png"
+    "img": "https://cdn.ygorganization.com/2026/12/RA-THING.png",
+    "reprint": false
    }
   ],
   "https://ygorganization.com/loyaltyandpride": [
    {
     "number": "PASO-JP032",
     "name": "Loyal Servant Harpie's Pet Dragon",
-    "img": "https://cdn.ygorganization.com/2026/12/ForeverLoyal.png"
+    "img": "https://cdn.ygorganization.com/2026/12/ForeverLoyal.png",
+    "reprint": false
    },
    {
     "number": "PASO-JP061",
     "name": "Amazoness Pride",
-    "img": "https://cdn.ygorganization.com/2026/12/ToTheBitterEnd.png"
+    "img": "https://cdn.ygorganization.com/2026/12/ToTheBitterEnd.png",
+    "reprint": false
    }
   ],
   "https://ygorganization.com/burningstreams": [
    {
     "number": "PASO-JP069",
     "name": "Burn Stream of Destruction",
-    "img": "https://cdn.ygorganization.com/2026/12/paso-jp069.png"
+    "img": "https://cdn.ygorganization.com/2026/12/paso-jp069.png",
+    "reprint": false
    }
   ]
  },
  "ygorg_base": true,
- "ygorg_reader": 2
+ "ygorg_reader": 3
 }
