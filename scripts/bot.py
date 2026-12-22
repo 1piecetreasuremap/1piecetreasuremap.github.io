@@ -1,6 +1,7 @@
 """Discord helper for the scheduled jobs. The token comes from the DISCORD_TOKEN secret."""
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -11,6 +12,17 @@ DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 # Every bot message in #post-kit gets a "Done" button: one tap deletes only that message, at once
 # (the Cloudflare helper card-watch-worker/worker.js does it). Owner, 2026-12-21: "Add the button".
 KIT = "1577917492481753122"
+# One place to talk (owner, 2026-12-22: "I could have just made one channel and talked to you from it"): alerts, answers, samples and
+# reminders go to #social-agent in the owner's private server; #post-kit only holds what they copy or share.
+TALK = "1584829185933971536"
+_TALK = re.compile(r"⚠️ \*\*|🔍 \*\*Checked|⏰ Reminder:|🔎 TikTok drafts|⏸️ \*\*|🔭 \*\*Scout|💡 \*\*")  # never a caption: those have no **
+
+
+def _is_talk(path, body):
+    text = str((body or {}).get("content", "")) if isinstance(body, dict) else ""
+    return path == "/channels/%s/messages" % KIT and bool(_TALK.match(text) or "Tell the Social Agent" in text)
+
+
 DONE_BUTTON = [{"type": 1, "components": [{"type": 2, "style": 2, "label": "Done", "emoji": {"name": "✅"},
                                             "custom_id": "kitdone"}]}]
 
@@ -23,7 +35,7 @@ ALERT_BUTTONS = [{"type": 1, "components": DONE_BUTTON[0]["components"] + [
 
 
 def _with_done(path, body):
-    if path == "/channels/%s/messages" % KIT and isinstance(body, dict) and "components" not in body:
+    if path in ("/channels/%s/messages" % KIT, "/channels/%s/messages" % TALK) and isinstance(body, dict) and "components" not in body:
         alert = "Tell the Social Agent" in str(body.get("content", ""))
         body = dict(body, components=ALERT_BUTTONS if alert else DONE_BUTTON)
     return body
@@ -39,6 +51,11 @@ def call(method, path, body=None):
         raise BotError("The DISCORD_TOKEN secret is missing.")
     if method == "POST":
         body = _with_done(path, body)
+        if _is_talk(path, body):
+            try:
+                return call(method, "/channels/%s/messages" % TALK, body)
+            except BotError as error:  # an alert is never lost: the post kit gets it instead
+                print("#social-agent not reached (%s), sent to #post-kit." % error)
     data = None if body is None else json.dumps(body).encode()
     for _ in range(3):
         request = urllib.request.Request(API + path, data=data, method=method, headers={

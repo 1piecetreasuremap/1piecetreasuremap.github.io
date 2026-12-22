@@ -1113,7 +1113,7 @@ def publish():
                     try:
                         import bot
                         channel = _kit_id()
-                        bot.call("POST", "/channels/%s/messages" % channel, {"content": "⚠️ TikTok draft failed (%s), so here is the TikTok text. Tell the Social Agent." % item["id"], "allowed_mentions": {"parse": []}})
+                        bot.call("POST", "/channels/%s/messages" % channel, {"content": "⚠️ TikTok draft failed (%s), its TikTok text is in the post kit. Tell the Social Agent." % item["id"], "allowed_mentions": {"parse": []}})
                         bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
                     except Exception as kit_error:
                         print("Post kit: TikTok text not sent: %s" % type(kit_error).__name__)
