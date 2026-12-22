@@ -27,6 +27,7 @@ def run():
         return
     now = datetime.now(NY).strftime("%Y-%m-%d %H:%M")
     for item in items:
+        item["caption"] = social.no_credit(item.get("caption", ""))
         done = item.setdefault("done", {})
         if item["at"] > now or (done.get("ig") and done.get("th") and done.get("kit")) or item.get("tries", 0) >= 3:
             continue

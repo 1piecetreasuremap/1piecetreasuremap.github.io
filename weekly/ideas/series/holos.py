@@ -191,7 +191,7 @@ stem = f"{a.slot}-holos-{G}"
 credit = CREDIT_OP if G == "op" else CREDIT_YGO
 ep = {"comp": "Beats", "chip": f"{GAME_CHIP} · HOLOS UNDER $5", "tag": "PRICES " + f"{today:%b} {today.day}".upper(),
       "source": f"TCGplayer market prices via TCGCSV · {date_s}", "cashVol": 0.3,
-      "credit": credit + f" · TCGplayer market prices via TCGCSV ({date_s}), a guide, not advice · Fan-made, not affiliated",
+      "credit": f"TCGplayer market prices via TCGCSV ({date_s}), a guide, not advice",
       "scenes": scenes, "voice": voice, "sfx": SFX,
       "export": {"series": "Holos Under $5", "date": a.slot, "title": f"{GAME_CAP.replace(' TCG', '')} " + ", ".join(short(c["name"]) for c in pick[:3]), "stem": stem},
       "data": {"picked": pick, "prices_date": today.isoformat()}}
@@ -199,12 +199,12 @@ if G == "op":
     lines = "\n".join(f"✨ {c['name']} ({c['number']}, {c['rarity']}, {c['set']}): ${c['price']:.2f}" for c in pick)
     note = "Base-print foils only."
     tags = "#onepiecetcg #onepiececardgame #optcg #tcg #onepiececards"
-    cr = "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
+    cr = ""
 else:
     lines = "\n".join(f"✨ {c['name']} ({c['number']}, {c['rarity']}, {c['sub'] or 'any'}): ${c['price']:.2f}" for c in pick)
     note = "Cheapest printing of each card (edition in brackets)."
     tags = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
-    cr = "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."
+    cr = ""
 txt = f"""YouTube title: {fmt(hk['title'])}
 
 {fmt(hk['caption'])}

@@ -6,8 +6,8 @@ UA = {"User-Agent": "TreasureMapWeekly/1.0 (fan project)"}   # TCGCSV refuses br
 IMG_UA = {"User-Agent": "Mozilla/5.0"}
 SFX = {"whoosh": "run/whoosh.wav", "hit": "run/hit.wav", "pop": "run/pop.wav", "stamp": "run/stamp.wav", "ding": "run/ding.wav",
        "buzz": "run/buzz.wav", "cash": {"small": "run/cash-small.wav", "mid": "run/cash-mid.wav", "big": "run/cash-big.wav"}}
-CREDIT_YGO = "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI"
-CREDIT_OP = "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai"
+CREDIT_YGO = ""  # no © line (owner, 2026-12-21)
+CREDIT_OP = ""  # no © line (owner, 2026-12-21)
 
 def dl(url, path):
     if not os.path.exists(path):

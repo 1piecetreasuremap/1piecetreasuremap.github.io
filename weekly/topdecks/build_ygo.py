@@ -228,7 +228,7 @@ ep = {
     "game": "ygo", "n": N, "aspect": 0.686,
     "chip": f"YU-GI-OH! · TOP {N} DECKS",
     "source": f"YGOPRODeck Tournament Meta Decks · {E} tournaments · {span}",
-    "credit": "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Results: YGOPRODeck Tournament Meta Decks (TCG) · Fan-made, not affiliated",
+    "credit": "Results: YGOPRODeck Tournament Meta Decks (TCG)",
     "hook": {"id": hook["id"], "screen": cap_game(hook["screen"].format(**ctx))},
     "title": {"big": f"TOP {N}", "sub": "YU-GI-OH! DECKS", "chip": "LAST 2 WEEKS"},
     "basis": f"RANKED BY TOP 8 FINISHES · {SPOTS} SPOTS",
@@ -253,7 +253,7 @@ lines = []
 for r in sorted(rows, key=lambda r: r["rank"]):
     extra = f", {r['wins']} win" + ("s" if r["wins"] > 1 else "") if r["wins"] else ""
     lines.append(f"{r['rank']}. {r['short']}: {t8(r['top8'])}{extra}" + ("" if r["trend"] == "steady" else " " + arrow[r["trend"]]))
-credit = "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."
+credit = ""
 # Order (2026-12-14): hook, ranking, source. The bot builds X/Threads/TikTok from this caption, so the ranks must come first.
 ig = (f"{cap_hook}\n\n" + "\n".join(lines)
       + f"\n\nRanked by top 8 finishes in {E} TCG tournaments (16+ players) on YGOPRODeck's Tournament Meta Decks, {span}. "

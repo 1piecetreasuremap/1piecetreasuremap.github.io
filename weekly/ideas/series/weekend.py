@@ -210,14 +210,14 @@ scenes.append({"id": "recap", "type": "recap", "bg": card["art"], "color": "#2a8
                "note": ("Bandai" if G == "op" else "Konami") + f" official event pages · {src}", "min": 210})
 ep = {"comp": "Beats", "chip": f"{GAME_CHIP} · WEEKEND EVENTS", "tag": wk.upper(),
       "source": ("Bandai" if G == "op" else "Konami") + f" official event pages · checked {today:%b} {today.day}, {today.year}",
-      "credit": (CREDIT_OP if G == "op" else CREDIT_YGO) + f" · Events: {'Bandai' if G == 'op' else 'Konami'} official event pages · Results: {src} · Fan-made, not affiliated",
+      "credit": f"Events: {'Bandai' if G == 'op' else 'Konami'} official event pages · Results: {src}",
       "scenes": scenes, "voice": voice, "sfx": SFX,
       "export": {"series": "Weekend Events", "date": a.slot, "title": f"{GAME_CAP.replace(' TCG', '')} {wk}", "stem": f"{a.slot}-weekend-{G}"},
       "data": {"events_url": URL, "this": [{**e, "start": str(e["start"]), "end": str(e["end"])} for e in this],
                "next": nb and {**nb, "start": str(nb["start"]), "end": str(nb["end"])}}}
 lines = "\n".join(f"📍 {e['name']} ({when(e)}{', ' + e['where'] if e['where'] else ''})" for e in this) or f"📍 No big official events on {wk}; store events run as usual."
-cr, tags = (("© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.", "#onepiecetcg #onepiececardgame #optcg #tcg #onepiecetournament") if G == "op" else
-            ("© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.", "#yugioh #yugiohtcg #yugiohocg #ygo #tcg #ycs"))
+cr, tags = (("", "#onepiecetcg #onepiececardgame #optcg #tcg #onepiecetournament") if G == "op" else
+            ("", "#yugioh #yugiohtcg #yugiohocg #ygo #tcg #ycs"))
 txt = f"""YouTube title: {hk['title'].format(**ctx)}: {wk}
 
 {hk['caption'].format(**ctx)}

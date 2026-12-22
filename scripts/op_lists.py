@@ -266,7 +266,7 @@ def tracker_caption(t):
     where = "the Japanese card list" if t["lang"] == "jp" else "the official card list"
     return ("🗺️ %s set tracker: %d of %d cards revealed, every card is now on %s.\n\n"
             "Japanese sets come out before the English ones.\n\n"
-            "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n\n#onepiecetcg #onepiececardgame #optcg #tcg"
+            "#onepiecetcg #onepiececardgame #optcg #tcg"
             % (t["page"], shown, total, where))
 
 

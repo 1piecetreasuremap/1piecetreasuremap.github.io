@@ -233,13 +233,13 @@ voice.append({"scene": "recap", "say": hk["outro"].format(**ctx)})
 stem = f"{a.slot}-after-launch-{G}"
 ep = {"comp": "Beats", "chip": f"{GAME_CHIP} · AFTER LAUNCH", "tag": re.sub(r"-.*", "", pick[0]["number"]), "cashVol": 0.45,
       "source": f"TCGplayer market ({SUB}) via TCGCSV · launch week vs {d_now.title()}",
-      "credit": (CREDIT_YGO if G == "ygo" else CREDIT_OP) + " · TCGplayer market prices via TCGCSV (daily archive + live), a guide, not advice · Fan-made, not affiliated",
+      "credit": "TCGplayer market prices via TCGCSV (daily archive + live), a guide, not advice",
       "scenes": scenes, "voice": voice, "sfx": SFX,
       "export": {"series": "After Launch", "date": a.slot, "title": ("Yu-Gi-Oh! " if G == "ygo" else "One Piece ") + deck, "stem": stem},
       "data": {"group": GID, "set": grp["name"], "launch": launch.isoformat(), "rows": rows, "picked": pick}}
 lines = "\n".join(f"{'🟢' if r['pct'] >= 0 else '🔴'} {r['name']} ({r['number']}, {r['rarity']}{', 1st Ed.' if G == 'ygo' else ''}): ${r['then']:.2f} → ${r['now']:.2f} ({r['pct']:+d}%)" for r in pick)
-cr, tags = (("© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.", "#yugioh #yugiohtcg #yugiohocg #ygo #tcg") if G == "ygo" else
-            ("© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.", "#onepiecetcg #onepiececardgame #optcg #tcg #onepiecestarterdeck"))
+cr, tags = (("", "#yugioh #yugiohtcg #yugiohocg #ygo #tcg") if G == "ygo" else
+            ("", "#onepiecetcg #onepiececardgame #optcg #tcg #onepiecestarterdeck"))
 title = hk["title"].format(**ctx)
 if G == "op":
     title = title.replace(deck, f"One Piece {code}") if len(title.replace(deck, f"One Piece {code} {deck}")) > 70 else title.replace(deck, f"One Piece {code} {deck}")

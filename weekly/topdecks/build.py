@@ -247,7 +247,7 @@ ep = {
     "game": "op", "n": N, "aspect": 0.716,
     "chip": f"ONE PIECE · TOP {N} DECKS",
     "source": f"Limitless TCG · {E} tournaments · {span}",
-    "credit": "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Results: Limitless TCG online events · Fan-made, not affiliated",
+    "credit": "Results: Limitless TCG online events",
     "hook": {"id": hook["id"], "screen": hook["screen"].format(**ctx)},
     "title": {"big": f"TOP {N}", "sub": "ONE PIECE DECKS", "chip": "THIS WEEK"},
     "basis": f"RANKED BY TOP 8 FINISHES · {SPOTS} SPOTS",
@@ -273,7 +273,7 @@ lines = []
 for r in sorted(rows, key=lambda r: r["rank"]):
     extra = f", {r['wins']} win" + ("s" if r["wins"] > 1 else "") if r["wins"] else ""
     lines.append(f"{r['rank']}. {r['short']} ({r['number']}): {t8(r['top8'])}{extra}" + ("" if r["trend"] == "steady" else " " + arrow[r["trend"]]))
-credit = "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
+credit = ""
 # Order (2026-12-14): hook, ranking, source. The bot builds X/Threads/TikTok from this caption, so the ranks must come first.
 ig = (f"{cap_hook}\n\n" + "\n".join(lines)
       + f"\n\nRanked by top 8 finishes in {E} Limitless TCG online tournaments, {span} ({SPOTS} top 8 spots). "

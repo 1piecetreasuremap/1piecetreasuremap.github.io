@@ -159,7 +159,7 @@ def pending():
 
 def describe(title, caption):
     """yt-seo rules via social.youtube_text: two search-facing lines first, then the caption, then tags."""
-    text = social.youtube_text(title, caption)
+    text = social.youtube_text(title, social.no_credit(caption))
     body, _, tags = text.partition("\n\nTags: ")
     tags = [t for t in tags.split(", ") if t]
     try:  # tags the niche's winning Shorts share right now (scout feed, owner 2026-12-21), after our own

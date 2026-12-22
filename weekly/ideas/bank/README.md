@@ -23,7 +23,7 @@ NN = next free number. Copy the shape of an existing file exactly:
 - Vary hooks and wording; never open two episodes the same way.
 - Voice spellings: Yu-Gi-Oh! is said "Yoo-ghee-oh" (say line), DON!! is "Don", K.O. is "K O", Raigeki "Rai-geki",
   Portgas D. Ace "Port-gas Dee. Ace". More in `weekly/names.json` "say".
-- Captions: hook first, no questions or calls to action, no usernames or links, the © line + hashtags as in existing files.
+- Captions: hook first, no questions or calls to action, no usernames or links, hashtags only, no © / fan-made line (owner, 2026-12-21).
 
 ## Used before (outside this folder)
 - YGO: negated Fuwalos still counts (Konami Q&A 7813)

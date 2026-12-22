@@ -27,8 +27,17 @@ DEEP, WATER, SAND, SAND2, INK, GOLD = (7, 33, 43), (13, 70, 86), (242, 217, 162)
 UP, DOWN = (45, 138, 75), (179, 32, 28)
 TAGS = "#onepiecetcg #onepiececardgame #optcg #tcg"
 NOTE = "Source: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice."
-CREDIT = "Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
+CREDIT = ""  # no © / fan-made line anywhere (owner, 2026-12-21)
 DRY = os.environ.get("DRY_RUN") == "1"
+
+
+def no_credit(text):
+    """Every caption, every platform: drops any \u00a9 / "Fan-made, not affiliated" line (owner, 2026-12-21: "remove it from all
+    posts everywhere"). One place, so old queued items and any new source are covered too."""
+    if not text:
+        return text
+    lines = [l for l in text.split("\n") if not re.search(r"\u00a9|Fan-made, not affiliated", l)]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 IMAGE_HOSTS = ("tcgplayer-cdn.tcgplayer.com", "en.onepiece-cardgame.com")
 
 
@@ -156,7 +165,7 @@ def market_picture(up, down, day, path):
         y += 338 + 26
     if y < 1000:
         _compass(d, W / 2, (y + 1150) / 2, min(110, (1150 - y) / 2 - 20))
-    _footer(d, NOTE + " " + CREDIT)
+    _footer(d, NOTE)
     img.save(path, "JPEG", quality=90)
 
 
@@ -223,7 +232,7 @@ def product_picture(product, path):
         d.text((W / 2, min(1100, y + 50)), "Release: " + product["date"], font=_font("Kreon.ttf", 40), fill=(95, 60, 25), anchor="mm")
     if not pic:
         _compass(d, W / 2, 1230, 50)
-    _footer(d, "Details on the official One Piece Card Game site. Product image © Bandai.")
+    _footer(d, "Details on the official One Piece Card Game site.")
     img.save(path, "JPEG", quality=90)
 
 
@@ -267,7 +276,8 @@ def _add(kind, caption, draw, count=1):
         return None
     # Never queue the same post twice (2026-12-20: a 2nd bot run queued the Pride and Soul card sheet and the Climax
     # tracker again, word for word, minutes after they went live). Same kind + same caption = already queued or posted.
-    if any(i["id"].split("-", 2)[-1].rstrip("abcdefghij") == kind and i.get("caption") == caption[:2000] for i in _load()):
+    caption = no_credit(caption)
+    if any(i["id"].split("-", 2)[-1].rstrip("abcdefghij") == kind and no_credit(i.get("caption")) == caption[:2000] for i in _load()):
         print("Social: same %s post is already queued or posted, so nothing was queued." % kind)
         return []  # [] = already there (callers treat it as done); None = could not be made
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -418,8 +428,7 @@ def queue_market(up, down, then_day, now_day, game="op"):
     hook = market_hook(re.findall(MOVE, moves, re.M), now_day) + "\n\n" if rows else ""
     caption = (hook + "📈 %sMarket Watch · %s\nThe biggest %s price moves since %s:\n\n" % ("Yu-Gi-Oh! " if ygo else "", now_day, "Yu-Gi-Oh! TCG" if ygo else "One Piece TCG", then_day)
                + moves + "\n\n" + NOTE + "\n"
-               + ("Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated." if ygo else CREDIT)
-               + "\n\n" + (YGO_TAGS if ygo else TAGS) + " #cardprices")
+               + "\n" + (YGO_TAGS if ygo else TAGS) + " #cardprices")
 
     def draw(paths):
         import render
@@ -435,7 +444,7 @@ def queue_market(up, down, then_day, now_day, game="op"):
 
 
 YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
-YGO_CREDIT = "Product image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."
+YGO_CREDIT = ""
 RUN = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")  # one bot run
 MAX_SLIDES = 10  # Instagram's limit for one carousel
 
@@ -447,13 +456,13 @@ def queue_product(product):
         head = "🔔 New %s product:" % where
         line = "%s%s" % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "")
         foot = (("OCG is the Japanese release. It often comes out before the English TCG.\n\n" if product.get("region") == "OCG" else "")
-                + YGO_CREDIT + "\n\n" + YGO_TAGS)
+                + YGO_TAGS)
     else:
         head = ("📅 Out today:" if product.get("soon") == "today" else "📅 Out this week:") if product.get("soon") \
             else "🔔 New on the official One Piece Card Game site:"
         line = "%s%s%s" % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
                            "\n🏷️ Premium Bandai" if product.get("premium") else "")
-        foot = "Product image © Bandai. Fan-made, not affiliated.\n\n" + TAGS
+        foot = TAGS
 
     def draw(path):
         import render
@@ -982,6 +991,7 @@ def publish():
     except Exception:
         hold = True
     for item in q:
+        item["caption"] = no_credit(item.get("caption", ""))
         if hold and "-spoiler" in item.get("id", ""):
             continue  # spoiler posts wait for the owner's OK (owner, 2026-12-11: "before u post")
         social_done = not meta or (item["ig"] and (item["fb"] or not FACEBOOK) and (item.get("th", True) or not th_token)) or item["tries"] >= 5

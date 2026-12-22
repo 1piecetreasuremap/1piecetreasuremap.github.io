@@ -523,7 +523,7 @@ if args.kind == "op-starter":
     ORDER = {"Character": 0, "Event": 1, "Stage": 2}
     main = sorted([cards[n] for n in others], key=lambda c: (ORDER.get(c["type"], 3), -c["n"], c["card"]["name"]))
     total = round(sum(c["n"] * c["each"] for c in cards.values()), 2)
-    ep = ep_base("ONE PIECE DECK LIST", "Card images © Eiichiro Oda/Shueisha, Toei Animation · © Bandai · Counts: Limitless TCG · Prices: TCGplayer · Fan-made, not affiliated",
+    ep = ep_base("ONE PIECE DECK LIST", "Counts: Limitless TCG · Prices: TCGplayer",
                  name, 0.716)
     ep["title"] = f"{short_code} {name} Deck List"
     after = first_fit([f"{short_code} · {name}", name, short_code], 58, CHIP(58), 2)
@@ -632,7 +632,6 @@ if args.kind == "op-starter":
                + twist_cap + "\n"
                + f"Every card inside, as singles: about ${round(total)}" + (f". Sealed: about ${round(sealed)}." if sealed else ".") + "\n\n"
                + f"Counts: Limitless TCG. Prices: TCGplayer, cheapest printing, {today_note}.\n"
-               + "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n"
                + f"#onepiecetcg #onepiececardgame #optcg #tcg #optcgdecklist #{short_code.replace('-', '').lower()}")
     info.update(label=f"Deck List: {short_code} {name} (One Piece starter)", slug=f"op-{short_code.lower()}-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}",
                 game="op", code=code, deck=name)
@@ -712,7 +711,7 @@ elif args.kind == "ygo-starter":
     spells = sorted([n for n in merged if "Monster" not in merged[n]["type"] and merged[n]["n"] >= 2], key=lambda n: (-merged[n]["n"], -merged[n]["each"], n))
     engine3 = [merged[spells[0]]] if spells else []
     others = sorted([r for r in main if r["card"]["name"] not in (key1, key2)], key=lambda r: -r["n"] * r["each"])
-    ep = ep_base("YU-GI-OH STRUCTURE DECK", "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Counts: Yugipedia · Prices: TCGplayer · Fan-made, not affiliated",
+    ep = ep_base("YU-GI-OH STRUCTURE DECK", "Counts: Yugipedia · Prices: TCGplayer",
                  short, 0.686)
     ep["title"] = f"{set_name} Deck List"
     nw = w(num) if num < 100 else str(num)
@@ -805,7 +804,6 @@ elif args.kind == "ygo-starter":
         + twist_cap + "\n"
         + f"Every card inside, as singles: about ${round(total)}" + (f". Sealed: about ${round(sealed)}." if sealed else ".") + "\n\n"
         + f"Card counts: Yugipedia. Prices: TCGplayer market, {today_note}.\n"
-        + "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n"
         + f"#yugioh #yugiohtcg #yugiohocg #ygo #tcg #structuredeck")
     info.update(label=f"Deck List: {code.upper()} {short} (Yu-Gi-Oh! starter)", slug=f"{code.lower()}-{re.sub(r'[^a-z0-9]+', '-', short.lower()).strip('-')}",
                 game="ygo", code=code.upper(), deck=short)
@@ -867,7 +865,7 @@ elif args.kind == "ygo-meta":
     event = deck["tournamentName"].strip()
     when_d = TODAY - dt.timedelta(days=age_days(deck.get("submit_date")))
     dname = deck["deck_name"].strip()
-    ep = ep_base("YU-GI-OH TCG META DECK", "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Deck: YGOPRODeck Tournament Meta Decks (TCG) · Prices: TCGplayer · Fan-made, not affiliated",
+    ep = ep_base("YU-GI-OH TCG META DECK", "Deck: YGOPRODeck Tournament Meta Decks (TCG) · Prices: TCGplayer",
                  dname, 0.686)
     ep["title"] = f"{dname} Deck List"
     big = {1: "1ST", 2: "2ND", 4: "TOP 4"}[place]
@@ -955,7 +953,7 @@ elif args.kind == "op-meta":
     dname = d["deck"]
     place_full = {1: "1ST PLACE", 2: "2ND PLACE", 4: "TOP 4", 8: "TOP 8"}[d["place"]]
     event = f"{d['tourn']} {d['country']}".strip()
-    ep = ep_base("ONE PIECE META DECK", "Card images © Eiichiro Oda/Shueisha, Toei Animation · © Bandai · Deck: OnePieceTopDecks · Prices: TCGplayer · Fan-made, not affiliated",
+    ep = ep_base("ONE PIECE META DECK", "Deck: OnePieceTopDecks · Prices: TCGplayer",
                  dname, 0.716)
     ep["title"] = f"{dname} Deck List"
     big = {1: "1ST", 2: "2ND", 4: "TOP 4", 8: "TOP 8"}[d["place"]]
@@ -1095,13 +1093,13 @@ if args.kind.endswith("meta"):
     if OP:
         caption = (first + "\n\n" + (F["cap"] + "\n" if F["cap"] else "") + twist_cap + "\n" + f"Leader + key cards: {eng}\nWhere the money goes: {money}\nWhole deck: about ${round(total)} with the cheapest copies.\n\n"
                    + f"Deck: OnePieceTopDecks. Prices: TCGplayer, cheapest printing, {today_note}.\n"
-                   + "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.\n#onepiecetcg #onepiececardgame #optcg #tcg #optcgdecklist")
+                   + "#onepiecetcg #onepiececardgame #optcg #tcg #optcgdecklist")
         place_tag = {1: "1st", 2: "2nd", 4: "Top 4", 8: "Top 8"}[place]
         info["label"] = f"Deck List: {D} {event} {place_tag} (One Piece meta)"
     else:
         caption = (first + "\n\n" + (F["cap"] + "\n" if F["cap"] else "") + twist_cap + "\n" + f"Engine: {eng}\nWhere the money goes: {money}\nWhole deck: about ${round(total)} with the cheapest copies.\n\n"
                    + f"Deck: YGOPRODeck Tournament Meta Decks (TCG). Prices: TCGplayer, cheapest printing, {today_note}.\n"
-                   + "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg")
+                   + "#yugioh #yugiohtcg #yugiohocg #ygo #tcg")
         place_tag = {1: "1st", 2: "2nd", 4: "Top 4"}[place]
         info["label"] = f"Deck List: {D} {event} {place_tag} (Yu-Gi-Oh! meta)"
     info["slug"] = ("op-meta-" if OP else "ygo-meta-") + re.sub(r"[^a-z0-9]+", "-", D.lower()).strip("-")

@@ -323,6 +323,7 @@ def post(mp4):
     if text.startswith("YouTube title:"):
         first, _, rest = text.partition("\n")
         title, caption = first.split(":", 1)[1].strip(), rest.strip()
+    caption = social.no_credit(caption)
     _latest()  # another run may have posted while this one was rendering
     today = datetime.now(NY).strftime("%Y-%m-%d")
     part = _part(_load(), game)

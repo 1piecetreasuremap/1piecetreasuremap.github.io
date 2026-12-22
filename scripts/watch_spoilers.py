@@ -63,8 +63,8 @@ MAX_SLIDES = 10          # Instagram's carousel limit
 MAX_POSTS_PER_RUN = 2
 MAX_POSTS_PER_DAY = 6    # leaves room under Instagram's daily limit for Market Watch, reels and pulls
 MAX_NEW_AT_ONCE = 150    # more than this at once probably means a source changed: wait for a look
-OP_CREDIT = "Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated."
-YGO_CREDIT = "Card image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."
+OP_CREDIT = ""
+YGO_CREDIT = ""
 OP_TAGS = "#onepiecetcg #onepiececardgame #optcg #tcg"
 YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
 

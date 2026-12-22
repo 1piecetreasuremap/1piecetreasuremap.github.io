@@ -102,7 +102,7 @@ def messages(events, stats, winners, info):
             + "".join("🏆 **[%s](%s)** (%d players)\n%s\n\n" % (safe(t["name"]), page(t), t["players"],
                       "\n".join("%s %s" % (medal[w[1]], w[3]) for w in podium[t["id"]]) or "No decks reported") for t in big)
             + "🔗 Decklists: [Limitless](https://play.limitlesstcg.com/tournaments?game=OP) · [OnePieceTopDecks](https://onepiecetopdecks.com/)",
-            "footer": {"text": "Results from online events on Limitless. Card images from TCGplayer, © Eiichiro Oda/Shueisha, Toei Animation, Bandai."}}
+            "footer": {"text": "Results from online events on Limitless. Card images from TCGplayer."}}
     if lead and pic(lead):
         head["thumbnail"] = {"url": pic(lead)}
     rows = []

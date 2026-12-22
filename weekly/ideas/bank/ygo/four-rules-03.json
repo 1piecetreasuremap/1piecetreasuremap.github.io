@@ -17,7 +17,7 @@
   "chip": "YU-GI-OH RULES",
   "tag": "TCG RULEBOOK",
   "source": "Source: Konami Official TCG Rulebook v10",
-  "credit": "Card images © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Rules: Konami Official TCG Rulebook v10 · Fan-made, not affiliated",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
   "scenes": [
    {
     "id": "hook",
@@ -191,5 +191,5 @@
    }
   ]
  },
- "txt": "YouTube title: 4 Yu-Gi-Oh! Battle Rules You're Playing Wrong\n\n4 Yu-Gi-Oh! battle rules people fudge at the table, from Konami's official TCG rulebook.\n\n1️⃣ Attacking a Defense Position monster with higher ATK than its DEF destroys it, but neither player takes battle damage.\n2️⃣ ATK equal to DEF: neither monster is destroyed and nobody takes battle damage.\n3️⃣ If the attack target leaves the field before the Damage Step, it's a Replay: attack again, attack with a different monster (the first still counts as having attacked), or don't attack.\n4️⃣ Piercing battle damage is the attacker's ATK minus the defender's DEF.\n\nSource: Konami Official TCG Rulebook, Version 10. These are TCG rules.\n© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+ "txt": "YouTube title: 4 Yu-Gi-Oh! Battle Rules You're Playing Wrong\n\n4 Yu-Gi-Oh! battle rules people fudge at the table, from Konami's official TCG rulebook.\n\n1️⃣ Attacking a Defense Position monster with higher ATK than its DEF destroys it, but neither player takes battle damage.\n2️⃣ ATK equal to DEF: neither monster is destroyed and nobody takes battle damage.\n3️⃣ If the attack target leaves the field before the Damage Step, it's a Replay: attack again, attack with a different monster (the first still counts as having attacked), or don't attack.\n4️⃣ Piercing battle damage is the attacker's ATK minus the defender's DEF.\n\nSource: Konami Official TCG Rulebook, Version 10. These are TCG rules.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
 }

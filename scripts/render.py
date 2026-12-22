@@ -91,7 +91,7 @@ def card_html(r, rank, then_day, now_day, img):
   <div class='ribbon'>%s</div>
   <div class='tag'><b style='background:%s'>NOW</b><div class='v' style='font-size:%dpx'>%s</div><small>%s</small></div>
 </div>
-<div class='foot'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Prices: TCGplayer market via TCGCSV, a guide, not buying advice. Fan-made, not affiliated.</div>
+<div class='foot'>Prices: TCGplayer market via TCGCSV, a guide, not buying advice.</div>
 """ % (esc(then_day), esc(now_day), pic, rank, name, _vsize(money(r["before"])), money(r["before"]), esc(then_day), pct, glow, _vsize(money(r["now"])), money(r["now"]), esc(now_day))
     return page(body, glow)
 
@@ -111,7 +111,7 @@ def cover_html(up, down, then_day, now_day, img_for):
     body = """
 <div class='head'><h1 class='gold' style='font-size:84px'>MARKET WATCH</h1><p>Daily · %s → %s</p></div>
 <div style='position:absolute;top:240px;left:0;right:0'>%s%s</div>
-<div class='foot'>Swipe for every card →<br>Card images © Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.</div>
+<div class='foot'>Swipe for every card →</div>
 """ % (esc(then_day), esc(now_day), row("BIGGEST RISERS", up, UP), row("BIGGEST DROPS", down, DOWN))
     return page(body)
 
@@ -129,7 +129,7 @@ def product_html(product):
   <div style='font:400 50px/1.15 Rye;color:#fbecc5;text-shadow:0 4px 0 #2e1b0d,0 10px 24px rgba(0,0,0,.6)'>%s</div>
   <div style='margin-top:26px;display:flex;gap:16px;justify-content:center'>%s</div>
 </div>
-<div class='foot'>Details on the official One Piece Card Game site. Product image © Bandai. Fan-made, not affiliated.</div>
+<div class='foot'>Details on the official One Piece Card Game site.</div>
 """ % (pic, esc(product["title"]), chips)
     return page(body)
 
@@ -322,7 +322,7 @@ def wanted_html(r, rank, then_day, now_day, img):
   <div style='font:400 70px Rye;color:%s;transform:rotate(-8deg);border:6px solid;padding:0 18px;border-radius:8px'>%+d%%</div>
   <div style='text-align:right'><div style='font:700 24px Kreon;letter-spacing:5px'>BOUNTY %s</div><div style='font:400 64px Rye'>%s</div></div>
 </div>
-<div style='position:absolute;bottom:58px;left:90px;right:90px;text-align:center;font:600 19px Kreon;color:#5a3a18'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
+<div style='position:absolute;bottom:58px;left:90px;right:90px;text-align:center;font:600 19px Kreon;color:#5a3a18'>TCGplayer market prices via TCGCSV, a guide, not advice</div>
 """ % (rank, pic, esc(r["name"]), esc(r["number"]), esc(then_day).upper(), money(r["before"]),
        "#1f7a44" if up else "#a3221c", round(r["percent"]), esc(now_day).upper(), money(r["now"]))
     return _bare(body, PAPER)
@@ -347,7 +347,7 @@ def ticker_html(r, rank, then_day, now_day, img):
     <svg width='440' height='130' viewBox='0 0 420 130'><polyline points='%s' fill='none' stroke='%s' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>
   </div>
 </div>
-<div style='position:absolute;bottom:52px;left:80px;right:80px;font:400 19px Kreon;color:#6b747e'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai. TCGplayer market prices via TCGCSV, a guide, not advice. Fan-made, not affiliated.</div>
+<div style='position:absolute;bottom:52px;left:80px;right:80px;font:400 19px Kreon;color:#6b747e'>TCGplayer market prices via TCGCSV, a guide, not advice.</div>
 """ % (c, rank, esc(then_day), esc(now_day), pic, esc(r["name"]), esc(r["number"]), c, round(r["percent"]), money(r["before"]), money(r["now"]), path, c)
     return _bare(body)
 
@@ -373,7 +373,7 @@ def gazette_html(r, rank, then_day, now_day, img):
     <p style='margin-top:18px;font-size:22px;opacity:.75'>TCGplayer market prices via TCGCSV. Prices move daily; this is a guide, not advice.</p>
   </div>
 </div>
-<div style='position:absolute;bottom:56px;left:70px;right:70px;border-top:2px solid #1d1a16;padding-top:10px;text-align:center;font:600 19px Kreon;color:#3b352c'>Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Fan-made, not affiliated</div>
+<div style='position:absolute;bottom:56px;left:70px;right:70px;border-top:2px solid #1d1a16;padding-top:10px;text-align:center;font:600 19px Kreon;color:#3b352c'></div>
 """ % (esc(now_day).upper(), rank, "#1f7a44" if up else "#a3221c", head, pic, esc(r["name"]), esc(r["number"]),
        "#1f7a44" if up else "#a3221c", round(r["percent"]), money(r["before"]), esc(then_day), money(r["now"]), esc(now_day))
     return _bare(body, PAPER)
@@ -438,7 +438,7 @@ def hype_card_html(r, rank, then_day, now_day, img, game="op"):
 <div class='name' style='top:1000px'>%s <span style='opacity:.6'>%s</span></div>
 <div class='pct' style='top:1066px'><span>%+d%%</span></div>
 <div style='position:absolute;bottom:70px;left:0;right:0;text-align:center;font:400 30px/1 Anton;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000'>SOURCE: TCGPLAYER MARKET PRICE · THIS EXACT PRINTING</div>
-<div class='legal'>Card image © __ART__ · Prices via TCGCSV, a guide, not advice · Fan-made, not affiliated</div>
+<div class='legal'>Prices via TCGCSV, a guide, not advice</div>
 """ % (rank, "RISER" if up else "DROP", word, "-12deg" if up else "12deg", "2deg" if up else "-2deg",
        ("<img src='%s'%s>" % (esc(img), "" if r.get("number") else  # sealed products are wide: keep them card-width,
          " style='width:490px;height:auto;max-height:680px;object-fit:contain;background:#fff'")) if img else "",  # never over the prices (2026-12-17)
@@ -476,7 +476,7 @@ def hype_cover_html(up, down, then_day, now_day, img_for, game="op"):
 %s
 <div style='position:absolute;bottom:66px;right:60px' class='swipe'>Swipe for every card ➜</div>
 <div style='position:absolute;bottom:72px;left:60px;font:400 30px/1 Anton;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000'>SOURCE: TCGPLAYER MARKET PRICE</div>
-<div class='legal'>Card images © __ART__ · Prices via TCGCSV · Fan-made, not affiliated</div>
+<div class='legal'>Prices via TCGCSV</div>
 """ % (esc(then_day), esc(now_day), fan(up, "#19d36b", 470), fan(down, "#ff3b3b", 890))
     return _hype(body.replace("__CHIP__", GAME_CHIP[game]).replace("__ART__", GAME_ART[game]), "#ffd23f", img_for(hero))
 
@@ -524,8 +524,7 @@ def hype_spoiler_html(card):
     name = esc(card["name"]) + (" <span style='opacity:.6'>%s</span>" % esc(card["number"]) if card.get("number") and card["number"] != card["name"] else "")
     n = len(card["name"]) + len(card.get("number") or "") + 1
     size = 50 if n <= 40 else max(26, int(50 * 40 / n))
-    legal = ("Card image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Fan-made, not affiliated" if ygo
-             else "Card image © Eiichiro Oda/Shueisha, Toei Animation, Bandai · Fan-made, not affiliated")
+    legal = ""
     body = """
 <div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>Just revealed</span></div>
 <div class='mega' style='top:120px;--c:%s'>NEW CARD</div>
@@ -556,8 +555,8 @@ def hype_product_html(product):
     soon = product.get("soon")  # "today" or "week": a release reminder, not a new announcement
     kicker = "Release reminder" if soon else "Just announced"
     headline = "OUT TODAY" if soon == "today" else ("OUT THIS WEEK" if soon else "NEW DROP")
-    legal = ("Details on the official Yu-Gi-Oh! site · Product image © Studio Dice/SHUEISHA, TV TOKYO, KONAMI · Fan-made, not affiliated"
-             if ygo else "Details on the official One Piece Card Game site · Product image © Bandai · Fan-made, not affiliated")
+    legal = ("Details on the official Yu-Gi-Oh! site"
+             if ygo else "Details on the official One Piece Card Game site")
     body = """
 <div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>%s</span></div>
 <div class='mega' style='top:120px;--c:%s'>%s</div>
@@ -637,7 +636,7 @@ def card_sheet_html(card):
        esc(sh.get("stats", "")), size, text,
        " &nbsp;·&nbsp; ".join(x for x in (esc(card.get("number", "")), "official Japanese card" if ocg else "") if x),
        "Official English text" if card.get("text_from") == "en" or not ocg else "English text translated from Japanese",
-       "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated." if op else "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.")
+       "")
     return _sheet_doc(body)
 
 
@@ -667,8 +666,7 @@ def tracker_pages(t):
         s = _set_size(t["page"], 1000, 78 if sub is None else 56)
         return ("<div class='kick' style='top:%dpx;font-size:30px'>%s</div><div class='setname' style='top:%dpx;font-size:%dpx'>%s</div>"
                 % ((34, "SET TRACKER &nbsp;·&nbsp; " + ("ONE PIECE" + (" (JAPAN)" if t.get("lang") == "jp" else "") if op else "OCG (JAPAN)"), 70, s, esc(t["page"])) if sub is None else (104, sub, 26, s, esc(t["page"]))))
-    legal = "<div class='legal2' style='bottom:26px;font-size:19px'>Source: official %s &nbsp;·&nbsp; %s</div>" % (
-        ("Bandai card list", "© Eiichiro Oda/Shueisha, Toei Animation, Bandai. Fan-made, not affiliated.") if op else ("Konami reveals", "© Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated."))
+    legal = "<div class='legal2' style='bottom:26px;font-size:19px'>Source: official %s</div>" % ("Bandai card list" if op else "Konami reveals")
     cols = 10
     rows = -(-total // cols)
     w = min(76, int((1080 - 104) / cols) - 8, int((1350 - 314 - 80) / max(rows, 1) / ratio) - 8)
