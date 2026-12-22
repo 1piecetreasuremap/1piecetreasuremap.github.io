@@ -1254,12 +1254,12 @@
    "posts/20261222-205324-market-8.jpg",
    "posts/20261222-205324-market-9.jpg"
   ],
-  "caption": "Mr.1 CRASHED 48% today, now $2.19 \ud83d\udcc9\n\n\ud83d\udcc8 Market Watch \u00b7 Dec 22\nThe biggest One Piece TCG price moves since Dec 21:\n\n\ud83d\udfe2 Gol.D.Roger (Store Tournament 2025 Vol. 4) (P-107): $10.38 \u2192 $14.35 (+38%)\n\ud83d\udfe2 Kouzuki Oden (Premium Card Collection\u2026) (OP13-063): $10.48 \u2192 $14.44 (+38%)\n\ud83d\udfe2 Nefeltari Vivi (EB04-025): $5.47 \u2192 $7.46 (+36%)\n\ud83d\udfe2 Sabo (Alternate Art) (OP15-046): $9.26 \u2192 $11.19 (+21%)\n\ud83d\udd34 Mr.1(Daz.Bonez) (Full Art) (ST38-009): $4.25 \u2192 $2.19 (-48%)\n\ud83d\udd34 Mr.3(Galdino) (Full Art) (ST38-011): $2.76 \u2192 $2.18 (-21%)\n\ud83d\udd34 Fullalead (Winner Pack 2026 Vol. 4) (OP09-099): $3.09 \u2192 $2.56 (-17%)\n\ud83d\udd34 Monkey.D.Luffy (007) (ST37-007): $3.87 \u2192 $3.28 (-15%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "caption": "Mr.1 CRASHED 48% today, now $2.19 \ud83d\udcc9\n\n\ud83d\udcc8 Market Watch \u00b7 Dec 22\nThe biggest One Piece TCG price moves since Dec 21:\n\n\ud83d\udfe2 Gol.D.Roger (Store Tournament 2025 Vol. 4) (P-107): $10.38 \u2192 $14.35 (+38%)\n\ud83d\udfe2 Kouzuki Oden (Premium Card Collection\u2026) (OP13-063): $10.48 \u2192 $14.44 (+38%)\n\ud83d\udfe2 Nefeltari Vivi (EB04-025): $5.47 \u2192 $7.46 (+36%)\n\ud83d\udfe2 Sabo (Alternate Art) (OP15-046): $9.26 \u2192 $11.19 (+21%)\n\ud83d\udd34 Mr.1(Daz.Bonez) (Full Art) (ST38-009): $4.25 \u2192 $2.19 (-48%)\n\ud83d\udd34 Mr.3(Galdino) (Full Art) (ST38-011): $2.76 \u2192 $2.18 (-21%)\n\ud83d\udd34 Fullalead (Winner Pack 2026 Vol. 4) (OP09-099): $3.09 \u2192 $2.56 (-17%)\n\ud83d\udd34 Monkey.D.Luffy (007) (ST37-007): $3.87 \u2192 $3.28 (-15%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices #onepiece #op18",
   "made": "20261222-205324",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
   "stories": [
    "posts/20261222-205324-market-story-1.jpg",
@@ -1271,6 +1271,10 @@
    "posts/20261222-205324-market-story-7.jpg",
    "posts/20261222-205324-market-story-8.jpg",
    "posts/20261222-205324-market-story-9.jpg"
+  ],
+  "trend_tags": [
+   "onepiece",
+   "op18"
   ]
  }
 ]
