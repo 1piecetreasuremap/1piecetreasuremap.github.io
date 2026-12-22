@@ -55,6 +55,14 @@
    "ok": true,
    "fault": "",
    "why": ""
+  },
+  "2026-12-22 16:45-One Piece Market Watch reel (Dec 22)-0": {
+   "first": "2026-12-22T23:22:19Z",
+   "tries": 1,
+   "done": true,
+   "ok": true,
+   "fault": "",
+   "why": ""
   }
  },
  "ran": "2026-12-22T23:12:33Z"
