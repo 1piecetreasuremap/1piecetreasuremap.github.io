@@ -1,26 +1,5 @@
 [
  {
-  "id": "20261210-201559-market-ygo",
-  "images": [
-   "posts/20261210-201559-market-ygo-1.jpg",
-   "posts/20261210-201559-market-ygo-2.jpg",
-   "posts/20261210-201559-market-ygo-3.jpg",
-   "posts/20261210-201559-market-ygo-4.jpg",
-   "posts/20261210-201559-market-ygo-5.jpg",
-   "posts/20261210-201559-market-ygo-6.jpg",
-   "posts/20261210-201559-market-ygo-7.jpg",
-   "posts/20261210-201559-market-ygo-8.jpg",
-   "posts/20261210-201559-market-ygo-9.jpg"
-  ],
-  "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 10\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 9:\n\n\ud83d\udfe2 Sengenjin (PP02-EN003): $120.00 \u2192 $349.99 (+192%)\n\ud83d\udfe2 Earthbound Immortal Uru (UTR) (SOVR-EN025): $9.41 \u2192 $24.45 (+160%)\n\ud83d\udfe2 Exodia the Forbidden One \u00b7 1st Edition (LOB-124): $673.33 \u2192 $1,369.00 (+103%)\n\ud83d\udfe2 Power of the Guardians \u00b7 1st Edition (MP18-EN208): $1.55 \u2192 $2.41 (+55%)\n\ud83d\udd34 Brain Jacker (DR3-EN154): $9.99 \u2192 $1.00 (-90%)\n\ud83d\udd34 Synchro Control \u00b7 1st Edition (ABPF-EN062): $10.98 \u2192 $4.23 (-61%)\n\ud83d\udd34 Dimensional Fissure (SDDE-EN028): $2.05 \u2192 $1.07 (-48%)\n\ud83d\udd34 Dark Magician Girl the Dragon Knight (DRLG-EN004): $17.79 \u2192 $9.80 (-45%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\nCard images \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
-  "made": "20261210-201559",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0
- },
- {
   "id": "20261210-153928-photo",
   "images": [
    "posts/20261210-153928-photo.jpg"
@@ -1150,5 +1129,31 @@
   ],
   "tt_tries": 0,
   "tt": true
+ },
+ {
+  "id": "20261221-193759-photo",
+  "images": [
+   "posts/20261221-193759-photo-1.jpg",
+   "posts/20261221-193759-photo-2.jpg",
+   "posts/20261221-193759-photo-3.jpg"
+  ],
+  "images_other": [
+   "posts/20261221-193759-photo-full-1.jpg",
+   "posts/20261221-193759-photo-full-2.jpg",
+   "posts/20261221-193759-photo-full-3.jpg"
+  ],
+  "caption": "Spirit with Eyes of Blue, Secret Rare (YAC1-JP050) \u2728\nOne on its own, a pair, then the whole stack.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohcommunity #yugiohcards",
+  "made": "20261221-193759-photo",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": true,
+  "tries": 0,
+  "tt": false,
+  "joined": "20261222-004215",
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
+  ]
  }
 ]
