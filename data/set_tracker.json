@@ -563,9 +563,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP064"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -628,6 +626,7 @@
     "PASO-JP059",
     "PASO-JP060",
     "PASO-JP061",
+    "PASO-JP064",
     "PASO-JP066",
     "PASO-JP068",
     "PASO-JP069",
@@ -636,7 +635,7 @@
     "PASO-JP075",
     "PASO-JP076"
    ],
-   "posted": "2026-12-22T13:56:16+00:00"
+   "posted": "2026-12-22T18:05:28+00:00"
   }
  },
  "texts": {
@@ -713,6 +712,5 @@
   "https://ygorganization.com/thatinternisnotgonnahaveagoodtime": []
  },
  "ygorg_base": true,
- "ygorg_reader": 3,
- "waiting_since": "2026-12-22T14:03:20+00:00"
+ "ygorg_reader": 3
 }
