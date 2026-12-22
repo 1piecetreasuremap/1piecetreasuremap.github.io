@@ -238,12 +238,12 @@
   }
  },
  "card3d": {
-  "ok": false,
-  "why": "sway clip skipped: TimeoutExpired; time ran out: 7 card(s) used the quick browser 3D",
+  "ok": true,
+  "why": "",
   "upscaled": 8,
-  "clips": 0,
-  "quick2x": 2,
-  "seconds": 614,
+  "clips": 9,
+  "seconds": 212,
+  "setup": 0,
   "day": "2026-12-22"
  },
  "youtube": {
