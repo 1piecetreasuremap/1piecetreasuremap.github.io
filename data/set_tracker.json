@@ -695,20 +695,6 @@
     "reprint": false
    }
   ],
-  "https://ygorganization.com/sun-god-support-paso": [
-   {
-    "number": "PASO-JP020",
-    "name": "Drillago, Drill Machine of the Sun God",
-    "img": "https://cdn.ygorganization.com/2026/12/DRILLAGO.png",
-    "reprint": false
-   },
-   {
-    "number": "PASO-JP060",
-    "name": "Sun God Deunification",
-    "img": "https://cdn.ygorganization.com/2026/12/RA-THING.png",
-    "reprint": false
-   }
-  ],
   "https://ygorganization.com/thatinternisnotgonnahaveagoodtime": []
  },
  "ygorg_base": true,
