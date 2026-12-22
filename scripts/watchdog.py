@@ -317,6 +317,18 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("team-boss", "the Draw Phase boss on Discord isn't working (Cloudflare team-boss)"))
     elif boss.get("stuck"):
         found.append(("team-boss-stuck", "a job you started with the Draw Phase boss hasn't been finished for hours"))
+    # 3c6. Same picture post live twice (2026-12-22: the Raise Moon card went out at 9:09 and 9:12 AM and nobody was told).
+    # Compares kind + caption without tags, so hashtags added later don't hide a repeat. Told once: only the last 24 h counts.
+    seen, queue = {}, _read("social_queue.json")
+    for item in queue if isinstance(queue, list) else []:
+        made = str(item.get("made", ""))
+        if not item.get("ig") or made < "20261222-150000":
+            continue
+        words = [w for w in str(item.get("caption", "")).split() if not w.startswith("#")]
+        same = (item["id"].split("-", 2)[-1].rstrip("abcdefghij"), " ".join(words))
+        if words and same in seen and _ago("%s-%s-%sT%s:%s:00+00:00" % (made[:4], made[4:6], made[6:8], made[9:11], made[11:13]), now) < 24 * 60:
+            found.append(("double-" + item["id"], "the same post went out twice (%s and %s)" % (seen[same], item["id"])))
+        seen.setdefault(same, item["id"])
     # 3d. Cloud scout (Claude, daily 6 AM): weekly/ideas/scout.md must carry a fresh "Updated: YYYY-MM-DD" line
     try:
         import re as _re
