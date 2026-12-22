@@ -61,6 +61,11 @@ HOLD = False  # owner, 2026-12-11: "u do the posting ... automatic like other fu
 LIVE = True  # owner, 2026-12-11: "i want the scan to be alway on" (posts go out by themselves)
 MAX_SLIDES = 10          # Instagram's carousel limit
 MAX_POSTS_PER_RUN = 2
+# New cards of one set go out together, then the set tracker right behind them (owner, 2026-12-22: Raise Moon went card,
+# tracker, card, and the right tracker 4 hours later). The bot looks every 10 min: a look with nothing new = post.
+MORE_MINUTES = 8         # a set whose newest card is younger than this waits for the next look
+MOST_MINUTES = 30        # never longer than this after the set's first waiting card
+LIST_MINUTES = 60        # the tracker waits this long for the set list to show every card just posted
 MAX_POSTS_PER_DAY = 6    # leaves room under Instagram's daily limit for Market Watch, reels and pulls
 MAX_NEW_AT_ONCE = 150    # more than this at once probably means a source changed: wait for a look
 OP_CREDIT = ""
@@ -70,7 +75,7 @@ YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
 
 
 def ny_today():
-    now = datetime.now(timezone.utc)
+    now = _now()
     return (now - timedelta(hours=5)).date()  # New York (close enough for a date)
 
 
@@ -511,13 +516,43 @@ def setlist_cards():
     return cards
 
 
-def tracker_due(new_keys):
+def _now():
+    return datetime.now(timezone.utc)
+
+
+def _age(stamp):
+    """Minutes since a saved time (a very long time when there is none)."""
+    try:
+        return (_now() - datetime.fromisoformat(stamp or "")).total_seconds() / 60
+    except ValueError:
+        return 10 ** 6
+
+
+def _set_of(card):
+    """One key per set, whatever the source calls it: the printing number's first part."""
+    return (card["game"], card["number"].split("-")[0] if "-" in (card.get("number") or "") else card.get("set", ""))
+
+
+def holding(ready):
+    """Sets that wait for the next look, because more of their cards may be on the way."""
+    ages = {}
+    for c in ready:
+        ages.setdefault(_set_of(c), []).append(_age(c.get("since")))
+    return {k for k, a in ages.items() if min(a) < MORE_MINUTES and max(a) < MOST_MINUTES}
+
+
+def tracker_due(new_keys, hold=()):
     """Sets whose list of revealed cards changed since their last tracker (and that last one is 4+ hours old)."""
     data, out = load_sets(), []
-    now = datetime.now(timezone.utc)
+    now = _now()
     for page, s in data.get("sets", {}).items():
         prefix = next(iter(s["numbers"])).split("-")[0]
+        if prefix in hold:
+            continue  # cards first, then the tracker
         shown = sorted(n for n, name in s["numbers"].items() if name and data.get("cards", {}).get("%s|%s" % (prefix, name), {}).get("img"))
+        follow = data.get("follow", {}).get(prefix)  # its cards were just posted: the tracker comes right behind them
+        if follow and _age(follow["at"]) < LIST_MINUTES and not set(follow["numbers"]) & set(s["numbers"]) <= set(shown):
+            continue  # the set list is a moment behind: never a tracker without a card just posted
         t = data.setdefault("trackers", {}).get(page)
         if t is None:
             fresh = [n for n in shown if "set|" + n in new_keys]
@@ -527,12 +562,12 @@ def tracker_due(new_keys):
             if set(shown) <= set(t.get("known", [])):
                 continue
             last = datetime.fromisoformat(t.get("posted", "2000-01-01T00:00:00+00:00"))
-            if (now - last).total_seconds() < TRACKER_GAP_HOURS * 3600:
+            if not follow and (now - last).total_seconds() < TRACKER_GAP_HOURS * 3600:
                 continue
             fresh = [n for n in shown if n not in t.get("known", [])]
         cards = {n: dict(data["cards"]["%s|%s" % (prefix, s["numbers"][n])], name=s["numbers"][n]) for n in shown}
-        out.append({"page": page, "date": s["date"], "numbers": sorted(s["numbers"]), "cards": cards, "fresh": fresh})
-    return out
+        out.append({"page": page, "date": s["date"], "numbers": sorted(s["numbers"]), "cards": cards, "fresh": fresh, "prefix": prefix, "follow": bool(follow)})
+    return sorted(out, key=lambda t: not t["follow"])
 
 
 def tracker_caption(t):
@@ -547,17 +582,28 @@ def tracker_caption(t):
                 t["page"], shown, total, total - shown, new, t["date"], YGO_CREDIT, YGO_TAGS))
 
 
-def post_trackers(new_keys, room=1):
-    """room: picture posts this run may still make (a bot run has 10 minutes in all); at most one tracker a run."""
+def post_trackers(new_keys, room=1, hold=(), posted=()):
+    """room: picture posts this run may still make (a bot run has 10 minutes in all); at most one tracker a run.
+    hold: sets with cards still waiting to post. posted: the numbers of the cards posted this run."""
     import render
     import social
-    data = load_sets()  # new reveals wait here until their set's first tracker is out (a run may have no room)
+    data = load_sets()
+    follow = {k: v for k, v in data.get("follow", {}).items() if _age(v["at"]) < 24 * 60}
+    listed = {next(iter(s["numbers"])).split("-")[0] for s in data.get("sets", {}).values()}
+    for n in (n for n in posted if n.split("-")[0] in listed):  # a set without a tracker has nothing to follow
+        f = follow.setdefault(n.split("-")[0], {"at": "", "numbers": []})
+        f["at"], f["numbers"] = _now().isoformat(timespec="seconds"), sorted(set(f["numbers"]) | {n})
+    for page, s in data.get("sets", {}).items():  # nothing to follow up when the tracker already shows them
+        k = next(iter(s["numbers"])).split("-")[0]
+        if k in follow and set(follow[k]["numbers"]) <= set(data.get("trackers", {}).get(page, {}).get("known", [])):
+            follow.pop(k)
+    data["follow"] = follow  # new reveals wait here until their set's first tracker is out (a run may have no room)
     data["waiting_new"] = sorted(set(data.get("waiting_new", [])) | {k for k in new_keys if k.startswith("set|")})
     if data["waiting_new"] and not data.get("waiting_since"):  # the watchdog alerts if a tracker waits 6+ hours
-        data["waiting_since"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        data["waiting_since"] = _now().isoformat(timespec="seconds")
     save_sets(data)
     new_keys = set(data["waiting_new"])
-    for t in tracker_due(new_keys)[:max(0, min(1, room))]:
+    for t in tracker_due(new_keys, hold)[:max(0, min(1, room))]:
         pages = render.tracker_pages(t)
         try:
             paths = social._add("tracker", tracker_caption(t), lambda p: _photo(pages, p), count=len(pages))
@@ -567,8 +613,9 @@ def post_trackers(new_keys, room=1):
         if paths is None:
             continue
         data = load_sets()
-        data.setdefault("trackers", {})[t["page"]] = {"known": sorted(t["cards"]), "posted": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        data.setdefault("trackers", {})[t["page"]] = {"known": sorted(t["cards"]), "posted": _now().isoformat(timespec="seconds")}
         data["waiting_new"] = [k for k in data.get("waiting_new", []) if k[4:] not in t["cards"]]
+        data.get("follow", {}).pop(t["prefix"], None)
         if not data["waiting_new"]:
             data.pop("waiting_since", None)
         save_sets(data)
@@ -602,7 +649,7 @@ def ygorg_cards():
         cache.clear()
         data["ygorg_reader"] = YGORG_READER
     feed = fetch(YGORG_FEED)
-    cutoff = datetime.now(timezone.utc) - timedelta(days=3)
+    cutoff = _now() - timedelta(days=3)
     cards = []
     sets = {}  # printing prefix -> (set name, Japan release date) from the set lists
     for page, info in data.get("sets", {}).items():
@@ -620,7 +667,7 @@ def ygorg_cards():
         if when < cutoff or not link or "New Cards" not in cats or re.search(r"RUSH|RD/", title + " " + cats, re.I):
             continue
         # an article with no card read yet is looked at again for its first day (pictures and numbers get added later)
-        if link not in cache or (not cache[link] and when > datetime.now(timezone.utc) - timedelta(days=1)):
+        if link not in cache or (not cache[link] and when > _now() - timedelta(days=1)):
             time.sleep(1)
             cache[link] = _ygorg_article(fetch(link))
         code = (re.search(r"\[([A-Z0-9-]+)\]\s*$", title) or [None, ""])[1]
@@ -831,7 +878,7 @@ def add_texts(cards):
     done = op_lists._read(op_lists.DONE, {})
     todo = op_lists._read(op_lists.TODO, [])
     have = {t.get("number") for t in todo}
-    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    stamp = _now().isoformat(timespec="seconds")
     for c in cards:
         info = known.get(c["name"].lower()) or texts.get(c["name"], {})
         if not info.get("text"):
@@ -956,7 +1003,7 @@ def save(state):
 def mark_checked(ok=()):
     """ok: the scanners that worked this run (products, yugioh, spoilers); the watchdog alerts when one goes quiet."""
     state = load()
-    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    stamp = _now().isoformat(timespec="seconds")
     state["checked"] = stamp
     for name in ok:
         state.setdefault("ok", {})[name] = stamp
@@ -968,7 +1015,7 @@ def minutes_since_check():
         last = datetime.fromisoformat(load().get("checked", ""))
     except (ValueError, bot.BotError):
         return 10 ** 6
-    return (datetime.now(timezone.utc) - last).total_seconds() / 60
+    return (_now() - last).total_seconds() / 60
 
 
 # ---------- posts ----------
@@ -1174,7 +1221,7 @@ def check(yes):
             print("----\n" + caption(g))
         return
     fresh = {c["key"]: c for c in found}
-    stamp = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    stamp = _now().isoformat(timespec="seconds")
     pending = {c["key"]: dict(fresh.get(c["key"], c), since=c.get("since") or stamp) for c in state.get("pending", [])}  # newest names, pictures, text
     pending.update({c["key"]: dict(c, since=stamp) for c in new})
     try:  # a waiting card whose article already left the feed still gets its text
@@ -1193,11 +1240,11 @@ def check(yes):
     state["names"] = sorted(names)
     state["posted"] = [d for d in state.get("posted", []) if d >= (today - timedelta(days=3)).isoformat()]
     if not any(p.startswith("Konami") for p in problems):
-        state.setdefault("ok", {})["konami"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        state.setdefault("ok", {})["konami"] = _now().isoformat(timespec="seconds")
     if not any(p.startswith("YGOrganization") for p in problems):
-        state.setdefault("ok", {})["ygorg"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        state.setdefault("ok", {})["ygorg"] = _now().isoformat(timespec="seconds")
     if not any(p.startswith("Sets") for p in problems):
-        state.setdefault("ok", {})["sets"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        state.setdefault("ok", {})["sets"] = _now().isoformat(timespec="seconds")
     save(state)
     if not (LIVE or state.get("live")):
         print("Spoilers: not live yet (waiting for the owner's go). %d waiting." % len(state["pending"]))
@@ -1207,7 +1254,15 @@ def check(yes):
     ready = [c for c in state["pending"] if c.get("sheet") and not looks_like_back(c)]  # both games: card sheet only
     short = {c["set"] for c in state["pending"] if c.get("file") and c not in ready}  # cards cut from one picture post together
     ready = [c for c in ready if not (c.get("file") and c["set"] in short)]
+    wait = holding(ready)
+    for game, name in sorted(wait):
+        print("Spoilers: %s waits one more look, so its cards go out together." % name)
+    ready = [c for c in ready if _set_of(c) not in wait]
+    tracked = {next(iter(s["numbers"])).split("-")[0] for s in load_sets().get("sets", {}).values()}
+    out = []  # numbers posted this run
     for cards in group(ready):
+        if out and any(n.split("-")[0] in tracked for n in out):
+            break  # that set's tracker comes next; other sets have their turn next run
         if made >= MAX_POSTS_PER_RUN or posted_today(state) >= MAX_POSTS_PER_DAY:
             break
         try:
@@ -1223,12 +1278,14 @@ def check(yes):
         state.setdefault("posted", []).append(today.isoformat())
         save(state)  # saved after each post so a failure never repeats one
         made += 1
+        out += [c["number"] for c in cards if c["game"] == "ygo" and "-" in (c.get("number") or "")]
         print("Spoilers: queued %d card(s) from %s." % (len(cards), cards[0].get("set", "")))
     print("Spoilers: %d post(s) queued, %d card(s) still waiting." % (made, len(state["pending"])))
     try:  # the set tracker: one updated picture post per set whenever its revealed cards change (owner, 2026-12-20)
         # reveals from any source count for the tracker (2026-12-21: Konami-only reveals got no tracker)
         reveal = {"set|" + c["number"] for c in new if c["game"] == "ygo" and c.get("number") and not _pack_name(c["number"])}
-        post_trackers(reveal | set(load_sets().get("waiting_new", [])), MAX_POSTS_PER_RUN - made)
+        post_trackers(reveal | set(load_sets().get("waiting_new", [])), MAX_POSTS_PER_RUN - made,
+                      hold={_set_of(c)[1] for c in state["pending"] if c["game"] == "ygo" and _age(c.get("since")) < 180}, posted=out)
     except Exception as error:
         print("Tracker: skipped this run (%s)." % error)
     try:  # One Piece set tracker for a whole new set on Bandai's lists (owner, 2026-12-21: "Tracker + top cards")
