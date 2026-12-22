@@ -277,6 +277,13 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("scout-late", "the niche scout hasn't run for 10+ hours"))
     elif _ago(scout.get("ok", {}).get("youtube"), now) >= 24 * 60:
         found.append(("scout-youtube", "the niche scout couldn't read YouTube for a day"))
+    # 3c2. Done taps (owner, 2026-12-21: "be strict with it"): a tapped post's files wait until it is live everywhere;
+    # alert when one waits a week (TikTok draft or YouTube stuck?) or the Mac step hasn't run for 3 days.
+    taps = _read("kit_done.json") or {}
+    if any(_ago(t.get("at"), now) >= 7 * 24 * 60 for t in taps.get("waiting", [])):
+        found.append(("kit-done-stuck", "a Done tap's files have waited a week (post not live everywhere yet?)"))
+    if any(_ago(m.get("at"), now) >= 3 * 24 * 60 for m in taps.get("mac", [])):
+        found.append(("kit-done-mac", "the Mac hasn't cleaned Done-tap copies for 3 days (Watchman: kit_done_mac.py)"))
     # 3d. Cloud scout (Claude, daily 6 AM): weekly/ideas/scout.md must carry a fresh "Updated: YYYY-MM-DD" line
     try:
         import re as _re

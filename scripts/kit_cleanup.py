@@ -54,3 +54,9 @@ def run():
             print("✅ cleanup: could not delete a message: %s" % error)
     if gone_msgs:
         print("✅ cleanup: %d message(s) and %d picture(s) removed." % (gone_msgs, gone_files))
+    # Done button taps: remove that post's own files once it is live everywhere (strict rules in kit_done.py)
+    try:
+        import kit_done
+        kit_done.process()
+    except Exception as error:  # never stops the bot; tried again next run
+        print("Done taps will be tried again: %s" % type(error).__name__)

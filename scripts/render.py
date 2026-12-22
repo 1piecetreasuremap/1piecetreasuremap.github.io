@@ -373,7 +373,6 @@ def gazette_html(r, rank, then_day, now_day, img):
     <p style='margin-top:18px;font-size:22px;opacity:.75'>TCGplayer market prices via TCGCSV. Prices move daily; this is a guide, not advice.</p>
   </div>
 </div>
-<div style='position:absolute;bottom:56px;left:70px;right:70px;border-top:2px solid #1d1a16;padding-top:10px;text-align:center;font:600 19px Kreon;color:#3b352c'></div>
 """ % (esc(now_day).upper(), rank, "#1f7a44" if up else "#a3221c", head, pic, esc(r["name"]), esc(r["number"]),
        "#1f7a44" if up else "#a3221c", round(r["percent"]), money(r["before"]), esc(then_day), money(r["now"]), esc(now_day))
     return _bare(body, PAPER)

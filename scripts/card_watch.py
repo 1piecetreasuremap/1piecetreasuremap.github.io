@@ -461,7 +461,7 @@ def version_html(card, img, i, n):
 <div class='legal'>TCGplayer market prices via TCGCSV, a guide, not advice</div>
 """ % (i, n, esc(img), _fit(card["set"], 58, 7), esc(card["set"]), "One Piece" if card["game"] == "op" else "Yu-Gi-Oh!",
        _fit(price, 58, 8), esc(price), datetime.now(NY).strftime("%b %-d"),
-       _fit(title, 44, 40), esc(title), _fit(style, 96, 14), esc(style.upper()), render.GAME_ART[card["game"]])
+       _fit(title, 44, 40), esc(title), _fit(style, 96, 14), esc(style.upper()))
     return render._hype(body, "#f2bb45", img)
 
 
@@ -712,8 +712,7 @@ def sheet_html(title, kicker, tiles, games, art):
 <div style='position:absolute;left:40px;right:40px;top:222px;display:grid;grid-template-columns:repeat(3,330px);
   gap:0;justify-content:space-between'>%s</div>
 <div class='legal'>TCGplayer market prices via TCGCSV, a guide, not advice</div>
-""" % (render_esc(kicker), _fit(title, 84, 14), render_esc(title), "".join(tiles),
-       " · ".join(render.GAME_ART[g] for g in games))
+""" % (render_esc(kicker), _fit(title, 84, 14), render_esc(title), "".join(tiles))
     return render._hype(body, "#f2bb45", art)
 
 
@@ -887,6 +886,9 @@ def shop_links(cards):
 def event(box=None, p=None):
     state = load()
     p = p or open_box(box or os.environ.get("CW_BOX", ""), state)
+    if p.get("custom_id") == "kitdone":  # #post-kit Done tap: only records the names (kit_done.py cleans strictly, later)
+        import kit_done
+        return kit_done.record(p.get("files"), p.get("videos"))
     if not str(p.get("custom_id", "")).startswith("setpage:"):
         state = newest()
     uid, kind, cid, mid = str(p["user"]), p["kind"], p.get("custom_id", ""), str(p.get("message", ""))
