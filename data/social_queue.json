@@ -1220,12 +1220,12 @@
    "posts/20261222-201554-market-ygo-8.jpg",
    "posts/20261222-201554-market-ygo-9.jpg"
   ],
-  "caption": "Into The Void JUMPED 79% today, now $37.92 \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 22\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 21:\n\n\ud83d\udfe2 Into The Void (UTR) \u00b7 1st Edition (TSHD-EN049): $21.13 \u2192 $37.92 (+79%)\n\ud83d\udfe2 Metal Raiders Booster Pack - Worldwide English Unlimited Edition: $6.00 \u2192 $10.41 (+74%)\n\ud83d\udfe2 Justi-Break \u00b7 Limited (SP02-EN004): $26.95 \u2192 $45.34 (+68%)\n\ud83d\udfe2 Mucus Yolk \u00b7 1st Edition (PGD-011): $1.66 \u2192 $2.75 (+66%)\n\ud83d\udd34 Shadow-Imprisoning Mirror (AP07-EN026): $3.36 \u2192 $1.15 (-66%)\n\ud83d\udd34 Wiz, Sage Fur Hire \u00b7 1st Edition (DASA-EN022): $2.17 \u2192 $1.45 (-33%)\n\ud83d\udd34 Fossil Tusker \u00b7 1st Edition (TAEV-EN086): $3.62 \u2192 $2.49 (-31%)\n\ud83d\udd34 Tyrant's Throes \u00b7 1st Edition (PHSW-EN076): $3.66 \u2192 $2.52 (-31%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "caption": "Into The Void JUMPED 79% today, now $37.92 \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 22\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 21:\n\n\ud83d\udfe2 Into The Void (UTR) \u00b7 1st Edition (TSHD-EN049): $21.13 \u2192 $37.92 (+79%)\n\ud83d\udfe2 Metal Raiders Booster Pack - Worldwide English Unlimited Edition: $6.00 \u2192 $10.41 (+74%)\n\ud83d\udfe2 Justi-Break \u00b7 Limited (SP02-EN004): $26.95 \u2192 $45.34 (+68%)\n\ud83d\udfe2 Mucus Yolk \u00b7 1st Edition (PGD-011): $1.66 \u2192 $2.75 (+66%)\n\ud83d\udd34 Shadow-Imprisoning Mirror (AP07-EN026): $3.36 \u2192 $1.15 (-66%)\n\ud83d\udd34 Wiz, Sage Fur Hire \u00b7 1st Edition (DASA-EN022): $2.17 \u2192 $1.45 (-33%)\n\ud83d\udd34 Fossil Tusker \u00b7 1st Edition (TAEV-EN086): $3.62 \u2192 $2.49 (-31%)\n\ud83d\udd34 Tyrant's Throes \u00b7 1st Edition (PHSW-EN076): $3.66 \u2192 $2.52 (-31%)\n\nSource: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices #yugiohcommunity #yugiohcards",
   "made": "20261222-201554",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
   "stories": [
    "posts/20261222-201554-market-ygo-story-1.jpg",
@@ -1237,6 +1237,10 @@
    "posts/20261222-201554-market-ygo-story-7.jpg",
    "posts/20261222-201554-market-ygo-story-8.jpg",
    "posts/20261222-201554-market-ygo-story-9.jpg"
+  ],
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
   ]
  }
 ]
