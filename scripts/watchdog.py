@@ -74,7 +74,10 @@ def problems(now):
             "https://api.github.com/repos/1piecetreasuremap/1piecetreasuremap.github.io/actions/workflows/bot.yml/runs"
             "?event=workflow_dispatch&per_page=20", headers=head), timeout=20))["workflow_runs"]
         since = (datetime.utcnow() - timedelta(minutes=45)).strftime("%Y-%m-%dT%H:%M")
-        if not any(r["created_at"][:16] >= since and int(r["created_at"][15]) == 0 for r in runs):
+        # Cloudflare's every-minute cron can land up to a minute late (:01 instead of :00, false alarm 2026-12-21), so :01/:21/:41
+        # count too. :11/:31/:51 don't: an older trigger also starts the bot then and would hide a dead timer.
+        if not any(r["created_at"][:16] >= since and (int(r["created_at"][14:16]) % 10 == 0 or int(r["created_at"][14:16]) in (1, 21, 41))
+                   for r in runs):
             found.append(("cloudflare-timer", "the Cloudflare on-time timer hasn't started the bot in 45 minutes (GitHub's backup clock still runs)"))
     except Exception:
         pass  # GitHub didn't answer: check again next run
