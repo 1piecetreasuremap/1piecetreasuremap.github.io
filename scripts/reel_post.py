@@ -136,6 +136,23 @@ def _carousel_first(game):
     return False
 
 
+def _held(part, today):
+    return (part.get("held") or {}).get("day") == today
+
+
+def hold_check():
+    """Each bot run: a 👍 from the owner on the "on hold" message lets that reel post (the reel run right after does it)."""
+    import hold
+    state, today, new = _load(), datetime.now(NY).strftime("%Y-%m-%d"), False
+    for game in POST_HOUR:
+        part = _part(state, game)
+        if _held(part, today) and part.get("posted") != today and part["held"].get("msg") and not part["held"].get("ok"):
+            if hold.okayed(part["held"]["msg"]):
+                part["held"]["ok"] = new = True
+    if new:
+        _save(state)
+
+
 def due(force=False):
     """Writes reel/today.json and reel/game.txt for the first reel that is due (one per run)."""
     _latest()
@@ -145,6 +162,8 @@ def due(force=False):
         part = _part(state, game)
         if not part.get("input") or part.get("made") != today or part.get("posted") == today:
             continue
+        if _held(part, today) and part["held"].get("tries", 0) >= 2 and not part["held"].get("ok"):
+            continue  # on hold: waits for the owner's 👍 (hold_check), never rebuilt forever
         if now.hour < POST_HOUR[game] and not force:
             continue
         if not force and _carousel_first(game):
@@ -348,7 +367,9 @@ def post(mp4):
     except (OSError, ValueError):
         pass
     name = "market-watch-%s%s.mp4" % ("" if game == "op" else game + "-", today)
-    url = host(mp4, name)
+    held = part["held"] if _held(part, today) else {}
+    approved = bool(held.get("ok"))
+    url = held["url"] if approved else host(mp4, name)  # approved = exactly the video the owner watched
     youtube = {"day": today, "url": url, "title": title or social.youtube_title(caption), "caption": caption,
                "label": "%sMarket Watch reel" % GAME[game][2]}  # youtube.py uploads it from the bot
 
@@ -363,6 +384,32 @@ def post(mp4):
             voice = h.read().strip()
     except OSError:
         voice = ""
+    if approved:
+        c3, voice = dict(held.get("card3d") or c3, approved=True), held.get("voice", voice)
+
+    # Something came out wrong = not posted (owner, 2026-12-22: "If something wrong, it shouldn't be posted").
+    # First time: rebuilt by itself on the next run. Wrong again: the owner gets the video and decides (hold.py).
+    wrong = []
+    if not c3.get("ok"):
+        wrong.append("3D cards missing (%s)" % (c3.get("why") or "no reason given"))
+    if not voice:
+        wrong.append("no voice")
+    if wrong and not approved and not any(part.get("done", {}).get(k) == today for k in ("ig", "th")):
+        import hold
+        tries, msg = held.get("tries", 0) + 1, held.get("msg")
+        if tries >= 2 and not msg:
+            try:
+                msg = hold.ask("%s Market Watch reel" % GAME[game][0], url, "; ".join(wrong))
+            except Exception as error:  # tries stays at 1: rebuilt and told again next run, never silently stuck
+                print("Reel: could not tell the owner (%s)." % type(error).__name__)
+                tries = 1
+
+        def keep(state):
+            _part(state, game)["held"] = {"day": today, "tries": tries, "why": "; ".join(wrong), "url": url, "msg": msg,
+                                          "card3d": c3, "voice": voice}
+        _commit(keep, "%s on hold" % game)
+        print("Reel: NOT posted, on hold (try %d): %s" % (tries, "; ".join(wrong)))
+        return True
 
     def mark(key):
         def change(state):

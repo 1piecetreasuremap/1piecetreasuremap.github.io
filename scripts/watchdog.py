@@ -152,9 +152,13 @@ def _weekly_build(now, reels):
     reel = _read("reel.json")
     for name, part in (("One Piece", reel), ("Yu-Gi-Oh!", reel.get("ygo", {}) if isinstance(reel, dict) else {})):
         c3 = part.get("card3d") if isinstance(part, dict) else None
-        if isinstance(c3, dict) and not c3.get("ok") and c3.get("day") == now.strftime("%Y-%m-%d"):
+        if isinstance(c3, dict) and not c3.get("ok") and not c3.get("approved") and c3.get("day") == now.strftime("%Y-%m-%d"):
             found.append(("card3d-mw-%s-%s" % (name, c3["day"]), "today's %s Market Watch reel went out without all its 3D cards / sharper pictures (%s)"
                           % (name, c3.get("why", "")[:200])))
+        # 2026-12-22: the 3D tools took 6 min to get ready (normally seconds) and ate the 3D time
+        if isinstance(c3, dict) and (c3.get("setup") or 0) > 240 and c3.get("day") == now.strftime("%Y-%m-%d"):
+            found.append(("setup3d-mw-%s-%s" % (name, c3["day"]), "getting the 3D tools ready took %d min for today's %s Market Watch reel "
+                          "(normally seconds)" % (c3["setup"] // 60, name)))
         # price glitch guard (Dec 17: Ace "+2350%" went out): no move over 4x in today's Market Watch
         inp = part.get("input") if isinstance(part, dict) else None
         if isinstance(inp, dict) and part.get("made") == now.strftime("%Y-%m-%d"):

@@ -397,6 +397,9 @@ def build(job):
     url = upload(mp4, asset)
     result["item"] = {"at": job["at"], "label": label, "game": job["game"], "ig_url": url, "url": url, "title": title,
                       "caption": caption, "done": {}}
+    wrong = ([] if result["card3d"].get("ok") else ["3D cards missing (%s)" % (result["card3d"].get("why") or "no reason given")]) + ([] if used_voice else ["no voice"])
+    if wrong:   # owner, 2026-12-22: "If something wrong, it shouldn't be posted": waits for their 👍 (scripts/hold.py)
+        result["item"]["hold"] = "; ".join(wrong)[:300]
     print(f"BUILT + UPLOADED: {label} for {job['at']} (New York) | {asset} | {'voice ' + voice if voiced else 'text-only'}")
     return result
 

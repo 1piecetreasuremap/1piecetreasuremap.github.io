@@ -7,6 +7,7 @@ also make sure that everything get's upscale that has pictures cuz we want to ha
         renders a looping 3D sway clip for every card a HoloCard shows (+ flip / spin clips where the reel asks for them)
         and writes props["card3d"] (the kits read it). Nothing here touches sound.
     python3 weekly/card3d.py upscale <folder>                  -> upscale every picture in a folder (once per picture)
+    python3 weekly/card3d.py tools                            -> only gets the tools ready (render.mjs starts it early, 2026-12-22)
     python3 weekly/card3d.py selftest                          -> times both tools (used by the GitHub dry run)
 
 Works on the Mac (Blender + Upscayl apps) and on GitHub (downloads both, CPU only: Cycles + Vulkan on lavapipe).
@@ -48,19 +49,83 @@ def log(*a):
     print("[card3d]", *a, file=sys.stderr, flush=True)
 
 
+# Getting the tools ready (2026-12-22: one slow setup, 6 min instead of 7 s, ate the 3D time of a whole reel):
+# a slow download is dropped and tried again, and everything together never takes longer than SETUP_MAX.
+SETUP_MAX = 420
+SETUP = {"start": 0.0, "failed": {}}
+
+
+def _left():
+    return SETUP_MAX - (time.time() - SETUP["start"])
+
+
 def _get(url, path):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=600) as r, open(path + ".part", "wb") as h:
-        shutil.copyfileobj(r, h)
-    os.replace(path + ".part", path)
+    for n, limit in enumerate((60, 90, 240), 1):
+        t = time.time()
+        end = t + min(limit, _left())
+        try:
+            if end <= t:
+                raise TimeoutError("no setup time left")
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=20) as r, open(path + ".part", "wb") as h:
+                size, got = int(r.headers.get("Content-Length") or 0), 0
+                while True:
+                    b = r.read1(1 << 20)
+                    if not b:
+                        break
+                    h.write(b)
+                    got += len(b)
+                    if time.time() > end:
+                        raise TimeoutError("too slow")
+            if size and got != size:
+                raise OSError("cut off")
+            os.replace(path + ".part", path)
+            log(f"got {os.path.basename(path)} in {time.time() - t:.0f} s")
+            return
+        except Exception as e:
+            log(f"download {os.path.basename(path)}, try {n}: {type(e).__name__}: {e}")
+            if n == 3 or _left() <= 0:
+                raise
+
+
+def _one_at_a_time(name):
+    """Two runs never set up the same tool together: the second one waits for the first. A tool that failed is not
+    tried again for every card."""
+    def wrap(f):
+        def g():
+            if MAC:
+                return f()
+            if name in SETUP["failed"]:
+                raise RuntimeError(SETUP["failed"][name])
+            if _left() <= 0:   # first use in this run (tools() starts one clock for both)
+                SETUP["start"] = time.time()
+            import fcntl
+            os.makedirs(CACHE, exist_ok=True)
+            with open(os.path.join(CACHE, name + ".lock"), "w") as h:
+                fcntl.flock(h, fcntl.LOCK_EX)
+                try:
+                    return f()
+                except Exception as e:
+                    SETUP["failed"][name] = f"{type(e).__name__}: {e}"[:120]
+                    raise
+        return g
+    return wrap
 
 
 def _apt(*pkgs):
     if MAC or not shutil.which("apt-get"):
         return
-    subprocess.run(["sudo", "apt-get", "install", "-y", "-qq", *pkgs], stdout=subprocess.DEVNULL, timeout=600)
+    t = time.time()
+    for limit in (120, 180):   # "timeout" stops apt itself, so a stuck one never blocks the next try
+        r = subprocess.run(["sudo", "timeout", str(int(max(10, min(limit, _left())))), "apt-get", "-o", "DPkg::Lock::Timeout=60",
+                            "install", "-y", "-qq", *pkgs], stdout=subprocess.DEVNULL)
+        if r.returncode == 0:
+            break
+        subprocess.run(["sudo", "timeout", "60", "dpkg", "--configure", "-a"], stdout=subprocess.DEVNULL)
+    log(f"system parts: {'ok' if r.returncode == 0 else 'NOT complete'}, {time.time() - t:.0f} s")
 
 
+@_one_at_a_time("blender")
 def blender():
     if MAC:
         b = shutil.which("blender") or "/Applications/Blender.app/Contents/MacOS/Blender"
@@ -70,14 +135,19 @@ def blender():
         os.makedirs(CACHE, exist_ok=True)
         tar = os.path.join(CACHE, "blender.tar.xz")
         _get(BLENDER_URL, tar)
-        os.makedirs(os.path.join(CACHE, "blender"), exist_ok=True)
-        subprocess.run(["tar", "-xJf", tar, "-C", os.path.join(CACHE, "blender"), "--strip-components=1"], check=True)
+        tmp = os.path.join(CACHE, "blender.new")
+        shutil.rmtree(tmp, ignore_errors=True)
+        os.makedirs(tmp)
+        subprocess.run(["tar", "-xJf", tar, "-C", tmp, "--strip-components=1"], check=True)
         os.remove(tar)
         _apt("libxi6", "libxxf86vm1", "libxfixes3", "libxrender1", "libgl1", "libegl1", "libsm6", "libxkbcommon0",
              "libgl1-mesa-dri", "libglx-mesa0", "libegl-mesa0", "xvfb")
+        shutil.rmtree(os.path.join(CACHE, "blender"), ignore_errors=True)
+        os.replace(tmp, os.path.join(CACHE, "blender"))   # last step: half a setup never counts as ready
     return exe
 
 
+@_one_at_a_time("upscayl")
 def upscayl():
     """(binary, models dir) or None."""
     if MAC:
@@ -92,13 +162,27 @@ def upscayl():
         with zipfile.ZipFile(z) as zf:
             for n in zf.namelist():
                 if n.endswith("upscayl-bin"):
-                    open(exe, "wb").write(zf.read(n))
+                    open(exe + ".new", "wb").write(zf.read(n))
         os.remove(z)
-        os.chmod(exe, 0o755)
+        os.chmod(exe + ".new", 0o755)
         for ext in ("param", "bin"):
             _get(MODEL_URL % ext, os.path.join(d, "models", f"{MODEL}.{ext}"))
         _apt("mesa-vulkan-drivers", "libvulkan1", "libgomp1")
+        os.replace(exe + ".new", exe)   # last step: half a setup never counts as ready
     return exe, os.path.join(d, "models")
+
+
+def tools():
+    """Gets both tools ready. Returns {tool: problem} (empty = both work)."""
+    bad = {}
+    SETUP["start"] = time.time()
+    for f, name in ((upscayl, "upscaler"), (blender, "Blender")):
+        try:
+            if not f():
+                bad[name] = "missing"
+        except Exception as e:
+            bad[name] = f"{type(e).__name__}: {e}"[:120]
+    return bad
 
 
 # ---------------- sharper pictures ----------------
@@ -111,7 +195,11 @@ def upscale(folder):
 
 def upscale_files(folder, rels, timeout=3600):
     """Upscales (2x) each picture once; the file keeps its name and format. Returns (done, failed)."""
-    tool = upscayl()
+    try:
+        tool = upscayl()
+    except Exception as e:   # no upscaler: the quick 2x below still sharpens every picture
+        log(f"upscaler not available: {type(e).__name__}")
+        tool = None
     pics = [os.path.join(folder, r) for r in rels]
     mark_f = os.path.join(folder, ".upscaled.json")
     mark = json.load(open(mark_f)) if os.path.exists(mark_f) else {}
@@ -322,6 +410,11 @@ def prep(props_file, public):
     except ImportError:
         subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pillow"], timeout=300)
     status = {"ok": True, "why": "", "upscaled": 0, "clips": 0}
+    bad = tools()   # before the clock starts: a slow setup never eats the 3D time (2026-12-22)
+    status["setup"] = round(time.time() - t0)
+    if bad:
+        status["why"] = "; ".join(f"{k} not ready ({v})" for k, v in bad.items())
+    t0 = time.time()
     props = json.load(open(props_file, encoding="utf-8"))
     game = "ygo" if "KONAMI" in json.dumps(props) else "op"
     cards, pics = [], []
@@ -451,6 +544,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "selftest"
     if cmd == "prep":
         prep(sys.argv[2], sys.argv[3])
+    elif cmd == "tools":
+        log("tools ready" if not (b := tools()) else f"tools: {b}")
     elif cmd == "upscale":
         print(upscale(sys.argv[2]))
     else:

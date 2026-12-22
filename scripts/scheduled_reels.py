@@ -28,6 +28,15 @@ def run():
     now = datetime.now(NY).strftime("%Y-%m-%d %H:%M")
     for item in items:
         item["caption"] = social.no_credit(item.get("caption", ""))
+        if item.get("hold") and not item.get("hold_ok"):  # came out wrong (weekly/run.py): only the owner's 👍 lets it post
+            if any(item.get("done", {}).values()):
+                pass  # already going out: finish it
+            else:
+                _ask(item)
+                with open(STATE, "w", encoding="utf-8") as h:
+                    json.dump(items, h, indent=1, ensure_ascii=False)
+                if not item.get("hold_ok"):
+                    continue
         done = item.setdefault("done", {})
         if item["at"] > now or (done.get("ig") and done.get("th") and done.get("kit")) or item.get("tries", 0) >= 3:
             continue
@@ -69,6 +78,29 @@ def run():
             print("Scheduled reel posted: %s" % item["label"])
         with open(STATE, "w", encoding="utf-8") as h:
             json.dump(items, h, indent=1, ensure_ascii=False)
+
+
+def _ask(item):
+    """A reel on hold: tells the owner once, as soon as it is queued (days ahead), then waits for their 👍."""
+    import hold
+    import saveflag
+    try:
+        if item.get("hold_msg"):
+            item["hold_ok"] = hold.okayed(item["hold_msg"])
+            return
+        item["hold_msg"] = hold.ask("%s (due %s)" % (item["label"], item["at"]), item["url"], item["hold"])
+    except Exception as error:
+        print("Hold: could not tell the owner (%s), tried again next run." % type(error).__name__)
+        return
+
+    def change(items):
+        for x in items or []:
+            if x.get("at") == item["at"] and x.get("label") == item["label"] and not x.get("hold_msg"):
+                x["hold_msg"] = item["hold_msg"]
+                return items
+        return None
+    saveflag.push_json("data/scheduled_reels.json", change, "On hold: " + item["label"],
+                       lambda items: json.dumps(items, indent=1, ensure_ascii=False))  # saved at once: told only once
 
 
 def reel_post_kit(item):

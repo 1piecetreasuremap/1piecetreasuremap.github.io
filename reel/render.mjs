@@ -12,7 +12,7 @@
 // Needs: node 18+, python3 with `pip install -r requirements.txt`. ffmpeg/Chrome come with Remotion.
 import fs from 'node:fs';
 import path from 'node:path';
-import {execFileSync} from 'node:child_process';
+import {execFileSync, spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {Readable} from 'node:stream';
 import {pipeline} from 'node:stream/promises';
@@ -30,6 +30,9 @@ const KOKORO_SPEED = Number(process.env.KOKORO_SPEED || 1.08);
 const MAX = Number(process.env.MAX_PER_SIDE || 4);
 const RUN = path.join(ROOT, 'public', 'run');
 const VOICES = path.join(ROOT, 'voices');
+// get the 3D tools ready while the voice is made (2026-12-22: a slow setup left no time for the 3D cards)
+if (process.env.NO_3D !== '1' && process.platform === 'linux')
+  spawn(PY, [path.join(ROOT, '../weekly/card3d.py'), 'tools'], {stdio: 'inherit'}).on('error', () => {}).unref();
 
 // ---------- dates ----------
 const fmt = (d) => d.toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
@@ -290,7 +293,7 @@ const propsFile = path.join(RUN, 'props.json');
 fs.writeFileSync(propsFile, JSON.stringify(props, null, 2));
 // 3D cards + upscaled pictures (owner, 2026-12-17); sound is not touched. If it fails the cards stay flat.
 if (process.env.NO_3D !== '1') {
-  try { execFileSync(PY, [path.join(ROOT, '../weekly/card3d.py'), 'prep', propsFile, path.join(ROOT, 'public')], {stdio: 'inherit', timeout: 15 * 60 * 1000, env: {...process.env, CARD3D_BUDGET: process.env.CARD3D_BUDGET || '600'}}); }
+  try { execFileSync(PY, [path.join(ROOT, '../weekly/card3d.py'), 'prep', propsFile, path.join(ROOT, 'public')], {stdio: 'inherit', timeout: 20 * 60 * 1000, env: {...process.env, CARD3D_BUDGET: process.env.CARD3D_BUDGET || '600'}}); }
   catch (e) { console.error('3D cards skipped:', e.message); }
 }
 const rawOut = path.join(RUN, 'raw.mp4');

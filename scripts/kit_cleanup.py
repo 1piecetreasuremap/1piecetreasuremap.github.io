@@ -26,6 +26,11 @@ def _ticked(channel, m):
 
 def run():
     channel = social._kit_id()
+    try:  # 👍 on a reel that is on hold = post it (hold.py)
+        import reel_post
+        reel_post.hold_check()
+    except Exception as error:  # never stops the bot; tried again next run
+        print("Hold check will be tried again: %s" % type(error).__name__)
     msgs = sorted(bot.call("GET", "/channels/%s/messages?limit=100" % channel) or [], key=lambda m: int(m["id"]))
     q = social._load()
     # A post whose TikTok draft is still pending keeps its pictures (TikTok pulls them from the site): 2026-12-18,
