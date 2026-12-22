@@ -105,6 +105,8 @@ def problems(now):
         if (TT_DRAFTS and os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip() and (str(item.get("made", "")) >= TT_START or "tt" in item) and item.get("ig")
                 and item.get("tt", False) is False and age >= 60):
             found.append(("tiktok-" + item["id"], "the TikTok draft for %s hasn't gone out" % item["id"]))
+        if item.get("ig") and item.get("stories") and not item.get("st") and age >= 90:  # Instagram stories (2026-12-21)
+            found.append(("story-" + item["id"], "the Instagram stories for %s haven't all gone up" % item["id"]))
     for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:
         if item.get("tries", 0) >= 3:
             found.append(("timed-" + item["at"], "the timed reel \"%s\" failed 3 times" % item["label"]))

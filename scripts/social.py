@@ -990,6 +990,11 @@ def publish():
         hold = watch_spoilers.HOLD
     except Exception:
         hold = True
+    import stories
+    try:  # Instagram stories: their pictures go online with the post's own (owner, 2026-12-21)
+        changed = stories.prepare(q) or changed
+    except Exception as error:  # stories never block the real posts
+        print("Stories: skipped (%s)." % type(error).__name__)
     for item in q:
         item["caption"] = no_credit(item.get("caption", ""))
         if hold and "-spoiler" in item.get("id", ""):
@@ -1045,6 +1050,11 @@ def publish():
                     except Exception as kit_error:
                         print("Post kit: TikTok text not sent: %s" % type(kit_error).__name__)
             changed = True
+    try:
+        changed = stories.post(q, token, ig) or changed
+    except Exception as error:
+        print("Stories: skipped (%s)." % type(error).__name__)
+        changed = True
     if changed:
         _save(q)
 
