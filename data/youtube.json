@@ -51,36 +51,10 @@
   "market-watch-ygo-2026-12-21.mp4": "HGy3806Qfr0",
   "market-watch-2026-12-21.mp4": "FV1AAv2XxjM",
   "read-it-again-ygo-2026-12-22.mp4": "l4DFhw_vtLE",
-  "deck-list-ygo-meta-fiendsmith-zenet-pumpking-2026-12-22-newlook.mp4": "s2xZ0Vaj11s"
+  "deck-list-ygo-meta-fiendsmith-zenet-pumpking-2026-12-22-newlook.mp4": "s2xZ0Vaj11s",
+  "market-watch-ygo-2026-12-22.mp4": "foD2L8atPGQ"
  },
  "log": [
-  {
-   "at": "2026-12-11 15:32",
-   "video": "4k_A16kBe_k",
-   "title": "Meltiel, Sage of the Sky SURGES +458% to $39 | Yu-Gi-Oh! TCG",
-   "playlist": "Yu-Gi-Oh! Market Moves",
-   "privacy": "public",
-   "searched": "yugioh card prices",
-   "niche_words": [
-    "yu-gi-oh",
-    "yugioh",
-    "beyond",
-    "brave",
-    "ocg",
-    "card"
-   ],
-   "own_words": [
-    "tcg",
-    "surges",
-    "yu-gi-oh",
-    "deck",
-    "list",
-    "one",
-    "piece",
-    "saint",
-    "gunko"
-   ]
-  },
   {
    "at": "2026-12-11 16:12",
    "video": "Q_6h3rya7JY",
@@ -1159,6 +1133,31 @@
     "piece",
     "yu-gi-oh",
     "surges",
+    "card"
+   ]
+  },
+  {
+   "at": "2026-12-22 15:49",
+   "video": "foD2L8atPGQ",
+   "title": "Into The Void SURGES +79% to $37.92 | Yu-Gi-Oh! TCG",
+   "playlist": "Yu-Gi-Oh! Market Moves",
+   "privacy": "public",
+   "searched": "yugioh card prices",
+   "niche_words": [
+    "brave",
+    "beyond",
+    "pok",
+    "mon",
+    "yugiohcommunity",
+    "duel"
+   ],
+   "own_words": [
+    "tcg",
+    "yu-gi-oh",
+    "surges",
+    "piece",
+    "one",
+    "deck",
     "card"
    ]
   }
