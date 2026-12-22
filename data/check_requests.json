@@ -1,11 +1,3 @@
 {
-  "open": [
-    {
-      "id": "20261222014003",
-      "at": "2026-12-22T01:40:03Z",
-      "text": "⚠️ **TEST alert** (Social Agent): tap 🔍 Check it on this one. Tell the Social Agent.",
-      "message": "1584746582824325171",
-      "answer": "Already OK now: this was only a test alert to try the Check it button. Nothing is broken and the button works."
-    }
-  ]
+ "open": []
 }
