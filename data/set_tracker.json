@@ -383,6 +383,12 @@
    "stats": "ATK 2100  /  DEF 2100",
    "text": "2+ Level 7 monsters\nAt the start of the Battle Phase: Attach 2 cards from your hand and/or the top of your Deck to this card, then you can detach these materials from it, then apply the appropriate effects, in sequence.\n● 2 Level 7 monsters: Double this card's ATK until the end of this turn.\n● 3 cards with the same name: Your opponent loses 3000 LP.\n● 5 \"Raise Moon\" cards with different names: Until the end of this turn, this card's ATK becomes 5000, also it can make up to 5 attacks during each Battle Phase.",
    "img": "https://img.yugipedia.com/c/cf/CielotheNightSkyofRaiseMoonShowdown-PASO-JP-OP.png"
+  },
+  "PASO|The Twinkling Lights of Raise Moon": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "During the turn your opponent activated a monster effect: Activate 1 of these effects (but you can only use each of these effects of \"The Twinkling Lights of Raise Moon\" once per turn);\n● Draw 2 cards.\n● Target 1 card your opponent controls; place it on the bottom of the Deck, and if you do, draw 1 card. Your opponent cannot activate that card or its effects in response to this card's activation.\nYou cannot add cards from the Deck to the hand the Duel you activate this card, except by drawing them.",
+   "img": "https://img.yugipedia.com/5/57/TheTwinklingLightsofRaiseMoon-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -557,7 +563,9 @@
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|PASO-JP064"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -718,5 +726,6 @@
   ]
  },
  "ygorg_base": true,
- "ygorg_reader": 3
+ "ygorg_reader": 3,
+ "waiting_since": "2026-12-22T14:03:20+00:00"
 }
