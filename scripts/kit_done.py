@@ -139,7 +139,7 @@ CHECKS = "data/check_requests.json"
 def record_check(text, message=""):
     """A "Check it" tap on an alert: saved for the Watchman (Mac, every 2 h), which looks into it, fixes it and replies."""
     import saveflag
-    text = str(text or "")[:900]
+    text = str(text or "").split("\n🪲")[0][:900]  # the old-bug line stays private: this file is public
     req = {"id": time.strftime("%Y%m%d%H%M%S", time.gmtime()), "at": _stamp(), "text": text, "message": str(message or "")[:30]}
 
     def change(d):

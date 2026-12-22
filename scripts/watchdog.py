@@ -381,8 +381,13 @@ def run():
         return
     import bot
     import social
+    try:  # "we had this before" + the old fix (bug tracker, works Mac off)
+        import bug_list
+        before = bug_list.had_before([k for k, _ in new])
+    except Exception:
+        before = ""
     bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
-        "content": "⚠️ **Watchdog** · " + "; ".join(t for _, t in new) + ". Tell the Social Agent in Claude to fix it.",
+        "content": "⚠️ **Watchdog** · " + "; ".join(t for _, t in new) + ". Tell the Social Agent in Claude to fix it." + (before if sum(len(t) for _, t in new) + len(before) < 1700 else ""),
         "allowed_mentions": {"parse": []}})
     state = {today: sorted(said | {k for k, _ in new})}  # keeps only today
     with open(STATE, "w", encoding="utf-8") as h:
