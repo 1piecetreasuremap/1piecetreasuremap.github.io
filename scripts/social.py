@@ -599,7 +599,7 @@ def send_kit(item):
     so a long press, Copy Text, copies just that text."""
     import bot
     channel = _kit_id()
-    paths = [os.path.join(SITE, r) for r in item.get("images") or [item["image"]]]
+    paths = [os.path.join(SITE, r) for r in item.get("images_other") or item.get("images") or [item["image"]]]
     # TikTok gets these pictures as a draft with its caption, so no TikTok text here (owner, 2026-12-14:
     # "for caraousel no need for tt discription")
     # Dec 17: TikTok says drafts are delivered but they don't show on the owner's phone, so the TikTok text is back in
@@ -999,7 +999,9 @@ def publish():
         if social_done and (item.get("kit", True) or not kit) and not tt_wait:
             continue
         urls = [BASE_URL + r for r in item.get("images") or [item["image"]]]
-        if not all(_live(u) for u in urls):
+        # card carousels: Instagram gets the 4:5 slides, Threads/TikTok/Discord the original uncropped photos (owner, 2026-12-21)
+        others = [BASE_URL + r for r in item.get("images_other") or []] or urls
+        if not all(_live(u) for u in urls + [u for u in others if u not in urls]):
             continue  # the site has not published every picture yet
         if not item.get("ig") and not item.get("th") and item.get("kit") is not True:
             try:  # trending niche hashtags from the scout feed, once, before the first platform (owner, 2026-12-21)
@@ -1017,7 +1019,7 @@ def publish():
             except (Exception) as error:  # the kit never blocks the real posts
                 print("Post kit: will try again later: %s" % error)
         if not social_done:
-            changed = _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, saveflag) or changed
+            changed = _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, saveflag, others) or changed
         if tt_wait and (item["ig"] or not meta or item["tries"] >= 5):
             try:
                 if tt_token is None:
@@ -1025,9 +1027,9 @@ def publish():
                 if not tt_token:
                     raise RuntimeError("no TikTok key")
                 if DRY:
-                    print("DRY_RUN would send a TikTok photo draft (%s): %d pictures, title %r" % (item["id"], len(urls), tiktok_parts(item["caption"])[0]))
+                    print("DRY_RUN would send a TikTok photo draft (%s): %d pictures, title %r" % (item["id"], len(others), tiktok_parts(item["caption"])[0]))
                 else:
-                    tiktok_draft(urls, item["caption"], tt_token)
+                    tiktok_draft(others, item["caption"], tt_token)
                     item["tt"] = True
                     saveflag.mark_queue(item["id"], "tt", item)  # saved at once: never sent twice
                     print("TikTok: photo draft sent (%s)." % item["id"])
@@ -1047,7 +1049,7 @@ def publish():
         _save(q)
 
 
-def _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, saveflag):
+def _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, saveflag, others=None):
     """Instagram, Facebook and Threads for one queue item (unchanged; moved out of publish() 2026-12-14)."""
     if True:
         try:
@@ -1077,7 +1079,7 @@ def _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, savefl
                 saveflag.mark_queue(item["id"], "fb", item)
                 print("Social: posted to Facebook (%s)." % item["id"])
             if th_token and item.get("th") is False:
-                _threads_post(urls, item["caption"], th_user, th_token)
+                _threads_post(others or urls, item["caption"], th_user, th_token)
                 item["th"] = True
                 saveflag.mark_queue(item["id"], "th", item)
                 print("Social: posted to Threads (%s)." % item["id"])

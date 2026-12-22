@@ -42,7 +42,7 @@ def run():
         for a in m.get("attachments", []):
             name = a.get("filename", "")
             for i in live:
-                for rel in i.get("images") or [i.get("image", "")]:
+                for rel in (i.get("images") or [i.get("image", "")]) + i.get("images_other", []):
                     path = os.path.join(SITE, rel)
                     if rel and os.path.basename(rel) == name and os.path.exists(path):
                         os.remove(path)  # the bot's Save step commits the removal

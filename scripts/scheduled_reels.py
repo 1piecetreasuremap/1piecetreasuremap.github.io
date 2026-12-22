@@ -105,7 +105,7 @@ def run_photos():
         if i["id"] in have:   # already in the post queue (a lost save, Dec 15): never queue it twice
             print("Scheduled post already queued: %s" % i["id"])
             continue
-        q.append({"id": i["id"], "images": i["images"], "caption": i["caption"][:2000], "made": i["id"],
+        q.append({"id": i["id"], "images": i["images"], **({"images_other": i["images_other"]} if i.get("images_other") else {}), "caption": i["caption"][:2000], "made": i["id"],
                   "ig": False, "fb": False, "th": False, "kit": False, "tries": 0,
                   # every photo post goes to every platform, TikTok drafts too, however early it was made
                   # (owner 2026-12-20: "always do any photo post to all platfotforms"; pulls made Dec 14 were skipped)
