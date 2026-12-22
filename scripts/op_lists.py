@@ -263,11 +263,10 @@ def tracker_due():
 
 def tracker_caption(t):
     total, shown = len(t["numbers"]), len(t["cards"])
-    where = "the Japanese card list" if t["lang"] == "jp" else "the official card list"
-    return ("🗺️ %s set tracker: %d of %d cards revealed, every card is now on %s.\n\n"
+    return ("🗺️ %s set tracker: %d of %d cards revealed.\n\n"
             "Japanese sets come out before the English ones.\n\n"
             "#onepiecetcg #onepiececardgame #optcg #tcg"
-            % (t["page"], shown, total, where))
+            % (t["page"], shown, total))
 
 
 def post_trackers(room):

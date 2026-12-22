@@ -127,7 +127,7 @@ def maybe_post():
         if pictures:
             try:
                 bot.send_files(state["channel"], pictures,
-                               "📈 **One Piece Market Watch** · %s\nThe biggest price moves since %s. TCGplayer market prices via TCGCSV: a guide, not buying advice."
+                               "📈 **One Piece Market Watch** · %s\nThe biggest price moves since %s. TCGplayer market prices: a guide, not buying advice."
                                % (nice(stamp[:10]), nice(state["updated"][:10])))
                 sent = True
             except Exception as error:
@@ -135,7 +135,7 @@ def maybe_post():
         if not sent:  # the old text cards, only if the pictures could not be made or sent
             head = {"title": "📈 Market Watch", "color": 0xF2BB45,
                     "description": "Biggest One Piece price moves since the last update. Cards and sealed products over $2.\nTap a card to see it on TCGplayer.",
-                    "footer": {"text": "TCGplayer market prices via TCGCSV. Prices change daily, so this is a guide, not buying advice."}}
+                    "footer": {"text": "TCGplayer market prices. Prices change daily, so this is a guide, not buying advice."}}
             bot.call("POST", "/channels/%s/messages" % state["channel"], {"embeds": [head], "allowed_mentions": {"parse": []}})
             for title, rows in (("Going up", up), ("Going down", down)):
                 if rows:

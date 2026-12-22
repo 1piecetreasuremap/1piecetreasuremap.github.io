@@ -458,7 +458,7 @@ def version_html(card, img, i, n):
 <div class='price' style='right:40px;top:640px'><div class='l' style='background:var(--c);color:#000'>TODAY</div><div class='v' style='font-size:%dpx'>%s</div><div class='d'>%s</div></div>
 <div class='name' style='top:1000px;font-size:%dpx;white-space:nowrap'>%s</div>
 <div class='pct' style='top:1070px'><span style='font-size:%dpx;color:#000'>%s</span></div>
-<div class='legal'>TCGplayer market prices via TCGCSV, a guide, not advice</div>
+<div class='legal'>TCGplayer market prices, a guide, not advice</div>
 """ % (i, n, esc(img), _fit(card["set"], 58, 7), esc(card["set"]), "One Piece" if card["game"] == "op" else "Yu-Gi-Oh!",
        _fit(price, 58, 8), esc(price), datetime.now(NY).strftime("%b %-d"),
        _fit(title, 44, 40), esc(title), _fit(style, 96, 14), esc(style.upper()))
@@ -711,7 +711,7 @@ def sheet_html(title, kicker, tiles, games, art):
 <div class='mega' style='top:100px;font-size:%dpx'>%s</div>
 <div style='position:absolute;left:40px;right:40px;top:222px;display:grid;grid-template-columns:repeat(3,330px);
   gap:0;justify-content:space-between'>%s</div>
-<div class='legal'>TCGplayer market prices via TCGCSV, a guide, not advice</div>
+<div class='legal'>TCGplayer market prices, a guide, not advice</div>
 """ % (render_esc(kicker), _fit(title, 84, 14), render_esc(title), "".join(tiles))
     return render._hype(body, "#f2bb45", art)
 

@@ -26,7 +26,7 @@ W, H = 1080, 1350
 DEEP, WATER, SAND, SAND2, INK, GOLD = (7, 33, 43), (13, 70, 86), (242, 217, 162), (220, 183, 113), (46, 27, 13), (242, 187, 69)
 UP, DOWN = (45, 138, 75), (179, 32, 28)
 TAGS = "#onepiecetcg #onepiececardgame #optcg #tcg"
-NOTE = "Source: TCGplayer Market Price (via TCGCSV) for the exact printing shown. Prices change daily, so this is a guide, not buying advice."
+NOTE = "Source: TCGplayer Market Price for the exact printing shown. Prices change daily, so this is a guide, not buying advice."
 CREDIT = ""  # no © / fan-made line anywhere (owner, 2026-12-21)
 DRY = os.environ.get("DRY_RUN") == "1"
 
@@ -232,7 +232,6 @@ def product_picture(product, path):
         d.text((W / 2, min(1100, y + 50)), "Release: " + product["date"], font=_font("Kreon.ttf", 40), fill=(95, 60, 25), anchor="mm")
     if not pic:
         _compass(d, W / 2, 1230, 50)
-    _footer(d, "Details on the official One Piece Card Game site.")
     img.save(path, "JPEG", quality=90)
 
 
@@ -466,7 +465,7 @@ def queue_product(product):
                 + YGO_TAGS)
     else:
         head = ("📅 Out today:" if product.get("soon") == "today" else "📅 Out this week:") if product.get("soon") \
-            else "🔔 New on the official One Piece Card Game site:"
+            else "🔔 New One Piece product:"
         line = "%s%s%s" % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "",
                            "\n🏷️ Premium Bandai" if product.get("premium") else "")
         foot = TAGS
@@ -744,7 +743,7 @@ def x_text(caption, title="", video=False):
             if _x_size(text) <= 280:
                 return text
         return _fit_text(caption, 280, 2, _x_size)
-    clean = [l for l in lines if l.strip() and not l.startswith("#") and not re.search(r"©|not affiliated|Prices:|Counts:|via TCGCSV", l)]
+    clean = [l for l in lines if l.strip() and not l.startswith("#") and not re.search(r"©|not affiliated|Prices:|Counts:|via TCGCSV|Prices change daily", l)]
     hook = re.sub(r"\s*\|.*$", "", title).strip() if title else (clean[0] if clean else "")
     rest = [l for l in clean if l != hook]
     end = "🎥 Full list in the video." if video else ""

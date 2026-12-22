@@ -575,7 +575,7 @@ def tracker_caption(t):
     names = [t["cards"][n]["name"] for n in t["fresh"]]
     new = ""
     if names:
-        new = "New since the last update:\n" + "\n".join("• %s (%s)" % (t["cards"][n]["name"], n) for n in t["fresh"][:8]) \
+        new = "New cards:\n" + "\n".join("• %s (%s)" % (t["cards"][n]["name"], n) for n in t["fresh"][:8]) \
               + ("\n+ %d more" % (len(names) - 8) if len(names) > 8 else "") + "\n\n"
     return ("🗺️ %s set tracker: %d of %d cards revealed, %d still hidden.\n\n%s📅 Japan release: %s\n\n"
             "OCG is the Japanese release. It often comes out before the English TCG.\n\n%s\n\n%s" % (

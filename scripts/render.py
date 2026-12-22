@@ -91,7 +91,7 @@ def card_html(r, rank, then_day, now_day, img):
   <div class='ribbon'>%s</div>
   <div class='tag'><b style='background:%s'>NOW</b><div class='v' style='font-size:%dpx'>%s</div><small>%s</small></div>
 </div>
-<div class='foot'>Prices: TCGplayer market via TCGCSV, a guide, not buying advice.</div>
+<div class='foot'>Prices: TCGplayer market, a guide, not buying advice.</div>
 """ % (esc(then_day), esc(now_day), pic, rank, name, _vsize(money(r["before"])), money(r["before"]), esc(then_day), pct, glow, _vsize(money(r["now"])), money(r["now"]), esc(now_day))
     return page(body, glow)
 
@@ -123,13 +123,12 @@ def product_html(product):
                     for c in ([("#e0453c", "#fff", "PREMIUM BANDAI")] if product.get("premium") else [])
                     + ([("linear-gradient(#fbecc5,#e6c27c)", "#2e1b0d", "Release: " + esc(product["date"]))] if product.get("date") else []))
     body = """
-<div class='head'><h1 class='gold' style='font-size:96px'>NEW PRODUCT</h1><p>On the official One Piece Card Game site</p></div>
+<div class='head'><h1 class='gold' style='font-size:96px'>NEW PRODUCT</h1></div>
 <div style='position:absolute;top:250px;left:0;right:0;height:620px;display:flex;align-items:center;justify-content:center'>%s</div>
 <div style='position:absolute;top:900px;left:80px;right:80px;text-align:center'>
   <div style='font:400 50px/1.15 Rye;color:#fbecc5;text-shadow:0 4px 0 #2e1b0d,0 10px 24px rgba(0,0,0,.6)'>%s</div>
   <div style='margin-top:26px;display:flex;gap:16px;justify-content:center'>%s</div>
 </div>
-<div class='foot'>Details on the official One Piece Card Game site.</div>
 """ % (pic, esc(product["title"]), chips)
     return page(body)
 
@@ -322,7 +321,7 @@ def wanted_html(r, rank, then_day, now_day, img):
   <div style='font:400 70px Rye;color:%s;transform:rotate(-8deg);border:6px solid;padding:0 18px;border-radius:8px'>%+d%%</div>
   <div style='text-align:right'><div style='font:700 24px Kreon;letter-spacing:5px'>BOUNTY %s</div><div style='font:400 64px Rye'>%s</div></div>
 </div>
-<div style='position:absolute;bottom:58px;left:90px;right:90px;text-align:center;font:600 19px Kreon;color:#5a3a18'>TCGplayer market prices via TCGCSV, a guide, not advice</div>
+<div style='position:absolute;bottom:58px;left:90px;right:90px;text-align:center;font:600 19px Kreon;color:#5a3a18'>TCGplayer market prices, a guide, not advice</div>
 """ % (rank, pic, esc(r["name"]), esc(r["number"]), esc(then_day).upper(), money(r["before"]),
        "#1f7a44" if up else "#a3221c", round(r["percent"]), esc(now_day).upper(), money(r["now"]))
     return _bare(body, PAPER)
@@ -347,7 +346,7 @@ def ticker_html(r, rank, then_day, now_day, img):
     <svg width='440' height='130' viewBox='0 0 420 130'><polyline points='%s' fill='none' stroke='%s' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>
   </div>
 </div>
-<div style='position:absolute;bottom:52px;left:80px;right:80px;font:400 19px Kreon;color:#6b747e'>TCGplayer market prices via TCGCSV, a guide, not advice.</div>
+<div style='position:absolute;bottom:52px;left:80px;right:80px;font:400 19px Kreon;color:#6b747e'>TCGplayer market prices, a guide, not advice.</div>
 """ % (c, rank, esc(then_day), esc(now_day), pic, esc(r["name"]), esc(r["number"]), c, round(r["percent"]), money(r["before"]), money(r["now"]), path, c)
     return _bare(body)
 
@@ -370,7 +369,7 @@ def gazette_html(r, rank, then_day, now_day, img):
     <div style='font:700 44px/1.1 Kreon'>%s</div><div style='font:700 24px Kreon;letter-spacing:4px;margin:6px 0 22px;opacity:.7'>%s</div>
     <div style='font:400 140px/1 Rye;color:%s'>%+d%%</div>
     <p style='margin-top:24px'>Worth <b>%s</b> on %s, now trading near <b>%s</b> as of %s.</p>
-    <p style='margin-top:18px;font-size:22px;opacity:.75'>TCGplayer market prices via TCGCSV. Prices move daily; this is a guide, not advice.</p>
+    <p style='margin-top:18px;font-size:22px;opacity:.75'>TCGplayer market prices. Prices move daily; this is a guide, not advice.</p>
   </div>
 </div>
 """ % (esc(now_day).upper(), rank, "#1f7a44" if up else "#a3221c", head, pic, esc(r["name"]), esc(r["number"]),
@@ -437,7 +436,7 @@ def hype_card_html(r, rank, then_day, now_day, img, game="op"):
 <div class='name' style='top:1000px'>%s <span style='opacity:.6'>%s</span></div>
 <div class='pct' style='top:1066px'><span>%+d%%</span></div>
 <div style='position:absolute;bottom:70px;left:0;right:0;text-align:center;font:400 30px/1 Anton;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000'>SOURCE: TCGPLAYER MARKET PRICE · THIS EXACT PRINTING</div>
-<div class='legal'>Prices via TCGCSV, a guide, not advice</div>
+<div class='legal'>Prices are a guide, not advice</div>
 """ % (rank, "RISER" if up else "DROP", word, "-12deg" if up else "12deg", "2deg" if up else "-2deg",
        ("<img src='%s'%s>" % (esc(img), "" if r.get("number") else  # sealed products are wide: keep them card-width,
          " style='width:490px;height:auto;max-height:680px;object-fit:contain;background:#fff'")) if img else "",  # never over the prices (2026-12-17)
@@ -475,7 +474,6 @@ def hype_cover_html(up, down, then_day, now_day, img_for, game="op"):
 %s
 <div style='position:absolute;bottom:66px;right:60px' class='swipe'>Swipe for every card ➜</div>
 <div style='position:absolute;bottom:72px;left:60px;font:400 30px/1 Anton;letter-spacing:1px;color:#fff;text-shadow:0 2px 8px #000'>SOURCE: TCGPLAYER MARKET PRICE</div>
-<div class='legal'>Prices via TCGCSV</div>
 """ % (esc(then_day), esc(now_day), fan(up, "#19d36b", 470), fan(down, "#ff3b3b", 890))
     return _hype(body.replace("__CHIP__", GAME_CHIP[game]).replace("__ART__", GAME_ART[game]), "#ffd23f", img_for(hero))
 
@@ -554,8 +552,7 @@ def hype_product_html(product):
     soon = product.get("soon")  # "today" or "week": a release reminder, not a new announcement
     kicker = "Release reminder" if soon else "Just announced"
     headline = "OUT TODAY" if soon == "today" else ("OUT THIS WEEK" if soon else "NEW DROP")
-    legal = ("Details on the official Yu-Gi-Oh! site"
-             if ygo else "Details on the official One Piece Card Game site")
+    legal = ""  # never where we got it from (owner, 2026-12-22)
     body = """
 <div class='top'><span class='chip'>%s</span><span class='kicker' style='color:%s'>%s</span></div>
 <div class='mega' style='top:120px;--c:%s'>%s</div>
@@ -580,8 +577,16 @@ body { background: linear-gradient(180deg, #1a2242 0%%, #0c1020 100%%) !importan
 .setname { position:absolute; left:30px; right:30px; text-align:center; font-family:Rye; white-space:nowrap; text-transform:uppercase; }
 .pill { position:absolute; left:50%%; transform:translateX(-50%%); background:#f5f5f5; color:#141828; border-radius:27px;
   padding:4px 30px 6px; font:400 34px Kreon; white-space:nowrap; }
-.legal2 { position:absolute; bottom:40px; left:40px; right:40px; text-align:center; font:400 22px Kreon; color:#828aa0; }
 """
+
+
+def _socials(bottom):
+    """The account's logos and names, the footer of every tracker and card sheet (owner, 2026-12-22). One see-through
+    picture, assets/socials.png. Written into the page itself, so it never gets upscaled or fails to load."""
+    import base64
+    with open(os.path.join(HERE, "..", "assets", "socials.png"), "rb") as h:
+        data = base64.b64encode(h.read()).decode()
+    return "<img src='data:image/png;base64,%s' style='position:absolute;left:0;bottom:%dpx;width:1080px;height:46px'>" % (data, bottom)
 
 
 def _sheet_doc(body):
@@ -628,14 +633,12 @@ def card_sheet_html(card):
   <div style='font:400 %dpx/1.32 Kreon;color:#bec6d7'>%s</div>
 </div>
 <div style='position:absolute;left:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s</div>
-<div style='position:absolute;right:50px;top:1112px;font:400 26px Kreon;color:#bec6d7'>%s</div>
-<div class='legal2'>%s</div>
+%s
 """ % ("REPRINT" if card.get("reprint") else "NEW CARD", region, 136 + (92 - _set_size(card.get("set", ""))) // 2, _set_size(card.get("set", "")), esc(card.get("set", "")),
        pill, esc(card["img"]), nsize, esc(nm), esc(sh["line"]),
        esc(sh.get("stats", "")), size, text,
        " &nbsp;·&nbsp; ".join(x for x in (esc(card.get("number", "")), "official Japanese card" if ocg else "") if x),
-       "Official English text" if card.get("text_from") == "en" or not ocg else "English text translated from Japanese",
-       "")
+       _socials(66))
     return _sheet_doc(body)
 
 
@@ -649,42 +652,45 @@ def tracker_pages(t):
     ratio = 838 / 600 if op else 674 / 462
 
     def tile(n, w, big):
-        h = round(w * ratio)
+        h = int(w * ratio)
         if n in cards:
             inner = "<img src='%s' style='width:%dpx;height:%dpx;display:block;border:%dpx solid #fff'>" % (esc(cards[n]["img"]), w, h, 2 if big else 1)
             if n in fresh:
-                inner += new_tag % ((-10, -6, 24) if big else (-7, -4, 15))
+                inner += new_tag % ((-10, -6, 24) if big else (-5, -4, max(12, min(24, int(w * .21)))))
         else:
-            num = n[-3:]
-            inner = ("<div style='width:%dpx;height:%dpx;border-radius:10px;background:#1c2032;border:3px solid #464e69;display:flex;"
+            inner = ("<div style='width:%dpx;height:%dpx;border-radius:10px;background:#1c2032;border:%dpx solid #464e69;display:flex;"
                      "flex-direction:column;align-items:center;justify-content:center;color:#7882a0;font:400 %dpx/1 Anton'>%s%s</div>"
-                     % (w, h, 52 if big else 24, num, "<div style='font:400 20px Kreon;color:#5f6987;margin-top:10px'>not revealed</div>" if big else ""))
+                     % (w, h, 3 if big else 2, 52 if big else min(52, int(w * .34)), n[-3:],
+                        "<div style='font:400 20px Kreon;color:#5f6987;margin-top:10px'>not revealed</div>" if big else ""))
         return "<div style='position:relative'>%s</div>" % inner
 
-    def head(sub):
-        s = _set_size(t["page"], 1000, 78 if sub is None else 56)
-        return ("<div class='kick' style='top:%dpx;font-size:30px'>%s</div><div class='setname' style='top:%dpx;font-size:%dpx'>%s</div>"
-                % ((34, "SET TRACKER &nbsp;·&nbsp; " + ("ONE PIECE" + (" (JAPAN)" if t.get("lang") == "jp" else "") if op else "OCG (JAPAN)"), 70, s, esc(t["page"])) if sub is None else (104, sub, 26, s, esc(t["page"]))))
-    legal = "<div class='legal2' style='bottom:26px;font-size:19px'>Source: official %s</div>" % ("Bandai card list" if op else "Konami reveals")
-    cols = 10
-    rows = -(-total // cols)
-    w = min(76, int((1080 - 104) / cols) - 8, int((1350 - 314 - 80) / max(rows, 1) / ratio) - 8)
-    grid = "".join(tile(n, w, False) for n in numbers)
-    over = (head(None)
-            + ("<div class='pill' style='top:168px;font-size:30px'>%s: %s</div>" % ("Release" if t.get("lang") == "en" else "Japan release", esc(t["date"])) if t.get("date") else "")
-            + ("<div style='position:absolute;top:236px;left:0;right:0;text-align:center;font:400 40px/1 Anton;letter-spacing:1px'>"
+    # First picture (owner, 2026-12-22: "I honestly like our original version better", without the line above the set
+    # name): set name, date, counts, then the cards as big as the page allows, last row as full as it can be.
+    date = bool(t.get("date"))
+    top, gap, best = 244 if date else 176, 6, (0, 0, 0)
+    for c in range(5, 25):
+        r = -(-total // c)
+        fit = int(min((1050 - (c - 1) * gap) / c, (1350 - top - 74 - (r - 1) * gap) / r / ratio, 184))
+        best = max(best, (fit, -(-total % c), c))
+    w, cols = best[0], best[2]
+    size = _set_size(t["page"], 1000, 78)
+    over = ("<div class='setname' style='top:%dpx;font-size:%dpx;line-height:1.15'>%s</div>" % (14 + (78 - size) // 2, size, esc(t["page"]))
+            + ("<div class='pill' style='top:114px;font-size:30px'>%s: %s</div>" % ("Release" if t.get("lang") == "en" else "Japan release", esc(t["date"])) if date else "")
+            + ("<div style='position:absolute;top:%dpx;left:0;right:0;text-align:center;font:400 40px/1 Anton;letter-spacing:1px'>"
                "<span style='color:#19d36b'>%d REVEALED</span> <span style='color:#aab4c8;font:400 30px Kreon'>&nbsp;of %d&nbsp;</span> "
-               "<span style='color:#ff5a5a'>%d STILL HIDDEN</span></div>" % (shown, total, total - shown))
-            + "<div style='position:absolute;top:314px;left:0;right:0;display:grid;grid-template-columns:repeat(%d,%dpx);gap:8px;justify-content:center'>%s</div>" % (cols, w, grid)
-            + "<div style='position:absolute;bottom:50px;left:60px;font:400 22px Kreon;color:#aab4c8'><span style='background:#ff3b3b;color:#fff;font:400 15px Anton;padding:3px 6px;border-radius:5px'>NEW!</span> &nbsp;revealed since the last tracker &nbsp;·&nbsp; swipe for every card, big</div>"
-            + legal)
+               "<span style='color:#ff5a5a'>%d STILL HIDDEN</span></div>" % (182 if date else 116, shown, total, total - shown))
+            + "<div style='position:absolute;top:%dpx;left:0;right:0;display:grid;grid-template-columns:repeat(%d,%dpx);gap:%dpx;justify-content:center'>%s</div>"
+            % (top, cols, w, gap, "".join(tile(n, w, False) for n in numbers))
+            + _socials(16))
     pages = [_sheet_doc(over)]
     for i in range(0, total, 20):
         part = numbers[i:i + 20]
         if not any(n in cards for n in part):  # no slide of only empty tiles
             continue
         sub = "SET TRACKER · CARDS %s–%s · %d of %d revealed" % (part[0][-3:], part[-1][-3:], shown, total)
-        body = (head(sub) + "<div style='position:absolute;top:156px;left:0;right:0;display:grid;grid-template-columns:repeat(5,184px);gap:14px;justify-content:center'>%s</div>"
-                % "".join(tile(n, 184, True) for n in part) + legal)
+        s = _set_size(t["page"], 1000, 56)
+        body = ("<div class='kick' style='top:104px;font-size:30px'>%s</div><div class='setname' style='top:26px;font-size:%dpx'>%s</div>" % (sub, s, esc(t["page"]))
+                + "<div style='position:absolute;top:156px;left:0;right:0;display:grid;grid-template-columns:repeat(5,184px);gap:14px;justify-content:center'>%s</div>"
+                % "".join(tile(n, 184, True) for n in part) + _socials(26))
         pages.append(_sheet_doc(body))
     return pages[:10]  # Instagram's carousel limit
