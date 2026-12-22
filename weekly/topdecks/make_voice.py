@@ -82,6 +82,7 @@ for i, l in enumerate(ep["voice"]):
         score = difflib.SequenceMatcher(None, words(target), words(h)).ratio()
         if need:
             score += 1 if any(norm(n).strip() and f" {norm(n).strip()} " in norm(h) for n in need) or any(name_heard(n, h) for n in need) else 0
+        score -= (3, 0.2, 0)[voices.numbers_ok(VOICE, l["say"], h)]   # new voices: a wrong number = never use this take
         if best is None or score > best[0] + 1e-6:
             best = (score, a, h, sp)
         if score >= (1.7 if need else 0.95):
@@ -92,7 +93,9 @@ for i, l in enumerate(ep["voice"]):
     dur = round(len(a) / SR, 3)
     out.append({"file": f, "scene": l["scene"], "dur": dur, "cue": l.get("cue"), "text": target, "voice": VOICE, "speed": sp})
     print(f"{i:2d} {l['scene']:6s} {dur:5.2f}s x{sp} match {score:.2f} | heard: {h}", flush=True)
-    if need and score < 1:
+    if score < 0:
+        missing.append(f"number in line {i}"); print("   !! number not heard right", flush=True)
+    elif need and score < 1:
         missing.append(need[0]); print(f"   !! name not heard: {need}", flush=True)
 
 json.dump(out, open(os.path.join(RUN, "voice.json"), "w"), indent=1)

@@ -82,7 +82,7 @@ for i, l in enumerate(ep["voice"]):
             a = make(say, sp)
             h = heard(a)
             score = difflib.SequenceMatcher(None, words(target), words(h)).ratio()
-            names_ok = all(name_heard(n, h, al) for n, al in need)
+            names_ok = all(name_heard(n, h, al) for n, al in need) and voices.numbers_ok(VOICE, say, h)
             key = (names_ok, score)
             if best is None or key > best[0]:
                 best = (key, a, h, sp, say)
@@ -98,7 +98,7 @@ for i, l in enumerate(ep["voice"]):
                 "text": target, "say": say, "voice": VOICE, "speed": sp})
     print(f"{i:2d} {l['scene']:7s} {dur:5.2f}s x{sp} match {score:.2f} names {'ok' if names_ok else 'NOT HEARD'} | heard: {h}", flush=True)
     if not names_ok:
-        missing += [n for n, al in need if not name_heard(n, h, al)]
+        missing += [n for n, al in need if not name_heard(n, h, al)] or [f"number in line {i}"]
 
 json.dump(out, open(os.path.join(RUN, "voice.json"), "w"), indent=1, ensure_ascii=False)
 print(f"voice {VOICE} written: {sum(o['dur'] for o in out):.1f} s of speech")
