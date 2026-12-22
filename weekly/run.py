@@ -214,6 +214,8 @@ def render_and_check(folder, episode, mp4, voice, check_cmd):
     Returns (ok, voiced, card_check_failed)."""
     node_env = {"PYTHON": PY, "VOICE": voice}
     tries = [({}, True), ({"SPEEDS": "0.95,1.0,0.9"}, True), ({"TEXT_ONLY": "1"}, False)]
+    if voice in ("Easton", "Zoey"):  # new voices (2026-12-22): a problem with them falls back to a Kokoro voice before going silent
+        tries.insert(2, ({"VOICE": VOICES[gender(voice)][0]}, True))
     for extra, voiced in tries:
         if sh(["node", "render.mjs", episode, mp4], folder, dict(node_env, **extra)) != 0:
             print("render failed" + (" (a name was not heard right)" if voiced else ""), flush=True)
@@ -338,7 +340,9 @@ def build(job):
     keep = os.path.join(out_dir, asset)
     shutil.copy2(mp4, keep)
     open(keep[:-4] + ".txt", "w", encoding="utf-8").write("\n".join(txt) + "\n")
-    used_voice = voice if voiced else None
+    used_voice = None
+    if voiced:  # the voice really used (a new voice can fall back, see render_and_check)
+        used_voice = json.load(open(os.path.join(folder, "public", "run", "voice.json"), encoding="utf-8"))[0]["voice"]
     result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": used_voice, "title": title,
               "kind": kind, "game": job["game"], "code": job.get("code"), "deck": info.get("deck"), "variants": info.get("variants") or {},
               "log_row": (f"| {job['date']} | {series} | {used_voice} ({gender(used_voice)}) |" if used_voice else None),

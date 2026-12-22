@@ -16,17 +16,16 @@ import soundfile as sf
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from common import name_heard, norm, whisper  # noqa: E402
-from kokoro import KPipeline  # noqa: E402
+import voices  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 RUN = os.path.join(ROOT, "public", "run")
 os.makedirs(RUN, exist_ok=True)
 ep = json.load(open(sys.argv[1], encoding="utf-8"))
 VOICE = sys.argv[2]
-assert VOICE in ("af_heart", "af_bella", "am_puck", "am_michael"), "only the owner's 4 OK'd voices"
+assert VOICE in voices.OK, "only the voices the owner OK'd (weekly/voices.py)"
 SPEEDS = [float(s) for s in os.environ.get("SPEEDS", "1.05,1.0,1.1").split(",")]
 SR = 24000
-pipe = KPipeline(lang_code=VOICE[0], repo_id="hexgrad/Kokoro-82M")
 NUMS = set("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen "
            "twenty thirty forty fifty sixty seventy eighty ninety hundred thousand and".split())
 
@@ -63,7 +62,7 @@ def vo_compress(a, peak_db=-1.0):
 
 
 def make(text, speed):
-    a = np.concatenate([r.audio.cpu().numpy() for r in pipe(text, voice=VOICE, speed=speed) if r.audio is not None])
+    a = voices.speak(text, VOICE, speed)
     nz = np.where(np.abs(a) > 0.01)[0]
     if len(nz):
         a = a[max(0, nz[0] - int(0.03 * SR)): nz[-1] + int(0.1 * SR)]
@@ -79,7 +78,7 @@ for i, l in enumerate(ep["voice"]):
     need = l.get("need", [])          # [[name, [accepted whisper spellings]], ...]
     best = None
     for say in [l["say"]] + l.get("alts", []):
-        for sp in SPEEDS:
+        for sp in voices.takes(VOICE, SPEEDS):
             a = make(say, sp)
             h = heard(a)
             score = difflib.SequenceMatcher(None, words(target), words(h)).ratio()

@@ -20,7 +20,7 @@ NY = ZoneInfo("America/New_York")
 REPO = "1piecetreasuremap/1piecetreasuremap.github.io"
 WHO = {"GIT_AUTHOR_NAME": "Treasure Map", "GIT_AUTHOR_EMAIL": "1piecetreasuremap@users.noreply.github.com",
        "GIT_COMMITTER_NAME": "Treasure Map", "GIT_COMMITTER_EMAIL": "1piecetreasuremap@users.noreply.github.com"}
-VOICES = {"F": ["af_heart", "af_bella"], "M": ["am_puck", "am_michael"]}
+VOICES = {"F": ["af_heart", "af_bella", "Zoey"], "M": ["am_puck", "am_michael", "Easton"]}  # OK'd by the owner; made in voices.py
 UA = {"User-Agent": "TreasureMapWeekly/1.0 (fan project)"}
 # Owner rules: no engagement questions, no calls to action (videos, captions, kit texts).
 BANNED = r"\?|\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b|\bclick\b"
@@ -186,7 +186,7 @@ def last_gender(text=None):
 
 
 def gender(voice):
-    return "F" if voice.startswith("af_") else "M"
+    return "F" if voice in VOICES["F"] or voice.startswith("af_") else "M"
 
 
 # ---------- saving to GitHub right away, on top of the newest main (same idea as scripts/saveflag.py) ----------
