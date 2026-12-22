@@ -377,6 +377,12 @@
    "stats": "ATK 2800",
    "text": "2+ FIRE Effect Monsters\nIf this card is Link Summoned using \"Salamangreat Raging Phoenix\" as material: You can add 1 \"Salamangreat\" card from your Deck to your hand. If a face-up FIRE monster(s) you control is destroyed by battle or card effect while this card is in your GY: You can target 1 of those monsters; Special Summon this card, and if you do, this card gains ATK equal to that monster's ATK. You can only use each effect of \"Salamangreat Raging Phoenix\" once per turn.",
    "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05027-alt.jpg"
+  },
+  "PASO|Cielo, the Night Sky of Raise Moon - Showdown!": {
+   "line": "Rank 7 · LIGHT · Spellcaster / Xyz / Effect",
+   "stats": "ATK 2100  /  DEF 2100",
+   "text": "2+ Level 7 monsters\nAt the start of the Battle Phase: Attach 2 cards from your hand and/or the top of your Deck to this card, then you can detach these materials from it, then apply the appropriate effects, in sequence.\n● 2 Level 7 monsters: Double this card's ATK until the end of this turn.\n● 3 cards with the same name: Your opponent loses 3000 LP.\n● 5 \"Raise Moon\" cards with different names: Until the end of this turn, this card's ATK becomes 5000, also it can make up to 5 attacks during each Battle Phase.",
+   "img": "https://img.yugipedia.com/c/cf/CielotheNightSkyofRaiseMoonShowdown-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -508,7 +514,7 @@
     "PASO-JP038": "Earthbound Titan Ccapac Apu",
     "PASO-JP039": "Happiña! Papaparade!!",
     "PASO-JP040": "Happiña! Pupupunicore!!",
-    "PASO-JP041": "Cielo, the Heaven of Raise Moon - All In!",
+    "PASO-JP041": "Cielo, the Night Sky of Raise Moon - Showdown!",
     "PASO-JP042": "",
     "PASO-JP043": "",
     "PASO-JP044": "Evil★Twin Lil-la Jail",
@@ -531,7 +537,7 @@
     "PASO-JP061": "Amazoness Pride",
     "PASO-JP062": "",
     "PASO-JP063": "",
-    "PASO-JP064": "The Glittering Lights of Raise Moon",
+    "PASO-JP064": "The Twinkling Lights of Raise Moon",
     "PASO-JP065": "",
     "PASO-JP066": "Last Time Magic",
     "PASO-JP067": "",
@@ -600,6 +606,7 @@
     "PASO-JP038",
     "PASO-JP039",
     "PASO-JP040",
+    "PASO-JP041",
     "PASO-JP044",
     "PASO-JP045",
     "PASO-JP046",
@@ -621,7 +628,7 @@
     "PASO-JP075",
     "PASO-JP076"
    ],
-   "posted": "2026-12-20T07:15:26+00:00"
+   "posted": "2026-12-22T13:56:16+00:00"
   }
  },
  "texts": {

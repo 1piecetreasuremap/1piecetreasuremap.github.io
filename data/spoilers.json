@@ -68,6 +68,7 @@
   "set|PASO-JP038",
   "set|PASO-JP039",
   "set|PASO-JP040",
+  "set|PASO-JP041",
   "set|PASO-JP044",
   "set|PASO-JP045",
   "set|PASO-JP046",
@@ -204,18 +205,19 @@
   "2026-12-21",
   "2026-12-21",
   "2026-12-21",
-  "2026-12-21"
+  "2026-12-21",
+  "2026-12-22"
  ],
  "live": false,
- "checked": "2026-12-22T13:42:13+00:00",
+ "checked": "2026-12-22T13:56:18+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-22T13:42:13+00:00",
-  "yugioh": "2026-12-22T13:42:13+00:00",
-  "spoilers": "2026-12-22T13:42:13+00:00",
-  "konami": "2026-12-22T13:42:13+00:00",
-  "sets": "2026-12-22T13:42:13+00:00",
-  "ygorg": "2026-12-22T13:42:13+00:00"
+  "products": "2026-12-22T13:56:18+00:00",
+  "yugioh": "2026-12-22T13:56:18+00:00",
+  "spoilers": "2026-12-22T13:56:18+00:00",
+  "konami": "2026-12-22T13:52:18+00:00",
+  "sets": "2026-12-22T13:52:18+00:00",
+  "ygorg": "2026-12-22T13:52:18+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -229,6 +231,7 @@
   "card of the soul",
   "chaos ruler, the chaotic magical dragon",
   "chaos ultima",
+  "cielo, the night sky of raise moon - showdown!",
   "conviction of the unchained",
   "counterattack hand",
   "cyber dragon infinity",
@@ -298,6 +301,7 @@
  ],
  "numbers": [
   "26TP-JP401",
-  "26TP-JP402"
+  "26TP-JP402",
+  "PASO-JP041"
  ]
 }
