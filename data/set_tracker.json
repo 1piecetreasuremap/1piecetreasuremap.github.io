@@ -708,14 +708,6 @@
     "img": "https://cdn.ygorganization.com/2026/12/ToTheBitterEnd.png",
     "reprint": false
    }
-  ],
-  "https://ygorganization.com/burningstreams": [
-   {
-    "number": "PASO-JP069",
-    "name": "Burn Stream of Destruction",
-    "img": "https://cdn.ygorganization.com/2026/12/paso-jp069.png",
-    "reprint": false
-   }
   ]
  },
  "ygorg_base": true,
