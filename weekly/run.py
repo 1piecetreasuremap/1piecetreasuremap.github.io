@@ -40,6 +40,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import lean  # noqa: E402
 from common import (NY, REPO, VOICES, api, gender, get, last_gender, now_ny, push_files, read_main,  # noqa: E402
                     text_problems)
 
@@ -286,7 +287,7 @@ def build(job):
         import idea_sample
         return idea_sample.build(job["id"][5:])
     state = load(STATE_REL, {})
-    kind, voice = job["kind"], job["voice"]
+    kind, voice, made = job["kind"], job["voice"], {}  # made = the opening used, so the Score Keeper can learn from it
     c3f = os.path.join(HERE, "out", "card3d.json")  # written by card3d.py prep during the render (3D cards + upscale)
     if os.path.exists(c3f):
         os.remove(c3f)
@@ -313,7 +314,15 @@ def build(job):
         os.makedirs(os.path.join(folder, "out"), exist_ok=True)
         ist = state.get("ideas", {})
         n_done = len([b for b in state.get("built", []) if b.get("label", "").startswith(name + ":")])
-        cmd = [PY, os.path.join("series", script), "--slot", job["date"], "--game", job["game"], "--hook", str(n_done)]
+        hook = n_done
+        hooks_file = os.path.join(folder, "data", kind.replace("-", "_") + "_hooks.json")
+        if os.path.exists(hooks_file):  # rulings carry their own hook
+            count = len(json.load(open(hooks_file, encoding="utf-8")))
+            before = ist.get("hooks_used", {}).get(kind, [])[-1:] or ([(n_done - 1) % count] if n_done else [])
+            seen = lean.best(kind + "-hook", list(range(count)), before)  # what our own study says; None = in turn, as before
+            hook = n_done % count if seen is None else seen
+            made[kind + "-hook"] = hook
+        cmd = [PY, os.path.join("series", script), "--slot", job["date"], "--game", job["game"], "--hook", str(hook)]
         if kind == "holos":
             uf = os.path.join(folder, "out", "used.json")
             json.dump(ist.get("holos_used", {}).get(job["game"], []), open(uf, "w"))
@@ -369,6 +378,8 @@ def build(job):
         series, extra_state = label.replace("Deck List: ", "Deck List - ").rsplit(" (", 1)[0], {}
     if not ok:
         return {"ok": False, "why": ("card picture check failed: NOT queued (owner rule)" if cc_bad else "checks failed"), "label": label}
+    made.update({b: v for b, v in (info.get("variants") or {}).items() if re.search(r"fact|hook|screen", b)})
+    made.update({"top10-hook": e["id"] for e in extra_state.get("hook_log", []) if e.get("week") == job["date"] and e.get("game") == job["game"]})
     title = txt[0].replace("YouTube title:", "").strip() if txt[0].startswith("YouTube title:") else ""
     caption = "\n".join(txt[1:] if title else txt).strip()
     tp = text_problems(title, caption)
@@ -380,7 +391,7 @@ def build(job):
     used_voice = None
     if voiced:  # the voice really used (a new voice can fall back, see render_and_check)
         used_voice = json.load(open(os.path.join(folder, "public", "run", "voice.json"), encoding="utf-8"))[0]["voice"]
-    result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": used_voice, "title": title,
+    result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": used_voice, "title": title, "made": made,
               "kind": kind, "game": job["game"], "code": job.get("code"), "deck": info.get("deck"), "variants": info.get("variants") or {},
               "log_row": (f"| {job['date']} | {series} | {used_voice} ({gender(used_voice)}) |" if used_voice else None),
               "hook_log": [e for e in extra_state.get("hook_log", []) if e.get("week") == job["date"]],
@@ -448,7 +459,11 @@ def queue(results):
                 lst = ideas.setdefault("rulings_used", [])
                 if ist["bank_id"] not in lst:
                     lst.append(ist["bank_id"])
-            s.setdefault("built", []).append({"at": r["item"]["at"], "label": r["label"], "asset": r["asset"], "voice": r["voice"] or "text-only"})
+            s.setdefault("built", []).append({"at": r["item"]["at"], "label": r["label"], "asset": r["asset"], "voice": r["voice"] or "text-only",
+                                              "made": r.get("made") or {}, "first": r["item"]["caption"].split("\n")[0].strip()})
+            for b, v in (r.get("made") or {}).items():
+                if b == r["kind"] + "-hook":
+                    ideas["hooks_used"] = dict(ideas.get("hooks_used", {}), **{r["kind"]: (ideas.get("hooks_used", {}).get(r["kind"], []) + [v])[-6:]})
         s["built"] = s.get("built", [])[-60:]
         return json.dumps(s, indent=1, ensure_ascii=False) + "\n"
 

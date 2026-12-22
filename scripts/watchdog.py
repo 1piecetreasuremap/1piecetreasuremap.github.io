@@ -309,6 +309,16 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("scout-late", "the niche scout hasn't run for 10+ hours"))
     elif _ago(scout.get("ok", {}).get("youtube"), now) >= 24 * 60:
         found.append(("scout-youtube", "the niche scout couldn't read YouTube for a day"))
+    # 3c1. Score Keeper (owner, 2026-12-22): every night from 9 PM; new reels are made with what it finds
+    keeper = _read("score_keeper.json") or {}
+    if _ago(keeper.get("checked"), now) >= 27 * 60:
+        found.append(("score-late", "the Score Keeper hasn't collected our results for a day"))
+    else:
+        old = [n for n in ("Instagram", "Threads", "YouTube", "Facebook") if _ago(keeper.get("ok", {}).get(n), now) >= 51 * 60]
+        if old:
+            found.append(("score-part", "the Score Keeper couldn't read %s two nights in a row" % ", ".join(old)))
+        if not keeper.get("trial") and keeper.get("bosses", "9") < (now.astimezone(NY) - timedelta(hours=72)).strftime("%Y-%m-%d"):
+            found.append(("score-bosses", "the Score Keeper's findings haven't reached the bosses for 2 nights"))
     # 3c2. Done taps (owner, 2026-12-21: "be strict with it"): a tapped post's files wait until it is live everywhere;
     # alert when one waits a week (TikTok draft or YouTube stuck?) or the Mac step hasn't run for 3 days.
     taps = _read("kit_done.json") or {}

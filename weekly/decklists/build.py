@@ -24,6 +24,7 @@ import argparse, collections, datetime as dt, hashlib, html, json, os, random, r
 ROOT = os.path.dirname(os.path.abspath(__file__))
 WEEKLY = os.path.dirname(ROOT)
 sys.path.insert(0, WEEKLY)
+import lean  # noqa: E402
 from common import ORD, get, money_say, text_problems, w  # noqa: E402
 
 ap = argparse.ArgumentParser()
@@ -77,7 +78,8 @@ def pick(beat, options):
         best = max(hit(i) for i in fresh)
         if best:
             fresh = [i for i in fresh if hit(i) == best]
-    i = rng.choice(fresh)
+    i = lean.best(beat, ids, RECENT.get(beat, [])[-1:])  # measured on our own reels (2026-12-22); None = as before
+    i = rng.choice(fresh) if i is None else i
     used_variants[beat] = i
     return options[i]
 
@@ -335,7 +337,7 @@ def pick_named(beat, names):
     so a ban stamp leads when there is one, but never 3 reels of the same kind in a row."""
     recent = RECENT.get(beat, [])[-2:]
     fresh = [n for n in names if n not in recent] or names
-    n = fresh[0]
+    n = lean.best(beat, names, RECENT.get(beat, [])[-1:]) or fresh[0]  # measured on our own reels (2026-12-22)
     used_variants[beat] = n
     return n
 

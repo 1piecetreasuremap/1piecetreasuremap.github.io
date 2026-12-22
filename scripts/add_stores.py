@@ -305,6 +305,11 @@ def main():
         scout.weekly_note(_dt.now(_Z("America/New_York")))
     except Exception as error:  # never stop the map
         print("Scout will be tried again: %s" % type(error).__name__)
+    try:  # Score Keeper (owner, 2026-12-22): how our own posts did, once a night from 9 PM New York
+        import score_keeper
+        score_keeper.run()
+    except Exception as error:  # never stop the map
+        print("Score Keeper will be tried again: %s" % type(error).__name__)
 
 
 if __name__ == "__main__":

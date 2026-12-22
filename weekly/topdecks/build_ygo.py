@@ -171,6 +171,10 @@ if risers:
                riser_prev_w=w(rz["prev"]), riser_now=rz["top8"], riser_now_w=w(rz["top8"]))
 last_used = {e["id"]: e["week"] for e in log if not (e.get("week") == END.isoformat() and e.get("game") == "ygo")}
 valid = [h for h in bank["hooks"] if ok.get(h["if"])]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+import lean  # what our own study says (2026-12-22); no opinion = least recently used, as before
+_pick = lean.best("top10-hook", [h["id"] for h in valid], sorted(last_used, key=last_used.get)[-2:])
+valid = [h for h in valid if h["id"] == _pick] or valid
 hook = dict(sorted(valid, key=lambda h: (last_used.get(h["id"], ""), bank["hooks"].index(h)))[0])
 for _k in ("say", "screen", "caption"):   # the YGO window is 2 weeks, not "this week"
     hook[_k] = re.sub(r"(?i)this week's", "the latest", hook[_k]).replace("this week", "lately").replace("THIS WEEK", "LATELY")
