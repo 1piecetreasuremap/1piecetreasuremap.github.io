@@ -1003,8 +1003,34 @@ def tiktok_draft(urls, caption, token):
             except Exception as error:
                 print("TikTok: could not read the account name (%s)." % type(error).__name__)
             return
-    # still processing: TikTok finishes it by itself; counted as sent so it is never sent twice
+    # still processing: counted as sent so it is never sent twice; tiktok_confirm() asks again on the next runs
     print("TikTok: still %s after 60 s (publish_id %s)." % (st.get("status"), pid))
+    return pid
+
+
+def tiktok_confirm(q, token):
+    """Drafts TikTok had not finished when we stopped waiting (item["tt_wait"]): ask until it says delivered or refused.
+    Refused = the draft goes out again below, instead of counting as sent forever (owner, 2026-12-22: "I just want to make
+    sure that they have been sent"). Returns True when something changed."""
+    changed = False
+    for item in q:
+        pid = item.get("tt_wait")
+        if not pid:
+            continue
+        try:
+            st = _tt_call("/v2/post/publish/status/fetch/", {"publish_id": pid}, token=token).get("data", {})
+        except (OSError, ValueError):
+            continue  # no answer: asked again next run
+        if st.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE"):
+            print("TikTok: delivered after all (%s)." % item["id"])
+        elif st.get("status") == "FAILED":
+            print("TikTok: refused later (%s): %s" % (item["id"], st.get("fail_reason")))
+            item["tt"], item["tt_tries"] = False, item.get("tt_tries", 0) + 1
+        else:
+            continue
+        del item["tt_wait"]
+        changed = True
+    return changed
 
 
 def publish():
@@ -1029,6 +1055,9 @@ def publish():
         changed = stories.prepare(q) or changed
     except Exception as error:  # stories never block the real posts
         print("Stories: skipped (%s)." % type(error).__name__)
+    if tt_on and not DRY and any(i.get("tt_wait") for i in q):
+        tt_token = tt_token or tiktok_token() or None
+        changed = bool(tt_token and tiktok_confirm(q, tt_token)) or changed
     for item in q:
         item["caption"] = no_credit(item.get("caption", ""))
         if hold and "-spoiler" in item.get("id", ""):
@@ -1071,8 +1100,10 @@ def publish():
                 elif not all(_live(u) for u in tt_urls):
                     print("TikTok: waiting for the resized pictures to go online (%s)." % item["id"])  # not counted as a try
                 else:
-                    tiktok_draft(tt_urls, item["caption"], tt_token)
+                    waiting = tiktok_draft(tt_urls, item["caption"], tt_token)
                     item["tt"] = True
+                    if waiting:
+                        item["tt_wait"] = waiting
                     saveflag.mark_queue(item["id"], "tt", item)  # saved at once: never sent twice
                     print("TikTok: photo draft sent (%s)." % item["id"])
             except (RuntimeError, OSError, KeyError, ValueError) as error:
