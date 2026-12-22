@@ -73,12 +73,15 @@ def problems(now):
         runs = json.load(urllib.request.urlopen(urllib.request.Request(
             "https://api.github.com/repos/1piecetreasuremap/1piecetreasuremap.github.io/actions/workflows/bot.yml/runs"
             "?event=workflow_dispatch&per_page=20", headers=head), timeout=20))["workflow_runs"]
-        since = (datetime.utcnow() - timedelta(minutes=45)).strftime("%Y-%m-%dT%H:%M")
-        # Cloudflare's every-minute cron can land up to a minute late (:01 instead of :00, false alarm 2026-12-21), so :01/:21/:41
-        # count too. :11/:31/:51 don't: an older trigger also starts the bot then and would hide a dead timer.
-        if not any(r["created_at"][:16] >= since and (int(r["created_at"][14:16]) % 10 == 0 or int(r["created_at"][14:16]) in (1, 21, 41))
-                   for r in runs):
-            found.append(("cloudflare-timer", "the Cloudflare on-time timer hasn't started the bot in 45 minutes (GitHub's backup clock still runs)"))
+        since = (datetime.utcnow() - timedelta(minutes=60)).strftime("%Y-%m-%dT%H:%M")
+        # Which runs are the timer's: Cloudflare's :x0 tick fires at about :x0:59, so its run shows as :x0:5x or :x1:00-:x1:02.
+        # An older outside trigger starts the bot at :x1:04-:x1:05 (11/31/51) and must not count (it would hide a dead timer).
+        # Before 2026-12-22 the check went by minute only and missed the :11/:31/:51 timer runs = false alarms (owner: "frequently").
+        def _timer_run(r):
+            m, s = int(r["created_at"][14:16]), int(r["created_at"][17:19])
+            return m % 10 == 0 or (m % 10 == 1 and s <= 2)
+        if not any(r["created_at"][:16] >= since and _timer_run(r) for r in runs):
+            found.append(("cloudflare-timer", "the Cloudflare on-time timer hasn't started the bot in 60 minutes (GitHub's backup clock still runs)"))
     except Exception:
         pass  # GitHub didn't answer: check again next run
     cw = _read("card_watch.json")  # Card Watch alerts: should follow the prices within ~1 hour
