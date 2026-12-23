@@ -1,13 +1,20 @@
 {
  "note": "Made by scripts/score_keeper.py every night. Which openings keep people watching, best first; weekly/lean.py uses it for new reels.",
- "night": "2026-12-21",
- "checked": "2026-12-23T00:02+00:00",
+ "findings": [
+  "The first 3 seconds decide: reels people don't skip right away are the ones that travel. Open on the surprising answer, the strongest fact or the big moment, never on a warm-up or a title.",
+  "Famous cards lift a post more than unknown ones, when both fit equally well.",
+  "This is information about wording and openings, never a reason to change facts, looks, posting times or how often we post.",
+  "Our reels, watched longest first: Pack opening, Deck List One Piece, Deck List Yu-Gi-Oh!, Market Watch Yu-Gi-Oh!, Market Watch One Piece."
+ ],
+ "night": "2026-12-22",
+ "checked": "2026-12-23T02:02+00:00",
  "ok": {
-  "Instagram": "2026-12-23T00:02+00:00",
-  "Threads": "2026-12-23T00:02+00:00",
-  "YouTube": "2026-12-23T00:02+00:00",
-  "Facebook": "2026-12-23T00:02+00:00"
+  "Instagram": "2026-12-23T02:02+00:00",
+  "Threads": "2026-12-23T02:02+00:00",
+  "YouTube": "2026-12-23T02:02+00:00",
+  "Facebook": "2026-12-23T02:02+00:00"
  },
  "prefer": {},
- "avoid": {}
+ "avoid": {},
+ "bosses": "2026-12-22"
 }
