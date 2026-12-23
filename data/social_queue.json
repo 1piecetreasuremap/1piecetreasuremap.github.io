@@ -1293,7 +1293,7 @@
   "th": true,
   "kit": true,
   "tries": 0,
-  "tt": false,
+  "tt": true,
   "joined": "20261223-173032",
   "stories": [
    "posts/20261221-200954-photo-story-1.jpg",
