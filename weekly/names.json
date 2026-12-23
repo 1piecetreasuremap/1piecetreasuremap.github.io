@@ -19,7 +19,9 @@
   "Portgas D. Ace": "Port-gas Dee. Ace",
   "Portgas.D.Ace": "Port-gas Dee. Ace",
   "Raigeki": "Rai-geki",
-  "Levia-Dragon": "[Levia](/lˈɛviə/) Dragon"
+  "Levia-Dragon": "[Levia](/lˈɛviə/) Dragon",
+  "Angelechy": "[Angelechy](/ˌænʤəlˈiki/)",
+  "Trirealm": "[Trirealm](/tɹˈI ɹˈɛlm/)"
  },
  "heard": {
   "Saint Gunko": [
@@ -107,8 +109,13 @@
    "ryzeal"
   ],
   "Angelechy": [
-   "angela chi",
-   "angelechi"
+   "angeliki",
+   "angeliquey"
+  ],
+  "Trirealm Rift": [
+   "try realm rift",
+   "tri realm rift",
+   "tri rome rift"
   ]
  }
 }

@@ -27,6 +27,10 @@
   "Xebec": "[Xebec](/zˈɛbɛk/)",
   "Imu": "[Imu](/ˈimu/)"
  },
+ "ygo_say": {
+  "Angelechy": "[Angelechy](/ˌænʤəlˈiki/)",
+  "Trirealm Rift": "[Trirealm](/tɹˈI ɹˈɛlm/) Rift"
+ },
  "heard": {
   "Saint Gunko": [
    "gunco",
@@ -70,8 +74,13 @@
    "ryzeal"
   ],
   "Angelechy": [
-   "angela chi",
-   "angelechi"
+   "angeliki",
+   "angeliquey"
+  ],
+  "Trirealm Rift": [
+   "try realm rift",
+   "tri realm rift",
+   "tri rome rift"
   ],
   "Mr.0": [
    "mr zero",

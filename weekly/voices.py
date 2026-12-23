@@ -11,7 +11,8 @@ PHONON = ("Easton", "Zoey")
 OK = KOKORO + PHONON
 SR = 24000
 SAY = {"luffy": "Loofy", "enel": "Ennel", "imu": "Eemoo", "xebec": "Zebbeck", "levia": "Leh-vee-uh", "holo": "ho-lo", "holos": "ho-lows",
-       "yu-gi-oh": "Yoo-ghee-oh", "daedalus": "Dedalus"}
+       "yu-gi-oh": "Yoo-ghee-oh", "daedalus": "Dedalus",
+       "angelechy": "Angeleekee", "trirealm": "Try-realm"}   # owner, 2026-12-22: an-jeh-LEE-kee, try-realm rift
 # plain words Easton and Zoey say wrong ("Scabagot"), heard right 8 of 8 like this (2026-12-22)
 FIX = {"scapegoat": "Scape-goat", "rai-geki": "Rai-gecki", "raigeki": "Rai-gecki"}
 _m = {}
