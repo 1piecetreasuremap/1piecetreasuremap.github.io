@@ -1,1 +1,14 @@
-{}
+{
+ "ygo:PASO-JP047": {
+  "name": "Gate of the Unraveled Xenovader△",
+  "line": "Link-3 · Dark · Psychic/Link/Effect",
+  "stats": "ATK 0",
+  "text": "2+ monsters, including a \"Xenovader△\" monster\nThis card cannot be used as Link Material the turn it is Special Summoned. You can only use the (2) effect of \"Gate of the Unraveled Xenovader△\" once per turn.\n(1) While you control another \"Xenovader△\" card, your opponent cannot target this card for attacks.\n(2) During your Main Phase: You can Special Summon 1 of your face-down banished \"Xenovader△\" monsters.\n(3) While you have 40 or more face-down banished cards, \"Xenovader△\" monsters you control gain 3000 ATK."
+ },
+ "ygo:PASO-JP065": {
+  "name": "Trirealm Rift Crusade",
+  "line": "Continuous Spell Card",
+  "stats": "",
+  "text": "You can only use the (2) effect of \"Trirealm Rift Crusade\" once per turn.\n(1) When this card is activated: Banish the top 8 cards of your Deck face-down.\n(2) During your Main Phase: Your opponent declares 1 Attribute (LIGHT, DARK, EARTH, WATER, FIRE, or WIND). You can shuffle any number of your face-down banished \"Xenovader△\" monsters of that Attribute into the Deck, and if you do, draw cards equal to the number shuffled into the Deck. If you did not return any, all monsters you control gain 500 ATK/DEF, except monsters of the declared Attribute."
+ }
+}
