@@ -406,13 +406,13 @@
    "line": "Quick-Play Spell Card",
    "stats": "",
    "text": "Activate 1 of these effects;\n● If you control a Level 8 monster that mentions \"Light and Darkness Ritual\": Banish (face-down) 1 card your opponent controls.\n● Add 1 monster that mentions \"Light and Darkness Ritual\" from your Deck to your hand.\n If this card is discarded, or if this card in its owner's possession is destroyed by an opponent's card: You can add 1 monster that mentions \"Light and Darkness Ritual\" from your Deck to your hand. You can only use 1 \"Chaos Ultima\" effect per turn, and only once that turn.",
-   "img": "https://img.yugipedia.com/9/95/ChaosUltima-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/b/b8/ChaosUltimaSlash-PASO-JP-OP.png"
   },
   "PASO|Harpie's Pet Dragon - Loyal Servant": {
    "line": "Level 7 · WIND · Dragon / Fusion / Effect",
    "stats": "ATK 2000  /  DEF 2500",
    "text": "1 \"Harpie Lady\" monster + 1 Dragon or WIND monster\nFor each \"Harpie Lady\" in your field and GY, this card gains 300 ATK, also it can make up to that many attacks on monsters during each Battle Phase. Other WIND and EARTH monsters you control cannot be destroyed by card effects. If this face-up Fusion Summoned card in its owner's control leaves the field by an opponent's card: You can Special Summon 1 \"Harpie Lady\" from your GY. You can only use this effect of \"Loyal Servant Harpie's Pet Dragon\" once per turn.",
-   "img": "https://img.yugipedia.com/6/60/LoyalServantHarpiesPetDragon-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/1/14/HarpiesPetDragonLoyalServant-PASO-JP-OP.png"
   },
   "PASO|Immortal Earthbound Giant Ccapac Apu": {
    "line": "Level 12 · DARK · Fiend / Synchro / Effect",
@@ -430,13 +430,13 @@
    "line": "Level 8 · DARK · Illusion / Synchro / Pendulum / Effect",
    "stats": "ATK 2800  /  DEF 0",
    "text": "Pendulum Effect: Gains these effects based on the number of \"Happiña Tokens\" on the field.\n● 3+: \"Piña\" Effect Monsters you control are unaffected by your opponent's activated effects, unless they target them.\n● 5+: Once per turn: You can target up to 2 cards on the field; destroy them.\n\n1 Tuner + 1+ non-Tuners\nIf this card is Synchro Summoned: You can target 1 other \"Piña\" card you control; add 1 \"Piña\" card with a different name from your Deck to your hand. When your opponent would Special Summon a monster(s) from the Extra Deck (Quick Effect): You can Tribute 1 Token; negate the Summon, and if you do, destroy that monster(s), then you can place this card in your Pendulum Zone. You can only use each effect of \"Happiña! Papaparade!!\" once per turn.",
-   "img": "https://img.yugipedia.com/e/e3/Happi%C3%B1aPapaparade-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/1/1a/HappyPinyaPapaparade-PASO-JP-OP.png"
   },
   "PASO|Happy Pinya! Papaparty!!": {
    "line": "Level 8 · DARK · Illusion / Fusion / Pendulum / Effect",
    "stats": "ATK 2400  /  DEF 0",
    "text": "Pendulum Effect: Gains these effects based on the number of \"Happiña Tokens\" on the field.\n● 2+: Your \"Piña\" Effect Monsters cannot be destroyed by battle.\n● 4+: Once per turn: You can add 1 \"Piña\" card from your Deck, GY, or banishment to your hand.\n\n1 \"Piña\" monster + 1+ Tokens\nIf this card is Fusion Summoned: You can target cards on the field up to the number of Tokens used as its material; return them to the hand. When your opponent activates a card or effect that does not target any cards in the field or GY (Quick Effect): You can Tribute 1 Token; negate that effect, then you can place this card in your Pendulum Zone. You can only use each effect of \"Happiña! Papaparty!!\" once per turn.",
-   "img": "https://img.yugipedia.com/0/08/Happi%C3%B1aPapaparty-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/4/4d/HappyPinyaPapaparty-PASO-JP-OP.png"
   },
   "PASO|Happy Pinya! Pupupunicore!!": {
    "line": "Rank 8 · LIGHT · Illusion / Xyz / Effect",
@@ -448,13 +448,13 @@
    "line": "Quick-Play Spell Card",
    "stats": "",
    "text": "Target 1 monster on the field; Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to its controller's field in Defense Position. During your Main Phase: You can banish this card from your GY; Fusion Summon 1 Illusion Fusion Monster from your Extra Deck, using monsters you control, including a Token, and/or Tokens your opponent controls. You can only use each effect of \"Piña Circle\" once per turn.",
-   "img": "https://img.yugipedia.com/d/d0/Pi%C3%B1aCircle-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/f/fc/PinyaCircle-PASO-JP-OP.png"
   },
   "PASO|Pinya Dive": {
    "line": "Normal Trap Card",
    "stats": "",
    "text": "Target face-up cards on the field up to the number of \"Happiña Tokens\" you control; negate their effects until the end of this turn. If a face-up \"Piña\" Xyz Monster(s) you control leaves the field by an opponent's card while this card is in your GY, even during the Damage Step: You can banish this card; Special Summon as many \"Piña\" monsters from your GY as possible. You can only use each effect of \"Piña Dive\" once per turn.",
-   "img": "https://img.yugipedia.com/a/a7/Pi%C3%B1aDive-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/0/09/PinyaDive-PASO-JP-OP.png"
   },
   "PASO|Pinya Peroro": {
    "line": "Level 4 · WATER · Illusion / Effect",
@@ -466,13 +466,13 @@
    "line": "Field Spell Card",
    "stats": "",
    "text": "When this card is activated: You can add 1 \"Piña\" card from your Deck to your hand, except \"Piña Planet\". Once per turn: You can target 1 Illusion monster you control; it gains 400 ATK for each \"Piña\" monster currently on the field. Once per turn, during the End Phase, if the turn player controls a \"Happiña Token\": They can draw 1 card. You can only activate 1 \"Piña Planet\" per turn.",
-   "img": "https://img.yugipedia.com/5/5b/Pi%C3%B1aPlanet-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/b/b7/PinyaPlanet-PASO-JP-OP.png"
   },
   "PASO|Pinya Poppom": {
    "line": "Level 4 · WIND · Illusion / Tuner / Effect",
    "stats": "ATK 0  /  DEF 1700",
    "text": "You can target 1 non-WIND \"Piña\" monster on the field; Special Summon 1 \"Piña\" monster with a different Attribute from your Deck, also you cannot Special Summon for the rest of this turn, except Illusion monsters. You can only use this effect of \"Piña Poppom\" once per turn. Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to your opponent's field in Defense Position.",
-   "img": "https://img.yugipedia.com/1/10/Pi%C3%B1aPoppom-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/2/25/PinyaPoppom-PASO-JP-OP.png"
   },
   "PASO|Pinya Punicore": {
    "line": "Level 8 · EARTH · Illusion / Effect",
@@ -484,7 +484,7 @@
    "line": "Level 4 · FIRE · Illusion / Tuner / Effect",
    "stats": "ATK 0  /  DEF 1800",
    "text": "Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to your opponent's field in Defense Position. You can only use each of the following effects of \"Piña Rapapan\" once per turn. You can target 1 non-FIRE \"Piña\" monster on the field; Special Summon this card from your hand, and if you do, change that monster's battle position. During your Main Phase: You can add 1 \"Piña\" Spell/Trap from your Deck to your hand.",
-   "img": "https://img.yugipedia.com/d/d4/Pi%C3%B1aRapapan-PASO-JP-OP.png"
+   "img": "https://img.yugipedia.com/6/6c/PinyaRapapan-PASO-JP-OP.png"
   },
   "PASO|Gate of the Unraveled Trirealm Rift": {
    "line": "Link-3 · DARK · Psychic / Link / Effect",
@@ -671,10 +671,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP047",
-  "set|PASO-JP065"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -727,6 +724,7 @@
     "PASO-JP044",
     "PASO-JP045",
     "PASO-JP046",
+    "PASO-JP047",
     "PASO-JP049",
     "PASO-JP050",
     "PASO-JP051",
@@ -738,6 +736,7 @@
     "PASO-JP060",
     "PASO-JP061",
     "PASO-JP064",
+    "PASO-JP065",
     "PASO-JP066",
     "PASO-JP068",
     "PASO-JP069",
@@ -746,7 +745,7 @@
     "PASO-JP075",
     "PASO-JP076"
    ],
-   "posted": "2026-12-22T18:05:28+00:00"
+   "posted": "2026-12-23T18:01:31+00:00"
   }
  },
  "texts": {
@@ -822,14 +821,5 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {
-  "PASO": {
-   "at": "2026-12-23T13:13:55+00:00",
-   "numbers": [
-    "PASO-JP047",
-    "PASO-JP065"
-   ]
-  }
- },
- "waiting_since": "2026-12-23T12:31:32+00:00"
+ "follow": {}
 }
