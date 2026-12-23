@@ -18,6 +18,7 @@ DECK_SLOTS = {0: "7 AM Yu-Gi-Oh! starter deck", 1: "2 PM Yu-Gi-Oh! meta deck", 2
 # (time, label word the queued reel must contain, what). Checked from IDEAS_FROM on.
 # Underdog Deck + How It Wins removed 2026-12-14: they repeat the Deck List meta reels (owner: no duplicate ideas).
 IDEAS_FROM = "2026-12-21"
+PIC_CHECK_FROM = "20261223-185845"  # picture posts made after this must have been checked (UTC)
 IDEA_SLOTS = {0: ("14", "top 10", "2 PM Top 10 Decks"), 1: ("07", "read it again", "7 AM Read It Again ruling"),
               4: ("14", "weekend", "2 PM Weekend Events"), 5: ("14", "4 rules", "2 PM 4 Rules You're Playing Wrong"),
               6: [("07", "holos under", "7 AM Holos Under $5"), ("14", "after launch", "2 PM Starter Cards After Launch")]}
@@ -105,6 +106,11 @@ def problems(now):
         if (TT_DRAFTS and os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip() and (str(item.get("made", "")) >= TT_START or "tt" in item) and item.get("ig")
                 and item.get("tt", False) is False and age >= 60):
             found.append(("tiktok-" + item["id"], "the TikTok draft for %s hasn't gone out" % item["id"]))
+        # the checker looks at every picture post first (owner, 2026-12-23)
+        if made >= PIC_CHECK_FROM and item.get("ig") and not item.get("checked"):
+            found.append(("pic-check-" + item["id"], "the picture post %s went out without its check" % item["id"]))
+        if item.get("hold") and not item.get("hold_msg") and not item.get("ig") and age >= 60:
+            found.append(("pic-hold-" + item["id"], "a picture post is on hold but the message to you didn't go out (%s)" % item["id"]))
         if item.get("ig") and item.get("stories") and not item.get("st") and age >= 90:  # Instagram stories (2026-12-21)
             found.append(("story-" + item["id"], "the Instagram stories for %s haven't all gone up" % item["id"]))
     for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:

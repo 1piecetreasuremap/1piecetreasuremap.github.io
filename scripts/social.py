@@ -296,7 +296,9 @@ def _add(kind, caption, draw, count=1):
     rels = ["posts/%s-%s%s.jpg" % (stamp, kind, "" if count == 1 else "-%d" % (i + 1)) for i in range(count)]
     draw([os.path.join(SITE, r) for r in rels] if count > 1 else os.path.join(SITE, rels[0]))
     q = _load()
-    q.append({"id": stamp + "-" + kind, "images": rels, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "th": False, "kit": False, "tries": 0})
+    item = {"id": stamp + "-" + kind, "images": rels, "caption": caption[:2000], "made": stamp, "ig": False, "fb": False, "th": False, "kit": False, "tries": 0}
+    check(item)
+    q.append(item)
     _save(q)
     print("Social: queued %s." % ", ".join(rels))
     return [os.path.join(SITE, r) for r in rels]
@@ -1032,6 +1034,59 @@ def tiktok_confirm(q, token):
     return changed
 
 
+def _started(item):
+    return any(item.get(k) is True for k in ("ig", "fb", "th", "kit", "tt"))
+
+
+def check(item):
+    """The checker (reel_check.py) looks at a picture post once, before anything goes out (owner, 2026-12-23). A clear mistake
+    puts "hold" on it. A check that can't run never blocks a post: "checked" stays off and the watchdog says so."""
+    if item.get("checked") or item.get("hold") or _started(item):
+        return
+    try:
+        import reel_check
+        found, notes = reel_check.picture_faults(item, SITE)
+    except Exception as error:
+        print("Picture check: %s could not be checked (%s)." % (item["id"], type(error).__name__))
+        return
+    item["checked"] = True
+    if found:
+        item["hold"] = reel_check.words(found)[:300]
+    print("Picture check: %s: %s %s" % (item["id"], item.get("hold") or "good", notes or ""))
+
+
+def held(item):
+    """True while a post with a mistake waits. The owner is told once; their 👍 on that message lets it go out as it is."""
+    if not item.get("hold") or item.get("hold_ok") or _started(item):
+        return False
+    if DRY:
+        print("DRY_RUN would hold %s and tell the owner: %s" % (item["id"], item["hold"]))
+        return True
+    import hold
+    import saveflag
+    try:
+        if item.get("hold_msg"):
+            item["hold_ok"] = hold.okayed(item["hold_msg"])
+            return not item["hold_ok"]
+        item["hold_msg"] = hold.ask("A picture post (%s)" % item["id"], BASE_URL + (item.get("images") or [item.get("image", "")])[0], item["hold"])
+    except Exception as error:
+        print("Hold: could not tell the owner (%s), tried again next run." % type(error).__name__)
+        return True
+
+    def change(q):
+        q = q if isinstance(q, list) else []
+        for x in q:
+            if x.get("id") == item["id"]:
+                if x.get("hold_msg"):
+                    return None
+                x.update({k: item[k] for k in ("checked", "hold", "hold_msg") if k in item})
+                return q
+        q.append(dict(item))
+        return q
+    saveflag.push_json("data/social_queue.json", change, "On hold: " + item["id"], lambda q: json.dumps(q[-60:], indent=1))  # told only once
+    return True
+
+
 def publish():
     import saveflag
     token, page, ig = (os.environ.get(k, "").strip() for k in ("META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_ID"))
@@ -1070,6 +1125,13 @@ def publish():
         others = [BASE_URL + r for r in item.get("images_other") or []] or urls
         if not all(_live(u) for u in urls + [u for u in others if u not in urls]):
             continue  # the site has not published every picture yet
+        if not item.get("checked"):
+            check(item)  # photos from the timed list; the bot's own posts were checked when they were made
+            changed = True
+        if item.get("hold") and not item.get("hold_ok"):
+            changed = True
+            if held(item):
+                continue
         if not item.get("ig") and not item.get("th") and item.get("kit") is not True:
             try:  # trending niche hashtags from the scout feed, once, before the first platform (owner, 2026-12-21)
                 import scout

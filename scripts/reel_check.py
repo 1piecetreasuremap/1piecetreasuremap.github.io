@@ -4,6 +4,7 @@ copy after. Free, runs on GitHub, no Claude. Only CLEAR faults count, never tast
 
   faults(path)                       any reel: opens, size, length, sound, black, frozen
   faults(path, moves=part["input"])  Market Watch: also every price and every card picture
+  picture_faults(item, site)         any picture post (2026-12-23): its pictures and every name, number and price in its caption
 Returns (list of {"kind", "what", "pid"}, notes). notes = things that could not be checked: never a fault by themselves."""
 import io
 import json
@@ -206,6 +207,90 @@ def faults(path, moves=None, game="op", own_footage=False, table=None):
         out += _prices(moves, game, notes, table)
         if frames:
             out += _pictures(moves, frames, game, notes)
+    return out, notes
+
+
+# ---------- picture posts (owner, 2026-12-23: one checker for reels and pictures) ----------
+FOREIGN = re.compile("[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af\uff66-\uff9f\u25b3]")  # Japanese, Chinese, Korean letters + the fan-name triangle
+JUNK = re.compile(r"\ufffd|\b(?:undefined|NaN|null)\b|\(None\)|\{\w*\}")
+MOVE = re.compile(r"\$([\d,]+\.\d\d) → \$([\d,]+\.\d\d) \(([+-]\d+)%\)")
+
+
+def _kind(item):
+    return re.sub(r"[^a-z-]", "", item.get("id", "").split("-", 2)[-1])
+
+
+def _open_brackets(line):
+    return any(line.count(a) != line.count(b) for a, b in ("()", "[]"))
+
+
+def caption_faults(caption, kind, pictures):
+    """Clear mistakes in a caption. kind "photo" = the owner's own photos, wording approved by hand: only broken text counts."""
+    out = []
+    bad = lambda what: out.append({"kind": "caption", "what": what})
+    lines = [l.strip() for l in (caption or "").split("\n") if l.strip()]
+    if not lines:
+        bad("the caption is empty")
+        return out
+    for l in lines:
+        if JUNK.search(l):
+            bad("broken text: %s" % l[:80])
+        elif kind != "photo" and FOREIGN.search(l):
+            bad("a name is not in English: %s" % l[:80])
+        elif _open_brackets(l):
+            bad("a name is cut off: %s" % l[:80])
+    if kind == "photo":
+        return out
+    items = [l for l in lines if l[0] in "•🟢🔴"]
+    for l in sorted({l for l in items if items.count(l) > 1}):
+        bad("listed twice: %s" % l[:80])
+    if kind == "spoiler" and items and len(items) != pictures:
+        bad("%d cards in the caption but %d pictures" % (len(items), pictures))
+    m = re.search(r"(\d+) of (\d+) cards revealed, (\d+) still hidden", caption)
+    if m and int(m[1]) + int(m[3]) != int(m[2]):
+        bad("the card count does not add up: %s" % m[0])
+    for l in items if kind.startswith("market") else []:
+        p = MOVE.search(l)
+        if not p:
+            bad("a price is missing: %s" % l[:80])
+            continue
+        b, n, shown = float(p[1].replace(",", "")), float(p[2].replace(",", "")), int(p[3])
+        if b <= 0 or n <= 0:
+            bad("a price is missing: %s" % l[:80])
+        elif max(n / b, b / n) > 4:
+            bad("price jump too big to be real: %s" % l[:80])
+        elif abs(100 * (n - b) / b - shown) > 1.5 or (l[0] == "🟢") != (n > b):
+            bad("the percent does not fit the prices: %s" % l[:80])
+    return out
+
+
+def picture_faults(item, site):
+    """(faults, notes) for one waiting post of data/social_queue.json. Whether the art itself is the right card is NOT compared here."""
+    from PIL import Image, ImageStat
+    kind, notes, seen = _kind(item), [], {}
+    rels = item.get("images") or [item.get("image", "")]
+    out = caption_faults(item.get("caption"), kind, len(rels))
+    bad = lambda what: out.append({"kind": "picture", "what": what})
+    for rel in rels + [r for r in item.get("images_other") or [] if r not in rels]:
+        name, path = os.path.basename(rel), os.path.join(site, rel)
+        if not os.path.exists(path):
+            notes.append("%s is not here to look at" % name)  # publish() already waits until it is online
+            continue
+        try:
+            with open(path, "rb") as h:
+                raw = h.read()
+            im = Image.open(io.BytesIO(raw)).convert("RGB")
+        except Exception:
+            bad("%s does not open" % name)
+            continue
+        if min(im.size) < 600:
+            bad("%s is too small (%dx%d)" % ((name,) + im.size))
+        grey = im.convert("L").resize((60, 75))
+        if ImageStat.Stat(grey).stddev[0] < 4:
+            bad("%s is empty (one flat color)" % name)
+        if raw in seen:
+            bad("%s and %s are the same picture" % (seen[raw], name))
+        seen[raw] = name
     return out, notes
 
 

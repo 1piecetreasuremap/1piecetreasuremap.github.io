@@ -1176,7 +1176,11 @@ def send_discord():
     if not todo or not os.environ.get("DISCORD_TOKEN", "").strip():
         return
     site = os.path.join(bot.DATA, "..")
+    import social
+    waits = {r for i in social._load() if i.get("hold") and not i.get("hold_ok") for r in i.get("images") or []}
     for job in list(todo):
+        if waits & set(job["images"]):
+            continue  # the post has a mistake and is on hold (2026-12-23): not on Discord either
         try:
             if job["game"] == "ygo":
                 channel = YGO_CHANNEL

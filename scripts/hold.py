@@ -2,7 +2,7 @@
 I should have been notified, and then you will take the okay if something is wrong with it").
 
 The reel waits; one message in #social-agent shows the video and says what is wrong. A person's 👍 on it = post it anyway.
-Used by reel_post.py (Market Watch) and scheduled_reels.py (weekly reels with "hold": "<what is wrong>")."""
+Used by reel_post.py (Market Watch), scheduled_reels.py (weekly reels with "hold": "<what is wrong>") and social.py (picture posts, 2026-12-23)."""
 import urllib.parse
 
 OK = "👍"
@@ -18,7 +18,7 @@ def ask(label, url, why):
     import social
     channel = social._kit_id()
     m = bot.call("POST", "/channels/%s/messages" % channel, {"allowed_mentions": {"parse": []}, "content":
-        "⏸️ **%s is on hold, NOT posted**\nWhat's wrong: %s\nWatch it: %s\nTap %s below = post it as it is. No tap = it stays unposted."
+        "⏸️ **%s is on hold, NOT posted**\nWhat's wrong: %s\nSee it: %s\nTap %s below = post it as it is. No tap = it stays unposted."
         % (label, why[:300], url, OK)})
     try:
         bot.call("PUT", _path(m.get("channel_id", channel), m["id"], mine=True))  # so the owner only has to tap it
