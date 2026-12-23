@@ -1314,12 +1314,12 @@
    "posts/20261223-201229-market-ygo-8.jpg",
    "posts/20261223-201229-market-ygo-9.jpg"
   ],
-  "caption": "Biggest move today: The End of Anubis up 205% to $13.16 \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 23\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 22:\n\n\ud83d\udfe2 The End of Anubis (DR2-EN224): $4.32 \u2192 $13.16 (+205%)\n\ud83d\udfe2 Phantom Dragon (UTR) (LODT-EN041): $6.64 \u2192 $16.99 (+156%)\n\ud83d\udfe2 D.D. Crow \u00b7 1st Edition (LCGX-EN234): $5.30 \u2192 $10.12 (+91%)\n\ud83d\udfe2 Reinforce Truth \u00b7 1st Edition (ANPR-EN064): $1.59 \u2192 $2.84 (+79%)\n\ud83d\udd34 Elemental Mistress Doriado (UTR) \u00b7 1st Edition (TLM-EN034): $79.00 \u2192 $47.51 (-40%)\n\ud83d\udd34 Colosseum - Cage of the Gladiator Beasts \u00b7 1st Edition (GLAS-EN054): $2.40 \u2192 $1.50 (-37%)\n\ud83d\udd34 Damage = Reptile (TAEV-EN067): $6.64 \u2192 $5.04 (-24%)\n\ud83d\udd34 Ultimate Ancient Gear Golem \u00b7 1st Edition (LODT-EN043): $7.26 \u2192 $5.64 (-22%)\n\nSource: TCGplayer Market Price for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "caption": "Biggest move today: The End of Anubis up 205% to $13.16 \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 23\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 22:\n\n\ud83d\udfe2 The End of Anubis (DR2-EN224): $4.32 \u2192 $13.16 (+205%)\n\ud83d\udfe2 Phantom Dragon (UTR) (LODT-EN041): $6.64 \u2192 $16.99 (+156%)\n\ud83d\udfe2 D.D. Crow \u00b7 1st Edition (LCGX-EN234): $5.30 \u2192 $10.12 (+91%)\n\ud83d\udfe2 Reinforce Truth \u00b7 1st Edition (ANPR-EN064): $1.59 \u2192 $2.84 (+79%)\n\ud83d\udd34 Elemental Mistress Doriado (UTR) \u00b7 1st Edition (TLM-EN034): $79.00 \u2192 $47.51 (-40%)\n\ud83d\udd34 Colosseum - Cage of the Gladiator Beasts \u00b7 1st Edition (GLAS-EN054): $2.40 \u2192 $1.50 (-37%)\n\ud83d\udd34 Damage = Reptile (TAEV-EN067): $6.64 \u2192 $5.04 (-24%)\n\ud83d\udd34 Ultimate Ancient Gear Golem \u00b7 1st Edition (LODT-EN043): $7.26 \u2192 $5.64 (-22%)\n\nSource: TCGplayer Market Price for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices #yugiohcommunity #yugiohcards",
   "made": "20261223-201229",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
   "checked": true,
   "stories": [
@@ -1332,6 +1332,10 @@
    "posts/20261223-201229-market-ygo-story-7.jpg",
    "posts/20261223-201229-market-ygo-story-8.jpg",
    "posts/20261223-201229-market-ygo-story-9.jpg"
+  ],
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
   ]
  }
 ]
