@@ -1,0 +1,205 @@
+{
+ "id": "ygo-4r-04",
+ "series": "four-rules",
+ "game": "ygo",
+ "topic": "Normal Summon or Set once per turn (not both); Level 5-6 need 1 Tribute, Level 7+ need 2; no face-up Defense Position from the hand; Flip Summon only to face-up Attack Position",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Summoning Monster Cards: Normal Set, Tribute Summon, Flip Summon (p. 24-25)"
+  }
+ ],
+ "checked": "2026-12-23",
+ "title": "Yu-Gi-Oh! Tributes, Normal Set, Flip Summon",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULES",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Dark Magician",
+    "color": "#a04dff",
+    "small": "SUMMONING, THE RIGHT WAY",
+    "big": [
+     "4 RULES",
+     "YOU'RE PLAYING",
+     "WRONG"
+    ],
+    "cards": [
+     "@ygo:Dark Magician",
+     "@ygo:Summoned Skull",
+     "@ygo:Magician of Faith"
+    ],
+    "min": 130
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Man-Eater Bug",
+    "color": "#19d36b",
+    "n": "RULE 1",
+    "title": "SET, THEN SUMMON",
+    "cards": [
+     "@ygo:Man-Eater Bug"
+    ],
+    "wrong": "Setting a monster, then Normal Summoning another",
+    "right": "Normal Summon or Set: only one of them, once per turn.",
+    "source": "Konami Official TCG Rulebook v10 · Normal Set",
+    "min": 190
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Dark Magician",
+    "color": "#a04dff",
+    "n": "RULE 2",
+    "title": "TRIBUTES",
+    "cards": [
+     "@ygo:Dark Magician"
+    ],
+    "wrong": "Summoning Dark Magician with 1 Tribute",
+    "right": "Level 5 or 6: 1 Tribute. Level 7 or higher: 2 Tributes.",
+    "source": "Konami Official TCG Rulebook v10 · Tribute Summon",
+    "min": 190
+   },
+   {
+    "id": "r3",
+    "type": "rule",
+    "bg": "@ygo:Summoned Skull",
+    "color": "#ffd23f",
+    "n": "RULE 3",
+    "title": "FACE-UP DEFENSE",
+    "cards": [
+     "@ygo:Summoned Skull"
+    ],
+    "wrong": "Playing a monster from your hand in face-up Defense Position",
+    "right": "You can't. From the hand, it's face-up Attack or a face-down Set.",
+    "source": "Konami Official TCG Rulebook v10 · Normal Set",
+    "min": 190
+   },
+   {
+    "id": "r4",
+    "type": "rule",
+    "bg": "@ygo:Magician of Faith",
+    "color": "#ff3b3b",
+    "n": "RULE 4",
+    "title": "FLIP SUMMON",
+    "cards": [
+     "@ygo:Magician of Faith"
+    ],
+    "wrong": "Flip Summoning into face-up Defense Position",
+    "right": "A Flip Summon always puts the monster in face-up Attack Position.",
+    "source": "Konami Official TCG Rulebook v10 · Flip Summon",
+    "min": 190
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Dark Magician",
+    "color": "#2a8cff",
+    "title": "THE 4 RULES",
+    "rows": [
+     {
+      "img": "@ygo:Man-Eater Bug",
+      "big": "1 · Summon or Set",
+      "small": "once per turn",
+      "color": "#19d36b"
+     },
+     {
+      "img": "@ygo:Dark Magician",
+      "big": "2 · Tributes",
+      "small": "1 for Lv 5-6, 2 for Lv 7+",
+      "color": "#a04dff"
+     },
+     {
+      "img": "@ygo:Summoned Skull",
+      "big": "3 · From hand",
+      "small": "no face-up Defense",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Magician of Faith",
+      "big": "4 · Flip Summon",
+      "small": "Attack Position",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10",
+    "min": 150
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Dark Magician needs two Tributes, not one. Four Yoo-ghee-oh summoning rules.",
+    "show": "Dark Magician needs two Tributes, not one. Four Yu-Gi-Oh summoning rules.",
+    "cue": "big",
+    "need": [
+     "dark magician"
+    ]
+   },
+   {
+    "scene": "r1",
+    "say": "One. Set a monster, then Normal Summon another.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "It's one Normal Summon or Set per turn, not both.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Two. Tribute one monster for Dark Magician.",
+    "cue": "wrong",
+    "at": "end",
+    "need": [
+     "dark magician"
+    ]
+   },
+   {
+    "scene": "r2",
+    "say": "Level seven or higher takes two Tributes.",
+    "show": "Level 7 or higher takes two Tributes.",
+    "cue": "right"
+   },
+   {
+    "scene": "r3",
+    "say": "Three. Summoned Skull straight into face up Defense.",
+    "cue": "wrong",
+    "at": "end",
+    "need": [
+     "summoned skull"
+    ]
+   },
+   {
+    "scene": "r3",
+    "say": "From your hand, face up Defense isn't allowed.",
+    "cue": "right"
+   },
+   {
+    "scene": "r4",
+    "say": "Four. Flip Summon into Defense Position.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r4",
+    "say": "A Flip Summon always goes to face up Attack Position.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "That's Summon or Set, Tributes, Defense Position, and Flip Summons.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: 4 Yu-Gi-Oh! Summoning Rules: Tributes, Sets, Flips\n\nDark Magician needs two Tributes, not one. 4 summoning rules from Konami's official TCG rulebook.\n\n1️⃣ You can Normal Summon OR Set a monster once per turn. If you Normal Set a monster, you can't also Normal Summon that turn.\n2️⃣ Level 5 or 6 monsters need 1 Tribute. Level 7 or higher, like Dark Magician, need 2 Tributes.\n3️⃣ You can't play a monster from your hand onto the field in face-up Defense Position.\n4️⃣ A Flip Summon changes a face-down Defense Position monster to face-up Attack Position only.\n\nSource: Konami Official TCG Rulebook, Version 10. These are TCG rules.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

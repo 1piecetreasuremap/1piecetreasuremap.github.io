@@ -1,0 +1,194 @@
+{
+ "id": "ygo-4r-08",
+ "series": "four-rules",
+ "game": "ygo",
+ "topic": "You lose when you can't draw, not at 0 cards; both players at 0 LP is a draw; hand and Deck counts, GYs and LP are public; the loser of the previous Duel decides who goes first",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Let the Duel Begin! (Victory Conditions); Winning a Duel; Preparing to Duel; Public Knowledge (p. 32-34, 50)"
+  }
+ ],
+ "checked": "2026-12-23",
+ "title": "Yu-Gi-Oh! Deck Out, Draws, Public Info",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULES",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Pot of Greed",
+    "color": "#ffd23f",
+    "small": "THE MATCH RULES NOBODY READS",
+    "big": [
+     "4 RULES",
+     "YOU'RE PLAYING",
+     "WRONG"
+    ],
+    "cards": [
+     "@ygo:Pot of Greed",
+     "@ygo:Blue-Eyes White Dragon",
+     "@ygo:Dark Magician"
+    ],
+    "min": 130
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Pot of Greed",
+    "color": "#ffd23f",
+    "n": "RULE 1",
+    "title": "EMPTY DECK",
+    "cards": [
+     "@ygo:Pot of Greed"
+    ],
+    "wrong": "Losing the moment your Deck hits 0 cards",
+    "right": "You lose when you're supposed to draw and can't.",
+    "source": "Konami Official TCG Rulebook v10 · Victory Conditions · Draw Phase",
+    "min": 190
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Blue-Eyes White Dragon",
+    "color": "#2a8cff",
+    "n": "RULE 2",
+    "title": "BOTH AT 0",
+    "cards": [
+     "@ygo:Blue-Eyes White Dragon"
+    ],
+    "wrong": "The turn player wins when both hit 0 LP",
+    "right": "Both players reach 0 LP at the same time: the Duel is a draw.",
+    "source": "Konami Official TCG Rulebook v10 · Winning a Duel",
+    "min": 190
+   },
+   {
+    "id": "r3",
+    "type": "rule",
+    "bg": "@ygo:Dark Magician",
+    "color": "#a04dff",
+    "n": "RULE 3",
+    "title": "PUBLIC INFO",
+    "cards": [
+     "@ygo:Dark Magician"
+    ],
+    "wrong": "Refusing to say how many cards you hold",
+    "right": "Hand and Deck counts, Graveyards and LP are public. Answer truthfully.",
+    "source": "Konami Official TCG Rulebook v10 · Public Knowledge",
+    "min": 190
+   },
+   {
+    "id": "r4",
+    "type": "rule",
+    "bg": "@ygo:Monster Reborn",
+    "color": "#19d36b",
+    "n": "RULE 4",
+    "title": "WHO GOES FIRST",
+    "cards": [
+     "@ygo:Monster Reborn"
+    ],
+    "wrong": "The winner of the last Duel picks who goes first",
+    "right": "The loser of the previous Duel decides who goes first.",
+    "source": "Konami Official TCG Rulebook v10 · Preparing to Duel",
+    "min": 190
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Pot of Greed",
+    "color": "#2a8cff",
+    "title": "THE 4 RULES",
+    "rows": [
+     {
+      "img": "@ygo:Pot of Greed",
+      "big": "1 · Empty Deck",
+      "small": "lose when you can't draw",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Blue-Eyes White Dragon",
+      "big": "2 · Both at 0 LP",
+      "small": "draw",
+      "color": "#2a8cff"
+     },
+     {
+      "img": "@ygo:Dark Magician",
+      "big": "3 · Public info",
+      "small": "answer truthfully",
+      "color": "#a04dff"
+     },
+     {
+      "img": "@ygo:Monster Reborn",
+      "big": "4 · Next Duel",
+      "small": "loser decides",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10",
+    "min": 150
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "An empty Deck doesn't lose the Duel. Failing to draw does.",
+    "cue": "big"
+   },
+   {
+    "scene": "r1",
+    "say": "One. Your Deck hits zero, and you lose right there.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "You only lose when you need to draw and can't.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Two. Both players hit zero together, and the turn player wins.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "Both at zero is a draw.",
+    "cue": "right"
+   },
+   {
+    "scene": "r3",
+    "say": "Three. Keeping your hand size a secret.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r3",
+    "say": "Hand and Deck counts, Graveyards, and Life Points are public.",
+    "cue": "right"
+   },
+   {
+    "scene": "r4",
+    "say": "Four. The winner picks who goes first next Duel.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r4",
+    "say": "The loser of the last Duel decides.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "That's deck out, double zero, public info, and going first.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: 4 Yu-Gi-Oh! Duel Rules: Deck Out, Draws, Going First\n\nAn empty Deck doesn't lose the Duel. Failing to draw does. 4 Duel rules from Konami's official TCG rulebook.\n\n1️⃣ A player with no cards left in their Deck loses when they are unable to draw a card they are supposed to draw.\n2️⃣ If both players reach 0 LP at the same time, the Duel is declared a draw.\n3️⃣ The number of cards in each player's hand and Deck, the cards in the Graveyards, and each player's LP are public knowledge, and you must answer truthfully if asked.\n4️⃣ After the first Duel of a Match, the loser of the previous Duel decides who goes first.\n\nSource: Konami Official TCG Rulebook, Version 10. These are TCG rules.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}
