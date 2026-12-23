@@ -71,6 +71,14 @@
    "ok": true,
    "fault": "",
    "why": ""
+  },
+  "mw-ygo-2026-12-23-0": {
+   "first": "2026-12-23T20:45:28Z",
+   "tries": 1,
+   "done": true,
+   "ok": true,
+   "fault": "",
+   "why": ""
   }
  },
  "ran": "2026-12-23T20:42:21Z"
