@@ -822,6 +822,14 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {},
+ "follow": {
+  "PASO": {
+   "at": "2026-12-23T13:13:55+00:00",
+   "numbers": [
+    "PASO-JP047",
+    "PASO-JP065"
+   ]
+  }
+ },
  "waiting_since": "2026-12-23T12:31:32+00:00"
 }
