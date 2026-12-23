@@ -112,8 +112,10 @@
   "ygorg|PASCO-SC064",
   "ygorg|PASO-JP020",
   "ygorg|PASO-JP032",
+  "ygorg|PASO-JP047",
   "ygorg|PASO-JP060",
   "ygorg|PASO-JP061",
+  "ygorg|PASO-JP065",
   "ygorg|PASO-JP068",
   "ygorg|PASO-JP069",
   "ygorg|PASO-SC041",
@@ -216,7 +218,36 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "number": "PASO-JP047",
+   "name": "解カレシ異解△ノ門 Hirakareshi Ikai no Mon (Gate of the Unraveled Xenovader△) [Gate of the Unravele",
+   "img": "https://cdn.ygorganization.com/2026/12/PASO-JP047.png",
+   "reprint": false,
+   "key": "ygorg|PASO-JP047",
+   "game": "ygo",
+   "rarity": "",
+   "region": "OCG",
+   "set": "Pride and Soul",
+   "date": "January 23, 2027",
+   "quiet": false,
+   "since": "2026-12-23T12:31:32+00:00"
+  },
+  {
+   "number": "PASO-JP065",
+   "name": "異解△聖戦 Ikai Seisen (Xenovader△Holy War) [Trirealm Rift Crusade]",
+   "img": "https://cdn.ygorganization.com/2026/12/PASO-JP065.png",
+   "reprint": false,
+   "key": "ygorg|PASO-JP065",
+   "game": "ygo",
+   "rarity": "",
+   "region": "OCG",
+   "set": "Pride and Soul",
+   "date": "January 23, 2027",
+   "quiet": false,
+   "since": "2026-12-23T12:31:32+00:00"
+  }
+ ],
  "posted": [
   "2026-12-20",
   "2026-12-20",
@@ -229,15 +260,15 @@
   "2026-12-22"
  ],
  "live": false,
- "checked": "2026-12-23T12:22:13+00:00",
+ "checked": "2026-12-23T12:31:32+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-23T12:22:13+00:00",
-  "yugioh": "2026-12-23T12:22:13+00:00",
-  "spoilers": "2026-12-23T12:22:13+00:00",
-  "konami": "2026-12-23T12:22:13+00:00",
-  "sets": "2026-12-23T12:22:13+00:00",
-  "ygorg": "2026-12-23T12:22:13+00:00"
+  "products": "2026-12-23T12:31:32+00:00",
+  "yugioh": "2026-12-23T12:31:32+00:00",
+  "spoilers": "2026-12-23T12:31:32+00:00",
+  "konami": "2026-12-23T12:31:32+00:00",
+  "sets": "2026-12-23T12:31:32+00:00",
+  "ygorg": "2026-12-23T12:31:32+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",

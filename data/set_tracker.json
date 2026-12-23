@@ -659,7 +659,10 @@
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|PASO-JP047",
+  "set|PASO-JP065"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -745,6 +748,12 @@
   },
   "The Glittering Lights of Raise Moon": {
    "asked": "2026-12-21"
+  },
+  "異解△聖戦 Ikai Seisen (Xenovader△Holy War) [Trirealm Rift Crusade]": {
+   "asked": "2026-12-23"
+  },
+  "解カレシ異解△ノ門 Hirakareshi Ikai no Mon (Gate of the Unraveled Xenovader△) [Gate of the Unravele": {
+   "asked": "2026-12-23"
   }
  },
  "ygorg": {
@@ -783,9 +792,24 @@
    }
   ],
   "https://ygorganization.com/pride-and-soul-token-card-paso": [],
-  "https://ygorganization.com/thatinternisnotgonnahaveagoodtime": []
+  "https://ygorganization.com/thatinternisnotgonnahaveagoodtime": [],
+  "https://ygorganization.com/beyondtheultimategate": [
+   {
+    "number": "PASO-JP047",
+    "name": "解カレシ異解△ノ門 Hirakareshi Ikai no Mon (Gate of the Unraveled Xenovader△) [Gate of the Unravele",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO-JP047.png",
+    "reprint": false
+   },
+   {
+    "number": "PASO-JP065",
+    "name": "異解△聖戦 Ikai Seisen (Xenovader△Holy War) [Trirealm Rift Crusade]",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO-JP065.png",
+    "reprint": false
+   }
+  ]
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {}
+ "follow": {},
+ "waiting_since": "2026-12-23T12:31:32+00:00"
 }

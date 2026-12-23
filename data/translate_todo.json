@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "number": "ygo:PASO-JP047",
+  "game": "ygo",
+  "kind": "YGO CARD",
+  "name": "解カレシ異解△ノ門 Hirakareshi Ikai no Mon (Gate of the Unraveled Xenovader△) [Gate of the Unravele",
+  "image": "https://cdn.ygorganization.com/2026/12/PASO-JP047.png",
+  "since": "2026-12-23T12:31:32+00:00",
+  "file": "data/translate_pics/ygo_PASO-JP047.jpg"
+ },
+ {
+  "number": "ygo:PASO-JP065",
+  "game": "ygo",
+  "kind": "YGO CARD",
+  "name": "異解△聖戦 Ikai Seisen (Xenovader△Holy War) [Trirealm Rift Crusade]",
+  "image": "https://cdn.ygorganization.com/2026/12/PASO-JP065.png",
+  "since": "2026-12-23T12:31:32+00:00",
+  "file": "data/translate_pics/ygo_PASO-JP065.jpg"
+ }
+]
