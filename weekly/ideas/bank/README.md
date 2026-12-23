@@ -14,6 +14,11 @@ NN = next free number. Copy the shape of an existing file exactly:
   `voice`: lines with `scene`, `say` (spoken), optional `show` (on-screen/real spelling), `cue`, `at`, and `need` (accepted spellings of a
   card name that must be heard). Last line = a full sentence (short fragments fail the speech check).
 
+## What our own results say (read before writing anything new)
+Read `findings` in `data/score_keeper.json` (the Score Keeper renews it every night) and use it for hooks and opening lines.
+For rulings: the first voice line and the hook scene give the surprising result at once, the why comes after. Between two rulings that are
+equally clear, take the one with the more famous card. Facts, sources and rules below always win.
+
 ## Rules
 - Official sources only, each rule checked against the source text, section number in `topic`, `sources` and on screen:
   One Piece = Bandai Comprehensive Rules / rule manual / official card Q&A; Yu-Gi-Oh! = Konami TCG rulebook / Konami FAQ /

@@ -6,6 +6,7 @@ data/approved_ideas.json {"open": [...], "closed": [...]}. One idea: id, title, 
             #post-kit with "Use it" / "Not this one"
   yes    -> the owner tapped Use it; the cloud task puts it on the schedule
 "answer" (any stage) = finished: post() tells the owner and closes it. "cloud_note" = needs the Mac (Watchman, every 2 h).
+Before making any sample or series: read "findings" in data/score_keeper.json (what works on our own posts, renewed every night) and use it for the opening.
 "build": wanted -> started (Cloudflare timer) -> the sample from weekly/idea_sample.py, or "failed: why" (back to the cloud task)."""
 import json
 import os

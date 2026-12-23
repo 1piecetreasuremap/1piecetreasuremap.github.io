@@ -207,6 +207,17 @@ def study(posts, now):
     return {"old": old, "kinds": kinds, "learned": {b: v for b, v in learned.items() if v}, "tests": tests}
 
 
+def findings(s):
+    """Plain words for every job that makes something by itself (rulings, scout, approved ideas). Public file: no numbers."""
+    out = ["The first 3 seconds decide: reels people don't skip right away are the ones that travel. Open on the surprising answer, the strongest fact or the big moment, never on a warm-up or a title.",
+           "Famous cards lift a post more than unknown ones, when both fit equally well.",
+           "This is information about wording and openings, never a reason to change facts, looks, posting times or how often we post."]
+    if len(s["kinds"]) > 1:
+        out.append("Our reels, watched longest first: " + ", ".join(k[1] for k in s["kinds"]) + ".")
+    out += ["%s: '%s' keeps people watching best." % (b, rows[0][2]) for b, rows in s["learned"].items() if b != "voice" and rows[0][0] < 0]
+    return out
+
+
 def _name(p):
     line = re.sub(r"\s+", " ", p["text"].strip().split("\n")[0])
     return '"%s"' % (line if len(line) <= 60 else line[:60].rsplit(" ", 1)[0] + "...")
@@ -277,6 +288,7 @@ def run():
         raise RuntimeError("no platform could be read")
     s = study(posts, now)
     new = {"note": "Made by scripts/score_keeper.py every night. Which openings keep people watching, best first; weekly/lean.py uses it for new reels.",
+           "findings": findings(s),
            "night": state.get("night") if state.get("trial") else tonight, "checked": now.isoformat(timespec="minutes"), "ok": dict(state.get("ok", {}), **ok),
            "prefer": {b: [x for d, n, x in v if d < 0] for b, v in s["learned"].items() if b != "voice"},
            "avoid": {b: [x for d, n, x in v if d > 0] for b, v in s["learned"].items() if b != "voice"}}
