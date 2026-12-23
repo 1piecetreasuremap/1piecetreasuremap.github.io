@@ -124,7 +124,8 @@
   "market-watch-ygo-2026-12-21.mp4",
   "market-watch-2026-12-21.mp4",
   "market-watch-ygo-2026-12-22.mp4",
-  "market-watch-2026-12-22.mp4"
+  "market-watch-2026-12-22.mp4",
+  "market-watch-ygo-2026-12-23.mp4"
  ],
  "posted": "2026-12-22",
  "ygo": {
@@ -212,29 +213,32 @@
    ]
   },
   "done": {
-   "ig": "2026-12-22",
+   "ig": "2026-12-23",
    "th": "2026-12-22",
    "kit": "2026-12-22"
   },
   "posted": "2026-12-22",
   "youtube": {
-   "day": "2026-12-22",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-22.mp4",
-   "title": "Into The Void · 1st Edition SURGES +79% to $38 | Yu-Gi-Oh! TCG Market Watch",
-   "caption": "📈 Yu-Gi-Oh! Market Watch · Dec 22\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 21:\n\n🟢 Into The Void · 1st Edition (TSHD-EN049): $21.13 → $37.92 (+79%)\n🟢 Metal Raiders Booster Pack - Worldwide English Unlimited Edition: $6.00 → $10.41 (+74%)\n🟢 Justi-Break · Limited (SP02-EN004): $26.95 → $45.34 (+68%)\n🟢 Mucus Yolk · 1st Edition (PGD-011): $1.66 → $2.75 (+66%)\n🔴 Shadow-Imprisoning Mirror (AP07-EN026): $3.36 → $1.15 (-66%)\n🔴 Wiz, Sage Fur Hire · 1st Edition (DASA-EN022): $2.17 → $1.45 (-33%)\n🔴 Fossil Tusker · 1st Edition (TAEV-EN086): $3.62 → $2.49 (-31%)\n🔴 Tyrant's Throes · 1st Edition (PHSW-EN076): $3.66 → $2.52 (-31%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #tcg #cardprices #yugiohcards",
+   "day": "2026-12-23",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-23.mp4",
+   "title": "The End of Anubis SURGES +205% to $13 | Yu-Gi-Oh! TCG Market Watch",
+   "caption": "📈 Yu-Gi-Oh! Market Watch · Dec 23\n\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 22:\n\n🟢 The End of Anubis (DR2-EN224): $4.32 → $13.16 (+205%)\n🟢 Phantom Dragon (LODT-EN041): $6.64 → $16.99 (+156%)\n🟢 D.D. Crow · 1st Edition (LCGX-EN234): $5.30 → $10.12 (+91%)\n🟢 Reinforce Truth · 1st Edition (ANPR-EN064): $1.59 → $2.84 (+79%)\n🔴 Elemental Mistress Doriado · 1st Edition (TLM-EN034): $79.00 → $47.51 (-40%)\n🔴 Colosseum - Cage of the Gladiator Beasts · 1st Edition (GLAS-EN054): $2.40 → $1.50 (-37%)\n🔴 Damage = Reptile (TAEV-EN067): $6.64 → $5.04 (-24%)\n🔴 Ultimate Ancient Gear Golem · 1st Edition (LODT-EN043): $7.26 → $5.64 (-22%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #tcg #cardprices #yugiohcards",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
    "ok": true,
-   "why": "sway clip skipped: TimeoutExpired; time ran out: 4 card(s) used the quick browser 3D",
+   "why": "sway clip skipped: TimeoutExpired; time ran out: 5 card(s) used the quick browser 3D",
    "upscaled": 8,
-   "clips": 4,
-   "quick2x": 3,
+   "clips": 3,
+   "setup": 11,
+   "quick2x": 6,
    "seconds": 600,
-   "day": "2026-12-22"
+   "day": "2026-12-23",
+   "check": "ok"
   },
   "voices": {
-   "2026-12-22": "am_puck"
+   "2026-12-22": "am_puck",
+   "2026-12-23": "af_bella"
   }
  },
  "card3d": {
