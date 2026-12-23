@@ -58,7 +58,7 @@ def call(method, path, body=None):
             except BotError as error:  # an alert is never lost: the post kit gets it instead
                 print("#social-agent not reached (%s), sent to #post-kit." % error)
     data = None if body is None else json.dumps(body).encode()
-    for _ in range(3):
+    for attempt in range(3):
         request = urllib.request.Request(API + path, data=data, method=method, headers={
             "Authorization": "Bot " + token, "Content-Type": "application/json",
             "User-Agent": "DiscordBot (https://1piecetreasuremap.github.io, 1.0)"})
@@ -74,6 +74,9 @@ def call(method, path, body=None):
                 if wait > 60:
                     raise BotError("Discord asked the bot to wait.")
                 time.sleep(wait)
+                continue
+            if method == "GET" and error.code in (500, 502, 503, 504) and attempt < 2:
+                time.sleep(5 * (attempt + 1))  # short Discord outage (Dec 22, 2026); reads only, so nothing posts twice
                 continue
             raise BotError("Discord error %s" % error.code)
         except urllib.error.URLError:
