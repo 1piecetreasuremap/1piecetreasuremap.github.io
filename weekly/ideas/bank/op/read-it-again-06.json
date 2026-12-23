@@ -1,0 +1,164 @@
+{
+ "id": "op-ria-06",
+ "series": "read-it-again",
+ "game": "op",
+ "topic": "[DON!! x2] is still met on the opponent's turn because given DON!! stay until your Refresh Phase, but they add no power then (Bartolomeo OP01-019; CR 6-2-3, 8-3-2-3, 6-5-5-2)",
+ "sources": [
+  {
+   "name": "ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai, updated Aug 28, 2026)",
+   "url": "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf",
+   "section": "6-2-3, 8-3-2-3, 10-2-9-1, 6-5-5-2"
+  }
+ ],
+ "checked": "2026-12-23",
+ "title": "One Piece Bartolomeo DON on Defense",
+ "episode": {
+  "comp": "Beats",
+  "chip": "ONE PIECE RULINGS",
+  "tag": "READ IT AGAIN",
+  "source": "Source: Bandai Comprehensive Rules v1.2.1",
+  "credit": "Rules: Bandai Comprehensive Rules v1.2.1",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@op:OP01-019",
+    "color": "#ff3b3b",
+    "small": "READ IT AGAIN",
+    "big": [
+     "DON!! x2",
+     "STILL ON",
+     "DEFENSE"
+    ],
+    "cards": [
+     "@op:OP01-019"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@op:OP01-019",
+    "color": "#ff3b3b",
+    "card": "@op:OP01-019",
+    "label": "Bartolomeo · OP01-019",
+    "chips": [
+     {
+      "t": "[BLOCKER]",
+      "c": "#ffd23f"
+     },
+     {
+      "t": "[DON!! x2]",
+      "c": "#fff"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@op:OP01-019",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "THE DON!! ARE GONE",
+    "cards": [
+     "@op:OP01-019"
+    ],
+    "wrong": "Thinking his DON!! x2 is off on your opponent's turn",
+    "right": "Given DON!! stay until your next Refresh Phase, so DON!! x2 is still met.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 6-2-3 · 8-3-2-3",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@op:OP01-019",
+    "color": "#ff3b3b",
+    "n": "BUT",
+    "title": "NO DON!! POWER",
+    "cards": [
+     "@op:OP01-019"
+    ],
+    "wrong": "Adding +1000 per given DON!! on top",
+    "right": "On their turn the DON!! add no power: 2000 + 3000 = 5000.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 6-5-5-2",
+    "min": 240
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@op:OP01-019",
+    "color": "#2a8cff",
+    "title": "BARTOLOMEO",
+    "rows": [
+     {
+      "img": "@op:OP01-019",
+      "big": "DON!! x2: met",
+      "small": "given DON!! stay",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@op:OP01-019",
+      "big": "5000 power",
+      "small": "+3000, no DON!! bonus",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Bandai Comprehensive Rules v1.2.1 · 6-2-3 · 6-5-5-2",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Give Bartolomeo two Don on your turn, and he still has them when you're attacked.",
+    "show": "Give Bartolomeo two DON on your turn, and he still has them when you're attacked.",
+    "cue": "big",
+    "need": [
+     "bartolomeo",
+     "bartholomeo",
+     "bartolomeu",
+     "bartolomew"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "Read his last line again. Don times two, on your opponent's turn.",
+    "show": "Read his last line again. DON!! x2, on your opponent's turn.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "Given Don don't leave at the end of your turn.",
+    "show": "Given DON don't leave at the end of your turn.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "They come back at your next Refresh Phase, so his condition is met.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "But Don only add power on your own turn.",
+    "show": "But DON only add power on your own turn.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "So it's two thousand plus three thousand. Five thousand power.",
+    "show": "So it's 2000 plus 3000. 5000 power.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "His Don still count on defense, but they add no power.",
+    "show": "His DON still count on defense, but they add no power.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: One Piece TCG: Bartolomeo's DON!! x2 Works on Defense\n\nGive Bartolomeo two DON!! on your turn, and he still has them when you are attacked.\n\nOP01-019 Bartolomeo has [Blocker] and [DON!! x2] [Opponent's Turn] This Character gains +3000 power. Given DON!! only return to your cost area at your own Refresh Phase (6-2-3), so [DON!! x2] is still met during your opponent's turn (8-3-2-3, 10-2-9-1). Given DON!! add 1000 power during your turn only (6-5-5-2), so he sits at 2000 + 3000 = 5000.\n\nSource: ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai), rules 6-2-3, 6-5-5-2, 8-3-2-3 and 10-2-9-1.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #onepiecerules"
+}

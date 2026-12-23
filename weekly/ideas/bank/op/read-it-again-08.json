@@ -1,0 +1,160 @@
+{
+ "id": "op-ria-08",
+ "series": "read-it-again",
+ "game": "op",
+ "topic": "Power can drop below 0 and the Character is not trashed or K.O.'d (Round Table OP01-027; CR 1-3-6-1, 1-3-6-1-1, 10-2-1-1)",
+ "sources": [
+  {
+   "name": "ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai, updated Aug 28, 2026)",
+   "url": "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf",
+   "section": "1-3-6-1, 1-3-6-1-1, 10-2-1-1"
+  }
+ ],
+ "checked": "2026-12-23",
+ "title": "One Piece Round Table Negative Power",
+ "episode": {
+  "comp": "Beats",
+  "chip": "ONE PIECE RULINGS",
+  "tag": "READ IT AGAIN",
+  "source": "Source: Bandai Comprehensive Rules v1.2.1",
+  "credit": "Rules: Bandai Comprehensive Rules v1.2.1",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@op:OP01-027",
+    "color": "#ff3b3b",
+    "small": "READ IT AGAIN",
+    "big": [
+     "−5000",
+     "POWER",
+     "STILL HERE"
+    ],
+    "cards": [
+     "@op:OP01-027"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@op:OP01-027",
+    "color": "#ff3b3b",
+    "card": "@op:OP01-027",
+    "label": "Round Table · OP01-027",
+    "chips": [
+     {
+      "t": "[MAIN]",
+      "c": "#ffd23f"
+     },
+     {
+      "t": "−10000 POWER",
+      "c": "#fff"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@op:OP01-025",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "TRASHING AT ZERO",
+    "cards": [
+     "@op:OP01-025"
+    ],
+    "wrong": "Trashing a Character once its power drops to 0 or below",
+    "right": "Power can be negative. The Character is not trashed or moved.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 1-3-6-1 · 1-3-6-1-1",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@op:OP01-027",
+    "color": "#ff3b3b",
+    "n": "AND",
+    "title": "NOT A K.O.",
+    "cards": [
+     "@op:OP01-027"
+    ],
+    "wrong": "Counting it as K.O.'d",
+    "right": "A K.O. needs a lost battle or a K.O. effect. −10000 only lowers power.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 10-2-1-1",
+    "min": 240
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@op:OP01-027",
+    "color": "#2a8cff",
+    "title": "ROUND TABLE",
+    "rows": [
+     {
+      "img": "@op:OP01-025",
+      "big": "Zoro: 5000 → −5000",
+      "small": "after Round Table",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@op:OP01-025",
+      "big": "Stays on the field",
+      "small": "not K.O.'d",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Bandai Comprehensive Rules v1.2.1 · 1-3-6-1-1",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Round Table drops Zoro to minus five thousand, and he stays on the board.",
+    "show": "Round Table drops Zoro to −5000 power, and he stays on the board.",
+    "cue": "big",
+    "need": [
+     "round table",
+     "zoro"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "Read it again. Minus ten thousand power, and nothing about K O.",
+    "show": "Read it again. −10000 power, and nothing about K.O.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "People trash a Character once its power hits zero.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "Power can go negative, and the card stays where it is.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "It isn't K O'd either.",
+    "show": "It isn't K.O.'d either.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "That's rule one three six one one, in Bandai's comprehensive rules.",
+    "show": "That's rule 1 3 6 1 1, in Bandai's comprehensive rules.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Negative power is legal, and the Character stays on the field.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: One Piece TCG: Negative Power Doesn't K.O.\n\nRound Table drops Zoro to −5000 power, and he stays on the board.\n\nOP01-027 Round Table: [Main] Give up to 1 of your opponent's Characters −10000 power during this turn. Power can become a negative value, and unless otherwise specified the card is not trashed or moved (1-3-6-1, 1-3-6-1-1). A K.O. means being trashed on losing a battle or by an effect (10-2-1-1), so OP01-025 Roronoa Zoro at −5000 stays put.\n\nSource: ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai), rules 1-3-6-1, 1-3-6-1-1 and 10-2-1-1.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #onepiecerules"
+}
