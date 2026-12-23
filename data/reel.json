@@ -128,86 +128,86 @@
  ],
  "posted": "2026-12-22",
  "ygo": {
-  "made": "2026-12-22",
+  "made": "2026-12-23",
   "input": {
-   "then": "Dec 21",
-   "now": "Dec 22",
+   "then": "Dec 22",
+   "now": "Dec 23",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Into The Void (UTR) · 1st Edition",
-     "number": "TSHD-EN049",
-     "percent": 79.46048272598203,
-     "before": 21.13,
-     "now": 37.92,
-     "pid": 58451,
-     "image": "https://images.ygoprodeck.com/images/cards/93946239.jpg"
+     "name": "The End of Anubis",
+     "number": "DR2-EN224",
+     "percent": 204.62962962962962,
+     "before": 4.32,
+     "now": 13.16,
+     "pid": 24845,
+     "image": "https://images.ygoprodeck.com/images/cards/65403020.jpg"
     },
     {
-     "name": "Metal Raiders Booster Pack - Worldwide English Unlimited Edition",
-     "number": "",
-     "percent": 73.5,
-     "before": 6.0,
-     "now": 10.41,
-     "pid": 213511,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/213511_in_1000x1000.jpg"
+     "name": "Phantom Dragon (UTR)",
+     "number": "LODT-EN041",
+     "percent": 155.87349397590359,
+     "before": 6.64,
+     "now": 16.99,
+     "pid": 562222,
+     "image": "https://images.ygoprodeck.com/images/cards/49879995.jpg"
     },
     {
-     "name": "Justi-Break · Limited",
-     "number": "SP02-EN004",
-     "percent": 68.2374768089054,
-     "before": 26.95,
-     "now": 45.34,
-     "pid": 26591,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/26591_in_1000x1000.jpg"
+     "name": "D.D. Crow · 1st Edition",
+     "number": "LCGX-EN234",
+     "percent": 90.94339622641509,
+     "before": 5.3,
+     "now": 10.12,
+     "pid": 56759,
+     "image": "https://images.ygoprodeck.com/images/cards/24508238.jpg"
     },
     {
-     "name": "Mucus Yolk · 1st Edition",
-     "number": "PGD-011",
-     "percent": 65.66265060240966,
-     "before": 1.66,
-     "now": 2.75,
-     "pid": 22240,
-     "image": "https://images.ygoprodeck.com/images/cards/70307656.jpg"
+     "name": "Reinforce Truth · 1st Edition",
+     "number": "ANPR-EN064",
+     "percent": 78.61635220125784,
+     "before": 1.59,
+     "now": 2.84,
+     "pid": 33187,
+     "image": "https://images.ygoprodeck.com/images/cards/10118318.jpg"
     }
    ],
    "down": [
     {
-     "name": "Shadow-Imprisoning Mirror",
-     "number": "AP07-EN026",
-     "percent": -65.77380952380953,
-     "before": 3.36,
-     "now": 1.15,
-     "pid": 99940,
-     "image": "https://images.ygoprodeck.com/images/cards/99735427.jpg"
+     "name": "Elemental Mistress Doriado (UTR) · 1st Edition",
+     "number": "TLM-EN034",
+     "percent": -39.860759493670884,
+     "before": 79.0,
+     "now": 47.51,
+     "pid": 58761,
+     "image": "https://images.ygoprodeck.com/images/cards/99414168.jpg"
     },
     {
-     "name": "Wiz, Sage Fur Hire · 1st Edition",
-     "number": "DASA-EN022",
-     "percent": -33.17972350230415,
-     "before": 2.17,
-     "now": 1.45,
-     "pid": 167183,
-     "image": "https://images.ygoprodeck.com/images/cards/1527418.jpg"
+     "name": "Colosseum - Cage of the Gladiator Beasts · 1st Edition",
+     "number": "GLAS-EN054",
+     "percent": -37.49999999999999,
+     "before": 2.4,
+     "now": 1.5,
+     "pid": 26301,
+     "image": "https://images.ygoprodeck.com/images/cards/52518793.jpg"
     },
     {
-     "name": "Fossil Tusker · 1st Edition",
-     "number": "TAEV-EN086",
-     "percent": -31.215469613259664,
-     "before": 3.62,
-     "now": 2.49,
-     "pid": 26128,
-     "image": "https://images.ygoprodeck.com/images/cards/17706537.jpg"
+     "name": "Damage = Reptile",
+     "number": "TAEV-EN067",
+     "percent": -24.096385542168672,
+     "before": 6.64,
+     "now": 5.04,
+     "pid": 26155,
+     "image": "https://images.ygoprodeck.com/images/cards/44584775.jpg"
     },
     {
-     "name": "Tyrant's Throes · 1st Edition",
-     "number": "PHSW-EN076",
-     "percent": -31.14754098360656,
-     "before": 3.66,
-     "now": 2.52,
-     "pid": 57336,
-     "image": "https://images.ygoprodeck.com/images/cards/55271628.jpg"
+     "name": "Ultimate Ancient Gear Golem · 1st Edition",
+     "number": "LODT-EN043",
+     "percent": -22.31404958677686,
+     "before": 7.26,
+     "now": 5.64,
+     "pid": 26737,
+     "image": "https://images.ygoprodeck.com/images/cards/12652643.jpg"
     }
    ]
   },
