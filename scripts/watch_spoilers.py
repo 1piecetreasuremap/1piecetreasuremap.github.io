@@ -443,6 +443,56 @@ def _sheet(text):
     return {"line": wiki_plain(line), "stats": stats, "text": lore}
 
 
+def _wiki_pics(names, prefix):
+    """({card name: (picture file, text)}, {"File:...": picture link}) from Yugipedia, for this set's own printing."""
+    files = {}
+    for name, src in wiki_pages(names).items():
+        pics = [re.sub(r"^\d+;\s*", "", p).strip() for p in wiki_block(src, "image").split("\n") if p.strip()]
+        pic = next((p for p in pics if "-%s-JP" % prefix in p and "-EA" not in p), "")
+        files[name] = (pic, _sheet(src))  # text kept even with no picture yet (2026-12-21)
+    titles = ["File:" + p for p, _ in files.values() if p]
+    urls = {}
+    for i in range(0, len(titles), 40):
+        q = wiki(action="query", prop="imageinfo", iiprop="url", titles="|".join(titles[i:i + 40])).get("query", {})
+        norm = {r["to"]: r["from"] for r in q.get("normalized", [])}
+        for p in q.get("pages", {}).values():
+            url = (p.get("imageinfo") or [{}])[0].get("url")
+            if url:
+                urls[norm.get(p["title"], p["title"])] = url
+        time.sleep(1)
+    return files, urls
+
+
+def _gone(url):
+    """True only when the site says this picture no longer exists (a slow or busy site is not "gone")."""
+    try:
+        urllib.request.urlopen(urllib.request.Request(url, headers=BOT_UA), timeout=20).close()
+    except urllib.error.HTTPError as error:
+        return error.code in (404, 410)
+    except OSError:
+        pass
+    return False
+
+
+def renew_pictures(t):
+    """Yugipedia renames pictures when a card gets its official name, and the saved link dies (2026-12-23: 9 dead links
+    held the Pride and Soul tracker for hours). Looks those cards up again; True when a link was renewed. A card with no
+    new picture keeps its old link, so the tracker waits instead of going out without it."""
+    dead = {c["name"]: n for n, c in t["cards"].items() if _gone(c["img"])}
+    if not dead:
+        return False
+    files, urls = _wiki_pics(sorted(dead), t["prefix"])
+    data, done = load_sets(), 0
+    for name, n in dead.items():
+        url = urls.get("File:" + files.get(name, ("",))[0]) or _KONAMI_PICS.get(n)
+        if url and url != t["cards"][n]["img"]:
+            t["cards"][n]["img"] = data["cards"]["%s|%s" % (t["prefix"], name)]["img"] = url
+            done += 1
+    save_sets(data)
+    print("Tracker: %d of %d dead picture links renewed (%s)." % (done, len(dead), t["page"]))
+    return done > 0
+
+
 def setlist_cards():
     """Every card revealed so far in Konami's Japanese products that are not out yet, from Yugipedia's set lists."""
     today, data = ny_today(), load_sets()
@@ -484,21 +534,7 @@ def setlist_cards():
         prefix = next(iter(rows)).split("-")[0]
         need = sorted({n for n in rows.values() if n and not data["cards"].get("%s|%s" % (prefix, n), {}).get("img")})
         if need:
-            files = {}
-            for name, src in wiki_pages(need).items():
-                pics = [re.sub(r"^\d+;\s*", "", p).strip() for p in wiki_block(src, "image").split("\n") if p.strip()]
-                pic = next((p for p in pics if "-%s-JP" % prefix in p and "-EA" not in p), "")
-                files[name] = (pic, _sheet(src))  # text kept even with no picture yet (2026-12-21)
-            titles = ["File:" + p for p, _ in files.values() if p]
-            urls = {}
-            for i in range(0, len(titles), 40):
-                q = wiki(action="query", prop="imageinfo", iiprop="url", titles="|".join(titles[i:i + 40])).get("query", {})
-                norm = {r["to"]: r["from"] for r in q.get("normalized", [])}
-                for p in q.get("pages", {}).values():
-                    url = (p.get("imageinfo") or [{}])[0].get("url")
-                    if url:
-                        urls[norm.get(p["title"], p["title"])] = url
-                time.sleep(1)
+            files, urls = _wiki_pics(need, prefix)
             for name, (pic, sheet) in files.items():
                 if sheet["text"]:
                     data["cards"]["%s|%s" % (prefix, name)] = dict(sheet, img=urls.get("File:" + pic, "") if pic else "")
@@ -604,9 +640,15 @@ def post_trackers(new_keys, room=1, hold=(), posted=()):
     save_sets(data)
     new_keys = set(data["waiting_new"])
     for t in tracker_due(new_keys, hold)[:max(0, min(1, room))]:
-        pages = render.tracker_pages(t)
         try:
-            paths = social._add("tracker", tracker_caption(t), lambda p: _photo(pages, p), count=len(pages))
+            pages = render.tracker_pages(t)
+            try:
+                paths = social._add("tracker", tracker_caption(t), lambda p: _photo(pages, p), count=len(pages))
+            except RuntimeError as error:
+                if "did not load" not in str(error) or not renew_pictures(t):
+                    raise
+                pages = render.tracker_pages(t)
+                paths = social._add("tracker", tracker_caption(t), lambda p: _photo(pages, p), count=len(pages))
         except Exception as error:
             print("Tracker: %s could not be made (%s), will try again." % (t["page"], error))
             continue
