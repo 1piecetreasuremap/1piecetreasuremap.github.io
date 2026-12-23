@@ -1,0 +1,153 @@
+{
+ "id": "ygo-ria-06",
+ "series": "read-it-again",
+ "game": "ygo",
+ "topic": "Taking control of a monster in the Extra Monster Zone moves it to your Main Monster Zone, and it goes back to the owner's Main Monster Zone (Change of Heart on Decode Talker; Rulebook v10, More About Link Monsters)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Link Monsters: More About Link Monsters (p. 14-15)"
+  }
+ ],
+ "checked": "2026-12-23",
+ "title": "Yu-Gi-Oh! Stealing From the Extra Monster Zone",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Change of Heart",
+    "color": "#a04dff",
+    "small": "READ IT AGAIN",
+    "big": [
+     "STEAL IT",
+     "IT CHANGES",
+     "ZONES"
+    ],
+    "cards": [
+     "@ygo:Change of Heart"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Change of Heart",
+    "color": "#a04dff",
+    "card": "@ygo:Change of Heart",
+    "label": "Change of Heart",
+    "chips": [
+     {
+      "t": "NORMAL SPELL",
+      "c": "#ffd23f"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Decode Talker",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "TAKING THE ZONE TOO",
+    "cards": [
+     "@ygo:Decode Talker"
+    ],
+    "wrong": "Keeping a stolen monster in the Extra Monster Zone",
+    "right": "Take control of it, and it moves to your Main Monster Zone.",
+    "source": "Konami Official TCG Rulebook v10 · More About Link Monsters",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Decode Talker",
+    "color": "#19d36b",
+    "n": "THEN",
+    "title": "GOING BACK",
+    "cards": [
+     "@ygo:Decode Talker"
+    ],
+    "wrong": "Returning it to their Extra Monster Zone",
+    "right": "When it goes back, it lands in their Main Monster Zone.",
+    "source": "Konami Official TCG Rulebook v10 · More About Link Monsters",
+    "min": 240
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Change of Heart",
+    "color": "#2a8cff",
+    "title": "EXTRA MONSTER ZONE",
+    "rows": [
+     {
+      "img": "@ygo:Decode Talker",
+      "big": "Stolen",
+      "small": "to your Main Monster Zone",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Decode Talker",
+      "big": "Returned",
+      "small": "to their Main Monster Zone",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10 · More About Link Monsters",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Take Decode Talker with Change of Heart, and it leaves the Extra Monster Zone for good.",
+    "cue": "big",
+    "need": [
+     "change of heart",
+     "decode talker"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "It's a Normal Spell. Read the zone rule again.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "Taking control doesn't take the zone with it.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "The monster moves to your Main Monster Zone.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "And when control goes back,",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "it returns to their Main Monster Zone, not the Extra one. That's the T C G rulebook.",
+    "show": "it returns to their Main Monster Zone, not the Extra one. That's the TCG rulebook.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "A stolen monster from that zone never goes back to it.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! Stealing a Monster From the Extra Monster Zone\n\nTake Decode Talker with Change of Heart, and it leaves the Extra Monster Zone for good.\n\nIf you take control of your opponent's monster in the Extra Monster Zone, it moves to your Main Monster Zone. When it goes back to your opponent, it goes to their Main Monster Zone, not the Extra Monster Zone.\n\nSource: Konami Official TCG Rulebook v10, More About Link Monsters. This is a TCG rule.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

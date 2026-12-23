@@ -1,0 +1,153 @@
+{
+ "id": "ygo-ria-07",
+ "series": "read-it-again",
+ "game": "ygo",
+ "topic": "An Equip Card is destroyed when its monster is flipped face-down (Book of Moon on a monster with Axe of Despair; Rulebook v10, Equip Spell Cards / Equipped Monster)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Spell Cards: Equip Spell Cards (p. 28); Glossary: Equipped Monster"
+  }
+ ],
+ "checked": "2026-12-23",
+ "title": "Yu-Gi-Oh! Book of Moon Breaks Equips",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Book of Moon",
+    "color": "#19d36b",
+    "small": "READ IT AGAIN",
+    "big": [
+     "FLIP IT",
+     "THE EQUIP",
+     "IS GONE"
+    ],
+    "cards": [
+     "@ygo:Book of Moon"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Book of Moon",
+    "color": "#19d36b",
+    "card": "@ygo:Book of Moon",
+    "label": "Book of Moon",
+    "chips": [
+     {
+      "t": "QUICK-PLAY SPELL",
+      "c": "#ffd23f"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Axe of Despair",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "KEEPING THE EQUIP",
+    "cards": [
+     "@ygo:Axe of Despair"
+    ],
+    "wrong": "Leaving Axe of Despair on a monster flipped face-down",
+    "right": "If the equipped monster is flipped face-down, its Equip Cards are destroyed.",
+    "source": "Konami Official TCG Rulebook v10 · Equip Spell Cards",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Axe of Despair",
+    "color": "#ff3b3b",
+    "n": "SAME WHEN",
+    "title": "IT LEAVES",
+    "cards": [
+     "@ygo:Axe of Despair"
+    ],
+    "wrong": "Keeping the equip when the monster is destroyed or removed",
+    "right": "Destroyed or removed from the field: its Equip Cards are destroyed too.",
+    "source": "Konami Official TCG Rulebook v10 · Equip Spell Cards",
+    "min": 240
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Book of Moon",
+    "color": "#2a8cff",
+    "title": "EQUIP CARDS",
+    "rows": [
+     {
+      "img": "@ygo:Book of Moon",
+      "big": "Flipped face-down",
+      "small": "equip destroyed",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Axe of Despair",
+      "big": "Leaves the field",
+      "small": "equip destroyed",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10 · Equip Spell Cards",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Book of Moon flips the monster face down, and its Axe of Despair is destroyed.",
+    "cue": "big",
+    "need": [
+     "book of moon",
+     "axe of despair"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "It's a Quick-Play Spell. Read the equip rule again.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "Most players leave the Axe sitting there.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "Flipped face down, the monster loses its Equip Cards. They're destroyed.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Same if the monster is destroyed or leaves the field.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "Its Equip Cards go with it. That's the T C G rulebook.",
+    "show": "Its Equip Cards go with it. That's the TCG rulebook.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Flip the monster or remove it, and the equip is destroyed.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! Book of Moon Destroys Equip Spells\n\nBook of Moon flips the monster face-down, and its Axe of Despair is destroyed.\n\nIf the equipped monster is destroyed, flipped face-down, or removed from the field, its Equip Cards are destroyed. So a Quick-Play Spell like Book of Moon, which changes a face-up monster to face-down Defense Position, also gets rid of every Equip Card on it.\n\nSource: Konami Official TCG Rulebook v10 (Equip Spell Cards; Glossary: Equipped Monster). This is a TCG rule.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}
