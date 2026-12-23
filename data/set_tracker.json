@@ -401,6 +401,30 @@
    "stats": "",
    "text": "Activate 1 of these effects;\n● Tribute 1 \"The Winged Dragon of Ra\" monster; gain LP equal to the ATK it had on the field, then you can Special Summon 1 \"The Winged Dragon of Ra\" from your GY, ignoring its Summoning conditions, and if you do, its ATK/DEF become 4000.\n● Fusion Summon 1 \"Sun God\" Fusion Monster from your Extra Deck, by shuffling its materials from your GY into the Deck, but send it to the GY during the End Phase.\nYou can only activate 1 \"Sun God Synthesis\" per turn.",
    "img": "https://img.yugipedia.com/4/4f/SunGodSynthesis-PASO-JP-OP.png"
+  },
+  "PASO|Chaos Ultima Slash": {
+   "line": "Quick-Play Spell Card",
+   "stats": "",
+   "text": "Activate 1 of these effects;\n● If you control a Level 8 monster that mentions \"Light and Darkness Ritual\": Banish (face-down) 1 card your opponent controls.\n● Add 1 monster that mentions \"Light and Darkness Ritual\" from your Deck to your hand.\n If this card is discarded, or if this card in its owner's possession is destroyed by an opponent's card: You can add 1 monster that mentions \"Light and Darkness Ritual\" from your Deck to your hand. You can only use 1 \"Chaos Ultima\" effect per turn, and only once that turn.",
+   "img": "https://img.yugipedia.com/9/95/ChaosUltima-PASO-JP-OP.png"
+  },
+  "PASO|Harpie's Pet Dragon - Loyal Servant": {
+   "line": "Level 7 · WIND · Dragon / Fusion / Effect",
+   "stats": "ATK 2000  /  DEF 2500",
+   "text": "1 \"Harpie Lady\" monster + 1 Dragon or WIND monster\nFor each \"Harpie Lady\" in your field and GY, this card gains 300 ATK, also it can make up to that many attacks on monsters during each Battle Phase. Other WIND and EARTH monsters you control cannot be destroyed by card effects. If this face-up Fusion Summoned card in its owner's control leaves the field by an opponent's card: You can Special Summon 1 \"Harpie Lady\" from your GY. You can only use this effect of \"Loyal Servant Harpie's Pet Dragon\" once per turn.",
+   "img": "https://img.yugipedia.com/6/60/LoyalServantHarpiesPetDragon-PASO-JP-OP.png"
+  },
+  "PASO|Immortal Earthbound Giant Ccapac Apu": {
+   "line": "Level 12 · DARK · Fiend / Synchro / Effect",
+   "stats": "ATK 3500  /  DEF 3000",
+   "text": "1 DARK Tuner + 1+ non-Tuners\nWhile a card is in the Field Zone, this card can attack directly, also your opponent's monsters cannot target it for attacks. Unaffected by activated Spell/Trap effects while you have no cards in your hand. Once per turn (Quick Effect): You can target 1 face-up card on the field; destroy it, and if it was a monster, this card gains ATK equal to that monster's original ATK until the end of this turn.",
+   "img": "https://img.yugipedia.com/d/d6/ImmortalEarthboundGiantCcapacApu-PASO-JP-OP.png"
+  },
+  "PASO|Lullabaal Agnudia": {
+   "line": "Level 2 · EARTH · Beast / Effect",
+   "stats": "ATK 600  /  DEF 600",
+   "text": "During your opponent's Standby Phase, if you control no monsters: You can Special Summon this card from your hand. You can only use this effect of \"Lullabaal Agnudia\" once per turn. Each time your opponent Summons a monster(s), place 1 Gallery Counter on this card (max. 3). When your opponent activates a monster effect on the field (Quick Effect): You can remove 3 Gallery Counters from this card; negate the activation, then you can change that monster to face-down Defense Position.",
+   "img": "https://img.yugipedia.com/b/b0/LullabaalAgnudia-PASO-JP-OP.png"
   }
  },
  "sets": {
