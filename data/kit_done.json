@@ -181,16 +181,8 @@
     "20261223-201229-market-ygo-9.jpg"
    ],
    "videos": [],
-   "done": []
-  },
-  {
-   "id": "20261223204723-2313",
-   "at": "2026-12-23T20:47:23Z",
-   "files": [],
-   "videos": [
-    "market-watch-ygo-2026-12-23.mp4"
-   ],
-   "done": []
+   "done": [],
+   "videos_done": []
   }
  ],
  "mac": []
