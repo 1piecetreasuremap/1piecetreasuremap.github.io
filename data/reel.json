@@ -83,7 +83,7 @@
   ]
  },
  "done": {
-  "ig": "2026-12-22",
+  "ig": "2026-12-23",
   "th": "2026-12-22",
   "kit": "2026-12-22"
  },
@@ -125,7 +125,8 @@
   "market-watch-2026-12-21.mp4",
   "market-watch-ygo-2026-12-22.mp4",
   "market-watch-2026-12-22.mp4",
-  "market-watch-ygo-2026-12-23.mp4"
+  "market-watch-ygo-2026-12-23.mp4",
+  "market-watch-2026-12-23.mp4"
  ],
  "posted": "2026-12-22",
  "ygo": {
@@ -243,21 +244,24 @@
  },
  "card3d": {
   "ok": true,
-  "why": "",
+  "why": "sway clip skipped: TimeoutExpired; time ran out: 5 card(s) used the quick browser 3D",
   "upscaled": 8,
-  "clips": 9,
-  "seconds": 212,
-  "setup": 0,
-  "day": "2026-12-22"
+  "clips": 3,
+  "setup": 2,
+  "quick2x": 5,
+  "seconds": 600,
+  "day": "2026-12-23",
+  "check": "ok"
  },
  "youtube": {
-  "day": "2026-12-22",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-22.mp4",
-  "title": "Mr.1 CRASHES -48% to $2.19 | One Piece TCG Market Watch",
-  "caption": "📈 Market Watch · Dec 22\n\nThe biggest One Piece TCG price moves since Dec 21:\n\n🟢 Gol.D.Roger (P-107): $10.38 → $14.35 (+38%)\n🟢 Kouzuki Oden (OP13-063): $10.48 → $14.44 (+38%)\n🟢 Nefeltari Vivi (EB04-025): $5.47 → $7.46 (+36%)\n🟢 Sabo (OP15-046): $9.26 → $11.19 (+21%)\n🔴 Mr.1 (ST38-009): $4.25 → $2.19 (-48%)\n🔴 Mr.3 (ST38-011): $2.76 → $2.18 (-21%)\n🔴 Fullalead (OP09-099): $3.09 → $2.56 (-17%)\n🔴 Monkey.D.Luffy (ST37-007): $3.87 → $3.28 (-15%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "day": "2026-12-23",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-23.mp4",
+  "title": "Miss.Valentine CRASHES -35% to $2.51 | One Piece TCG Market Watch",
+  "caption": "📈 Market Watch · Dec 23\n\nThe biggest One Piece TCG price moves since Dec 22:\n\n🟢 Marco (PRB02-008): $4.77 → $6.01 (+26%)\n🟢 Nefeltari Vivi (EB04-025): $7.46 → $9.28 (+24%)\n🟢 DON!! Card: $5.18 → $6.16 (+19%)\n🟢 Miss Doublefinger (ST38-005): $8.89 → $10.27 (+16%)\n🔴 Miss.Valentine (P-147): $3.84 → $2.51 (-35%)\n🔴 Mr.3 (ST38-011): $2.18 → $1.54 (-29%)\n🔴 Mr.5 (ST38-013): $2.96 → $2.15 (-27%)\n🔴 Ms. Wednesday (ST38-002): $5.65 → $4.19 (-26%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
   "label": "Market Watch reel"
  },
  "voices": {
-  "2026-12-22": "Zoey"
+  "2026-12-22": "Zoey",
+  "2026-12-23": "am_puck"
  }
 }
