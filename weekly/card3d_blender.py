@@ -10,12 +10,9 @@ bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
 if a.get("cycles"):
     sc.render.engine = "CYCLES"
-    # fast settings for GitHub's CPU (2026-12-17: 16 samples + full denoise took 14 s a frame there).
-    # 3 samples + OIDN fast with the albedo pass looks as clean (checked side by side) and is ~5x faster.
-    sc.cycles.device = "CPU"; sc.cycles.samples = 3; sc.cycles.use_denoising = True
-    sc.cycles.max_bounces = 1; sc.cycles.use_adaptive_sampling = True
-    sc.cycles.denoiser = "OPENIMAGEDENOISE"; sc.cycles.denoising_prefilter = "FAST"
-    sc.cycles.denoising_quality = "FAST"; sc.cycles.denoising_input_passes = "RGB_ALBEDO"
+    # fast settings for GitHub's CPU: 6 samples, no lamps, no clean-up = as fast as the old 3 + clean-up and text stays sharp (measured 2026-12-23)
+    sc.cycles.device = "CPU"; sc.cycles.samples = 6; sc.cycles.use_denoising = False  # no noise to clean: the clean-up smeared small card text (2026-12-23)
+    sc.cycles.max_bounces = 0; sc.cycles.use_adaptive_sampling = False
     sc.render.use_persistent_data = True
 else:
     for eng in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
@@ -39,15 +36,16 @@ def mat(name, image=None, color=(0.05, 0.05, 0.05, 1), emit=0.35):
     m = bpy.data.materials.new(name); m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value = 0.45
-    for k, v in (("Coat Weight", 0.12), ("Specular IOR Level", 0.25)):
+    for k, v in (("Coat Weight", 0.0), ("Specular IOR Level", 0.06)):
         try: b.inputs[k].default_value = v
         except KeyError: pass
     if image:
         t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = image
-        m.node_tree.links.new(t.outputs["Color"], b.inputs["Base Color"])
-        try:  # a little self-light keeps the printing readable at every angle
-            m.node_tree.links.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = emit
-        except KeyError: pass
+        t.interpolation = "Cubic"
+        # The printing shows exactly as in the picture (owner, 2026-12-23: "sharp, clear, text is clear"): it gives its own light and
+        # the lamps only add a thin gloss. Before, the lamps were added on top of the picture: light text boxes went plain white.
+        b.inputs["Base Color"].default_value = (0, 0, 0, 1)
+        m.node_tree.links.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 0.97
     else:
         b.inputs["Base Color"].default_value = color
     return m
@@ -66,7 +64,7 @@ vis = H * Hpx / a.get("card_px", 760)
 cam = bpy.data.cameras.new("C"); cam.lens = 50; cam.sensor_fit = "VERTICAL"; cam.sensor_height = 24
 co = bpy.data.objects.new("Cam", cam); co.location = (0, -vis / 2 / (12 / 50), 0); co.rotation_euler = (math.pi / 2, 0, 0)
 sc.collection.objects.link(co); sc.camera = co
-for loc, en, col in (((-3, -4, 3), 380, (1, 0.95, 0.9)), ((3, -3, -1), 220, (0.7, 0.85, 1)), ((0, 3, 2), 320, (1, 0.85, 0.6))):
+for loc, en, col in () if a.get("cycles") else (((-3, -4, 3), 380, (1, 0.95, 0.9)), ((3, -3, -1), 220, (0.7, 0.85, 1)), ((0, 3, 2), 320, (1, 0.85, 0.6))):
     bpy.ops.object.light_add(type="AREA", location=loc); L = bpy.context.object
     L.data.energy = en; L.data.color = col; L.data.size = 3
     c = L.constraints.new("TRACK_TO"); c.target = card

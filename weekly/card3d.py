@@ -370,6 +370,17 @@ def render(front, back, out, move, n, timeout=3000, px=CARD_PX):
         raise RuntimeError("Blender failed: " + r.stdout[-400:])
 
 
+def bleached(src, frame):
+    """True when the 3D card came out washed out next to its own picture (owner, 2026-12-23: "the cards are the most important
+    part of our job"). Average brightness, 0-255: the washed-out cards were 25-33 brighter than their picture, right ones 0-3."""
+    from PIL import Image, ImageStat
+    def light(im):
+        return sum(ImageStat.Stat(im.convert("RGB").resize((200, 280))).mean) / 3
+    with Image.open(src) as a, Image.open(frame) as b:
+        b = b.convert("RGBA")
+        return light(b.crop(b.getbbox())) > light(a) + 12
+
+
 PIC = (".jpg", ".jpeg", ".png", ".webp")
 
 
@@ -468,7 +479,7 @@ def prep(props_file, public):
                 late += 1
                 continue
             src = os.path.join(public, img)
-            key = hashlib.sha1((img + open(src, "rb").read(4096).hex() + str(os.path.getsize(src)) + (str(px) if px != CARD_PX else "")).encode()).hexdigest()[:12]
+            key = hashlib.sha1((img + open(src, "rb").read(4096).hex() + str(os.path.getsize(src)) + (str(px) if px != CARD_PX else "") + "look2").encode()).hexdigest()[:12]
             back = back_for(img, game, numbers.get(img))
             with Image.open(src) as im:
                 ar = im.width / im.height
@@ -493,6 +504,10 @@ def prep(props_file, public):
                             break   # no sway clip = this card gets the quick browser 3D
                         continue
                     log(f"{img} {mv}: {n} frames in {time.time() - t:.0f} s")
+                    if mv == "sway" and bleached(src, out + "0001.png"):
+                        log(f"{img}: 3D card is washed out, the clean picture is used instead")
+                        status["bleached"] = status.get("bleached", 0) + 1
+                        break   # no sway clip = the quick browser 3D with the untouched picture
                     status["clips"] += 1
                 entry[mv], entry[mv + "_n"] = rel, n
             if "sway" in entry:

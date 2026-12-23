@@ -178,7 +178,8 @@ def op_cards(counts):
             ext = {e["name"]: e["value"] for e in p.get("extendedData", [])}
             if pr.get(p["productId"]) and ext.get("Number") in counts:
                 printings[ext["Number"]].append({"pid": p["productId"], "name": p["name"], "type": ext.get("CardType", ""),
-                                                 "group": g["name"], "price": min(pr[p["productId"]])})
+                                                 "group": g["name"], "price": min(pr[p["productId"]]),
+                                                 "text": bool((ext.get("Description") or "").strip())})
     missing = [n for n in counts if n not in printings]
     if missing:
         raise SystemExit(f"no TCGplayer printing for {missing}")
@@ -208,7 +209,8 @@ def op_cards(counts):
                 continue
         name = re.sub(r"\s*(\([^)]*\)|\[[^\]]*\])", "", o["name"]).split(" - ")[0].strip()
         cards[n] = {"card": {"img": f"cards/op/{n}-{o['pid']}.jpg", "art": f"cards/op/{n}-{o['pid']}.jpg", "name": name},
-                    "n": counts[n], "each": price, "type": o["type"], "number": n}
+                    "n": counts[n], "each": price, "type": o["type"], "number": n,
+                    "text": any(x["text"] for x in printings[n])}   # False = a card with no effect printed on it (Bins)
     if bad:
         raise SystemExit(f"no picture for {bad}")
     don = os.path.join(CARDS, "DON-549342.jpg")   # the PLAIN DON!! card, never a promo/manga/alt DON (owner 2026-12-08)
@@ -583,7 +585,8 @@ if args.kind == "op-starter":
                   "note": f"Cheapest printing, market price · TCGplayer · {today_note}"}
     end_name = next((t for t in (short_code + " " + name, name, re.sub(r"\.(?=\S)", " ", name).replace("  ", " "), leader_name)
                      if wrap_ok(t, 118, 2)), re.sub(r"\.(?=\S)", " ", leader_name))   # "RED EDWARD.NEWGATE" is one word: too wide (2026-12-15)
-    mvp_n = next((n for n in sorted([n for n in chars if n not in keys], key=lambda n: (-cards[n]["n"], -pw(n), n))), keys[-1])
+    # the big ending card must have an effect to read (owner, 2026-12-23, Bins: "it even appears without the text effect")
+    mvp_n = next((n for n in sorted([n for n in chars if n not in keys and cards[n]["text"]], key=lambda n: (-cards[n]["n"], -pw(n), n))), keys[-1])
     end_t, kicker = pick("op-starter-end2", [
         ("Be honest. {x} won more games than the leader did.", "THE REAL MVP"),
         ("Everyone who sleeved this up remembers {x}.", "KITCHEN TABLE HERO"),
@@ -1071,7 +1074,8 @@ if args.kind.endswith("meta"):
         x["show"] = x["show"].replace("All the cards together", "Every card together")
     ep["cost"] = {"title": pick("twist-title", ["THE TWIST", "PLOT TWIST", "WAIT FOR IT"]), "rows": order, "total": total, "flag": flag,
                   "note": ep["cost"]["note"]}
-    mv = sorted([c for c in engine[1 if OP else 0:] if c["card"]["img"] != hk["img"]] or engine, key=lambda c: -c["n"])[0]
+    mv = sorted([c for c in engine[1 if OP else 0:] if c["card"]["img"] != hk["img"]] or engine,
+                key=lambda c: (not c.get("text", True), -c["n"]))[0]   # a card with an effect to read first (owner, 2026-12-23)
     end_t, kicker = pick("meta-end2", [
         ("And everyone who sat across from it remembers {x}.", "THE REAL MVP"),
         ("If you played against it, you already know {x}.", "TABLE TERROR"),

@@ -151,6 +151,9 @@ def _weekly_build(now, reels):
         if r.get("ok") and isinstance(c3, dict) and not c3.get("ok"):
             found.append(("card3d-" + str(r.get("id")), "the reel \"%s\" was built without all its 3D cards / sharper pictures (%s)"
                           % (r.get("label") or r.get("id"), c3.get("why", "")[:200])))
+        if r.get("ok") and isinstance(c3, dict) and c3.get("bleached"):   # the clean picture was used, but the 3D light is off (2026-12-23)
+            found.append(("card3d-light-" + str(r.get("id")), "%d card(s) came out washed out in 3D in the reel \"%s\" (the clean picture was used instead)"
+                          % (c3["bleached"], r.get("label") or r.get("id"))))
         # every weekly reel is made with a voice; silent = the voice check failed 3 times (2026-12-22: a test build hid one)
         if r.get("ok") and "voice" in r and not r["voice"]:
             found.append(("silent-" + str(r.get("id")), "the reel \"%s\" was built WITHOUT a voice: tell the Social Agent to rebuild it before it posts"
@@ -172,6 +175,9 @@ def _weekly_build(now, reels):
         if isinstance(c3, dict) and not c3.get("ok") and not c3.get("approved") and c3.get("day") == now.strftime("%Y-%m-%d"):
             found.append(("card3d-mw-%s-%s" % (name, c3["day"]), "today's %s Market Watch reel went out without all its 3D cards / sharper pictures (%s)"
                           % (name, c3.get("why", "")[:200])))
+        if isinstance(c3, dict) and c3.get("bleached") and c3.get("day") == now.strftime("%Y-%m-%d"):
+            found.append(("card3d-light-mw-%s-%s" % (name, c3["day"]), "%d card(s) came out washed out in 3D in today's %s Market Watch reel "
+                          "(the clean picture was used instead)" % (c3["bleached"], name)))
         # 2026-12-22: the 3D tools took 6 min to get ready (normally seconds) and ate the 3D time
         if isinstance(c3, dict) and (c3.get("setup") or 0) > 240 and c3.get("day") == now.strftime("%Y-%m-%d"):
             found.append(("setup3d-mw-%s-%s" % (name, c3["day"]), "getting the 3D tools ready took %d min for today's %s Market Watch reel "
