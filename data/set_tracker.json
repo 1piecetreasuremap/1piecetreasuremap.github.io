@@ -485,6 +485,18 @@
    "stats": "ATK 0  /  DEF 1800",
    "text": "Once per Chain, when a card or effect is activated that targets this card on the field (Quick Effect): Special Summon 1 \"Happiña Token\" (Illusion/LIGHT/Level 1/ATK 0/DEF 0) to your opponent's field in Defense Position. You can only use each of the following effects of \"Piña Rapapan\" once per turn. You can target 1 non-FIRE \"Piña\" monster on the field; Special Summon this card from your hand, and if you do, change that monster's battle position. During your Main Phase: You can add 1 \"Piña\" Spell/Trap from your Deck to your hand.",
    "img": "https://img.yugipedia.com/d/d4/Pi%C3%B1aRapapan-PASO-JP-OP.png"
+  },
+  "PASO|Gate of the Unraveled Trirealm Rift": {
+   "line": "Link-3 · DARK · Psychic / Link / Effect",
+   "stats": "ATK 0",
+   "text": "2+ monsters, including a \"Trirealm Rift\" monster\nCannot be used as Link Material the turn it is Link Summoned. While you control another \"Trirealm Rift\" card, your opponent's monsters cannot target this card for attacks. During your Main Phase: You can Special Summon 1 of your face-down banished \"Trirealm Rift\" monsters. You can only use this effect of \"Gate of the Unraveled Trirealm Rift\" once per turn. While there are 40 or more face-down banished cards, \"Trirealm Rift\" monsters you control gain 3000 ATK.",
+   "img": "https://img.yugipedia.com/f/f4/GateoftheUnraveledTrirealmRift-PASO-JP-OP.png"
+  },
+  "PASO|Trirealm Rift Crusade": {
+   "line": "Continuous Spell Card",
+   "stats": "",
+   "text": "When this card is activated: Banish (face-down) 8 cards from the top of your Deck. During your Main Phase: You can activate this effect; your opponent declares 1 Attribute (LIGHT, DARK, EARTH, WATER, FIRE, or WIND), and if they do, you can shuffle any number of your face-down banished \"Trirealm Rift\" monsters with that Attribute into the Deck, then draw that many cards. If you do not shuffle any card, all monsters you currently control gain 500 ATK/DEF, except those with the declared Attribute. You can only use this effect of \"Trirealm Rift Crusade\" once per turn.",
+   "img": "https://img.yugipedia.com/e/e4/TrirealmRiftCrusade-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -622,7 +634,7 @@
     "PASO-JP044": "Evil★Twin Lil-la Jail",
     "PASO-JP045": "Evil★Twin's Techy Tikki",
     "PASO-JP046": "Evil★Twins Ki-sikil & Lil-la Lilitu",
-    "PASO-JP047": "",
+    "PASO-JP047": "Gate of the Unraveled Trirealm Rift",
     "PASO-JP048": "",
     "PASO-JP049": "Endless Darkness",
     "PASO-JP050": "Neo Chaos Form",
@@ -640,7 +652,7 @@
     "PASO-JP062": "",
     "PASO-JP063": "",
     "PASO-JP064": "The Twinkling Lights of Raise Moon",
-    "PASO-JP065": "",
+    "PASO-JP065": "Trirealm Rift Crusade",
     "PASO-JP066": "Last Time Magic",
     "PASO-JP067": "",
     "PASO-JP068": "Chaos Ultima Slash",
