@@ -1295,12 +1295,12 @@
    "posts/20261223-175838-tracker-4.jpg",
    "posts/20261223-175838-tracker-5.jpg"
   ],
-  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 50 of 80 cards revealed, 30 still hidden.\n\nNew cards:\n\u2022 Gate of the Unraveled Trirealm Rift (PASO-JP047)\n\u2022 Trirealm Rift Crusade (PASO-JP065)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 50 of 80 cards revealed, 30 still hidden.\n\nNew cards:\n\u2022 Gate of the Unraveled Trirealm Rift (PASO-JP047)\n\u2022 Trirealm Rift Crusade (PASO-JP065)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohcommunity #yugiohcards",
   "made": "20261223-175838",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
   "stories": [
    "posts/20261223-175838-tracker-story-1.jpg",
@@ -1308,6 +1308,10 @@
    "posts/20261223-175838-tracker-story-3.jpg",
    "posts/20261223-175838-tracker-story-4.jpg",
    "posts/20261223-175838-tracker-story-5.jpg"
+  ],
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
   ]
  }
 ]
