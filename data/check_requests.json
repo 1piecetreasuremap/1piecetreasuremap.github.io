@@ -4,7 +4,8 @@
    "id": "20261223141000",
    "at": "2026-12-23T14:10:00Z",
    "text": "⚠️ **GitHub alert** · the bot hasn't finished a run on GitHub in 788 minutes. Posts may be late. Tell the Social Agent.",
-   "message": "1585243322149113867"
+   "message": "1585243322149113867",
+   "cloud_note": "False alarm: the bot finished a successful GitHub run every ~10 minutes all day (latest 14:05 and 14:10 UTC); 788 min points back to ~01:00 UTC, so the checker reads a stale 'last finished run' time. This alert's check is not in the repo (not in watchdog.py), so it lives in the Cloudflare worker or a Mac script: find the 'hasn't finished a run on GitHub' check there and make it read the newest completed bot.yml run (any trigger: schedule or workflow_dispatch) from the GitHub API."
   }
  ]
 }
