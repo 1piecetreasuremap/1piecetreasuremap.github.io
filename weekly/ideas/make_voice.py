@@ -85,7 +85,7 @@ for i, l in enumerate(ep["voice"]):
             groups = need if isinstance(need[0], list) else [need]
             score += 1 if all(any(norm(n).strip() and f" {norm(n).strip()} " in norm(h) for n in g) or any(name_heard(n, h) for n in g)
                               for g in groups) else 0   # close whisper spellings count ("Hey space tronate"), as in the Top 10 check
-        score -= (3, 0.2, 0)[voices.numbers_ok(VOICE, l["say"], h)]   # new voices: a wrong number = never use this take
+        score -= (3, 0.2, 0)[voices.numbers_ok(VOICE, l["say"], h)]
         if best is None or score > best[0] + 1e-6:
             best = (score, a, h, sp)
         if score >= (1.7 if need else 0.95):

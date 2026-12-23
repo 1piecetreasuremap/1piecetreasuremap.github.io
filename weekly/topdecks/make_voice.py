@@ -82,7 +82,7 @@ for i, l in enumerate(ep["voice"]):
         score = difflib.SequenceMatcher(None, words(target), words(h)).ratio()
         if need:
             score += 1 if any(norm(n).strip() and f" {norm(n).strip()} " in norm(h) for n in need) or any(name_heard(n, h) for n in need) else 0
-        score -= (3, 0.2, 0)[voices.numbers_ok(VOICE, l["say"], h)]   # new voices: a wrong number = never use this take
+        score -= (3, 0.2, 0)[voices.numbers_ok(VOICE, l["say"], h)]
         if best is None or score > best[0] + 1e-6:
             best = (score, a, h, sp)
         if score >= (1.7 if need else 0.95):
@@ -100,7 +100,7 @@ for i, l in enumerate(ep["voice"]):
 
 json.dump(out, open(os.path.join(RUN, "voice.json"), "w"), indent=1)
 print(f"voice {VOICE} written: {sum(o['dur'] for o in out):.1f} s of speech")
-# Too long is known here, before the long render (2026-12-22): Easton and Zoey talk slower, 46-51 s in the Yu-Gi-Oh! Top 10.
+# Too long is known here, before the long render (2026-12-22): a slower voice can pass 45 s in the Yu-Gi-Oh! Top 10.
 # Same timing as src/Root.tsx tl(); the reel stays 30-45 s (owner), so run.py goes straight to the next voice.
 import math
 total = 0

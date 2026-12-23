@@ -215,10 +215,8 @@ def render_and_check(folder, episode, mp4, voice, check_cmd):
     Returns (ok, voiced, card_check_failed)."""
     node_env = {"PYTHON": PY, "VOICE": voice}
     tries = [({}, True), ({"SPEEDS": "0.95,1.0,0.9"}, True), ({"TEXT_ONLY": "1"}, False)]
-    if voice in ("Easton", "Zoey"):  # new voices (2026-12-22): a problem with them falls back to a Kokoro voice before going silent
-        tries.insert(2, ({"VOICE": VOICES[gender(voice)][0]}, True))
     # a second OK'd voice before going silent (owner, 2026-12-22: "moving forward the reels are gonna have a voice")
-    tries.insert(-1, ({"VOICE": next(v for v in VOICES[gender(voice)] if v != voice and v != tries[-2][0].get("VOICE"))}, True))
+    tries.insert(-1, ({"VOICE": next(v for v in VOICES[gender(voice)] if v != voice)}, True))
     t0 = time.time()
     for extra, voiced in tries:
         if voiced and "VOICE" in extra and time.time() - t0 > 48 * 60:   # the job stops at 70 min: a silent reel (held) beats no reel

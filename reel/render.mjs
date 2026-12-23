@@ -6,7 +6,7 @@
 // Input: {"then":"Dec 2","now":"Dec 3","up":[{name,number,before,now,percent,pid}],"down":[...]}
 // Optional input keys: "game" (default "One Piece"), "market" (top-left chip), "credit".
 // Env: TTS (kokoro | piper, default kokoro; Kokoro falls back to Piper on any error),
-//      VOICE (default: today's turn in ROTATION, all 6 voices), KOKORO_SPEED (default 1.08), PIPER_VOICE (default en_US-ryan-high),
+//      VOICE (default: today's turn in ROTATION, all 4 voices), KOKORO_SPEED (default 1.08), PIPER_VOICE (default en_US-ryan-high),
 //      MAX_PER_SIDE (default 4), PYTHON (default python3),
 //      CHROME_MODE (optional, e.g. chrome-for-testing when rendering on a Mac with the screen locked).
 // Needs: node 18+, python3 with `pip install -r requirements.txt`. ffmpeg/Chrome come with Remotion.
@@ -41,11 +41,11 @@ const now = input.now || fmt(today);
 const then = input.then || fmt(new Date(today.getTime() - 864e5));
 const game = input.game || 'One Piece';
 // ---------- whose turn is it? (owner, 2026-12-22: "rotate all voices to all reels") ----------
-// Female, male, female, male... per game, day by day; the two games are 3 steps apart, so each game gets all 6 voices
-// in 6 days and the two reels of one day never share a voice. Same OK'd voices as weekly/voices.py.
-const ROTATION = ['af_heart', 'am_puck', 'af_bella', 'am_michael', 'Zoey', 'Easton'];
+// Female, male, female, male... per game, day by day; the two games are 3 steps apart, so each game gets all 4 voices
+// in 4 days and the two reels of one day never share a voice. Same OK'd voices as weekly/voices.py.
+const ROTATION = ['af_heart', 'am_puck', 'af_bella', 'am_michael'];
 const nyDay = Math.floor(Date.parse(new Date().toLocaleDateString('en-CA', {timeZone: 'America/New_York'}) + 'T00:00:00Z') / 864e5);
-const turn = process.env.VOICE || ROTATION[(nyDay + (game === 'One Piece' ? 3 : 0)) % 6];
+const turn = process.env.VOICE || ROTATION[(nyDay + (game === 'One Piece' ? 3 : 0)) % 4];
 let usedVoice = turn;
 const ART = game === 'One Piece' ? 'Eiichiro Oda/Shueisha, Toei Animation, Bandai' : 'Studio Dice/SHUEISHA, TV TOKYO, KONAMI';
 
@@ -95,8 +95,6 @@ const download = async (url, dest) => {
   fs.renameSync(dest + '.part', dest);
 };
 const jobs = lines.map((text, i) => ({text, file: path.join(RUN, `vo-${i}.wav`)}));
-const speakPhonon = () => execFileSync(PY, [path.join(ROOT, 'tts_phonon.py'), turn],
-  {input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit']});
 const speakKokoro = async (voice) => {
   const KOKORO = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/';
   fs.mkdirSync(VOICES, {recursive: true});
@@ -116,14 +114,7 @@ const speakPiper = () => {
   lines.forEach((text, i) => execFileSync(PY, ['-m', 'piper', '-m', model, '-f', path.join(RUN, `vo-${i}.wav`), '--length-scale', '0.92'], {input: text}));
 };
 if (TTS === 'kokoro') {
-  let said = false;
-  if (['Easton', 'Zoey'].includes(turn)) {
-    try { speakPhonon(); said = true; } catch (e) {
-      usedVoice = turn === 'Zoey' ? 'af_heart' : 'am_puck';
-      console.warn(`${turn} failed (${e.message.split('\n')[0]}), using ${usedVoice}`);
-    }
-  }
-  if (!said) try { await speakKokoro(usedVoice); } catch (e) { console.warn(`Kokoro failed (${e.message.split('\n')[0]}), using Piper`); usedVoice = 'piper'; speakPiper(); }
+  try { await speakKokoro(usedVoice); } catch (e) { console.warn(`Kokoro failed (${e.message.split('\n')[0]}), using Piper`); usedVoice = 'piper'; speakPiper(); }
 } else { usedVoice = 'piper'; speakPiper(); }
 console.log(`voice: ${usedVoice}`);
 if (process.env.VOICE_ONLY === '1') process.exit(0);  // test of the voice step, no video

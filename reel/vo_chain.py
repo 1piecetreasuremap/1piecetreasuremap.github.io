@@ -1,4 +1,4 @@
-"""The voice chain of the Market Watch reel, shared by tts_kokoro.py and tts_phonon.py."""
+"""The voice chain of the Market Watch reel, used by tts_kokoro.py."""
 import numpy as np
 
 
