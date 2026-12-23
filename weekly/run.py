@@ -217,9 +217,14 @@ def render_and_check(folder, episode, mp4, voice, check_cmd):
     tries = [({}, True), ({"SPEEDS": "0.95,1.0,0.9"}, True), ({"TEXT_ONLY": "1"}, False)]
     if voice in ("Easton", "Zoey"):  # new voices (2026-12-22): a problem with them falls back to a Kokoro voice before going silent
         tries.insert(2, ({"VOICE": VOICES[gender(voice)][0]}, True))
+    # a second OK'd voice before going silent (owner, 2026-12-22: "moving forward the reels are gonna have a voice")
+    tries.insert(-1, ({"VOICE": next(v for v in VOICES[gender(voice)] if v != voice and v != tries[-2][0].get("VOICE"))}, True))
+    t0 = time.time()
     for extra, voiced in tries:
+        if voiced and "VOICE" in extra and time.time() - t0 > 48 * 60:   # the job stops at 70 min: a silent reel (held) beats no reel
+            continue
         if sh(["node", "render.mjs", episode, mp4], folder, dict(node_env, **extra)) != 0:
-            print("render failed" + (" (a name was not heard right)" if voiced else ""), flush=True)
+            print("render failed" + (" (a name was not heard right, or too long with this voice)" if voiced else ""), flush=True)
             continue
         cc = check_cmd + ([] if voiced else ["--text-only"])
         rc = sh([PY] + cc, folder, {} if voiced else {"TEXT_ONLY": "1"})

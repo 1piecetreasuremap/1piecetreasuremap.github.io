@@ -100,5 +100,17 @@ for i, l in enumerate(ep["voice"]):
 
 json.dump(out, open(os.path.join(RUN, "voice.json"), "w"), indent=1)
 print(f"voice {VOICE} written: {sum(o['dur'] for o in out):.1f} s of speech")
+# Too long is known here, before the long render (2026-12-22): Easton and Zoey talk slower, 46-51 s in the Yu-Gi-Oh! Top 10.
+# Same timing as src/Root.tsx tl(); the reel stays 30-45 s (owner), so run.py goes straight to the next voice.
+import math
+total = 0
+for k in ["intro"] + [f"r{r['rank']}" for r in ep["ranks"]] + ["recap"]:
+    t, top3 = 4 if k == "intro" else 6, k in ("r1", "r2", "r3")
+    for o in (o for o in out if o["scene"] == k):
+        t += math.ceil(o["dur"] * 30) + 8
+    total += max(90 if k == "intro" else 120 if k == "recap" else 84 if top3 else 66, t - 8 + (36 if k == "recap" else 12 if top3 else 6))
+print(f"reel length with this voice: {total / 30:.1f} s", flush=True)
+if total / 30 > 45:
+    sys.exit("too long with this voice")
 if missing:
     sys.exit("names not heard: " + ", ".join(missing))

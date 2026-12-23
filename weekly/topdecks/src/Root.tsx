@@ -10,7 +10,7 @@ type Rank = {rank: number; number: string; full: string; short: string; top8: nu
   trend: Trend; img: string; aspect: number; color: string; colors: string[]};
 type VoiceLine = {file: string; scene: string; dur: number; cue?: string | null};
 export type Props = {
-  n: number; chip: string; source: string; credit: string; basis: string; prevLabel: string;
+  game?: string; n: number; chip: string; source: string; credit: string; basis: string; prevLabel: string;
   hook: {id: string; screen: string}; title: {big: string; sub: string; chip: string};
   ranks: Rank[]; // countdown order (#N first)
   room?: string | null; voice?: VoiceLine[];
@@ -147,7 +147,7 @@ const Recap: React.FC<{p: Props; f: number}> = ({p, f}) => {
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 392, textAlign: 'center', fontSize: 80, lineHeight: 1, ...megaText('#2a8cff'), ...slam(f, 2)}}>
-        THIS WEEK'S TOP {rows.length}
+        {p.game === 'ygo' ? `TOP ${rows.length} RIGHT NOW` : `THIS WEEK'S TOP ${rows.length}`}
       </div>
       {rows.map((r, i) => {
         const col = two ? Math.floor(i / 5) : 0, row = two ? i % 5 : i;
@@ -219,7 +219,7 @@ export const Reel: React.FC<Props> = (p) => {
       ))}
       <Sequence from={0} durationInFrames={TOTAL}>
         <TopRow left={p.chip} right="" color={HYPE} />
-        <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 64, textAlign: 'left', fontFamily: BODY, fontWeight: 700, fontSize: 27,
+        <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 75, textAlign: 'left', fontFamily: BODY, fontWeight: 700, fontSize: 26, lineHeight: 1, whiteSpace: 'nowrap',
           color: '#fff', textShadow: '0 2px 6px #000, 0 0 3px #000'}}>{p.source}</div>
       </Sequence>
       {p.room && <Audio src={staticFile(p.room)} />}

@@ -178,6 +178,9 @@ valid = [h for h in valid if h["id"] == _pick] or valid
 hook = dict(sorted(valid, key=lambda h: (last_used.get(h["id"], ""), bank["hooks"].index(h)))[0])
 for _k in ("say", "screen", "caption"):   # the YGO window is 2 weeks, not "this week"
     hook[_k] = re.sub(r"(?i)this week's", "the latest", hook[_k]).replace("this week", "lately").replace("THIS WEEK", "LATELY")
+    # compared with the 2 weeks before, never "last week" (owner: "Fix both", 2026-12-22)
+    hook[_k] = hook[_k].replace("last week's", "the old").replace("Last week's", "The old").replace("LAST WEEK'S", "THE OLD").replace("in one week", "in two weeks")
+    assert not re.search(r"(?i)last week|one week|this week", hook[_k]), "the YGO reel covers 2 weeks: " + hook[_k]
 rng = random.Random(f"{END}-ygo")
 
 # ---------- 5. voice lines (varied wording every week) ----------
@@ -231,12 +234,12 @@ pspan = f"{mon(PSTART)}-{PEND.day}" if PSTART.month == PEND.month else f"{mon(PS
 ep = {
     "game": "ygo", "n": N, "aspect": 0.686,
     "chip": f"YU-GI-OH! · TOP {N} DECKS",
-    "source": f"YGOPRODeck Tournament Meta Decks · {E} tournaments · {span}",
+    "source": f"YGOPRODeck · {E} tournaments · {span}",
     "credit": "Results: YGOPRODeck Tournament Meta Decks (TCG)",
     "hook": {"id": hook["id"], "screen": cap_game(hook["screen"].format(**ctx))},
     "title": {"big": f"TOP {N}", "sub": "YU-GI-OH! DECKS", "chip": "LAST 2 WEEKS"},
     "basis": f"RANKED BY TOP 8 FINISHES · {SPOTS} SPOTS",
-    "prevLabel": f"LAST WEEK ({pspan.upper()})",
+    "prevLabel": f"2 WEEKS BEFORE ({pspan.upper()})",
     "ranks": [{**{k: r[k] for k in ("rank", "number", "full", "short", "top8", "wins", "top4", "prev", "trend", "img", "aspect")},
                "color": r["color"], "colors": [r["color"]]} for r in sorted(rows, key=lambda r: -r["rank"])],
     "sfx": {"whoosh": "run/whoosh.wav", "hit": "run/hit.wav", "pop": "run/pop.wav", "stamp": "run/stamp.wav", "ding": "run/ding.wav"},
