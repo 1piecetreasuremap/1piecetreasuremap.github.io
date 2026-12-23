@@ -874,9 +874,10 @@ def _pack_name(number):
 
 
 def _ygorg_name(line):
-    """The English name: "Amazoness no Hokori (Amazoness Pride)" or "Konton Ougi - Chaos Ultima / Chaos Ultima"."""
+    """The English name: "Amazoness no Hokori (Amazoness Pride)" or "Konton Ougi - Chaos Ultima / Chaos Ultima".
+    A last [name] in square brackets is the official English one (2026-12-23: a caption went out with the whole Japanese line, cut off)."""
     line = line.strip(" -:")
-    eng = re.search(r"\(([^()]+)\)$", line)
+    eng = re.search(r"\[([^\[\]]+)\]$", line) or re.search(r"\(([^()]+)\)$", line)
     return (eng.group(1) if eng else line.rsplit(" / ", 1)[-1]).strip()[:90]
 
 
