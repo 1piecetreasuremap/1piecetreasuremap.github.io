@@ -85,10 +85,20 @@ def own_style(token):
 
 
 def options(item):
-    """Title choices: the reel's own title, the same with the game name added (people search the game),
+    """The title written for this reel wins (owner, 2026-12-24: no more "<card> SURGES", hashtags back in the titles).
+    Title choices: the reel's own title, the same with the game name added (people search the game),
     and for Market Watch the owner's wording (SURGES) next to the older one."""
     cap = item["caption"]
     ygo = "yu-gi-oh" in cap.lower() or "yugioh" in cap.lower()
+    if item.get("yt_title"):
+        return {item["yt_title"]}
+    if "Market Watch" in item.get("label", ""):
+        import captions
+        rows = captions.moves(cap)
+        if rows:
+            used = {l.get("title") for l in _read("youtube.json", {}).get("log", [])}
+            made = captions.market_titles(rows, "ygo" if ygo else "op")
+            return set([t for t in made if t not in used] or made)
     base = [t for t in (item.get("title"),) if t]
     if re.search(r"^[🟢🔴] ", cap, re.M) or not base:
         made = social.youtube_title(cap)
@@ -119,13 +129,19 @@ def _topic(item):
         return game + " card prices"
     if "Deck List" in label:
         return game + " deck list"
-    if "Ruling" in label:
+    if is_ruling(item):
         return game + " ruling"
     if "Pack" in label or "Opening" in label:
         return game + " pack opening"
     if "Mail" in label:
         return game + " mail day"
     return game
+
+
+def is_ruling(item):
+    """Every ruling video, whatever its series is called (Dec 22: "Read It Again: Ashed Prosperity" missed the Rulings playlist)."""
+    return bool(re.search(r"ruling|read it again", item.get("label", "") + " " + (item.get("title") or ""), re.I)
+                or re.search(r"#\w*rulings?\b", item["caption"] + " " + (item.get("as_made") or ""), re.I))
 
 
 def playlist_for(item):
@@ -135,7 +151,7 @@ def playlist_for(item):
     ygo = "yu-gi-oh" in cap or "yugioh" in cap
     if "Market Watch" in label:
         return "Yu-Gi-Oh! Market Moves" if ygo else "One Piece Market Moves"
-    if "Ruling" in label:
+    if is_ruling(item):
         return "Rulings"
     return None if ygo else "One Piece"
 
@@ -190,6 +206,9 @@ def upload(token, item, state):
         pass
     own = own_style(token)
     title = max(sorted(options(item)), key=lambda t: score(t, common, own))
+    if "#" not in title:
+        import captions
+        title = captions.yt(title, "ygo" if topic.startswith("yugioh") else "op", item.get("label", ""))
     description, tags = describe(title, item["caption"])
     with urllib.request.urlopen(item.get("ig_url") or item["url"], timeout=120) as r:
         video = r.read()
@@ -206,15 +225,37 @@ def upload(token, item, state):
         made = json.load(r)
     vid, privacy = made["id"], made.get("status", {}).get("privacyStatus")
     name = playlist_for(item)
-    if name:
-        lists = _api(token, "GET", "playlists", part="snippet", mine="true", maxResults=50).get("items", [])
-        pid = next((p["id"] for p in lists if p["snippet"]["title"] == name), None)
-        if pid:
-            _api(token, "POST", "playlistItems", {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": vid}}}, part="snippet")
+    if name:  # put there by fix_lists() on the next runs, which also checks it is really in it
+        state.setdefault("lists", {})[vid] = name
     state.setdefault("uploaded", {})[item["key"]] = vid
     state["log"] = (state.get("log", []) + [{"at": datetime.now(NY).strftime("%Y-%m-%d %H:%M"), "video": vid, "title": title,
                     "playlist": name, "privacy": privacy, "searched": topic, "niche_words": common, "own_words": own}])[-40:]
     return vid, title, name, privacy
+
+
+def fix_lists(state, token=None):
+    """Puts videos in their playlist and checks they are really there (owner, 2026-12-24: "I don't see it under ruling").
+    state["lists"] = {video: playlist name}, plus data/youtube_lists.json for older videos. Never adds one twice."""
+    done = state.setdefault("listed", {})
+    todo = {**_read("youtube_lists.json", {}), **state.get("lists", {})}
+    todo = {v: n for v, n in todo.items() if done.get(v) != n}
+    token = token or (_token() if todo else None)
+    if not todo or not token:
+        return
+    lists = {p["snippet"]["title"]: p["id"] for p in _api(token, "GET", "playlists", part="snippet", mine="true", maxResults=50).get("items", [])}
+    for vid, name in list(todo.items())[:5]:
+        if name not in lists:
+            print("YouTube: there is no playlist called %s" % name)
+            continue
+        if os.environ.get("DRY_RUN"):
+            print("YouTube playlist (dry run): %s -> %s" % (vid, name))
+            continue
+        there = lambda: bool(_api(token, "GET", "playlistItems", part="id", playlistId=lists[name], videoId=vid).get("items"))
+        if not there():
+            _api(token, "POST", "playlistItems", {"snippet": {"playlistId": lists[name], "resourceId": {"kind": "youtube#video", "videoId": vid}}}, part="snippet")
+        done[vid] = name
+        state.get("lists", {}).pop(vid, None)
+        print("YouTube: %s is in %s" % (vid, name))
 
 
 RENAME_DAILY = 40  # each rename costs 51 of YouTube's 10,000 daily units; uploads (~1,760 each) keep the rest
@@ -230,7 +271,7 @@ def rename_old(state):
     jobs = [j for j in plan.get("jobs", []) if j["id"] not in done]
     today = datetime.now(NY).strftime("%Y-%m-%d")
     count = state.get("rename_day", {}).get(today, 0)
-    if not jobs or state.get("rename_stop") == today or count >= RENAME_DAILY:
+    if plan.get("paused") or not jobs or state.get("rename_stop") == today or count >= RENAME_DAILY:
         return
     token = _token()
     if not token:
@@ -280,6 +321,10 @@ def run():
         state["checked"] = today
         with open(STATE, "w", encoding="utf-8") as h:
             json.dump(state, h, indent=1, ensure_ascii=False)
+    try:
+        fix_lists(state)
+    except Exception as error:  # tried again next run; the watchdog tells after 3 hours
+        print("YouTube playlists: %s" % type(error).__name__)
     items = pending()
     if not items:
         rename_old(state)

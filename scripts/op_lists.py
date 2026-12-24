@@ -264,7 +264,6 @@ def tracker_due():
 def tracker_caption(t):
     total, shown = len(t["numbers"]), len(t["cards"])
     return ("🗺️ %s set tracker: %d of %d cards revealed.\n\n"
-            "Japanese sets come out before the English ones.\n\n"
             "#onepiecetcg #onepiececardgame #optcg #tcg"
             % (t["page"], shown, total))
 

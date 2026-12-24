@@ -57,17 +57,26 @@ def run():
         import saveflag
         errors = []
         if not any(done.values()):
-            try:  # trending niche hashtags from the scout feed, once, before the first platform (owner, 2026-12-21)
-                import scout
-                scout.enrich(item)
+            try:  # today's rewritten texts + fresh hashtags for every platform, once, before anything goes out (owner, 2026-12-24)
+                import captions
+                captions.prepare(item, reel=True)
             except Exception as error:
-                print("Scout hashtags skipped: %s" % type(error).__name__)
+                print("Fresh captions skipped: %s" % type(error).__name__)
+        import slot_times
+        if slot_times.REELS == "owner" and not done.get("ig") and not done.get("th"):  # the owner posts every reel (2026-12-24)
+            item["ig_by_hand"] = item["th_by_hand"] = True
         if item.get("ig_by_hand") and not done.get("ig"):  # the owner posts this one on Instagram with their own sound (2026-12-23)
             done["ig"] = True
             try:
                 saveflag.mark_reel(item["at"], item["label"], "ig", item)
             except Exception as error:
                 print("Instagram by hand: flag not saved yet (%s)" % type(error).__name__)
+        if item.get("th_by_hand") and not done.get("th"):
+            done["th"] = True
+            try:
+                saveflag.mark_reel(item["at"], item["label"], "th", item)
+            except Exception as error:
+                print("Threads by hand: flag not saved yet (%s)" % type(error).__name__)
         if not done.get("ig"):
             try:
                 media, token = reel_post.instagram(item["ig_url"], item["caption"], None if item.get("no_sound") else reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]), ai=not real_footage(item), retry=item.get("tries", 0) > 0)
@@ -78,7 +87,7 @@ def run():
                 errors.append("Instagram: %s" % error)
         if not done.get("th"):
             try:
-                reel_post.threads(item.get("th_urls") or item["url"], item["caption"], retry=item.get("tries", 0) > 0)  # th_urls: long video cut in parts
+                reel_post.threads(item.get("th_urls") or item["url"], item.get("th_text") or item["caption"], retry=item.get("tries", 0) > 0)  # th_urls: long video cut in parts
                 done["th"] = True
                 saveflag.mark_reel(item["at"], item["label"], "th", item)
             except Exception as error:
@@ -129,14 +138,20 @@ def reel_post_kit(item):
     channel = social._kit_id()
     say = lambda t: bot.call("POST", "/channels/%s/messages" % channel, {"content": t, "allowed_mentions": {"parse": []}})
     caption, title = item["caption"], item.get("title") or social.youtube_title(item["caption"])
-    hand = item.get("ig_by_hand")  # the owner posts it on Instagram: its caption comes in the kit too (2026-12-23)
-    say("🎬 **%s** · it's live on %s · download the video: %s\nThen copy each text below: %s (YouTube is automatic)" % (
-        item["label"], "Threads" if hand else "Instagram and Threads", item["url"],
-        "1) Instagram  2) X  3) TikTok" if hand else "1) X  2) TikTok"))
-    if hand:
-        say(caption)
-    say(item.get("x_text") or social.x_text(caption, title, video=True))
-    say(social.tiktok_text(caption))
+    texts = {"ig": caption, "th": item.get("th_text") or social._threads_text(caption),
+             "x": item.get("x_text") or social.x_text(caption, title, video=True), "tt": item.get("tt_text") or social.tiktok_text(caption)}
+    send_texts(say, "🎬 **%s**" % item["label"], item["url"], texts, item.get("ig_by_hand"), item.get("th_by_hand"))
+
+
+def send_texts(say, what, url, texts, ig_hand, th_hand):
+    """One message per platform, in the order the first message says, so a long press copies just that text."""
+    todo = [(n, texts[k]) for n, k, on in (("Instagram", "ig", ig_hand), ("Threads", "th", th_hand), ("X", "x", True), ("TikTok", "tt", True)) if on]
+    live = [n for n, on in (("Instagram", not ig_hand), ("Threads", not th_hand)) if on]
+    say("%s%s · download the video: %s\nThen copy each text below: %s (YouTube is automatic)" % (
+        what, " · live on " + " and ".join(live) if live else " · ready for you to post", url,
+        "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(todo))))
+    for _, text in todo:
+        say(text if len(text) <= 1990 else social._fit_text(text, 1990, 5))
 
 
 # ---------- one-off picture posts (e.g. the Pulls tab), added 2026-12-05 ----------

@@ -267,11 +267,16 @@ def _save(q):
         json.dump(q[-60:], h, indent=1)
 
 
-def _plain(item):
-    """A queued caption without the trending hashtags scout.enrich() added later, so the same post is still recognised."""
-    cap = no_credit(item.get("caption")) or ""
-    tail = " ".join("#" + t for t in item.get("trend_tags") or [])
-    return cap[:-len(tail)].rstrip() if tail and cap.endswith(tail) else cap
+OLD_LINES = re.compile(r"OCG is the Japanese release\. It often comes out before the English TCG\.|Japanese sets come out before the English ones\.")
+
+
+def _plain(text):
+    """A queued post's own words: without hashtags and the explaining lines taken out on 2026-12-24, so the same post is
+    still recognised after its caption was rewritten or its hashtags changed."""
+    import once
+    if isinstance(text, dict):
+        text = text.get("as_made") or text.get("caption")
+    return re.sub(r"\s+", " ", once.core(OLD_LINES.sub(" ", (text or "")))).strip()
 
 
 def _add(kind, caption, draw, count=1):
@@ -286,7 +291,7 @@ def _add(kind, caption, draw, count=1):
     if kind != "photo":
         import reel_check
         caption = reel_check.english(caption)  # a Japanese name never holds a post (owner, 2026-12-24)
-    if any(i["id"].split("-", 2)[-1].rstrip("abcdefghij") == kind and _plain(i) == caption[:2000] for i in _load()):
+    if any(i["id"].split("-", 2)[-1].rstrip("abcdefghij") == kind and _plain(i) == _plain(caption[:2000]) for i in _load()):
         print("Social: same %s post is already queued or posted, so nothing was queued." % kind)
         return []  # [] = already there (callers treat it as done); None = could not be made
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
@@ -452,12 +457,8 @@ def queue_market(up, down, then_day, now_day, game="op"):
     line = lambda r: "%s %s%s: $%s → $%s (%+d%%)" % ("🟢" if r["percent"] > 0 else "🔴", clean_name(r["name"], r["number"]),
                                                    " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
     ygo = game == "ygo"
-    moves = "\n".join(line(r) for r in rows)
-    hook = market_hook(re.findall(MOVE, moves, re.M), now_day) + "\n\n" if rows else ""
-    caption = (hook + "📈 %sMarket Watch · %s\nThe biggest %s price moves since %s:\n\n" % ("Yu-Gi-Oh! " if ygo else "", now_day, "Yu-Gi-Oh! TCG" if ygo else "One Piece TCG", then_day)
-               + moves + "\n\n" + NOTE + "\n"
-               + "\n" + (YGO_TAGS if ygo else TAGS) + " #cardprices")
-
+    import captions
+    texts = captions.market([line(r) for r in rows], now_day, game)
     def draw(paths):
         import render
         big = lambda r: r.get("image") or card_url(r.get("pid"), "in_1000x1000")
@@ -479,7 +480,12 @@ def queue_market(up, down, then_day, now_day, game="op"):
             market_picture(up, down, "%s to %s" % (then_day, now_day), paths[0])
             for i, r in enumerate(rows):
                 card_slide(r, i + 1, then_day, now_day, paths[i + 1])
-    return _add("market-ygo" if ygo else "market", caption, draw, count=1 + len(rows))
+    made = _add("market-ygo" if ygo else "market", texts["ig"], draw, count=1 + len(rows))
+    q = _load()
+    if q and q[-1].get("caption") == texts["ig"]:
+        q[-1].update(th_text=texts["th"], x_text=texts["x"], tt_text=texts["tt"])
+        _save(q)
+    return made
 
 
 YGO_TAGS = "#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
@@ -494,8 +500,7 @@ def queue_product(product):
         where = "🇺🇸 Yu-Gi-Oh! TCG" if product.get("region") == "TCG" else "🇯🇵 Yu-Gi-Oh! OCG (Japan)"
         head = "🔔 New %s product:" % where
         line = "%s%s" % (product["title"], "\n📅 Release: " + product["date"] if product.get("date") else "")
-        foot = (("OCG is the Japanese release. It often comes out before the English TCG.\n\n" if product.get("region") == "OCG" else "")
-                + YGO_TAGS)
+        foot = YGO_TAGS
     else:
         head = ("📅 Out today:" if product.get("soon") == "today" else "📅 Out this week:") if product.get("soon") \
             else "🔔 New One Piece product:"
@@ -653,10 +658,10 @@ def send_kit(item):
             note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok" + (
                 " (also sent to your TikTok drafts)" if TT_DRAFTS and item.get("made", "") >= TT_START else "")
         bot.send_files(channel, paths[i:i + 10], note)
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": x_text(item["caption"]), "allowed_mentions": {"parse": []}})
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": item.get("x_text") or x_text(item["caption"]), "allowed_mentions": {"parse": []}})
     bot.call("POST", "/channels/%s/messages" % channel, {"content": youtube_post_text(item["caption"]), "allowed_mentions": {"parse": []}})
     if not tt:
-        bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
+        bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item.get("tt_text") or item["caption"]), "allowed_mentions": {"parse": []}})
 
 
 def share_nudge(media_id, token):
@@ -794,7 +799,7 @@ def youtube_post_text(caption):
     rows = re.findall(MOVE, caption, re.M)
     game = "Yu-Gi-Oh!" if "yu-gi-oh" in caption.lower() or "yugioh" in caption.lower() else "One Piece TCG"
     body = "\n".join(l for l in caption.split("\n") if not l.startswith("#")).strip()
-    hook = market_hook(rows) if rows and caption.startswith("📈") else ""  # newer captions already open with the hook
+    hook = ""  # newer captions already open with the hook
     text = "\n\n".join(p for p in (hook, body, _tags(caption, 3)) if p)
     return text if len(text) <= 1900 else _fit_text(caption, 1900, 3)
 
@@ -969,7 +974,7 @@ def tiktok_parts(caption):
     lines = caption.strip().split("\n")
     rows = re.findall(MOVE, caption, re.M)
     first = lines[0].strip()
-    if rows and first.startswith("📈"):  # older Market Watch caption without a hook line
+    if rows and first.startswith("📈") and "Market Watch ·" not in first:  # older Market Watch caption without a hook line
         title, rest = market_hook(rows), caption
     else:
         title, rest = first, "\n".join(lines[1:]).strip()
@@ -1169,11 +1174,11 @@ def publish():
             if held(item):
                 continue
         if not item.get("ig") and not item.get("th") and item.get("kit") is not True:
-            try:  # trending niche hashtags from the scout feed, once, before the first platform (owner, 2026-12-21)
-                import scout
-                scout.enrich(item)
+            try:  # today's rewritten texts + fresh hashtags for every platform, once, before the first one (owner, 2026-12-24)
+                import captions
+                captions.prepare(item)
             except Exception as error:
-                print("Scout hashtags skipped: %s" % type(error).__name__)
+                print("Fresh captions skipped: %s" % type(error).__name__)
         if kit and item.get("kit") is False:
             try:
                 send_kit(item)
@@ -1197,7 +1202,7 @@ def publish():
                 elif not all(_live(u) for u in tt_urls):
                     print("TikTok: waiting for the resized pictures to go online (%s)." % item["id"])  # not counted as a try
                 else:
-                    waiting = tiktok_draft(tt_urls, item["caption"], tt_token)
+                    waiting = tiktok_draft(tt_urls, item.get("tt_text") or item["caption"], tt_token)
                     item["tt"] = True
                     if waiting:
                         item["tt_wait"] = waiting
@@ -1211,7 +1216,7 @@ def publish():
                         import bot
                         channel = _kit_id()
                         bot.call("POST", "/channels/%s/messages" % channel, {"content": "⚠️ TikTok draft failed (%s), its TikTok text is in the post kit. Tell the Social Agent." % item["id"], "allowed_mentions": {"parse": []}})
-                        bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item["caption"]), "allowed_mentions": {"parse": []}})
+                        bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item.get("tt_text") or item["caption"]), "allowed_mentions": {"parse": []}})
                     except Exception as kit_error:
                         print("Post kit: TikTok text not sent: %s" % type(kit_error).__name__)
             changed = True
@@ -1258,8 +1263,8 @@ def _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, savefl
                 saveflag.mark_queue(item["id"], "fb", item)
                 print("Social: posted to Facebook (%s)." % item["id"])
             if th_token and item.get("th") is False:
-                if not once.live("th", th_user, th_token, _threads_text(item["caption"]), retry=item["tries"] > 0):
-                    _threads_post(others or urls, item["caption"], th_user, th_token)
+                if not once.live("th", th_user, th_token, _threads_text(item.get("th_text") or item["caption"]), retry=item["tries"] > 0):
+                    _threads_post(others or urls, item.get("th_text") or item["caption"], th_user, th_token)
                 item["th"] = True
                 saveflag.mark_queue(item["id"], "th", item)
                 print("Social: posted to Threads (%s)." % item["id"])

@@ -13,6 +13,7 @@ Run by .github/workflows/reel.yml:
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -305,19 +306,22 @@ def by_hand():
     """True while the owner posts the Market Watch reels on Instagram (2026-12-24: "I am also going to be posting the Market Watch
     reels by myself, just like I'm doing with the pack opening"). The switch: weekly/slots.py MARKET_WATCH_IG."""
     import slot_times
-    return slot_times.MARKET_WATCH_IG == "owner"
+    return slot_times.MARKET_WATCH_IG == "owner" or slot_times.REELS == "owner"
 
 
-def kit(url, title, caption, label="", hand=False):
+def threads_by_hand():
+    """True while the owner posts every reel on Threads too (2026-12-24: "no reel is posted automatically")."""
+    import slot_times
+    return slot_times.REELS == "owner"
+
+
+def kit(url, title, caption, label="", hand=False, th_hand=False, texts=None):
     import bot
     channel = social._kit_id()
     say = lambda text: bot.call("POST", "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}})
-    say("🎬 **%sMarket Watch reel** · it's live on %s · download the video: %s\nThen copy each text below: %s (YouTube is automatic)" % (
-        label, "Threads" if hand else "Instagram and Threads", url, "1) Instagram  2) X  3) TikTok" if hand else "1) X  2) TikTok"))
-    if hand:
-        say(caption)
-    say(social.x_text(caption, title, video=True))
-    say(social.tiktok_text(caption))
+    import scheduled_reels
+    texts = texts or {"ig": caption, "th": social._threads_text(caption), "x": social.x_text(caption, title, video=True), "tt": social.tiktok_text(caption)}
+    scheduled_reels.send_texts(say, "🎬 **%sMarket Watch reel**" % (label or "One Piece "), url, texts, hand, th_hand)
 
 
 def _commit(change, note):
@@ -360,7 +364,16 @@ def post(mp4):
     if text.startswith("YouTube title:"):
         first, _, rest = text.partition("\n")
         title, caption = first.split(":", 1)[1].strip(), rest.strip()
-    caption = social.no_credit(caption)
+    caption, texts = social.no_credit(caption), None
+    try:  # our own words for every platform: "<game> Market Watch · <date>" first, and a title people click (owner, 2026-12-24)
+        import captions
+        lines = [l for l in caption.split("\n") if l[:1] in ("🟢", "🔴")]
+        day = re.search(r"Market Watch · (.+)", caption)
+        if captions.moves("\n".join(lines)) and day:
+            texts = captions.market(lines, day[1].strip(), game, shift=1)
+            caption, title = texts["ig"], captions.market_title(captions.moves(caption), game)
+    except Exception as error:
+        print("Reel: new caption skipped: %s" % type(error).__name__)
     _latest()  # another run may have posted while this one was rendering
     today = datetime.now(NY).strftime("%Y-%m-%d")
     part = _part(_load(), game)
@@ -437,7 +450,7 @@ def post(mp4):
         print("Reel: NOT posted, on hold (try %d): %s" % (tries, "; ".join(wrong)))
         return True
 
-    hand = by_hand()
+    hand, th_hand = by_hand(), threads_by_hand()
 
     def mark(key):
         def change(state):
@@ -475,16 +488,20 @@ def post(mp4):
                 social.share_nudge(media, token)
             except Exception as error:
                 print("Reel: share nudge: %s" % error)
+    if th_hand and not done("th"):
+        mark("th")
+        print("Reel: Threads is the owner's (by hand).")
     if not done("th"):
         try:
-            threads(url, caption)
+            threads(url, texts["th"] if texts else caption)
         except Exception as error:
             errors.append("Threads: %s" % error)
         else:
             mark("th")
     if not done("kit"):
         try:
-            kit(url, title or social.youtube_title(caption), caption, GAME[game][2], hand=bool(_part(_load(), game).get("ig_by_hand")))
+            kit(url, title or social.youtube_title(caption), caption, GAME[game][2], hand=bool(_part(_load(), game).get("ig_by_hand")),
+                th_hand=th_hand, texts=texts)
         except Exception as error:
             errors.append("Post kit: %s" % error)
         else:

@@ -6,6 +6,8 @@ import datetime as dt
 # SWITCHES. The owner is testing what works and may change these back any time (2026-12-24: "in the future I might change my mind
 # ... switch it back on"; "maybe in the future we're going to go back and make it built for a week"). Change the word, publish, done.
 REELS_MADE = "day"             # "day" = each reel on its own day | "week" = all of next week from Friday 8 AM
+REELS = "owner"                # "owner" = EVERY reel (Market Watch too) only goes to the post kit, the owner posts it on Instagram, Threads, X and
+                               # TikTok; YouTube stays automatic (2026-12-24: "no reel is posted automatically") | "bot" = as before
 MARKET_WATCH_IG = "owner"      # "owner" = the owner posts it on Instagram, the bot does Threads + YouTube + the kit | "bot" = the bot posts it everywhere
 
 FIRST, LAST = "2026-12-25", "2027-01-07"

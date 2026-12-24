@@ -255,6 +255,8 @@ def _more(now, today, hm, reels, tt_start):
                 late = (now - datetime.strptime(item["at"], "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
             except (KeyError, ValueError):
                 continue
+            if late >= 45 and not d.get("kit") and late < 3 * 1440 and not item.get("hold") and not (item.get("pulled") or {}):
+                found.append(("kit-timed-" + item["at"], "the reel \"%s\" hasn't reached the post kit" % item.get("label", "")))  # the owner posts it from there
             if d.get("ig") and not d.get("th") and late >= 60:
                 found.append(("threads-timed-" + item["at"], "the timed reel \"%s\" isn't on Threads" % item.get("label", "")))
     # 2. YouTube: every reel live on Instagram (not duels) must be uploaded within a few hours
@@ -276,11 +278,15 @@ def _more(now, today, hm, reels, tt_start):
                 overdue = item.get("day", today) < today or hm >= 2000
             if overdue:
                 found.append(("youtube-" + item["key"], "the reel \"%s\" is on Instagram but not on YouTube yet" % item.get("label", item["key"])))
+        for vid, name in (_read("youtube.json").get("lists") or {}).items():  # emptied within 1-2 runs
+            up = [l.get("at", "") for l in _read("youtube.json").get("log", []) if l.get("video") == vid]
+            if up and _ago(datetime.strptime(up[-1], "%Y-%m-%d %H:%M").replace(tzinfo=NY).isoformat(), now) >= 180:
+                found.append(("youtube-list-" + vid, "a YouTube video is still not in its playlist (%s)" % name))
     # 2b. Old-video renames (owner, 2026-12-17): flag it if renames are left but none went through for 2 days
     plan, yt = _read("youtube_renames.json"), _read("youtube.json")
     done = yt.get("renamed", {})
     left = [j for j in plan.get("jobs", []) if j["id"] not in done]
-    if left:
+    if left and not plan.get("paused"):
         dates = [v for v in done.values() if v[:2] == "20"] + [plan.get("started", today)]
         if (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(max(dates), "%Y-%m-%d")).days >= 2:
             found.append(("youtube-renames", "old YouTube video renames stalled: %d left, none since %s" % (len(left), max(dates))))

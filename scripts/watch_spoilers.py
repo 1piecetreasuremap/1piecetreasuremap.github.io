@@ -640,7 +640,7 @@ def tracker_caption(t):
         new = "New cards:\n" + "\n".join("• %s (%s)" % (t["cards"][n]["name"], n) for n in t["fresh"][:8]) \
               + ("\n+ %d more" % (len(names) - 8) if len(names) > 8 else "") + "\n\n"
     return ("🗺️ %s set tracker: %d of %d cards revealed, %d still hidden.\n\n%s📅 Japan release: %s\n\n"
-            "OCG is the Japanese release. It often comes out before the English TCG.\n\n%s\n\n%s" % (
+            "%s\n\n%s" % (
                 t["page"], shown, total, total - shown, new, t["date"], YGO_CREDIT, YGO_TAGS))
 
 
@@ -1108,9 +1108,8 @@ def caption(cards):
         num = " (%s)" % c["number"] if c.get("number") and c["number"] != c["name"] else ""
         return "%s%s%s" % (c["name"], num, " · " + ", ".join(extra) if extra else "")
     body = ("\n".join("• " + one(c) for c in cards)) if many else one(first)
-    note = "OCG is the Japanese release. It often comes out before the English TCG.\n\n" if ygo and first["region"] == "OCG" else ""
     credit, tags = (YGO_CREDIT, YGO_TAGS) if ygo else (OP_CREDIT, OP_TAGS)
-    return "%s\n%s\n\n%s\n\n%s%s\n\n%s" % (head, body, "\n".join(lines), note, credit, tags)
+    return "%s\n%s\n\n%s\n\n%s\n\n%s" % (head, body, "\n".join(lines), credit, tags)
 
 
 def group(cards):
