@@ -1,5 +1,5 @@
 """The Manga look for the daily Yu-Gi-Oh! Market Watch pictures (owner picked it 2026-12-24): black and white comic pages,
-dark pages, only the card in colour, red price burst. pages() gives the HTML pages; render.py photographs them. Pillow only.
+dark pages, dark pages, only the card in colour, green burst = up, red = down. pages() gives the HTML pages; render.py photographs them. Pillow only.
 If anything here fails, social.queue_market falls back to the old look and the watchdog says so ("ygo-manga")."""
 import base64
 import html
@@ -13,7 +13,8 @@ import urllib.request
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 FONTS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts"))
-RED, N = "#e4002b", 1200
+RED, GREEN, N = "#e4002b", "#12b04a", 1200  # green = the price went up, red = down (owner, 2026-12-24)
+tone = lambda r: GREEN if r["percent"] > 0 else RED
 INK, PAPER = "#0b0b0e", "#ece6d8"  # dark pages, soft light tone (owner, 2026-12-24: "The darker the colors, the better")
 RAR = {"UTR": "Ultimate Rare", "UR": "Ultra Rare", "SR": "Super Rare", "CR": "Collector's Rare", "QCR": "Quarter Century Secret Rare",
        "PSR": "Prismatic Secret Rare"}
@@ -98,7 +99,7 @@ def burst(cx, cy, rx, ry, n, seed, fill, line):
     return "<polygon points='%s' fill='%s' stroke='%s' stroke-width='8' stroke-linejoin='round'/>" % (" ".join(q), fill, line)
 
 
-def panel(pts, art, wide, x, y):
+def panel(pts, art, wide, x, y, line=PAPER):
     """One comic panel: the ink picture, wide px across, with its spot (x, y; 0-1) in the middle of the panel."""
     x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
     w, h = max(p[0] for p in pts) - x0, max(p[1] for p in pts) - y0
@@ -107,7 +108,7 @@ def panel(pts, art, wide, x, y):
     clip = ",".join("%dpx %dpx" % (a - x0, b - y0) for a, b in pts)
     return ("<div class='a' style=\"left:%dpx;top:%dpx;width:%dpx;height:%dpx;clip-path:polygon(%s);background:#0b0b0e url('%s') %dpx %dpx/%dpx %dpx no-repeat\"></div>"
             % (x0, y0, w, h, clip, art, left, top, wide, wide)
-            + svg("<polygon points='%s' fill='none' stroke='#ece6d8' stroke-width='5'/>" % " ".join("%d,%d" % p for p in pts)))
+            + svg("<polygon points='%s' fill='none' stroke='%s' stroke-width='5'/>" % (" ".join("%d,%d" % p for p in pts), line)))
 
 
 def text(t, x, y, w, px, font, color, extra="", center=True):
@@ -151,11 +152,11 @@ def slide(i, r, then_day, now_day, img, art):
         + "<div class='a' style=\"left:46px;top:308px;width:330px;height:520px;font:150px/1 Sfx;writing-mode:vertical-rl;color:%s;-webkit-text-stroke:16px %s;paint-order:stroke fill;transform:rotate(%ddeg)\">%s</div>"
         % (fg, bg, -5 if up else 4, "ドン!!" if up else "ガーン")
         + svg("<path d='M236 800L300 730L262 806Z' fill='#1d1d23' stroke='#ece6d8' stroke-width='5'/><ellipse cx='214' cy='852' rx='166' ry='80' fill='#1d1d23' stroke='#ece6d8' stroke-width='5'/>"
-              + burst(222, 1072, 176, 126, 17, i + 5, RED if up else "#1d1d23", fg if up else RED))
+              + burst(222, 1072, 176, 126, 17, i + 5, "#0a8a38" if up else "#1d1d23", fg if up else RED))
         + text(money(r["before"]), 64, 802, 300, 62, "Bangers", PAPER) + text(then_day.upper(), 64, 868, 300, 28, "Bangers", "#a9a498")
         + text(money(r["now"]), 104, 1000 + (96 - size(money(r["now"]), "Bangers-Regular.ttf", 96, 236)) // 2, 236, 96, "Bangers", "#fff" if up else "#ff4d64") + text(now_day.upper(), 78, 1098, 288, 34, "Bangers", "#fff" if up else "#ff4d64")
         + "<div class='a' style='left:26px;right:26px;top:1168px;height:156px;background:#000;border-top:5px solid #ece6d8'></div>"
-        + text(big, 46, 1168, 360, 156, "Bangers", RED, "height:156px;line-height:156px;-webkit-text-stroke:10px %s;paint-order:stroke fill;" % fg, center=False)
+        + text(big, 46, 1168, 360, 156, "Bangers", tone(r), "height:156px;line-height:156px;-webkit-text-stroke:10px %s;paint-order:stroke fill;" % fg, center=False)
         + title(name.upper(), 434, 1182, 600, 60, fg)
         + text(sub.upper(), 436, 1252, 598, 25, "Anton", fg, "letter-spacing:.3px;", center=False)
         + text("TCGplayer market price, this exact printing. A guide, not advice.", 436, 1290, 598, 21, "Kreon", fg, center=False)
@@ -172,14 +173,14 @@ def cover(rows, now_day, img_for, art):
     left = [[(18, 268), (262, 248), (262, 560), (18, 520)], [(18, 536), (262, 576), (262, 868), (18, 904)], [(18, 920), (262, 884), (262, 1140), (18, 1140)]]
     right = [[(1080 - x, y) for x, y in q] for q in left]
     key = lambda r: id(r)
-    out = "".join(panel(q, art[key(r)][0], 10, .5, .4) for q, r in list(zip(left, fill(ups[:3]))) + list(zip(right, fill(downs[:3]))))
+    out = "".join(panel(q, art[key(r)][0], 10, .5, .4, tone(r)) for q, r in list(zip(left, fill(ups[:3]))) + list(zip(right, fill(downs[:3]))))
     return doc(
         "<div class='a' style='left:0;top:0;width:1080px;height:232px;background:#8f0a20'></div>"
         + text("MARKET WATCH", 30, 0, 1010, 230, "Bangers", PAPER, "height:232px;line-height:232px;-webkit-text-stroke:18px #000;paint-order:stroke fill;")
         + out + "<div class='a' style='inset:0;clip-path:polygon(278px 246px,802px 246px,802px 1140px,278px 1140px);background:#0b0b0e'>%s</div>" % svg("<g fill='#4a4a54'>" + rays(540, 690, 330, 120, 4) + "</g>")
         + card(img_for(top), 284, 270, 512)
         + "<div class='a' style='left:18px;right:18px;top:1156px;height:176px;background:#000'></div>"
-        + text(pct(top), 46, 1156, 420, 178, "Bangers", RED, "height:176px;line-height:176px;-webkit-text-stroke:10px #ece6d8;paint-order:stroke fill;", center=False)
+        + text(pct(top), 46, 1156, 420, 178, "Bangers", tone(top), "height:176px;line-height:176px;-webkit-text-stroke:10px #ece6d8;paint-order:stroke fill;", center=False)
         + title(parts(top)[0].upper(), 500, 1166, 540, 76, PAPER)
         + text("YU-GI-OH! PRICES · %s" % now_day.upper(), 502, 1250, 540, 38, "Bangers", "#e0b43a", center=False)
         + text("TCGplayer market price", 502, 1296, 540, 21, "Kreon", "#ddd", center=False))
