@@ -266,6 +266,7 @@ def ygo_maybe_post(force=False):
             print("Reel: could not save the Yu-Gi-Oh! moves: %s" % type(error).__name__)
         print("Yu-Gi-Oh market watch queued: %d up, %d down." % (len(pending["up"]), len(pending["down"])))
         state["day"] = today
+        state["look"] = social.LOOK.get("ygo", "")  # "old" = the Manga look failed, the watchdog tells (2026-12-24)
         state.pop("pending")
         changed = True
     if changed:

@@ -388,6 +388,18 @@ def picture_for(r, game="op"):
     return None
 
 
+def _card_back(url):
+    try:
+        import io
+        import reel_check
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as h:
+            return reel_check._is_back(io.BytesIO(h.read()), "ygo")
+    except Exception as error:
+        print("Social: could not check a picture for a card back (%s)." % type(error).__name__)
+        return False
+
+
 def with_images(rows, n=4, game="op"):
     """The first n rows that have a working picture (saved as "image"). Cards with no picture anywhere are skipped."""
     out = []
@@ -395,7 +407,9 @@ def with_images(rows, n=4, game="op"):
         if len(out) == n:
             break
         url = picture_for(r, game)
-        if url:
+        if url and game == "ygo" and _card_back(url):  # never a card back or "no picture" stand-in (2026-12-24)
+            print("Social: skipped %s (its picture is a card back)." % r.get("name"))
+        elif url:
             out.append(dict(r, image=url))
         else:
             print("Social: skipped %s (no card picture anywhere)." % r.get("name"))
@@ -428,6 +442,9 @@ def market_hook(rows, day=""):
     return pick.format(name=_short_name(top[0]), pct=top[4].lstrip("+-"), now=top[3], before=top[2])
 
 
+LOOK = {}  # which look the last Yu-Gi-Oh! Market Watch got: "manga", or "old" when Manga failed (the watchdog reads it)
+
+
 def queue_market(up, down, then_day, now_day, game="op"):
     """The daily carousel: a cover, then one slide per card (at most 8). game "ygo" is the noon Yu-Gi-Oh! one."""
     up, down = up[:4], down[:4]
@@ -444,6 +461,16 @@ def queue_market(up, down, then_day, now_day, game="op"):
     def draw(paths):
         import render
         big = lambda r: r.get("image") or card_url(r.get("pid"), "in_1000x1000")
+        if ygo:  # the Manga look (owner, 2026-12-24); the old look only if it fails, so the post is never missed
+            try:
+                import manga
+                if render.render(manga.pages(up, down, then_day, now_day, big), paths):
+                    LOOK["ygo"] = "manga"
+                    return
+                print("Manga look: no browser.")
+            except Exception as error:
+                print("Manga look failed, the old look goes out: %s: %s" % (type(error).__name__, error))
+            LOOK["ygo"] = "old"
         pages = [render.hype_cover_html(up, down, then_day, now_day, big, game)] + [render.hype_card_html(r, i + 1, then_day, now_day, big(r), game) for i, r in enumerate(rows)]
         if not render.render(pages, paths):  # simpler pictures if the browser is missing
             if ygo:  # the simple pictures are One Piece only
