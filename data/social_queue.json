@@ -1366,7 +1366,8 @@
   "stories": [
    "posts/20261224-142214-spoiler-story-1.jpg"
   ],
-  "hold_msg": "1585666480908009674"
+  "hold_msg": "1585666480908009674",
+  "hold_ok": false
  },
  {
   "id": "20261224-142315-tracker",
