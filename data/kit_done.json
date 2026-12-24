@@ -233,7 +233,8 @@
     "20261224-142214-spoiler-v2.jpg"
    ],
    "videos": [],
-   "done": []
+   "done": [],
+   "videos_done": []
   },
   {
    "id": "20261224174134-2613",
@@ -244,15 +245,8 @@
     "20261221-201025-photo-full-3.jpg"
    ],
    "videos": [],
-   "done": []
-  },
-  {
-   "id": "20261224190903-2430",
-   "at": "2026-12-24T19:09:03Z",
-   "files": [],
-   "videos": [
-    "deck-list-op-meta-franky-2026-12-24-clear.mp4"
-   ]
+   "done": [],
+   "videos_done": []
   }
  ],
  "mac": []
