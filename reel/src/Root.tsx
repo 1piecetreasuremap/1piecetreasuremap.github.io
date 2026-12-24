@@ -43,7 +43,8 @@ const whip = (f: number, len: number, first: boolean, last: boolean): React.CSSP
 
 // ---------- one card ----------
 // every readable element sits inside SAFE (x 90..890, y 290..1440); card art may bleed
-const CARD_H = 700, CARD_TOP = 462, TAG_TOP = 868, TAG_W = 300, NAME_TOP = 1090, PCT_TOP = 1160, CAP_TOP = 1316;
+// nothing may cover the card, its text must be readable (owner, 2026-12-23): card, then one row THEN | % | NOW, then the name
+const CARD_H = 650, CARD_TOP = 452, TAG_TOP = 1122, TAG_W = 250, NAME_TOP = 1272, PCT_TOP = 1140, PCT_W = 270, CAP_TOP = 1334;
 
 const Tag: React.FC<{label: string; value: string; date: string; color: string; left: number; f: number; at: number; tilt: number}> = (
   {label, value, date, color, left, f, at, tilt},
@@ -53,13 +54,11 @@ const Tag: React.FC<{label: string; value: string; date: string; color: string; 
   return (
     <div style={{position: 'absolute', left, top: TAG_TOP, width: TAG_W, textAlign: 'center',
       transform: `scale(${s}) rotate(${tilt}deg)`, opacity: f >= at ? 1 : 0}}>
-      <div style={{display: 'inline-block', fontFamily: FONT, fontSize: 34, letterSpacing: 2, color: '#fff', background: color,
-        padding: '5px 20px 1px', border: '4px solid #000', borderBottom: 'none', borderRadius: '10px 10px 0 0',
-        WebkitTextStroke: '2px #000', paintOrder: 'stroke fill'}}>{label}</div>
+      <div style={{display: 'inline-block', fontFamily: FONT, fontSize: 28, letterSpacing: 1, color: '#fff', background: color,
+        padding: '4px 14px 1px', border: '4px solid #000', borderBottom: 'none', borderRadius: '10px 10px 0 0',
+        WebkitTextStroke: '2px #000', paintOrder: 'stroke fill', whiteSpace: 'nowrap'}}>{label} · {date}</div>
       <div style={{fontFamily: FONT, fontSize: size, lineHeight: 1, color: '#000', background: '#fff', border: '5px solid #000', borderRadius: 14,
         padding: '12px 8px 8px', boxShadow: '7px 7px 0 #000', whiteSpace: 'nowrap'}}>{value}</div>
-      <div style={{marginTop: 8, fontFamily: 'Kreon, Georgia, serif', fontWeight: 700, fontSize: 26, letterSpacing: 3, color: '#fff',
-        textTransform: 'uppercase', textShadow: '0 2px 0 #000, 0 2px 8px #000'}}>{date}</div>
     </div>
   );
 };
@@ -83,7 +82,7 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; first:
   const nameLen = name.length + (card.number ? card.number.length + 2 : 0);
   const nameSize = Math.min(46, Math.floor(SAFE.w / (nameLen * 0.46)));
   const pctText = pct(card.percent);
-  const pctSize = Math.min(104, Math.floor(1100 / pctText.length));
+  const pctSize = Math.min(96, Math.floor((PCT_W - 56) / (pctText.length * 0.5)));
   // small source images are shown at most 1.5x their real size, centered in the card slot
   const cardH = card.imgH && card.imgH * 1.5 < CARD_H ? Math.round(card.imgH * 1.5) : CARD_H;
   const cardTop = CARD_TOP + (CARD_H - cardH) / 2;
@@ -93,7 +92,7 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; first:
       <HypeBg img={card.img} color={c} spin={card.rank * 17} />
       <AbsoluteFill style={{transform: `translate(${imp.x}px, ${imp.y}px) scale(${1 + imp.zoom})`}}>
         <TopRow left={p.market} right={`#${card.rank} ${up ? 'RISER' : 'DROP'}`} color={c} />
-        <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 72, textAlign: 'center', fontSize: 104, lineHeight: 0.9,
+        <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: SAFE.y + 77, textAlign: 'center', fontSize: 82, lineHeight: 0.9,
           ...megaText(c), opacity: f >= 2 ? 1 : 0, transform: `scale(${1.6 - 0.6 * head})`}}>{headline(card.percent)}</div>
 
         <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: cardTop, display: 'flex', justifyContent: 'center',
@@ -105,8 +104,8 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; first:
           <HoloCard img={card.img} name={card.name} h={cardH} color={c} ry={up ? -12 : 12} rz={up ? 2 : -2} glow={cardH < CARD_H ? 90 : 140} move={first ? undefined : 'flip'} />
         </div>
 
-        <Tag label="THEN" value={money(card.before)} date={p.then} color={SLATE} left={SAFE.x + 8} f={f} at={THEN_AT} tilt={-4} />
-        <Tag label="NOW" value={money(f >= NOW_AT ? shown : card.before)} date={p.now} color={c} left={SAFE.x + SAFE.w - 8 - TAG_W} f={f} at={NOW_AT} tilt={4} />
+        <Tag label="THEN" value={money(card.before)} date={p.then} color={SLATE} left={SAFE.x} f={f} at={THEN_AT} tilt={-4} />
+        <Tag label="NOW" value={money(f >= NOW_AT ? shown : card.before)} date={p.now} color={c} left={SAFE.x + SAFE.w - TAG_W} f={f} at={NOW_AT} tilt={4} />
 
         <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: NAME_TOP, textAlign: 'center', whiteSpace: 'nowrap',
           fontFamily: FONT, fontSize: nameSize, lineHeight: 1.1, color: '#fff', letterSpacing: 1,
@@ -114,10 +113,10 @@ const CardScene: React.FC<{p: Props; card: Card; line: Line; len: number; first:
           {name}{card.number && <span style={{color: c, marginLeft: nameSize * 0.4}}>{card.number}</span>}
         </div>
 
-        {/* % banner: sits below the name line and only grows downward, so the name is never covered */}
-        <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: PCT_TOP, textAlign: 'center', opacity: f >= PCT ? 1 : 0}}>
+        {/* % banner: between the two prices, under the card */}
+        <div style={{position: 'absolute', left: SAFE.cx - PCT_W / 2, width: PCT_W, top: PCT_TOP, whiteSpace: 'nowrap', textAlign: 'center', opacity: f >= PCT ? 1 : 0}}>
           <span style={{display: 'inline-block', fontFamily: FONT, fontSize: pctSize, lineHeight: 0.9, color: '#fff', background: c,
-            padding: '14px 40px 2px', border: '6px solid #000', WebkitTextStroke: '3px #000', paintOrder: 'stroke fill',
+            padding: '12px 18px 2px', border: '6px solid #000', WebkitTextStroke: '3px #000', paintOrder: 'stroke fill',
             transformOrigin: '50% 0%', transform: `translateY(${(1 - hit) * 20}px) skewX(-8deg) rotate(-3deg) scale(${1.15 - 0.15 * hit})`,
             boxShadow: `9px 9px 0 #000, 0 12px ${40 + 20 * Math.sin(f / 6)}px ${c}`}}>{pctText}</span>
         </div>

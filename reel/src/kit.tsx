@@ -169,17 +169,18 @@ export const Captions: React.FC<{text: string; dur: number; from: number; top: n
   const f = useCurrentFrame() - from;
   if (f < 0 || f > dur * FPS + 8) return null;
   const words = text.split(' ');
+  const size = text.length > 50 ? 33 : 44; // long card names: smaller, so the text stays on two lines inside the safe box
   const total = words.reduce((a, w) => a + w.length + 1, 0);
   const local = f / (dur * FPS);
   let acc = 0;
   return (
-    <div style={{position: 'absolute', left: COL_X, width: COL_W, top, textAlign: 'center', fontFamily: FONT, fontSize: 44, lineHeight: 1.12, letterSpacing: 1}}>
+    <div style={{position: 'absolute', left: COL_X, width: COL_W, top, textAlign: 'center', fontFamily: FONT, fontSize: size, lineHeight: 1.12, letterSpacing: 1}}>
       {words.map((w, k) => {
         const a = acc / total; acc += w.length + 1;
         const b = acc / total;
         const on = local >= a && local < b;
         return (
-          <span key={k} style={{display: 'inline-block', margin: '0 13px', color: on ? HYPE : local >= b ? '#fff' : 'rgba(255,255,255,.45)',
+          <span key={k} style={{display: 'inline-block', margin: `0 ${Math.round(size * 0.3)}px`, color: on ? HYPE : local >= b ? '#fff' : 'rgba(255,255,255,.45)',
             transform: `scale(${on ? 1.07 : 1})`, WebkitTextStroke: '2px #000', paintOrder: 'stroke fill', textShadow: '0 4px 0 #000'}}>
             {w.toUpperCase()}
           </span>

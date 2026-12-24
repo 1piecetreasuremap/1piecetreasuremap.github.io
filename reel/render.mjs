@@ -270,7 +270,7 @@ const toCard = async (c) => {
 const props = {
   then, now, open: all.indexOf(opener),
   market: input.market || (game === 'One Piece' ? 'OP TCG MARKET' : `${game} MARKET`.toUpperCase()),
-  credit: input.credit || `Card image © ${ART} · TCGplayer market prices via TCGCSV, a guide, not advice · Fan-made, not affiliated`,
+  credit: input.credit || 'TCGplayer market prices · a guide, not advice'  /* no © / fan-made line (owner, 2026-12-21) */,
   ups: await Promise.all(ups.map(toCard)),
   downs: await Promise.all(downs.map(toCard)),
   lines: vo, whoosh: 'run/whoosh.wav', hit: 'run/hit.wav', room: 'run/room.wav',
@@ -317,7 +317,6 @@ const caption = [
   ...all.map(row),
   '',
   'Prices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.',
-  `Card images © ${ART}. Fan-made, not affiliated.`,
   '',
   game === 'One Piece' ? '#onepiecetcg #onepiececardgame #optcg #tcg #cardprices' : '#yugioh #yugiohtcg #tcg #cardprices #yugiohcards',
 ].join('\n');
