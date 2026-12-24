@@ -157,7 +157,7 @@ def live_reels():
                         "url": y["url"], "moves": p["input"], "ok": bool((p.get("card3d") or {}).get("approved")), "own": False, "n": n})
     first = (datetime.now(reel_post.NY) - timedelta(hours=36)).strftime("%Y-%m-%d %H:%M")
     for i in _read("scheduled_reels.json", []):
-        if i.get("done", {}).get("ig") and i["at"] >= first and not down(i):
+        if i.get("done", {}).get("ig") and i["at"] >= first and not down(i) and not i.get("ig_by_hand"):
             n = (i.get("pulled") or {}).get("n", 0)
             out.append({"key": "%s-%s-%d" % (i["at"], i["label"], n), "kind": "timed", "game": i.get("game", "op"), "label": i["label"], "caption": i["caption"], "url": i["ig_url"],
                         "moves": None, "ok": bool(i.get("hold_ok")), "own": scheduled_reels.real_footage(i) or i["label"].startswith("Duel"), "n": n, "at": i["at"]})

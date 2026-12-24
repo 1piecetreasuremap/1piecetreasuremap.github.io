@@ -62,6 +62,12 @@ def run():
                 scout.enrich(item)
             except Exception as error:
                 print("Scout hashtags skipped: %s" % type(error).__name__)
+        if item.get("ig_by_hand") and not done.get("ig"):  # the owner posts this one on Instagram with their own sound (2026-12-23)
+            done["ig"] = True
+            try:
+                saveflag.mark_reel(item["at"], item["label"], "ig", item)
+            except Exception as error:
+                print("Instagram by hand: flag not saved yet (%s)" % type(error).__name__)
         if not done.get("ig"):
             try:
                 media, token = reel_post.instagram(item["ig_url"], item["caption"], None if item.get("no_sound") else reel_post.pick_sound(item.get("game", "ygo" if "#yugioh" in item["caption"] else "op"), item["label"]), ai=not real_footage(item), retry=item.get("tries", 0) > 0)
@@ -121,8 +127,9 @@ def reel_post_kit(item):
     channel = social._kit_id()
     say = lambda t: bot.call("POST", "/channels/%s/messages" % channel, {"content": t, "allowed_mentions": {"parse": []}})
     caption, title = item["caption"], item.get("title") or social.youtube_title(item["caption"])
-    say("🎬 **%s** · it's live on Instagram and Threads · download the video: %s\nThen copy each text below: 1) X  2) TikTok (YouTube is automatic)" % (item["label"], item["url"]))
-    say(social.x_text(caption, title, video=True))
+    where = "Threads (Instagram is yours to post)" if item.get("ig_by_hand") else "Instagram and Threads"
+    say("🎬 **%s** · it's live on " % item["label"] + where + " · download the video: %s\nThen copy each text below: 1) X  2) TikTok (YouTube is automatic)" % item["url"])
+    say(item.get("x_text") or social.x_text(caption, title, video=True))
     say(social.tiktok_text(caption))
 
 
