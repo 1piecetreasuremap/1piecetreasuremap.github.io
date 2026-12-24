@@ -1422,12 +1422,12 @@
    "posts/20261224-201149-market-ygo-8.jpg",
    "posts/20261224-201149-market-ygo-9.jpg"
   ],
-  "caption": "Dark Lucius LV8 went from $1.66 to $5.15 in one day \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 24\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 23:\n\n\ud83d\udfe2 Dark Lucius LV8 \u00b7 1st Edition (CDIP-EN011): $1.66 \u2192 $5.15 (+210%)\n\ud83d\udfe2 Levia-Dragon - Daedalus (IOC-EN083): $8.37 \u2192 $14.19 (+70%)\n\ud83d\udfe2 Jinzo - Returner \u00b7 1st Edition (LED7-EN039): $1.34 \u2192 $2.19 (+63%)\n\ud83d\udfe2 Arcana Knight Joker \u00b7 1st Edition (LCYW-EN051): $10.78 \u2192 $17.39 (+61%)\n\ud83d\udd34 Dark Magician (RP01-EN003): $149.99 \u2192 $89.99 (-40%)\n\ud83d\udd34 Left Leg of the Forbidden One (YGLD-ENA19): $9.57 \u2192 $6.09 (-36%)\n\ud83d\udd34 Clown Crew Biancaviso (OTS Stamp) (WI26-EN013): $19.43 \u2192 $12.63 (-35%)\n\ud83d\udd34 Damage = Reptile (TAEV-EN067): $5.04 \u2192 $3.43 (-32%)\n\nSource: TCGplayer Market Price for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
+  "caption": "Dark Lucius LV8 went from $1.66 to $5.15 in one day \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 24\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 23:\n\n\ud83d\udfe2 Dark Lucius LV8 \u00b7 1st Edition (CDIP-EN011): $1.66 \u2192 $5.15 (+210%)\n\ud83d\udfe2 Levia-Dragon - Daedalus (IOC-EN083): $8.37 \u2192 $14.19 (+70%)\n\ud83d\udfe2 Jinzo - Returner \u00b7 1st Edition (LED7-EN039): $1.34 \u2192 $2.19 (+63%)\n\ud83d\udfe2 Arcana Knight Joker \u00b7 1st Edition (LCYW-EN051): $10.78 \u2192 $17.39 (+61%)\n\ud83d\udd34 Dark Magician (RP01-EN003): $149.99 \u2192 $89.99 (-40%)\n\ud83d\udd34 Left Leg of the Forbidden One (YGLD-ENA19): $9.57 \u2192 $6.09 (-36%)\n\ud83d\udd34 Clown Crew Biancaviso (OTS Stamp) (WI26-EN013): $19.43 \u2192 $12.63 (-35%)\n\ud83d\udd34 Damage = Reptile (TAEV-EN067): $5.04 \u2192 $3.43 (-32%)\n\nSource: TCGplayer Market Price for the exact printing shown. Prices change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices #yugiohcommunity #yugiohcards",
   "made": "20261224-201149",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
   "checked": true,
   "stories": [
@@ -1440,6 +1440,10 @@
    "posts/20261224-201149-market-ygo-story-7.jpg",
    "posts/20261224-201149-market-ygo-story-8.jpg",
    "posts/20261224-201149-market-ygo-story-9.jpg"
+  ],
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
   ]
  }
 ]
