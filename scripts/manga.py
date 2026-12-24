@@ -156,7 +156,7 @@ def slide(i, r, then_day, now_day, img, art):
         + text(big, 46, 1168, 360, 156, "Bangers", RED, "height:156px;line-height:156px;-webkit-text-stroke:10px %s;paint-order:stroke fill;" % fg, center=False)
         + title(name.upper(), 434, 1182, 600, 60, fg)
         + text(sub.upper(), 436, 1252, 598, 25, "Anton", fg, "letter-spacing:.3px;", center=False)
-        + text("TCGplayer market price. A guide, not advice.", 436, 1290, 598, 21, "Kreon", fg, center=False)
+        + text("TCGplayer market price, this exact printing. A guide, not advice.", 436, 1290, 598, 21, "Kreon", fg, center=False)
         + svg("<polygon points='22,280 1058,214 1058,1328 22,1328' fill='none' stroke='#000' stroke-width='8'/>")
         + card(img, 458, 300, 566))
 
