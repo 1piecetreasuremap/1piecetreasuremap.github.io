@@ -6,6 +6,8 @@ import os
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import slot_times
+
 NY = ZoneInfo("America/New_York")
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 STATE = os.path.join(DATA, "watchdog.json")
@@ -137,10 +139,11 @@ def problems(now):
         slot, date = DECK_SLOTS.get(day.weekday()), day.strftime("%Y-%m-%d")
         if slot and not any(r.get("at", "").startswith(date) and "deck list" in r.get("label", "").lower() for r in reels):
             found.append(("deck-" + date, "no Deck List reel is queued for %s %s (%s)" % (day.strftime("%a %b %-d"), slot.split(" ", 2)[0] + " " + slot.split(" ", 2)[1], slot.split(" ", 2)[2])))
+        slot = slot and slot_times.words(date, slot)
         ideas = IDEA_SLOTS.get(day.weekday(), [])
         for hour, word, what in ([ideas] if isinstance(ideas, tuple) else ideas):
             if date >= IDEAS_FROM and not any(r.get("at", "").startswith(date) and word in r.get("label", "").lower() for r in reels):
-                found.append(("idea-%s-%s" % (date, hour), "no %s reel is queued for %s" % (what, day.strftime("%a %b %-d"))))
+                found.append(("idea-%s-%s" % (date, hour), "no %s reel is queued for %s" % (slot_times.words(date, what), day.strftime("%a %b %-d"))))
     return found
 
 
@@ -212,6 +215,7 @@ def _weekly_build(now, reels):
         slots.append((0, "14:00", "top 10 decks"))
     empty = []
     for d, t, word in slots:
+        t = slot_times.at((monday + timedelta(days=d)).isoformat(), t)
         at = "%s %s" % ((monday + timedelta(days=d)).isoformat(), t)
         if not any(r.get("at") == at and r.get("label", "").lower().startswith(word) for r in reels):
             empty.append("%s %s" % ((monday + timedelta(days=d)).strftime("%a"), t))

@@ -41,6 +41,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lean  # noqa: E402
+import slots as slot_times  # noqa: E402
 from common import (NY, REPO, VOICES, api, gender, get, last_gender, now_ny, push_files, read_main,  # noqa: E402
                     text_problems)
 
@@ -141,7 +142,7 @@ def plan(week=None):
     taken = {"ygo": [], "op": []}
     for wd, hm, kind in SLOTS:
         day = monday + dt.timedelta(days=wd)
-        at = f"{day.isoformat()} {hm}"
+        at = f"{day.isoformat()} {slot_times.at(day.isoformat(), hm)}"  # 7 AM slots at 7 PM during the test
         if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(hours=2):
             continue
         job = {"id": f"{day.isoformat()}-{kind}", "at": at, "date": day.isoformat(), "kind": kind, "game": game_of(kind, monday)}
