@@ -282,6 +282,9 @@ def _more(now, today, hm, reels, tt_start):
             up = [l.get("at", "") for l in _read("youtube.json").get("log", []) if l.get("video") == vid]
             if up and _ago(datetime.strptime(up[-1], "%Y-%m-%d %H:%M").replace(tzinfo=NY).isoformat(), now) >= 180:
                 found.append(("youtube-list-" + vid, "a YouTube video is still not in its playlist (%s)" % name))
+    # the cloud's daily caption rewrite (10 AM NY since 2026-12-25); without it the texts written before are used
+    if today >= "2026-12-25" and hm >= 1215 and _read("captions.json").get("day") != today:
+        found.append(("captions-day-" + today, "today's fresh captions weren't written, posts use the older texts"))
     # 2b. Old-video renames (owner, 2026-12-17): flag it if renames are left but none went through for 2 days
     plan, yt = _read("youtube_renames.json"), _read("youtube.json")
     done = yt.get("renamed", {})
