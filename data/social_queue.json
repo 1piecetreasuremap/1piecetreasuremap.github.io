@@ -1377,12 +1377,12 @@
    "posts/20261224-142315-tracker-4.jpg",
    "posts/20261224-142315-tracker-5.jpg"
   ],
-  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 52 of 80 cards revealed, 28 still hidden.\n\nNew cards:\n\u2022 Tau-Zenet Adjat the Unleashed Divine Light Gear (PASO-JP034)\n\u2022 Zenet Swt Sth (PASO-JP063)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 52 of 80 cards revealed, 28 still hidden.\n\nNew cards:\n\u2022 Tau-Zenet Adjat the Unleashed Divine Light Gear (PASO-JP034)\n\u2022 Zenet Swt Sth (PASO-JP063)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohcommunity #yugiohcards",
   "made": "20261224-142315",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
   "checked": true,
   "stories": [
@@ -1391,6 +1391,10 @@
    "posts/20261224-142315-tracker-story-3.jpg",
    "posts/20261224-142315-tracker-story-4.jpg",
    "posts/20261224-142315-tracker-story-5.jpg"
+  ],
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
   ]
  }
 ]
