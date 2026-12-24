@@ -39,7 +39,8 @@ def problems(now):
     found = []
     ygo, reel, market = _read("ygo_market.json"), _read("reel.json"), _read("market.json")
     # Owner 2026-12-11: YGO carousel ~+30 min after prices, YGO reel ~+40, OP carousel ~+70, OP reel ~+80
-    # (a reel waits up to 35 min for its own carousel, so the reel alarms allow for that).
+    # (a reel waits up to 35 min for its own carousel, so the reel alarms allow for that). 2026-12-24: the Tomb look takes
+    # ~41 min to make and the One Piece reel waits in the same line, so both reel alarms wait 30-35 min longer.
     stamp = str(ygo.get("updated", ""))
     try:
         after = (now - datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")).total_seconds() / 60 if stamp else -1
@@ -57,13 +58,13 @@ def problems(now):
     if landed_today and str(market.get("updated", "")).startswith(today) and market.get("look") == "old":  # Bounty Wall since 2026-12-24
         found.append(("op-bounty", "the One Piece Market Watch pictures went out in the old look, the Bounty Wall look failed"))
     y = reel.get("ygo", {})
-    if landed_today and after >= 80 and y.get("made") == today and y.get("posted") != today:
+    if landed_today and after >= 110 and y.get("made") == today and y.get("posted") != today:
         found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
     if (y.get("card3d") or {}).get("day") == today and y["card3d"].get("look") == "old":  # Tomb look since 2026-12-24
         found.append(("ygo-tomb", "the Yu-Gi-Oh! Market Watch reel went out in the old look, the Tomb look failed"))
     if landed_today and after >= 110 and not str(market.get("updated", "")).startswith(today):
         found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today"))
-    if landed_today and after >= 140 and reel.get("made") == today and reel.get("posted") != today:
+    if landed_today and after >= 175 and reel.get("made") == today and reel.get("posted") != today:
         found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
     try:  # the Cloudflare helper behind Card Watch AND the #post-kit Done button must answer (owner, 2026-12-21: "Add the button")
         import urllib.request

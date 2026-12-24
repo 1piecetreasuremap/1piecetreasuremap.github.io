@@ -108,7 +108,7 @@ if (game === 'Yu-Gi-Oh!' && process.env.TOMB !== '0') {
   try {
     await getVoices();
     const raw = path.join(RUN, 'tomb-raw.mp4');
-    execFileSync(PY, [path.join(ROOT, 'tomb/make.py'), path.resolve(inputPath), raw], {stdio: 'inherit', timeout: 32 * 60 * 1000, env: {...process.env, VOICES: VOICES + '/'}});
+    execFileSync(PY, [path.join(ROOT, 'tomb/make.py'), path.resolve(inputPath), raw], {stdio: 'inherit', timeout: 41 * 60 * 1000, env: {...process.env, VOICES: VOICES + '/'}});
     const loud = finalize(raw, out);
     console.log(`Tomb look: loudness ${loud.lufs} LUFS, true peak ${loud.truePeak} dBTP`);
     fs.mkdirSync(path.dirname(card3dFile), {recursive: true});
