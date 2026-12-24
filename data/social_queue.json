@@ -1366,16 +1366,20 @@
   "images": [
    "posts/20261224-132217-spoiler.jpg"
   ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nTau-Zenet Adjat the Unleashed Divine Light Gear (PASO-JP034)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nTau-Zenet Adjat the Unleashed Divine Light Gear (PASO-JP034)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohcommunity #yugiohcards",
   "made": "20261224-132217",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
   "checked": true,
   "stories": [
    "posts/20261224-132217-spoiler-story-1.jpg"
+  ],
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
   ]
  }
 ]
