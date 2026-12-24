@@ -60,37 +60,10 @@
   "market-watch-2026-12-23.mp4": "x7WoTgwB_iU",
   "pack-opening-blazing-dominion-part1-2026-12-24.mp4": "IFNyY4wwrOg",
   "deck-list-op-meta-franky-2026-12-24-clear.mp4": "C7igAfzFF8U",
-  "market-watch-ygo-2026-12-24.mp4": "-QjSC9LdMnQ"
+  "market-watch-ygo-2026-12-24.mp4": "-QjSC9LdMnQ",
+  "market-watch-2026-12-24.mp4": "aSJ_mTbR4z8"
  },
  "log": [
-  {
-   "at": "2026-12-14 15:51",
-   "video": "TqA_fqVt5gE",
-   "title": "Puppet King SURGES +206% to $22 | Yu-Gi-Oh! TCG",
-   "playlist": "Yu-Gi-Oh! Market Moves",
-   "privacy": "public",
-   "searched": "yugioh card prices",
-   "niche_words": [
-    "tcg",
-    "card",
-    "top",
-    "mtg",
-    "yugioh",
-    "yu-gi-oh",
-    "collection",
-    "cards",
-    "pokemon"
-   ],
-   "own_words": [
-    "tcg",
-    "surges",
-    "yu-gi-oh",
-    "piece",
-    "one",
-    "deck",
-    "list"
-   ]
-  },
   {
    "at": "2026-12-14 16:32",
    "video": "zrKyMF3GWtA",
@@ -1183,6 +1156,35 @@
     "surges",
     "card",
     "list"
+   ]
+  },
+  {
+   "at": "2026-12-24 17:12",
+   "video": "aSJ_mTbR4z8",
+   "title": "Haccha SURGES +53% to $4.08 | One Piece TCG",
+   "playlist": "One Piece Market Moves",
+   "privacy": "public",
+   "searched": "one piece tcg card prices",
+   "niche_words": [
+    "one",
+    "piece",
+    "cards",
+    "onepiece",
+    "prices",
+    "tcg",
+    "onepiececardgame",
+    "luffy",
+    "op18"
+   ],
+   "own_words": [
+    "tcg",
+    "yu-gi-oh",
+    "surges",
+    "one",
+    "piece",
+    "deck",
+    "list",
+    "card"
    ]
   }
  ],
