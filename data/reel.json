@@ -244,9 +244,16 @@
   "held": {
    "day": "2026-12-24",
    "tries": 2,
-   "why": "the owner's Tomb look is being made for today",
-   "url": "",
-   "msg": null
+   "why": "owner approved Tomb look",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-24.mp4",
+   "msg": null,
+   "ok": true,
+   "voice": "am_michael",
+   "card3d": {
+    "ok": true,
+    "why": "Tomb look, made on the Mac",
+    "check": "ok"
+   }
   }
  },
  "card3d": {
