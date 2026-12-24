@@ -105,7 +105,9 @@ def _ask(item):
     import saveflag
     try:
         if item.get("hold_msg"):
-            item["hold_ok"] = hold.okayed(item["hold_msg"])
+            if not item.get("hold_no"):
+                said = hold.okayed(item["hold_msg"])
+                item["hold_ok"], item["hold_no"] = bool(said), said is None
             return
         item["hold_msg"] = hold.ask("%s (due %s)" % (item["label"], item["at"]), item["url"], item["hold"])
     except Exception as error:

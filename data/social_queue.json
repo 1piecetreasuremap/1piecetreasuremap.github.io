@@ -1352,22 +1352,15 @@
  {
   "id": "20261224-142214-spoiler",
   "images": [
-   "posts/20261224-142214-spoiler.jpg"
+   "posts/20261224-142214-spoiler-v2.jpg"
   ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\n\u5149\u5e30\u306a\u308b\u738b\u9078 Zenet Swt Sth (PASO-JP063)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nZenet Swt Sth (PASO-JP063)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
   "made": "20261224-142214",
   "ig": false,
   "fb": false,
   "th": false,
   "kit": false,
-  "tries": 0,
-  "checked": true,
-  "hold": "a name is not in English: \u5149\u5e30\u306a\u308b\u738b\u9078 Zenet Swt Sth (PASO-JP063)",
-  "stories": [
-   "posts/20261224-142214-spoiler-story-1.jpg"
-  ],
-  "hold_msg": "1585666480908009674",
-  "hold_ok": false
+  "tries": 0
  },
  {
   "id": "20261224-142315-tracker",

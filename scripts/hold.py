@@ -6,6 +6,7 @@ Used by reel_post.py (Market Watch), scheduled_reels.py (weekly reels with "hold
 import urllib.parse
 
 OK = "👍"
+CLOSED = "Reading your answer"  # worker.js puts this on the message when the owner taps Done
 
 
 def _path(channel, msg, mine=False):
@@ -27,13 +28,44 @@ def ask(label, url, why):
     return m["id"]
 
 
-def okayed(msg):
-    """True only when a person (never a bot) put 👍 on that message."""
+def _find(msg):
+    """(channel, message), or (None, None) when it is really gone from both places. No answer from Discord = an error, never "gone"."""
     import bot
     import social
     for channel in (bot.TALK, social._kit_id()):  # it was sent to one of the two
         try:
-            return any(not u.get("bot") for u in bot.call("GET", _path(channel, msg)) or [])
+            return channel, bot.call("GET", "/channels/%s/messages/%s" % (channel, msg))
+        except bot.BotError as error:
+            if "404" not in str(error):
+                raise
+    return None, None
+
+
+def okayed(msg):
+    """True only when a person (never a bot) put 👍 on that message. None = the owner tapped Done without a 👍: it stays unposted.
+    Done leaves an on-hold message up (worker.js, CLOSED) until this has read it: on 2026-12-24 Done removed the message, and the
+    owner's 👍 with it, before the bot had looked, so the post never went out."""
+    import bot
+    channel, m = _find(msg)
+    if not m:
+        print("Hold: the message is gone, no 👍 to read.")
+        return False
+    path = "/channels/%s/messages/%s" % (channel, msg)
+    if any(not u.get("bot") for u in bot.call("GET", _path(channel, msg)) or []):
+        try:  # say it was seen; a normal message from here on, so Done removes it at once
+            bot.call("PATCH", path, {"content": "👍 **Got it, posting it now.**", "embeds": [], "components": bot.DONE_BUTTON})
         except Exception as error:
-            print("Hold: no 👍 read in one channel (%s)." % type(error).__name__)
+            print("Hold: 👍 seen, message not changed (%s)." % type(error).__name__)
+        return True
+    if CLOSED in str(m.get("content", "")):
+        bot.call("DELETE", path)
+        return None
     return False
+
+
+def lost(msg):
+    """For the watchdog: the message is gone although nobody's answer was read."""
+    try:
+        return _find(msg)[1] is None
+    except Exception:
+        return False

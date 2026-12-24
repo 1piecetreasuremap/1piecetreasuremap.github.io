@@ -1066,8 +1066,11 @@ def held(item):
     import saveflag
     try:
         if item.get("hold_msg"):
-            item["hold_ok"] = hold.okayed(item["hold_msg"])
-            return not item["hold_ok"]
+            if item.get("hold_no"):  # Done without a 👍: it stays unposted
+                return True
+            said = hold.okayed(item["hold_msg"])
+            item["hold_ok"], item["hold_no"] = bool(said), said is None
+            return not said
         item["hold_msg"] = hold.ask("A picture post (%s)" % item["id"], BASE_URL + (item.get("images") or [item.get("image", "")])[0], item["hold"])
     except Exception as error:
         print("Hold: could not tell the owner (%s), tried again next run." % type(error).__name__)

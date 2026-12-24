@@ -124,6 +124,10 @@ def problems(now):
             found.append(("pic-check-" + item["id"], "the picture post %s went out without its check" % item["id"]))
         if item.get("hold") and not item.get("hold_msg") and not item.get("ig") and age >= 60:
             found.append(("pic-hold-" + item["id"], "a picture post is on hold but the message to you didn't go out (%s)" % item["id"]))
+        if item.get("hold_msg") and not item.get("hold_ok") and not item.get("hold_no") and not item.get("ig"):
+            import hold
+            if hold.lost(item["hold_msg"]):  # 2026-12-24: the owner's 👍 went away with the message
+                found.append(("pic-hold-lost-" + item["id"], "a picture post is on hold and its message is gone, so a 👍 can't be read (%s)" % item["id"]))
         if item.get("ig") and item.get("stories") and not item.get("st") and age >= 90:  # Instagram stories (2026-12-21)
             found.append(("story-" + item["id"], "the Instagram stories for %s haven't all gone up" % item["id"]))
     for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:

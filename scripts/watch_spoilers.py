@@ -878,7 +878,12 @@ def _ygorg_name(line):
     A last [name] in square brackets is the official English one (2026-12-23: a caption went out with the whole Japanese line, cut off)."""
     line = line.strip(" -:")
     eng = re.search(r"\[([^\[\]]+)\]$", line) or re.search(r"\(([^()]+)\)$", line)
-    return (eng.group(1) if eng else line.rsplit(" / ", 1)[-1]).strip()[:90]
+    name = (eng.group(1) if eng else line.rsplit(" / ", 1)[-1]).strip()
+    # "光帰なる王選 Zenet Swt Sth": the Japanese name in front goes (2026-12-24: that card was held for it)
+    words = name.split()
+    while len(words) > 1 and re.search("[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]", words[0]):
+        words.pop(0)
+    return " ".join(words)[:90]
 
 
 def _ygorg_full(url):
