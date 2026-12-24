@@ -164,29 +164,46 @@ def slide(i, r, then_day, now_day, img, art):
         + card(img, 458, 300, 566))
 
 
-def cover(rows, now_day, img_for, art):
-    top = max(rows, key=lambda r: abs(r["percent"]))
-    rest = [r for r in rows if r is not top]
-    ups, downs = [r for r in rest if r["percent"] > 0], [r for r in rest if r["percent"] <= 0]
-    spare = ups[3:] + downs[3:]
-    fill = lambda three: (three + spare + rest + [top] * 3)[:3]  # a quiet day has fewer cards: no empty panel
-    left = [[(18, 268), (262, 248), (262, 560), (18, 520)], [(18, 536), (262, 576), (262, 868), (18, 904)], [(18, 920), (262, 884), (262, 1140), (18, 1140)]]
-    right = [[(1080 - x, y) for x, y in q] for q in left]
-    key = lambda r: id(r)
-    out = "".join(panel(q, art[key(r)][0], 10, .5, .4, tone(r)) for q, r in list(zip(left, fill(ups[:3]))) + list(zip(right, fill(downs[:3]))))
-    return doc(
-        "<div class='a' style='left:0;top:0;width:1080px;height:232px;background:#8f0a20'></div>"
-        + text("MARKET WATCH", 30, 0, 1010, 230, "Bangers", PAPER, "height:232px;line-height:232px;-webkit-text-stroke:18px #000;paint-order:stroke fill;")
-        + out + "<div class='a' style='inset:0;clip-path:polygon(278px 246px,802px 246px,802px 1140px,278px 1140px);background:#0b0b0e'>%s</div>" % svg("<g fill='#4a4a54'>" + rays(540, 690, 330, 120, 4) + "</g>")
-        + card(img_for(top), 284, 270, 512)
-        + "<div class='a' style='left:18px;right:18px;top:1156px;height:176px;background:#000'></div>"
-        + text(pct(top), 46, 1156, 420, 178, "Bangers", tone(top), "height:176px;line-height:176px;-webkit-text-stroke:10px #ece6d8;paint-order:stroke fill;", center=False)
-        + title(parts(top)[0].upper(), 500, 1166, 540, 76, PAPER)
-        + text("YU-GI-OH! PRICES · %s" % now_day.upper(), 502, 1250, 540, 38, "Bangers", "#e0b43a", center=False)
-        + text("TCGplayer market price", 502, 1296, 540, 21, "Kreon", "#ddd", center=False))
+def inked(pts, art, cx, cy, wide):
+    """One slanted slice of the cover: the ink picture with its face near (cx, cy), a little brighter than on the other pages."""
+    src, fx, fy = art
+    x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
+    w, h = max(p[0] for p in pts) - x0, max(p[1] for p in pts) - y0
+    wide = max(wide, w, h)
+    left = min(0, max(w - wide, cx - x0 - fx * wide))
+    top = min(0, max(h - wide, cy - y0 - (fy if fy > .3 else fy - .04) * wide))
+    clip = ",".join("%dpx %dpx" % (x - x0, y - y0) for x, y in pts)
+    return ("<div class='a' style=\"left:%dpx;top:%dpx;width:%dpx;height:%dpx;clip-path:polygon(%s);filter:brightness(1.3);background:#0b0b0e url('%s') %dpx %dpx/%dpx %dpx no-repeat\"></div>"
+            % (x0, y0, w, h, clip, src, left, top, wide, wide)
+            + svg("<polygon points='%s' fill='none' stroke='%s' stroke-width='6'/>" % (" ".join("%d,%d" % p for p in pts), PAPER)))
+
+
+def cover(rows, now_day, art):
+    """The first picture (owner picked it 2026-12-24, "Black, go live"): all the day's cards as black-and-white manga slices, mixed up,
+    no names, no numbers, so people swipe to find out; MARKET WATCH and the date always in the middle. No card shown: it never repeats a slide."""
+    mix = list(rows)
+    random.Random(now_day).shuffle(mix)
+    half = (len(mix) + 1) // 2
+    body, lean = svg("<g fill='#4a4a54'>" + rays(540, 668, 330, 150, 5) + "</g>"), 68
+    for k, row in enumerate((mix[:half], mix[half:] or mix[:half])):
+        step = (1052 - lean + 12) / len(row)
+        edge = lambda x: (486 if k == 0 else 852) - (x - 540) * .055  # the slanted side next to the title
+        for i, r in enumerate(row):
+            a, w = 14 + lean + i * step, step - 12
+            up, low = (int(a), int(a + w)), (int(a + w - lean), int(a - lean))
+            if k == 0:
+                pts = [(up[0], 14), (up[1], 14), (low[0], int(edge(low[0]))), (low[1], int(edge(low[1])))]
+            else:
+                pts = [(up[0], int(edge(up[0]))), (up[1], int(edge(up[1]))), (low[0], 1312), (low[1], 1312)]
+            body += inked(pts, art[id(r)], int(a + w / 2 - lean * .4), pts[0][1] + 200 if k else 205, 560)
+    body += (svg(burst(540, 664, 520, 172, 19, 8, "#08080b", PAPER))
+             + "<div class='a' style='left:0;top:0;width:1080px;height:1350px;transform:rotate(-3.2deg);transform-origin:540px 668px'>"
+             + text("YU-GI-OH!", 240, 556, 600, 58, "Bangers", "#e0b43a") + text("MARKET WATCH", 215, 606, 650, 122, "Bangers", PAPER)
+             + text(now_day.upper(), 240, 728, 600, 66, "Bangers", "#e0b43a") + "</div>")
+    return doc(body + text("TCGplayer market price. A guide, not advice.", 40, 1319, 1000, 21, "Kreon", "#cfc9bb"))
 
 
 def pages(up, down, then_day, now_day, img_for):
     rows = up + down
     art = {id(r): ink(img_for(r)) for r in rows}
-    return [cover(rows, now_day, img_for, art)] + [slide(i + 1, r, then_day, now_day, img_for(r), art[id(r)]) for i, r in enumerate(rows)]
+    return [cover(rows, now_day, art)] + [slide(i + 1, r, then_day, now_day, img_for(r), art[id(r)]) for i, r in enumerate(rows)]
