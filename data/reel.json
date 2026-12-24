@@ -240,6 +240,13 @@
   "voices": {
    "2026-12-22": "am_puck",
    "2026-12-23": "af_bella"
+  },
+  "held": {
+   "day": "2026-12-24",
+   "tries": 2,
+   "why": "the owner's Tomb look is being made for today",
+   "url": "",
+   "msg": null
   }
  },
  "card3d": {
