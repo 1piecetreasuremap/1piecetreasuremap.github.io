@@ -88,11 +88,11 @@ def load(rel, default):
 
 
 def days_to_build(week=None):
-    """The dates to look at: today and tomorrow (tomorrow only for a morning slot), or the whole week asked for by hand."""
+    """The dates to look at (slots.build_from says which of them are due now), or the whole week asked for by hand."""
     if week:
         return [dt.date.fromisoformat(week) + dt.timedelta(days=n) for n in range(7)]
     today = now_ny().date()
-    return [today, today + dt.timedelta(days=1)]
+    return [today + dt.timedelta(days=n) for n in range(11 if slot_times.REELS_MADE == "week" else 2)]
 
 
 def filled(queue, at, kind):

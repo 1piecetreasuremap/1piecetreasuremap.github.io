@@ -149,7 +149,7 @@ def live_reels():
     for game in reel_post.GAME:
         p = reel_post._part(state, game)
         y = p.get("youtube") or {}
-        if down(p):
+        if down(p) or p.get("ig_by_hand"):  # posted by the owner on Instagram (2026-12-24): never touched by the checker
             continue
         if p.get("done", {}).get("ig") == today and y.get("day") == today and p.get("made") == today:
             n = (p.get("pulled") or {}).get("n", 0) if (p.get("pulled") or {}).get("day") == today else 0

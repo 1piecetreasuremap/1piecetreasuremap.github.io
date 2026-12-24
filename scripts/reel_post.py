@@ -301,11 +301,21 @@ def threads(url, caption, retry=False):
     print("Reel: posted to Threads.")
 
 
-def kit(url, title, caption, label=""):
+def by_hand():
+    """True while the owner posts the Market Watch reels on Instagram (2026-12-24: "I am also going to be posting the Market Watch
+    reels by myself, just like I'm doing with the pack opening"). The switch: weekly/slots.py MARKET_WATCH_IG."""
+    import slot_times
+    return slot_times.MARKET_WATCH_IG == "owner"
+
+
+def kit(url, title, caption, label="", hand=False):
     import bot
     channel = social._kit_id()
     say = lambda text: bot.call("POST", "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}})
-    say("🎬 **%sMarket Watch reel** · it's live on Instagram and Threads · download the video: %s\nThen copy each text below: 1) X  2) TikTok (YouTube is automatic)" % (label, url))
+    say("🎬 **%sMarket Watch reel** · it's live on %s · download the video: %s\nThen copy each text below: %s (YouTube is automatic)" % (
+        label, "Threads" if hand else "Instagram and Threads", url, "1) Instagram  2) X  3) TikTok" if hand else "1) X  2) TikTok"))
+    if hand:
+        say(caption)
     say(social.x_text(caption, title, video=True))
     say(social.tiktok_text(caption))
 
@@ -427,6 +437,8 @@ def post(mp4):
         print("Reel: NOT posted, on hold (try %d): %s" % (tries, "; ".join(wrong)))
         return True
 
+    hand = by_hand()
+
     def mark(key):
         def change(state):
             p = _part(state, game)
@@ -434,6 +446,8 @@ def post(mp4):
             if voice:
                 p["voices"] = dict(sorted({**p.get("voices", {}), today: voice}.items())[-90:])
             p.setdefault("done", {})[key] = today
+            if key == "ig":
+                p["ig_by_hand"] = hand  # not live by the bot: reel_watch.py must not look for it
             p["youtube"] = youtube
             state.setdefault("assets", [])
             if name not in state["assets"]:
@@ -447,6 +461,9 @@ def post(mp4):
         return _part(_load(), game).get("done", {}).get(key) == today
 
     errors = []
+    if hand and not done("ig"):
+        mark("ig")  # the owner posts it: Threads, YouTube and the kit go on as always
+        print("Reel: Instagram is the owner's (by hand).")
     if not done("ig"):
         try:
             media, token = instagram(url, caption, pick_sound(game, name))
@@ -467,7 +484,7 @@ def post(mp4):
             mark("th")
     if not done("kit"):
         try:
-            kit(url, title or social.youtube_title(caption), caption, GAME[game][2])
+            kit(url, title or social.youtube_title(caption), caption, GAME[game][2], hand=bool(_part(_load(), game).get("ig_by_hand")))
         except Exception as error:
             errors.append("Post kit: %s" % error)
         else:
