@@ -10,5 +10,11 @@
   "line": "Continuous Spell Card",
   "stats": "",
   "text": "You can only use the (2) effect of \"Trirealm Rift Crusade\" once per turn.\n(1) When this card is activated: Banish the top 8 cards of your Deck face-down.\n(2) During your Main Phase: Your opponent declares 1 Attribute (LIGHT, DARK, EARTH, WATER, FIRE, or WIND). You can shuffle any number of your face-down banished \"Xenovader△\" monsters of that Attribute into the Deck, and if you do, draw cards equal to the number shuffled into the Deck. If you did not return any, all monsters you control gain 500 ATK/DEF, except monsters of the declared Attribute."
+ },
+ "ygo:PASO-JP063": {
+  "name": "Zenet Swt Sth",
+  "line": "Normal Spell Card",
+  "stats": "",
+  "text": "You can only use each of the (1) and (2) effects of \"Zenet Swt Sth\" once per turn.\n(1) Choose 1 Normal Monster Card in your hand, Deck, field (face-up), or GY, and both players confirm it, then return either 1 \"Zenet\" card you control or 1 card your opponent controls to the hand/Extra Deck. If you confirmed a card in your hand with this effect, you can also return 1 card your opponent controls to the hand.\n(2) You can banish this card from your GY; Special Summon 1 \"Zenet\" monster from your hand or GY."
  }
 }
