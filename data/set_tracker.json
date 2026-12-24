@@ -497,6 +497,18 @@
    "stats": "",
    "text": "When this card is activated: Banish (face-down) 8 cards from the top of your Deck. During your Main Phase: You can activate this effect; your opponent declares 1 Attribute (LIGHT, DARK, EARTH, WATER, FIRE, or WIND), and if they do, you can shuffle any number of your face-down banished \"Trirealm Rift\" monsters with that Attribute into the Deck, then draw that many cards. If you do not shuffle any card, all monsters you currently control gain 500 ATK/DEF, except those with the declared Attribute. You can only use this effect of \"Trirealm Rift Crusade\" once per turn.",
    "img": "https://img.yugipedia.com/e/e4/TrirealmRiftCrusade-PASO-JP-OP.png"
+  },
+  "PASO|Tau-Zenet Adjat the Unleashed Divine Light Gear": {
+   "line": "Level 8 · DARK · Fusion / Fusion / Effect",
+   "stats": "ATK 2500  /  DEF 3200",
+   "text": "1 \"Zenet\" monster + 1 Normal Monster Card\nMust first be Special Summoned (from your Extra Deck) by sending the above cards you control to the GY. You can target 1 of your banished \"Zenet\" cards; add it to your hand. When your opponent activates a monster effect on the field (Quick Effect): You can Special Summon 1 non-Effect Fusion Monster from your Extra Deck with the same Attribute as that monster (it is treated as a Normal Monster Card), and if you do, return that opponent's monster to the hand. You can only use each effect of \"Tau-Zenet Adjat the Unleashed Divine Light Gear\" once per turn.",
+   "img": "https://img.yugipedia.com/7/7d/TauZenetAdjattheUnleashedDivineLightGear-PASO-JP-OP.png"
+  },
+  "PASO|Zenet Swt Sth": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "Show 1 Normal Monster Card in your hand, Deck, face-up field, or GY, then return 1 \"Zenet\" card you control or 1 card your opponent controls to the hand/Extra Deck, then if you showed a card in your hand by this effect, you can return 1 card your opponent controls to the hand. You can banish this card from your GY; Special Summon 1 \"Zenet\" monster from your hand or GY. You can only use each effect of \"Zenet Swt Sth\" once per turn.",
+   "img": "https://img.yugipedia.com/6/6b/ZenetSwtSth-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -621,7 +633,7 @@
     "PASO-JP031": "Happy Pinya! Papaparty!!",
     "PASO-JP032": "Harpie's Pet Dragon - Loyal Servant",
     "PASO-JP033": "",
-    "PASO-JP034": "",
+    "PASO-JP034": "Tau-Zenet Adjat the Unleashed Divine Light Gear",
     "PASO-JP035": "",
     "PASO-JP036": "Hundred Eyes Dragon the Eyes of the Underworld",
     "PASO-JP037": "Dark Tuner Infernity Nightmare",
@@ -650,7 +662,7 @@
     "PASO-JP060": "Sun God Synthesis",
     "PASO-JP061": "Amazoness Pride",
     "PASO-JP062": "",
-    "PASO-JP063": "",
+    "PASO-JP063": "Zenet Swt Sth",
     "PASO-JP064": "The Twinkling Lights of Raise Moon",
     "PASO-JP065": "Trirealm Rift Crusade",
     "PASO-JP066": "Last Time Magic",
@@ -846,6 +858,13 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {},
+ "follow": {
+  "PASO": {
+   "at": "2026-12-24T13:23:16+00:00",
+   "numbers": [
+    "PASO-JP034"
+   ]
+  }
+ },
  "waiting_since": "2026-12-24T13:10:27+00:00"
 }
