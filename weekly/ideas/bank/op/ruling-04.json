@@ -1,0 +1,158 @@
+{
+ "id": "op-ruling-04",
+ "series": "rulings",
+ "game": "op",
+ "topic": "6th Character: trashing to make room is rule processing, not a K.O., so [On K.O.] does not activate (CR 3-7-6-1, 3-7-6-1-1)",
+ "sources": [
+  {
+   "name": "ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai, updated Aug 28, 2026)",
+   "url": "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf",
+   "section": "3-7-6-1 and 3-7-6-1-1"
+  }
+ ],
+ "checked": "2026-12-15",
+ "title": "One Piece Full Board Is Not a KO",
+ "episode": {
+  "comp": "Beats",
+  "chip": "ONE PIECE RULINGS",
+  "tag": "COMPREHENSIVE RULES",
+  "source": "Source: Bandai Comprehensive Rules v1.2.1",
+  "credit": "Rules: Bandai Comprehensive Rules v1.2.1",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@op:OP01-007",
+    "color": "#ff3b3b",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "FULL BOARD",
+     "IS NOT",
+     "A K.O."
+    ],
+    "cards": [
+     "@op:OP01-007"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@op:OP01-007",
+    "color": "#ff3b3b",
+    "card": "@op:OP01-007",
+    "label": "Caribou · OP01-007",
+    "chips": [
+     {
+      "t": "[ON K.O.]",
+      "c": "#ffd23f"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@op:OP01-007",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "TRASH FOR ROOM",
+    "cards": [
+     "@op:OP01-007"
+    ],
+    "wrong": "Trashing Caribou for your 6th Character and using its On K.O.",
+    "right": "Up to 5 Characters. Trashing one to make room is rule processing.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 3-7-6-1",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@op:OP01-007",
+    "color": "#ff3b3b",
+    "n": "SO",
+    "title": "NO EFFECTS",
+    "cards": [
+     "@op:OP01-007"
+    ],
+    "wrong": "Counting it as a K.O.",
+    "right": "No effect can be applied, so On K.O. does not activate.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 3-7-6-1-1",
+    "min": 230
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@op:OP01-007",
+    "color": "#2a8cff",
+    "title": "5 CHARACTER LIMIT",
+    "rows": [
+     {
+      "img": "@op:OP01-007",
+      "big": "6th Character: trash 1",
+      "small": "rule processing",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@op:OP01-007",
+      "big": "On K.O.: nothing",
+      "small": "it was never K.O.'d",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Bandai Comprehensive Rules v1.2.1 · 3-7-6-1-1",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Your board is full, you trash Caribou, and you want his K O effect. You don't get it.",
+    "show": "Your board is full, you trash Caribou, and you want his K.O. effect. You don't get it.",
+    "cue": "big",
+    "need": [
+     "caribou",
+     "carribou",
+     "cariboo"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "Read it again. It only works when he's K O'd.",
+    "show": "Read it again. It only works when he's K.O.'d.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "You can have five Characters. To play a sixth, you trash one.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "That trash is rule processing, not a K O.",
+    "show": "That trash is rule processing, not a K.O.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "No effect can be applied to it.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "So the On K O never activates. Rule three seven six one one.",
+    "show": "So the On K.O. never activates. Rule 3 7 6 1 1.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Trashing for room is never a K O.",
+    "cue": "rows",
+    "show": "Trashing for room is never a K.O."
+   }
+  ]
+ },
+ "txt": "YouTube title: One Piece TCG: Trashing for a 6th Character Is Not a K.O.\n\nYour board is full, you trash Caribou to play a new Character, and his [On K.O.] does nothing.\n\nYou can have up to 5 Character cards. To play a 6th, you reveal it, trash 1 Character you already have, then play the new one. That trash is rule processing: no effect can be applied, so [On K.O.] effects like OP01-007 Caribou's do not activate.\n\nSource: ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai), rules 3-7-6, 3-7-6-1 and 3-7-6-1-1.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #onepiecerules"
+}

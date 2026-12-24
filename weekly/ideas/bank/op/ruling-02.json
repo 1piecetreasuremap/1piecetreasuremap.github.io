@@ -1,0 +1,158 @@
+{
+ "id": "op-ruling-02",
+ "series": "rulings",
+ "game": "op",
+ "topic": "Adding a Life card to hand as a cost (Sanji OP01-013) is not damage, so its [Trigger] can't be activated (CR 2-11-1, 4-6-3, 10-1-5-1)",
+ "sources": [
+  {
+   "name": "ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai, updated Aug 28, 2026)",
+   "url": "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf",
+   "section": "2-11-1, 4-6-3, 10-1-5-1 [Trigger]"
+  }
+ ],
+ "checked": "2026-12-23",
+ "title": "One Piece Sanji Life Cost Has No Trigger",
+ "episode": {
+  "comp": "Beats",
+  "chip": "ONE PIECE RULINGS",
+  "tag": "COMPREHENSIVE RULES",
+  "source": "Source: Bandai Comprehensive Rules v1.2.1",
+  "credit": "Rules: Bandai Comprehensive Rules v1.2.1",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@op:OP01-013",
+    "color": "#ffd23f",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "YOUR LIFE",
+     "CARD",
+     "NO TRIGGER"
+    ],
+    "cards": [
+     "@op:OP01-013"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@op:OP01-013",
+    "color": "#ffd23f",
+    "card": "@op:OP01-013",
+    "label": "Sanji · OP01-013",
+    "chips": [
+     {
+      "t": "[ACTIVATE: MAIN]",
+      "c": "#ffd23f"
+     },
+     {
+      "t": "[ONCE PER TURN]",
+      "c": "#fff"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@op:OP01-013",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "FLIPPING FOR A TRIGGER",
+    "cards": [
+     "@op:OP01-013"
+    ],
+    "wrong": "Activating the Trigger of the Life card Sanji took",
+    "right": "A Trigger can be activated only when you take damage.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 2-11-1 · 10-1-5-1",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@op:OP01-013",
+    "color": "#ff3b3b",
+    "n": "SO",
+    "title": "IT'S JUST A CARD",
+    "cards": [
+     "@op:OP01-013"
+    ],
+    "wrong": "Treating Sanji's cost like a hit to your Leader",
+    "right": "The Life card goes to your hand. No damage, no Trigger.",
+    "source": "Bandai Comprehensive Rules v1.2.1 · 4-6-3 · 10-1-5-1",
+    "min": 240
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@op:OP01-013",
+    "color": "#2a8cff",
+    "title": "SANJI'S COST",
+    "rows": [
+     {
+      "img": "@op:OP01-013",
+      "big": "Life card: to hand",
+      "small": "paid as a cost",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@op:OP01-013",
+      "big": "Trigger: no",
+      "small": "you took no damage",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Bandai Comprehensive Rules v1.2.1 · 10-1-5-1",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Sanji pulls a Trigger card from your Life, and you still can't use it.",
+    "cue": "big",
+    "need": [
+     "sanji",
+     "sanjee",
+     "sangi"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "Read his cost again. Add one card from your Life area to your hand.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "Lots of players reveal that card and activate the Trigger.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "Triggers only happen when you take damage.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Paying Sanji's cost is not damage.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "So the card just goes to your hand. Rule ten one five one.",
+    "show": "So the card just goes to your hand. Rule 10 1 5 1.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "No damage means no Trigger, even from your own Life.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: One Piece TCG: Sanji's Life Cost Never Triggers\n\nSanji pulls a Trigger card from your Life, and you still can't use it.\n\nOP01-013 Sanji: [Activate: Main] [Once Per Turn] You may add 1 card from your Life area to your hand: This Character gains +2000 power during this turn. A [Trigger] can be activated instead of adding the card to your hand only when you take damage (2-11-1, 4-6-3, 10-1-5-1). Sanji's cost is not damage, so the card simply goes to your hand.\n\nSource: ONE PIECE CARD GAME Comprehensive Rules v1.2.1 (Bandai), rules 2-11-1, 4-6-3 and 10-1-5-1.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #onepiecerules"
+}

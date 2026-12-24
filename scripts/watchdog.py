@@ -21,8 +21,8 @@ DECK_SLOTS = {0: "7 AM Yu-Gi-Oh! starter deck", 1: "2 PM Yu-Gi-Oh! meta deck", 2
 # Underdog Deck + How It Wins removed 2026-12-14: they repeat the Deck List meta reels (owner: no duplicate ideas).
 IDEAS_FROM = "2026-12-21"
 PIC_CHECK_FROM = "20261223-185845"  # picture posts made after this must have been checked (UTC)
-IDEA_SLOTS = {0: ("14", "top 10", "2 PM Top 10 Decks"), 1: ("07", "read it again", "7 AM Read It Again ruling"),
-              4: ("14", "weekend", "2 PM Weekend Events"), 5: ("14", "4 rules", "2 PM 4 Rules You're Playing Wrong"),
+IDEA_SLOTS = {0: ("14", "top 10", "2 PM Top 10 Decks"), 1: ("07", "rulings", "7 AM Rulings"),
+              4: ("14", "weekend", "2 PM Weekend Events"), 5: ("14", "rulings", "2 PM Rulings"),
               6: [("07", "holos under", "7 AM Holos Under $5"), ("14", "after launch", "2 PM Starter Cards After Launch")]}
 
 
@@ -163,8 +163,8 @@ def _weekly_build(now, reels):
     found = []
     bank = _read("weekly_build.json").get("rulings_bank") or {}
     if bank and bank.get("weeks_left", 99) < 4:
-        found.append(("rulings-bank-" + now.strftime("%Y-%m-%d"), "the rulings bank (Read It Again + 4 Rules) has only %s week(s) left (%s): "
-                      "the weekly Claude cloud timer 'Treasure Map: refill rulings bank' (Mon 3 AM) did not refill it: tell the Social Agent \"fill the rulings bank\"" % (bank.get("weeks_left"), bank.get("detail", ""))))
+        found.append(("rulings-bank-" + now.strftime("%Y-%m-%d"), "the rulings bank has only %s week(s) left (%s): "
+                      "the daily Claude cloud timer 'Treasure Map: refill rulings bank' (3 AM) did not refill it: tell the Social Agent \"fill the rulings bank\"" % (bank.get("weeks_left"), bank.get("detail", ""))))
     # 3D cards + upscaled pictures in every reel (owner, 2026-12-17): any built reel or today's Market Watch reel without them
     for r in _read("weekly_build.json").get("results", []) or []:
         c3 = r.get("card3d")

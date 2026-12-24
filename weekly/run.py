@@ -20,11 +20,11 @@ DRY_RUN=1: builds and checks everything, uploads nothing, queues nothing, saves 
 Slots (owner's schedule, rules.md): Mon 7 AM YGO starter · Mon 2 PM Top 10 Decks (One Piece on week A = Mondays
 Dec 21 2026, Jan 4 2027, every 2 weeks) · Tue 2 PM YGO meta · Wed 7 AM OP starter · Thu 2 PM OP meta ·
 Fri 7 AM YGO starter · Sat 7 AM OP starter.
-Idea reels (added 2026-12-15; code weekly/ideas/): Tue 7 AM Read It Again,
-Fri 2 PM Weekend Events, Sat 2 PM 4 Rules, Sun 7 AM Holos Under $5, Sun 2 PM After Launch. Games swap weekly (rules.md):
-week A (Dec 21 2026, Jan 4 2027, ...) = One Piece Top 10 / Weekend / Holos, Yu-Gi-Oh! Read It Again / 4 Rules / After Launch;
+Idea reels (added 2026-12-15; code weekly/ideas/): Tue 7 AM Rulings,
+Fri 2 PM Weekend Events, Sat 2 PM Rulings (the other game), Sun 7 AM Holos Under $5, Sun 2 PM After Launch. Games swap weekly (rules.md):
+week A (Dec 21 2026, Jan 4 2027, ...) = One Piece Top 10 / Weekend / Holos, Yu-Gi-Oh! Tuesday Rulings / After Launch;
 week B = the other way round. Top 10 Yu-Gi-Oh! = topdecks/build_ygo.py (YGOPRODeck, last 2 weeks).
-Rulings (Read It Again, 4 Rules) come from the researched bank weekly/ideas/bank/<game>/ (rulings sub-agent fills it);
+Rulings (one name since 2026-12-24, both games every week) come from the researched bank weekly/ideas/bank/<game>/ (rulings sub-agent fills it);
 report() counts the weeks left so the watchdog warns 4 weeks before it runs out.
 Rules kept: a reel that fails the card picture check is never queued (the slot stays empty and the watchdog says so);
 a voiced reel whose names are not heard right is retried with other spellings/speeds, then made text-only (voice is
@@ -53,23 +53,26 @@ DRY = os.environ.get("DRY_RUN") == "1"
 PY = os.environ.get("PY") or sys.executable
 WEEK_A = dt.date(2026, 12, 21)        # Top 10 Decks: One Piece on week A, Yu-Gi-Oh! on week B (games swap weekly)
 SLOTS = [  # (weekday, time, kind)
-    (0, "07:00", "ygo-starter"), (0, "14:00", "top10"), (1, "07:00", "read-it-again"), (1, "14:00", "ygo-meta"), (2, "07:00", "op-starter"),
-    (3, "14:00", "op-meta"), (4, "07:00", "ygo-starter"), (4, "14:00", "weekend"), (5, "07:00", "op-starter"), (5, "14:00", "four-rules"),
+    (0, "07:00", "ygo-starter"), (0, "14:00", "top10"), (1, "07:00", "rulings"), (1, "14:00", "ygo-meta"), (2, "07:00", "op-starter"),
+    (3, "14:00", "op-meta"), (4, "07:00", "ygo-starter"), (4, "14:00", "weekend"), (5, "07:00", "op-starter"), (5, "14:00", "rulings"),
     (6, "07:00", "holos"), (6, "14:00", "after-launch")]
 GAME = {"ygo-starter": "ygo", "ygo-meta": "ygo", "op-starter": "op", "op-meta": "op"}
-WEEK_A_GAME = {"top10": "op", "weekend": "op", "holos": "op", "read-it-again": "ygo", "four-rules": "ygo", "after-launch": "ygo"}
+WEEK_A_GAME = {"top10": "op", "weekend": "op", "holos": "op", "rulings": "ygo", "after-launch": "ygo"}
 IDEAS = {  # kind -> (series name = label start, series script, asset stem)
-    "read-it-again": ("Read It Again", "rulings.py", "read-it-again"), "four-rules": ("4 Rules", "rulings.py", "4-rules"),
+    "rulings": ("Rulings", "rulings.py", "rulings"),
     "weekend": ("Weekend Events", "weekend.py", "weekend"), "holos": ("Holos Under $5", "holos.py", "holos-under-5"),
     "after-launch": ("After Launch", "after_launch.py", "after-launch")}
 GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
 
 
-def game_of(kind, monday):
-    """Deck Lists have fixed games; the weekly idea slots swap games every week (week A = Dec 21 2026)."""
+def game_of(kind, monday, weekday=0):
+    """Deck Lists have fixed games; the weekly idea slots swap games every week (week A = Dec 21 2026).
+    Rulings: Tuesday one game, Saturday the other, so both games get one every week (owner, 2026-12-24)."""
     if kind in GAME:
         return GAME[kind]
     g = WEEK_A_GAME[kind]
+    if kind == "rulings" and weekday == 5:
+        g = "ygo" if g == "op" else "op"
     return g if (monday - WEEK_A).days % 14 == 0 else ("ygo" if g == "op" else "op")
 STATE_REL, QUEUE_REL, LOG_REL, STATUS_REL = "weekly/state.json", "data/scheduled_reels.json", "weekly/voice_log.md", "data/weekly_build.json"
 
@@ -153,7 +156,7 @@ def plan(week=None):
         if not week and now_ny() < slot_times.build_from(dt.datetime.fromisoformat(at).replace(tzinfo=NY)):
             continue  # not its day yet
         job = {"id": f"{day.isoformat()}-{kind}", "at": at, "date": day.isoformat(), "kind": kind,
-               "game": game_of(kind, day - dt.timedelta(days=day.weekday()))}
+               "game": game_of(kind, day - dt.timedelta(days=day.weekday()), day.weekday())}
         if kind == "top10":
             # the ranking counts the 7 days up to Monday: build it from Sunday (NY) on, so the weekend's events count
             if now_ny().date() < day - dt.timedelta(days=1) and os.environ.get("ONLY", "").find("top10") < 0:
@@ -341,10 +344,10 @@ def build(job):
             uf = os.path.join(folder, "out", "done.json")
             json.dump(ist.get("after_launch_done", {}).get(job["game"], []), open(uf, "w"))
             cmd += ["--done", uf]
-        if kind in ("read-it-again", "four-rules"):
+        if kind == "rulings":
             uf = os.path.join(folder, "out", "used.json")
             json.dump(ist.get("rulings_used", []), open(uf, "w"))
-            cmd += ["--series", kind, "--used", uf]
+            cmd += ["--used", uf]
         if sh(cmd, folder) != 0:
             return {"ok": False, "why": f"{name} {job['game']} episode build failed (data, bank or texts)"}
         info = json.load(open(os.path.join(folder, "out", "info.json"), encoding="utf-8"))
@@ -465,7 +468,7 @@ def queue(results):
                 lst = ideas.setdefault("after_launch_done", {}).setdefault(g, [])
                 if ist["done"] not in lst:
                     lst.append(ist["done"])
-            if r["kind"] in ("read-it-again", "four-rules") and ist.get("bank_id"):
+            if r["kind"] == "rulings" and ist.get("bank_id"):
                 lst = ideas.setdefault("rulings_used", [])
                 if ist["bank_id"] not in lst:
                     lst.append(ist["bank_id"])
@@ -503,18 +506,14 @@ def queue(results):
 
 
 def rulings_bank():
-    """Weeks the researched rulings bank still covers (games swap weekly, so each game+series is used every 2 weeks).
+    """Weeks the researched rulings bank still covers (each game uses one a week).
     The watchdog warns when under 4 (task 2026-12-15)."""
     used = set(load(STATE_REL, {}).get("ideas", {}).get("rulings_used", []))
     left = {}
     for g in ("op", "ygo"):
-        for series in ("read-it-again", "four-rules"):
-            n = 0
-            for f in glob.glob(os.path.join(HERE, "ideas", "bank", g, series + "-*.json")):
-                if json.load(open(f, encoding="utf-8"))["id"] not in used:
-                    n += 1
-            left[f"{g} {series}"] = n
-    weeks = min(2 * n for n in left.values())
+        left[g] = sum(json.load(open(f, encoding="utf-8"))["id"] not in used
+                      for f in glob.glob(os.path.join(HERE, "ideas", "bank", g, "ruling-*.json")))
+    weeks = min(left.values())
     return {"weeks_left": weeks, "detail": ", ".join(f"{k}: {v}" for k, v in left.items())}
 
 

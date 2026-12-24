@@ -1,0 +1,157 @@
+{
+ "id": "ygo-ruling-04",
+ "series": "rulings",
+ "game": "ygo",
+ "topic": "A Synchro Monster sent from the Extra Deck to the GY without being Synchro Summoned can't be Special Summoned by Monster Reborn (Stardust Dragon; Rulebook v10, Special Summon with a Card's Effect)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Summoning Monster Cards: Special Summon with a Card's Effect (p. 25)"
+  }
+ ],
+ "checked": "2026-12-23",
+ "title": "Yu-Gi-Oh! Stardust Dragon Can't Be Reborn",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Stardust Dragon",
+    "color": "#2a8cff",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "IN THE GY",
+     "BUT NO",
+     "REBORN"
+    ],
+    "cards": [
+     "@ygo:Stardust Dragon"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Stardust Dragon",
+    "color": "#2a8cff",
+    "card": "@ygo:Stardust Dragon",
+    "label": "Stardust Dragon",
+    "chips": [
+     {
+      "t": "SYNCHRO MONSTER",
+      "c": "#ffd23f"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Stardust Dragon",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "DUMP, THEN REVIVE",
+    "cards": [
+     "@ygo:Stardust Dragon",
+     "@ygo:Monster Reborn"
+    ],
+    "wrong": "Sending Stardust Dragon from the Extra Deck to the GY, then reviving it",
+    "right": "It must be properly Synchro Summoned first before a card effect can Special Summon it.",
+    "source": "Konami Official TCG Rulebook v10 · Special Summon with a Card's Effect",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Monster Reborn",
+    "color": "#19d36b",
+    "n": "THE RULE",
+    "title": "SPECIAL SUMMON MONSTERS",
+    "cards": [
+     "@ygo:Monster Reborn"
+    ],
+    "wrong": "Thinking any monster in the GY is fair game",
+    "right": "Special Summon Monsters need a proper Summon before they can be revived.",
+    "source": "Konami Official TCG Rulebook v10 · Special Summon with a Card's Effect",
+    "min": 240
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Stardust Dragon",
+    "color": "#2a8cff",
+    "title": "STARDUST DRAGON",
+    "rows": [
+     {
+      "img": "@ygo:Stardust Dragon",
+      "big": "Sent from the Extra Deck",
+      "small": "can't be revived",
+      "color": "#ff3b3b"
+     },
+     {
+      "img": "@ygo:Monster Reborn",
+      "big": "Synchro Summoned first",
+      "small": "Monster Reborn works",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10 · Special Summon with a Card's Effect",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Stardust Dragon is in your Graveyard, and Monster Reborn still can't bring it back.",
+    "cue": "big",
+    "need": [
+     "stardust dragon",
+     "star dust dragon"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "It's a Synchro Monster. Read the rule again.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "It went from the Extra Deck straight to the Graveyard, with no Synchro Summon.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "So no card effect can Special Summon it.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Monsters like this need a proper Summon first.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "After that, Monster Reborn works. That's the T C G rulebook.",
+    "show": "After that, Monster Reborn works. That's the TCG rulebook.",
+    "cue": "right",
+    "need": [
+     "monster reborn"
+    ]
+   },
+   {
+    "scene": "recap",
+    "say": "Summon it properly first, and then it can come back.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! Why Monster Reborn Can't Revive This Stardust Dragon\n\nStardust Dragon is in your Graveyard, and Monster Reborn still can't bring it back.\n\nSpecial Summon Monsters can't be Special Summoned by a card effect from the hand, Deck or Graveyard unless they were properly Special Summoned first. Konami's own example: if a Synchro Monster is sent from the Extra Deck to the Graveyard without being Synchro Summoned, a Spell Card can't Special Summon it from the Graveyard.\n\nSource: Konami Official TCG Rulebook v10, Special Summon with a Card's Effect. This is a TCG rule.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}
