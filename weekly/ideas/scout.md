@@ -1,51 +1,51 @@
 # Scout report
-Updated: 2026-12-23 (New York date)
+Updated: 2026-12-24 (New York date)
 
 Beats = views ÷ the creator's followers. 3+ means the video beat its own channel.
 
 ## What works now
 
 ### One Piece
-- **Fresh product, first pull.** The ST37 "God deck" pull keeps climbing: 73.4K views, beats 70. https://youtube.com/shorts/j5SQnV00FhQ
-- **Pull gone wrong.** A whole case with zero SPs still pays off: 94.8K views, beats 31. https://youtube.com/shorts/Zgl0zoPzCmY
-- **Meta jokes.** "Accurate Spandam gameplay" skits about the top deck: 47.9K in 3 days, beats 48. https://youtube.com/shorts/UQqxavD9SXI
-- **Next-set rumors.** EB06 rumor and reveal clips are new this week: 31.9K, beats 3.6. https://youtube.com/shorts/0ReObi1Ri4g
-- **Merch and odd items.** A One Piece mug got 174.6K views in one day, beats 37. https://youtube.com/shorts/gYH8cKiHMy8
+- **Fresh product, first pull.** The ST37 "God deck" pull is still the top beater: 76.1K views, beats 72. https://youtube.com/shorts/j5SQnV00FhQ
+- **Meta jokes.** "Accurate Spandam gameplay" skits about the top deck: 47.9K views, beats 48. https://youtube.com/shorts/UQqxavD9SXI
+- **Pull gone wrong.** A whole case with zero SPs, or a $1,000 card pulled "the worst way": 94.8K views, beats 31. https://youtube.com/shorts/Zgl0zoPzCmY
+- **Ban and price news.** "Who lost value after the Bonney ban?" is new this week: 7.6K views in 2 days, beats 7.6. https://youtube.com/shorts/FX7eGRLxF8A
+- **New starter guides on Instagram.** An ST38 Crocodile guide that opens on "S tier" and real win rates got 784 likes (owner's saved link). https://www.instagram.com/reel/Dg5UttSNhKQ/
 
 ### Yu-Gi-Oh!
-- **Childhood nostalgia.** "Yes I Am 30" now has 275.8K views, beats 276. https://youtube.com/shorts/ORjqO2g-yVI
-- **Funny card names.** A Korean "guys... what is this card's name" short hit 1.8M views, beats 18. https://youtube.com/shorts/U9acryFW5-Y
-- **Homage cards in a numbered series.** "Part 445 | Duelist Homage Cards 5": 599K, beats 53. https://youtube.com/shorts/psrtsIfw6ec
-- **Anime ace cards.** Joey's "strongest card" Flame Swordsman: 343K, beats 29. https://youtube.com/shorts/lBLT4B0klF4
-- **Merch and odd objects.** The Kuriboh keycap passed 1.36M views, beats 42. https://youtube.com/shorts/e45ze_G_8ZI
+- **Childhood nostalgia.** "Yes I Am 30": 275.8K views, beats 276. https://youtube.com/shorts/ORjqO2g-yVI
+- **Famous anime duels remade.** An AI remake of Yugi vs Kaiba with Exodia got 19.5K likes (owner's saved link). https://www.instagram.com/reel/DhDe_0vieTG/
+- **Homage cards in a numbered series.** "Part 445 | Duelist Homage Cards 5": 599K views, beats 53. https://youtube.com/shorts/psrtsIfw6ec
+- **Anime ace cards.** Joey's "strongest card" Flame Swordsman: 343K views, beats 29. https://youtube.com/shorts/lBLT4B0klF4
+- **Funny card names and odd merch.** "Guys... what is this card's name" hit 1.8M views, beats 18. https://youtube.com/shorts/U9acryFW5-Y
 
 ## Hashtags and tags
 
 ### One Piece
-- Hashtags: #onepiecetcg #onepiece #onepiececardgame #optcg #op18 #luffy #onepieceanime
-- YouTube tags: optcg, one piece tcg, one piece card game, op18, one piece
-- Trend words: **ST37 / God deck**, **EB06** (new), **Spandam**, **OP19**, **Illustration Box**
+- Hashtags: #onepiecetcg #onepiece #onepiececardgame #optcg #luffy #op18 #onepieceanime
+- YouTube tags: optcg, one piece tcg, one piece card game, one piece, op18, tcg
+- Trend words: **ST37 / God deck**, **Bonney ban** (new), **ST38 / Mr.0** (new), **EB06**, **Red Law**
 
 ### Yu-Gi-Oh!
 - Hashtags: #yugioh #遊戯王 #yugiohtcg #yugiohcommunity #yugiohcards
 - YouTube tags: yugioh, anime
-- Trend words: **nostalgia**, **Kaiba**, **homage**, **Zorc** (new support)
+- Trend words: **nostalgia**, **Kaiba**, **Exodia** (new), **homage**, **what if fusion** (new)
 
 ## Titles
 
 ### One Piece
 - ALL CAPS shock: "WE ACTUALLY PULLED THE ST37 GOD DECK?!", "A WHOLE CASE AND ZERO SPs"
-- "Accurate [leader] gameplay" for meta jokes
-- Short odd questions about real promos: "Do you need Nikes to get this…"
-- Winning words: Luffy, red, op18, onepiececardgame
+- "The worst way to..." and "Accurate [leader] gameplay"
+- "Who lost value after the [card] ban?" for price news
+- Winning words: luffy, op18, onepiececardgame
 
 ### Yu-Gi-Oh!
 - Short and personal: "Yes I Am 30", "Don't tell Kaiba"
-- One-card claims: "THIS ONE CARD FIXES YUGI'S WHOLE DECK", "YUGIOH JUST GOT ZORC SUPPORT"
-- A character's name plus "true boss monster" or "strongest card"
+- A character's name plus "strongest card" or "true boss monster"
+- "What if..." questions about famous monsters
 - Winning words: yugiohcommunity, yugiohcards, Kaiba
 
 ## Top 3 ideas
-1. **Longest card names (YGO):** open on the single longest English card name read out at full speed, then rewind through the next 3 longest. Fits: **new**. Proof: https://youtube.com/shorts/U9acryFW5-Y
-2. **ST37 one-card swap (OP):** open on the board that wins the game, then rewind to the one card swapped into the starter that made it happen. Fits: **Deck List (starter)**. Proof: https://youtube.com/shorts/j5SQnV00FhQ
-3. **Yugi vs Arkana replay (YGO):** open on the final attack with the real card pictures, then rewind to how Yugi got there. Fits: **Duel**. Proof: https://www.instagram.com/reel/DhM5y2uzrU7/
+1. **Yugi vs Kaiba, the first duel (YGO):** open on Yugi holding all five Exodia pieces, then rewind to the three Blue-Eyes that pushed him there. Fits: **Duel**. Proof: https://www.instagram.com/reel/DhDe_0vieTG/
+2. **Joey's anime aces under $5 (YGO):** open on the cheapest shiny Flame Swordsman, then Red-Eyes and Time Wizard. Fits: **Holos Under $5**. Proof: https://youtube.com/shorts/lBLT4B0klF4
+3. **The ban price drop (OP):** open on the card that lost the most value after the Bonney ban, then rewind to why it fell (check real prices first). Fits: **Market Watch (One Piece)**. Proof: https://youtube.com/shorts/FX7eGRLxF8A
