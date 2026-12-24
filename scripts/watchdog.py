@@ -59,6 +59,8 @@ def problems(now):
     y = reel.get("ygo", {})
     if landed_today and after >= 80 and y.get("made") == today and y.get("posted") != today:
         found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
+    if (y.get("card3d") or {}).get("day") == today and y["card3d"].get("look") == "old":  # Tomb look since 2026-12-24
+        found.append(("ygo-tomb", "the Yu-Gi-Oh! Market Watch reel went out in the old look, the Tomb look failed"))
     if landed_today and after >= 110 and not str(market.get("updated", "")).startswith(today):
         found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today"))
     if landed_today and after >= 140 and reel.get("made") == today and reel.get("posted") != today:

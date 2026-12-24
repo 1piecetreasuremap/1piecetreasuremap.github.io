@@ -22,6 +22,7 @@ W, H, FPS = 270, 480, 2          # frames are looked at small, twice a second: e
 BLACK_MAX, FROZEN_MAX = 2.0, 8.0  # seconds
 QUIET_DB = -45.0
 PICTURE_MIN = 0.72               # how alike the card in the video and its own picture must be (1 = same). 15 real reels: right 0.78-0.99, wrong up to 0.67
+TOMB_BOX = (68, 65, 200, 290)     # the same for the Yu-Gi-Oh! Tomb look (reel/tomb, 2026-12-24)
 BOX = (62, 115, 188, 292)        # where the big card stands in a Market Watch slide (render.mjs template), at 270x480
 
 
@@ -160,10 +161,10 @@ def _is_back(im, game):
     return any(alike(pic, _art(Image.open(os.path.join(BACKS, f)))) > 0.85 for f in backs)
 
 
-def score_cards(moves, frames, notes, get=_get):
+def score_cards(moves, frames, notes, get=_get, boxes=None):
     """{product: (best likeness with its own picture, picture)}; products that are not card-shaped are left out."""
     from PIL import Image
-    seen = [_art(f, (BOX[0] + dx, BOX[1] + dy, BOX[2] + dx, BOX[3] + dy)) for f in frames for dx, dy in ((0, 0), (0, -6), (0, 6))]
+    seen = [_art(f, (b[0] + dx, b[1] + dy, b[2] + dx, b[3] + dy)) for f in frames for b in boxes or (BOX,) for dx, dy in ((0, 0), (0, -6), (0, 6))]
     out = {}
     for m in (moves.get("up") or []) + (moves.get("down") or []):
         urls = ([m["image"]] if m.get("image") else []) + ["https://tcgplayer-cdn.tcgplayer.com/product/%s_in_1000x1000.jpg" % m.get("pid")]
@@ -190,7 +191,7 @@ def score_cards(moves, frames, notes, get=_get):
 
 def _pictures(moves, frames, game, notes):
     out = []
-    for pid, (score, raw, m) in score_cards(moves, frames, notes).items():
+    for pid, (score, raw, m) in score_cards(moves, frames, notes, boxes=(BOX, TOMB_BOX) if game == "ygo" else None).items():
         name = m.get("name", "?")[:50]
         if _is_back(io.BytesIO(raw), game):
             out.append({"kind": "picture", "what": "%s: shows a card back" % name, "pid": pid})

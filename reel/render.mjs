@@ -87,20 +87,40 @@ fs.rmSync(RUN, {recursive: true, force: true});
 fs.mkdirSync(RUN, {recursive: true});
 fs.mkdirSync(path.dirname(out), {recursive: true});
 
-// ---------- voice: Kokoro (free, local, most natural), Piper as the fallback ----------
 const download = async (url, dest) => {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${r.status} for ${url}`);
   await pipeline(Readable.fromWeb(r.body), fs.createWriteStream(dest + '.part'));
   fs.renameSync(dest + '.part', dest);
 };
-const jobs = lines.map((text, i) => ({text, file: path.join(RUN, `vo-${i}.wav`)}));
-const speakKokoro = async (voice) => {
+const getVoices = async () => {
   const KOKORO = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/';
   fs.mkdirSync(VOICES, {recursive: true});
   for (const f of ['kokoro-v1.0.onnx', 'voices-v1.0.bin']) {
     if (!fs.existsSync(path.join(VOICES, f))) { console.log(`downloading ${f}...`); await download(KOKORO + f, path.join(VOICES, f)); }
   }
+};
+// ---------- Yu-Gi-Oh! = the Tomb look (owner, 2026-12-24: "just use this template from now on for the reels for the Yu-Gi-Oh!") ----------
+// tomb/make.py makes the whole video. Anything goes wrong there = the old look below still goes out and the watchdog tells ("ygo-tomb").
+const card3dFile = path.join(ROOT, '../weekly/out/card3d.json');
+let tomb = false;
+if (game === 'Yu-Gi-Oh!' && process.env.TOMB !== '0') {
+  try {
+    await getVoices();
+    const raw = path.join(RUN, 'tomb-raw.mp4');
+    execFileSync(PY, [path.join(ROOT, 'tomb/make.py'), path.resolve(inputPath), raw], {stdio: 'inherit', timeout: 32 * 60 * 1000, env: {...process.env, VOICES: VOICES + '/'}});
+    const loud = finalize(raw, out);
+    console.log(`Tomb look: loudness ${loud.lufs} LUFS, true peak ${loud.truePeak} dBTP`);
+    fs.mkdirSync(path.dirname(card3dFile), {recursive: true});
+    fs.writeFileSync(card3dFile, JSON.stringify({ok: true, why: '', look: 'tomb'}));
+    usedVoice = 'am_michael'; tomb = true;
+  } catch (e) { console.error('TOMB LOOK FAILED, old look instead:', e.message.split('\n')[0]); }
+}
+if (!tomb) {
+// ---------- voice: Kokoro (free, local, most natural), Piper as the fallback ----------
+const jobs = lines.map((text, i) => ({text, file: path.join(RUN, `vo-${i}.wav`)}));
+const speakKokoro = async (voice) => {
+  await getVoices();
   execFileSync(PY, [path.join(ROOT, 'tts_kokoro.py'), VOICES, voice, String(KOKORO_SPEED)],
     {input: JSON.stringify(jobs), stdio: ['pipe', 'inherit', 'inherit']});
 };
@@ -290,6 +310,9 @@ execFileSync('npx', ['remotion', 'render', 'src/index.ts', 'MarketWatch', rawOut
 // final pass: platform-ready encode + loudness (-14 LUFS, -1 dBTP), see finalize.mjs
 const loud = finalize(rawOut, out);
 console.log(`loudness ${loud.lufs} LUFS, true peak ${loud.truePeak} dBTP`);
+
+if (game === 'Yu-Gi-Oh!') try { fs.writeFileSync(card3dFile, JSON.stringify({...JSON.parse(fs.readFileSync(card3dFile, 'utf8')), look: 'old'})); } catch { /* no 3D status: reel_post.py says so */ }
+}  // end of the old look
 
 // ---------- caption next to the video (same name, .txt) for the posting step ----------
 const money = (v) => `$${v.toFixed(2)}`;
