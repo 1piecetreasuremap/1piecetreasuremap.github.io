@@ -66,6 +66,17 @@ def problems(now):
         helper_ok = False
     if not helper_ok:
         found.append(("kit-done-button", "the Cloudflare helper isn't answering: #post-kit Done buttons and Card Watch taps won't work"))
+    # the owner's daily message (Cloudflare timer, 8:30 PM NY; 2026-12-23): still not sent at 9:15 PM = say so
+    if hm >= 2115 and today >= "2026-12-24":
+        try:
+            import urllib.request
+            with urllib.request.urlopen(urllib.request.Request("https://treasure-map-timer.cloudfare-9bb.workers.dev/daily",
+                                                               headers={"User-Agent": "watchdog"}), timeout=20) as r:
+                daily_sent = json.load(r).get("sent")
+        except Exception:
+            daily_sent = None
+        if daily_sent != today:
+            found.append(("daily-message", "the daily message (8:30 PM) wasn't sent"))
     try:  # the Cloudflare on-time timer (bot-timer/) starts the bot at :00/:10/:20...; GitHub's clock is only the backup now
         import urllib.request
         head = {"User-Agent": "watchdog", "Accept": "application/vnd.github+json"}
