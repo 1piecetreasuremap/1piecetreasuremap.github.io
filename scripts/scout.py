@@ -321,10 +321,12 @@ def weekly_note(now_ny):
     if len(part) < 2:
         return
     ideas = part[1].split("\n## ", 1)[0].strip()
+    import approved_ideas
     import bot
     import social
+    text = ("🔭 **Scout: top 3 ideas this week** (tap Make and you get a sample first; nothing posts until you say Use it)\n" + ideas)[:1900]
     bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
-        "content": ("🔭 **Scout: top 3 ideas this week** (from what works in the niche; nothing is built until you pick)\n" + ideas)[:1900],
+        "content": text, "components": approved_ideas.scout_buttons(text, now_ny),
         "allowed_mentions": {"parse": []}})
     feed["noted"] = week
     _write(FEED, feed)

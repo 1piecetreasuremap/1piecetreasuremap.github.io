@@ -81,6 +81,35 @@ def tap(custom_id):
     print("Idea answer saved.")
 
 
+LINE = re.compile(r"^(\d)\. \*\*(.+?):?\*\*:?\s*(.+)$", re.M)  # one idea in the Scout's message: 1. **Title:** what it is
+
+
+def scout_buttons(text, day):
+    """"Make 1/2/3" + Done under the Scout's weekly message. The number = 9 + month + day + the idea's place (ideas.md stays under 1000)."""
+    import bot
+    make = [{"type": 2, "style": 1, "label": "Make %s" % n, "custom_id": "ideago:9%s%s" % (day.strftime("%m%d"), n)} for n, _, _ in LINE.findall(text)[:4]]
+    return [{"type": 1, "components": make + bot.DONE_BUTTON[0]["components"]}]
+
+
+def go(custom_id, text):
+    """The owner tapped "Make 1/2/3" (2026-12-24: "adopt them, approve, start working on videos that look like them or get inspired by
+    them"): the same as Approve in Mission Control, so a sample comes first and nothing posts before Use it."""
+    iid = custom_id.split(":")[1]
+    found = next(((t, w) for n, t, w in LINE.findall(text) if n == iid[-1]), None)
+    if not found:
+        print("Scout idea %s: not found in the message." % iid)
+        return
+    why = re.sub(r"\*\*", "", found[1]).strip() + " (From the Scout. The proof video is inspiration only: take the idea, never copy it.)"
+
+    def change(d):
+        if any(x["id"] == iid for x in d["open"] + d["closed"]):
+            return False
+        d["open"].append({"id": iid, "title": found[0].strip()[:90], "why": why[:900], "at": _stamp(), "stage": "new"})
+        return True
+    _save(change, "Idea approved")
+    print("Scout idea saved: a sample gets made.")
+
+
 def post():
     """Every bot run: shows new samples and finished answers in #post-kit, each one once."""
     todo = [x for x in _load().get("open", []) if x.get("answer") or (x.get("stage") == "sample" and x.get("sample") and not x.get("shown"))]
