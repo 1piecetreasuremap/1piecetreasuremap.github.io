@@ -1,7 +1,7 @@
 # Rulings bank (Read It Again + 4 Rules)
 
 The weekly GitHub build (`weekly/run.py`, `weekly/ideas/series/rulings.py`) renders the next unused episode here for
-Tue 7 AM Read It Again and Sat 2 PM 4 Rules. Games swap every week, so each folder+series is used once every 2 weeks.
+Tue 7 AM (7 PM from Dec 25, 2026 to Jan 7, 2027) Read It Again and Sat 2 PM 4 Rules. Games swap every week, so each folder+series is used once every 2 weeks.
 Used ids: `weekly/state.json` → `ideas.rulings_used`. Weeks left = 2 × (fewest unused files of any game+series).
 
 ## Files
