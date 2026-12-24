@@ -1,5 +1,5 @@
 """The Manga look for the daily Yu-Gi-Oh! Market Watch pictures (owner picked it 2026-12-24): black and white comic pages,
-only the card in colour, red price burst. pages() gives the HTML pages; render.py photographs them. Pillow only.
+dark pages, only the card in colour, red price burst. pages() gives the HTML pages; render.py photographs them. Pillow only.
 If anything here fails, social.queue_market falls back to the old look and the watchdog says so ("ygo-manga")."""
 import base64
 import html
@@ -14,6 +14,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 FONTS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "fonts"))
 RED, N = "#e4002b", 1200
+INK, PAPER = "#0b0b0e", "#ece6d8"  # dark pages, soft light tone (owner, 2026-12-24: "The darker the colors, the better")
 RAR = {"UTR": "Ultimate Rare", "UR": "Ultra Rare", "SR": "Super Rare", "CR": "Collector's Rare", "QCR": "Quarter Century Secret Rare",
        "PSR": "Prismatic Secret Rare"}
 esc = lambda t: html.escape(str(t), quote=True)
@@ -55,12 +56,13 @@ def ink(url):
         row.paste(tile, (x, 0))
     for y in range(0, N, 9):
         dots.paste(row, (0, y))
-    tone = s.point(lambda v: max(0, min(255, int((v / 255 - .2) / .5 * 255))))
+    tone = s.point(lambda v: max(0, min(255, int((v / 255 - .17) / .53 * 255))))
     out = ImageChops.subtract(tone, dots).point(lambda v: 255 if v > 0 else 0)
-    out = ImageChops.lighter(out, s.point(lambda v: 255 if v > 178 else 0))
-    out = ImageChops.darker(out, s.point(lambda v: 0 if v < 51 else 255)).filter(ImageFilter.GaussianBlur(.6))
+    out = ImageChops.lighter(out, s.point(lambda v: 255 if v > 190 else 0))
+    out = ImageChops.darker(out, s.point(lambda v: 0 if v < 43 else 255)).filter(ImageFilter.GaussianBlur(.6))
     edge = ImageChops.subtract(g.filter(ImageFilter.GaussianBlur(4)), g.filter(ImageFilter.GaussianBlur(1)))
     out = ImageChops.multiply(out, edge.point(lambda v: 255 - max(0, min(255, v * 9 - 64))))
+    out = out.point(lambda v: 11 + v * 128 // 255)
     small = ImageChops.difference(g.filter(ImageFilter.GaussianBlur(4)), g.filter(ImageFilter.GaussianBlur(14))).resize((40, 40), Image.BOX)
     px = list(small.getdata())
     best = max(((sum(px[y * 40 + x] for y in range(b, b + 10) for x in range(a, a + 20)) * (1 - .012 * abs(a - 10)) * (1 - .012 * abs(b - 8)), a, b)
@@ -72,8 +74,8 @@ def ink(url):
 
 CSS = """@font-face{font-family:Bangers;src:url("file://%(f)s/Bangers-Regular.ttf")}@font-face{font-family:Sfx;src:url("file://%(f)s/ReggaeOne-sfx.ttf")}
 @font-face{font-family:Anton;src:url("file://%(f)s/Anton-Regular.ttf")}@font-face{font-family:Kreon;src:url("file://%(f)s/Kreon.ttf");font-weight:300 700}
-*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden}body{position:relative;background:#fbf8f0}
-.a{position:absolute;white-space:nowrap}img{display:block}""" % {"f": FONTS}
+*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden}body{position:relative;background:%(bg)s}
+.a{position:absolute;white-space:nowrap}img{display:block}""" % {"f": FONTS, "bg": INK}
 doc = lambda body: "<!doctype html><html><head><meta charset='utf-8'><style>" + CSS + "</style></head><body>" + body + "</body></html>"
 svg = lambda s: "<svg class='a' style='inset:0' width='1080' height='1350'>%s</svg>" % s
 
@@ -103,9 +105,9 @@ def panel(pts, art, wide, x, y):
     wide = max(wide, w, h)
     left, top = min(0, max(w - wide, w / 2 - x * wide)), min(0, max(h - wide, h / 2 - y * wide))
     clip = ",".join("%dpx %dpx" % (a - x0, b - y0) for a, b in pts)
-    return ("<div class='a' style=\"left:%dpx;top:%dpx;width:%dpx;height:%dpx;clip-path:polygon(%s);background:#fff url('%s') %dpx %dpx/%dpx %dpx no-repeat\"></div>"
+    return ("<div class='a' style=\"left:%dpx;top:%dpx;width:%dpx;height:%dpx;clip-path:polygon(%s);background:#0b0b0e url('%s') %dpx %dpx/%dpx %dpx no-repeat\"></div>"
             % (x0, y0, w, h, clip, art, left, top, wide, wide)
-            + svg("<polygon points='%s' fill='none' stroke='#000' stroke-width='8'/>" % " ".join("%d,%d" % p for p in pts)))
+            + svg("<polygon points='%s' fill='none' stroke='#ece6d8' stroke-width='5'/>" % " ".join("%d,%d" % p for p in pts)))
 
 
 def text(t, x, y, w, px, font, color, extra="", center=True):
@@ -127,18 +129,18 @@ def title(t, x, y, w, px, color):
 
 def card(img, x, y, w):
     h = int(w * 1.4577)
-    return ("<div class='a' style='left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 7px #000,0 0 0 15px #fff,0 0 0 20px #000'>"
+    return ("<div class='a' style='left:%dpx;top:%dpx;width:%dpx;height:%dpx;border-radius:14px;overflow:hidden;background:#141418;box-shadow:0 0 0 6px #000,0 0 0 11px #ece6d8,0 0 0 18px #000,0 0 60px 26px #000'>"
             "<img style='width:100%%;height:100%%;object-fit:contain' src='%s'></div>" % (x, y, w, h, esc(img)))
 
 
 def slide(i, r, then_day, now_day, img, art):
     up = r["percent"] > 0
-    bg, fg = ("#fff", "#000") if up else ("#0b0b0d", "#fff")
+    bg, fg = INK, PAPER
     src, fx, fy = art
     if up:
-        back = rays(735, 690, 470, 150, i + 3)
+        back = "<g fill='#4a4a54'>" + rays(735, 690, 470, 150, i + 3) + "</g>"
     else:
-        back = "".join("<rect x='%d' y='200' width='%d' height='%d' fill='#fff'/>" % (22 + k * 9, random.Random(k).choice([2, 3, 5]), random.Random(k * 7).randint(180, 760))
+        back = "".join("<rect x='%d' y='200' width='%d' height='%d' fill='#3c3c46'/>" % (22 + k * 9, random.Random(k).choice([2, 3, 5]), random.Random(k * 7).randint(180, 760))
                        for k in range(116))
     name, sub = parts(r)
     big = pct(r)
@@ -148,16 +150,16 @@ def slide(i, r, then_day, now_day, img, art):
         + "<div class='a' style='inset:0;clip-path:polygon(22px 280px,1058px 214px,1058px 1328px,22px 1328px);background:%s'>%s</div>" % (bg, svg(back))
         + "<div class='a' style=\"left:46px;top:308px;width:330px;height:520px;font:150px/1 Sfx;writing-mode:vertical-rl;color:%s;-webkit-text-stroke:16px %s;paint-order:stroke fill;transform:rotate(%ddeg)\">%s</div>"
         % (fg, bg, -5 if up else 4, "ドン!!" if up else "ガーン")
-        + svg("<path d='M236 800L300 730L262 806Z' fill='#fff' stroke='#000' stroke-width='6'/><ellipse cx='214' cy='852' rx='166' ry='80' fill='#fff' stroke='#000' stroke-width='6'/>"
-              + burst(222, 1072, 176, 126, 17, i + 5, RED if up else "#fff", fg))
-        + text(money(r["before"]), 64, 802, 300, 62, "Bangers", "#000") + text(then_day.upper(), 64, 868, 300, 28, "Bangers", "#555")
-        + text(money(r["now"]), 104, 1000 + (96 - size(money(r["now"]), "Bangers-Regular.ttf", 96, 236)) // 2, 236, 96, "Bangers", "#fff" if up else RED) + text(now_day.upper(), 78, 1098, 288, 34, "Bangers", "#fff" if up else RED)
-        + "<div class='a' style='left:26px;right:26px;top:1168px;height:156px;background:%s;border-top:8px solid #000'></div>" % ("#fff" if up else "#000")
+        + svg("<path d='M236 800L300 730L262 806Z' fill='#1d1d23' stroke='#ece6d8' stroke-width='5'/><ellipse cx='214' cy='852' rx='166' ry='80' fill='#1d1d23' stroke='#ece6d8' stroke-width='5'/>"
+              + burst(222, 1072, 176, 126, 17, i + 5, RED if up else "#1d1d23", fg if up else RED))
+        + text(money(r["before"]), 64, 802, 300, 62, "Bangers", PAPER) + text(then_day.upper(), 64, 868, 300, 28, "Bangers", "#a9a498")
+        + text(money(r["now"]), 104, 1000 + (96 - size(money(r["now"]), "Bangers-Regular.ttf", 96, 236)) // 2, 236, 96, "Bangers", "#fff" if up else "#ff4d64") + text(now_day.upper(), 78, 1098, 288, 34, "Bangers", "#fff" if up else "#ff4d64")
+        + "<div class='a' style='left:26px;right:26px;top:1168px;height:156px;background:#000;border-top:5px solid #ece6d8'></div>"
         + text(big, 46, 1168, 360, 156, "Bangers", RED, "height:156px;line-height:156px;-webkit-text-stroke:10px %s;paint-order:stroke fill;" % fg, center=False)
         + title(name.upper(), 434, 1182, 600, 60, fg)
         + text(sub.upper(), 436, 1252, 598, 25, "Anton", fg, "letter-spacing:.3px;", center=False)
         + text("TCGplayer market price, this exact printing. A guide, not advice.", 436, 1290, 598, 21, "Kreon", fg, center=False)
-        + svg("<polygon points='22,280 1058,214 1058,1328 22,1328' fill='none' stroke='#000' stroke-width='8'/>")
+        + svg("<polygon points='22,280 1058,214 1058,1328 22,1328' fill='none' stroke='#ece6d8' stroke-width='5'/>")
         + card(img, 458, 300, 566))
 
 
@@ -172,14 +174,14 @@ def cover(rows, now_day, img_for, art):
     key = lambda r: id(r)
     out = "".join(panel(q, art[key(r)][0], 10, .5, .4) for q, r in list(zip(left, fill(ups[:3]))) + list(zip(right, fill(downs[:3]))))
     return doc(
-        "<div class='a' style='left:0;top:0;width:1080px;height:232px;background:%s'></div>" % RED
-        + text("MARKET WATCH", 30, 0, 1010, 230, "Bangers", "#fff", "height:232px;line-height:232px;-webkit-text-stroke:18px #000;paint-order:stroke fill;")
-        + out + "<div class='a' style='inset:0;clip-path:polygon(278px 246px,802px 246px,802px 1140px,278px 1140px);background:#fff'>%s</div>" % svg(rays(540, 690, 330, 120, 4))
+        "<div class='a' style='left:0;top:0;width:1080px;height:232px;background:#8f0a20'></div>"
+        + text("MARKET WATCH", 30, 0, 1010, 230, "Bangers", PAPER, "height:232px;line-height:232px;-webkit-text-stroke:18px #000;paint-order:stroke fill;")
+        + out + "<div class='a' style='inset:0;clip-path:polygon(278px 246px,802px 246px,802px 1140px,278px 1140px);background:#0b0b0e'>%s</div>" % svg("<g fill='#4a4a54'>" + rays(540, 690, 330, 120, 4) + "</g>")
         + card(img_for(top), 284, 270, 512)
         + "<div class='a' style='left:18px;right:18px;top:1156px;height:176px;background:#000'></div>"
-        + text(pct(top), 46, 1156, 420, 178, "Bangers", RED, "height:176px;line-height:176px;-webkit-text-stroke:12px #fff;paint-order:stroke fill;", center=False)
-        + title(parts(top)[0].upper(), 500, 1166, 540, 76, "#fff")
-        + text("YU-GI-OH! PRICES · %s" % now_day.upper(), 502, 1250, 540, 38, "Bangers", "#ffd400", center=False)
+        + text(pct(top), 46, 1156, 420, 178, "Bangers", RED, "height:176px;line-height:176px;-webkit-text-stroke:10px #ece6d8;paint-order:stroke fill;", center=False)
+        + title(parts(top)[0].upper(), 500, 1166, 540, 76, PAPER)
+        + text("YU-GI-OH! PRICES · %s" % now_day.upper(), 502, 1250, 540, 38, "Bangers", "#e0b43a", center=False)
         + text("TCGplayer market price", 502, 1296, 540, 21, "Kreon", "#ddd", center=False))
 
 
