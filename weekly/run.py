@@ -3,12 +3,15 @@
 Owner, 2026-12-14: "i want them to be auto build and i mean everything without my interference please because there is
 too much to be able to track and i am very limited" + "i want it to happen without my mac being awake".
 
-Builds next week's Deck List reels + the Top 10 Decks reel for their slots (New York time), checks them, uploads the
+DAY BY DAY since 2026-12-24 (owner: "Monday morning, you will build Monday's reels, and then Tuesday you will build Tuesday"):
+each reel is made on its own day (slots.build_from), never a week at once. WEEK=<monday> by hand still builds that whole week.
+
+Builds the Deck List reels + the Top 10 Decks reel for their slots (New York time), checks them, uploads the
 mp4 to the release "reels" and adds them to data/scheduled_reels.json exactly like ~/Treasure Map/queue_reel.py does
 (same fields; the bot posts them). Only what is missing is built (safe to run many times).
 
-    python3 weekly/run.py due                 -> "yes" when a build should start now (Fri-Sun, next week has empty slots,
-                                                 no attempt in the last 3 h; FORCE=1 = always)
+    python3 weekly/run.py due                 -> "yes" when a build should start now (a reel of today is still missing,
+                                                 no attempt in the last 90 min; FORCE=1 = always)
     python3 weekly/run.py plan [--week D]     -> the missing slots as JSON (for the workflow matrix)
     python3 weekly/run.py build '<job json>'  -> build, check, upload, queue one slot
     python3 weekly/run.py report              -> saves data/weekly_build.json (the watchdog reads it)
@@ -84,9 +87,12 @@ def load(rel, default):
     return json.loads(text) if rel.endswith(".json") else text
 
 
-def next_monday(today):
-    """Fri-Sun: next week. Monday: this week (catch-up for anything still empty)."""
-    return today if today.weekday() == 0 else today + dt.timedelta(days=(7 - today.weekday()) % 7 or 7)
+def days_to_build(week=None):
+    """The dates to look at: today and tomorrow (tomorrow only for a morning slot), or the whole week asked for by hand."""
+    if week:
+        return [dt.date.fromisoformat(week) + dt.timedelta(days=n) for n in range(7)]
+    today = now_ny().date()
+    return [today, today + dt.timedelta(days=1)]
 
 
 def filled(queue, at, kind):
@@ -133,19 +139,21 @@ def _op_has_list(code, state):
 
 
 def plan(week=None):
-    today = now_ny().date()
-    monday = dt.date.fromisoformat(week) if week else next_monday(today)
+    days = days_to_build(week)
+    monday = days[0] - dt.timedelta(days=days[0].weekday())
     queue = load(QUEUE_REL, [])
     state = load(STATE_REL, {})
     log = load(LOG_REL, "")
     jobs, cats, skipped_now = [], None, {}
     taken = {"ygo": [], "op": []}
-    for wd, hm, kind in SLOTS:
-        day = monday + dt.timedelta(days=wd)
+    for day, hm, kind in [(d, hm, kind) for d in days for wd, hm, kind in SLOTS if wd == d.weekday()]:
         at = f"{day.isoformat()} {slot_times.at(day.isoformat(), hm)}"  # 7 AM slots at 7 PM during the test
         if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(hours=2):
             continue
-        job = {"id": f"{day.isoformat()}-{kind}", "at": at, "date": day.isoformat(), "kind": kind, "game": game_of(kind, monday)}
+        if not week and now_ny() < slot_times.build_from(dt.datetime.fromisoformat(at).replace(tzinfo=NY)):
+            continue  # not its day yet
+        job = {"id": f"{day.isoformat()}-{kind}", "at": at, "date": day.isoformat(), "kind": kind,
+               "game": game_of(kind, day - dt.timedelta(days=day.weekday()))}
         if kind == "top10":
             # the ranking counts the 7 days up to Monday: build it from Sunday (NY) on, so the weekend's events count
             if now_ny().date() < day - dt.timedelta(days=1) and os.environ.get("ONLY", "").find("top10") < 0:
@@ -181,7 +189,7 @@ def plan(week=None):
         push_files({STATE_REL: sk}, "Weekly build: starters with no checkable decklist skipped")
     # voices: female one time, male the next (owner 2026-12-13), random within the gender, in posting order
     g = last_gender(log)
-    rng = random.Random(monday.isoformat())
+    rng = random.Random(days[0].isoformat())
     for job in jobs:
         g = "M" if g == "F" else "F"
         job["voice"] = rng.choice(VOICES[g])
@@ -192,11 +200,9 @@ def due():
     if os.environ.get("FORCE") == "1":
         return True
     now = now_ny()
-    if now.weekday() not in (4, 5, 6, 0):
-        return False
     status = load(STATUS_REL, {})
     last = status.get("last_start")
-    if last and (now - dt.datetime.fromisoformat(last)).total_seconds() < 3 * 3600:
+    if last and (now - dt.datetime.fromisoformat(last)).total_seconds() < 90 * 60:
         return False
     try:
         _, jobs = plan()
@@ -513,7 +519,7 @@ def rulings_bank():
 
 
 def report(monday=None, results=None):
-    """data/weekly_build.json for the watchdog: when the build last ran and what is still empty next week."""
+    """data/weekly_build.json for the watchdog: when the build last ran and which reel that should be made by now is still missing."""
     monday_d, missing = plan(monday)
     status = {"last_run": now_ny().isoformat(timespec="minutes"), "week": monday_d.isoformat(),
               "missing": [f"{j['at']} {j['kind']}" + (f" {j['code']}" if j.get("code") else "") for j in missing],
@@ -548,7 +554,7 @@ if __name__ == "__main__":
     elif cmd == "plan":
         only = os.environ.get("ONLY", "").strip()
         if re.fullmatch(r"idea-\d{1,6}", only):
-            monday, jobs = next_monday(now_ny().date()), [{"id": only, "kind": "idea-sample", "at": "", "date": "", "game": "", "voice": ""}]
+            monday, jobs = now_ny().date(), [{"id": only, "kind": "idea-sample", "at": "", "date": "", "game": "", "voice": ""}]
         else:
             monday, jobs = plan(week)
         if only:

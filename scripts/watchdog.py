@@ -138,26 +138,24 @@ def problems(now):
     # late timed reels.
     found += _more(now, today, hm, reels, TT_START)
     found += _weekly_build(now, reels)
-    for ahead in range(3):  # today and the next 2 days: warns early so there is time to make it
+    for ahead in range(2):  # reels are made on their own day (owner, 2026-12-24), so only a slot that posts within 5 hours counts
         day = now + timedelta(days=ahead)
-        slot, date = DECK_SLOTS.get(day.weekday()), day.strftime("%Y-%m-%d")
-        if slot and not any(r.get("at", "").startswith(date) and "deck list" in r.get("label", "").lower() for r in reels):
-            found.append(("deck-" + date, "no Deck List reel is queued for %s %s (%s)" % (day.strftime("%a %b %-d"), slot.split(" ", 2)[0] + " " + slot.split(" ", 2)[1], slot.split(" ", 2)[2])))
-        slot = slot and slot_times.words(date, slot)
-        ideas = IDEA_SLOTS.get(day.weekday(), [])
-        for hour, word, what in ([ideas] if isinstance(ideas, tuple) else ideas):
-            if date >= IDEAS_FROM and not any(r.get("at", "").startswith(date) and word in r.get("label", "").lower() for r in reels):
-                found.append(("idea-%s-%s" % (date, hour), "no %s reel is queued for %s" % (slot_times.words(date, what), day.strftime("%a %b %-d"))))
+        date = day.strftime("%Y-%m-%d")
+        slot, ideas = DECK_SLOTS.get(day.weekday()), IDEA_SLOTS.get(day.weekday(), [])
+        plan = [("deck-" + date, "deck list", slot, "Deck List")] if slot else []
+        plan += [("idea-%s-%s" % (date, hour), word, what, "") for hour, word, what in ([ideas] if isinstance(ideas, tuple) else ideas)]
+        for key, word, what, kind in plan:
+            at = date + " " + slot_times.at(date, "07:00" if what.startswith("7 AM") else "14:00")
+            left = (datetime.strptime(at, "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo) - now).total_seconds() / 3600
+            if -12 < left <= 5 and not any(r.get("at", "").startswith(date) and word in r.get("label", "").lower() for r in reels):
+                found.append((key, "today's reel is not made yet: %s %s (%s)%s" % (kind, slot_times.words(date, what), day.strftime("%a %b %-d"), _build_why())))
     return found
 
 
 def _weekly_build(now, reels):
     """GitHub workflow "weekly-build" (weekly/run.py, 2026-12-14; owner: "anything we do will be under watchdog watch").
-    From Saturday noon (New York): every Deck List slot of next week must be queued; from Sunday 6 PM also the
-    Top 10 Decks (both games, 2026-12-15). Since 2026-12-15 also the 5 weekly idea reels it builds (Read It Again,
-    Weekend Events, 4 Rules, Holos Under $5, After Launch), and every day: the researched rulings bank must hold at least
-    4 more weeks (data/weekly_build.json "rulings_bank", written by the build). Says which slots are empty and why."""
-    wd, hm = now.weekday(), now.hour * 100 + now.minute
+    Empty slots are checked in _more() on the day itself (reels are made day by day since 2026-12-24). Here, every day: the
+    researched rulings bank must hold at least 4 more weeks (data/weekly_build.json "rulings_bank", written by the build)."""
     found = []
     bank = _read("weekly_build.json").get("rulings_bank") or {}
     if bank and bank.get("weeks_left", 99) < 4:
@@ -208,28 +206,13 @@ def _weekly_build(now, reels):
                 if b > 0 and n > 0 and (n / b > 4 or b / n > 4):
                     found.append(("glitch-mw-%s-%s" % (name, part["made"]), "today's %s Market Watch has a fake-looking price move: %s $%.2f -> $%.2f"
                                   % (name, m.get("name", "?")[:60], b, n)))
-    if not ((wd == 5 and hm >= 1200) or wd == 6):
-        return found
-    monday = (now + timedelta(days=7 - wd)).date()
-    slots = [(0, "07:00", "deck list"), (1, "14:00", "deck list"), (2, "07:00", "deck list"), (3, "14:00", "deck list"),
-             (4, "07:00", "deck list"), (5, "07:00", "deck list"),
-             (1, "07:00", "read it again"), (4, "14:00", "weekend events"), (5, "14:00", "4 rules"),
-             (6, "07:00", "holos under"), (6, "14:00", "after launch")]
-    if wd == 6 and hm >= 1800:
-        slots.append((0, "14:00", "top 10 decks"))
-    empty = []
-    for d, t, word in slots:
-        t = slot_times.at((monday + timedelta(days=d)).isoformat(), t)
-        at = "%s %s" % ((monday + timedelta(days=d)).isoformat(), t)
-        if not any(r.get("at") == at and r.get("label", "").lower().startswith(word) for r in reels):
-            empty.append("%s %s" % ((monday + timedelta(days=d)).strftime("%a"), t))
-    if not empty:
-        return found
+    return found
+
+
+def _build_why():
     st = _read("weekly_build.json")
-    why = "; ".join(sorted({r.get("why", "") for r in st.get("results", []) if not r.get("ok") and r.get("why")}))[:300]
-    last = st.get("last_run", "never")
-    return found + [("weekly-build-" + monday.isoformat(), "the weekly build left next week's %s empty (last build run: %s%s)"
-                     % (", ".join(empty), last, "; " + why if why else ""))]
+    why = "; ".join(sorted({r.get("why", "") for r in st.get("results", []) or [] if not r.get("ok") and r.get("why")}))[:300]
+    return ", last build run: %s%s" % (st.get("last_run", "never"), "; " + why if why else "")
 
 
 def _ago(stamp, now):
