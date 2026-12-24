@@ -283,6 +283,9 @@ def _add(kind, caption, draw, count=1):
     # Never queue the same post twice (2026-12-20: a 2nd bot run queued the Pride and Soul card sheet and the Climax
     # tracker again, word for word, minutes after they went live). Same kind + same caption = already queued or posted.
     caption = no_credit(caption)
+    if kind != "photo":
+        import reel_check
+        caption = reel_check.english(caption)  # a Japanese name never holds a post (owner, 2026-12-24)
     if any(i["id"].split("-", 2)[-1].rstrip("abcdefghij") == kind and _plain(i) == caption[:2000] for i in _load()):
         print("Social: same %s post is already queued or posted, so nothing was queued." % kind)
         return []  # [] = already there (callers treat it as done); None = could not be made
@@ -1045,6 +1048,8 @@ def check(item):
         return
     try:
         import reel_check
+        if reel_check._kind(item) != "photo":
+            item["caption"] = reel_check.english(item.get("caption", ""))
         found, notes = reel_check.picture_faults(item, SITE)
     except Exception as error:
         print("Picture check: %s could not be checked (%s)." % (item["id"], type(error).__name__))

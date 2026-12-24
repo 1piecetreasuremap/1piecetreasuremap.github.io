@@ -216,6 +216,22 @@ JUNK = re.compile(r"\ufffd|\b(?:undefined|NaN|null)\b|\(None\)|\{\w*\}")
 MOVE = re.compile(r"\$([\d,]+\.\d\d) → \$([\d,]+\.\d\d) \(([+-]\d+)%\)")
 
 
+NOT_ENGLISH = "[\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\uff00-\uffef\u25b3]"
+
+
+def english(text):
+    """The same text without Japanese, Chinese or Korean letters, line by line. A line with nothing else in it stays as it is.
+    Owner, 2026-12-24: a card with a Japanese name is fixed and posted by itself, never put on hold and never asked about."""
+    out = []
+    for line in (text or "").split("\n"):
+        if FOREIGN.search(line):
+            new = re.sub(NOT_ENGLISH + "+", " ", re.sub(r"[(\[][^()\[\]A-Za-z0-9]*[)\]]", " ", line))
+            new = re.sub(r"([(\[])\s+", r"\1", re.sub(r"\s+([)\],.:])", r"\1", re.sub(r"\s{2,}", " ", new))).strip()
+            line = new if re.search(r"[A-Za-z]{2}", new) else line
+        out.append(line)
+    return "\n".join(out)
+
+
 def _kind(item):
     return re.sub(r"[^a-z-]", "", item.get("id", "").split("-", 2)[-1])
 
@@ -235,8 +251,6 @@ def caption_faults(caption, kind, pictures):
     for l in lines:
         if JUNK.search(l):
             bad("broken text: %s" % l[:80])
-        elif kind != "photo" and FOREIGN.search(l):
-            bad("a name is not in English: %s" % l[:80])
         elif _open_brackets(l):
             bad("a name is cut off: %s" % l[:80])
     if kind == "photo":

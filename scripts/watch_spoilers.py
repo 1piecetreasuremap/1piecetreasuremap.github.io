@@ -64,6 +64,7 @@ MAX_POSTS_PER_RUN = 2
 # New cards of one set go out together, then the set tracker right behind them (owner, 2026-12-22: Raise Moon went card,
 # tracker, card, and the right tracker 4 hours later). The bot looks every 10 min: a look with nothing new = post.
 MORE_MINUTES = 8         # a set whose newest card is younger than this waits for the next look
+TEXT_MINUTES = 90        # a ready card waits this long for a card of its set whose English text is being made (owner, 2026-12-24)
 MOST_MINUTES = 30        # never longer than this after the set's first waiting card
 LIST_MINUTES = 60        # the tracker waits this long for the set list to show every card just posted
 MAX_POSTS_PER_DAY = 6    # leaves room under Instagram's daily limit for Market Watch, reels and pulls
@@ -567,6 +568,31 @@ def _age(stamp):
 def _set_of(card):
     """One key per set, whatever the source calls it: the printing number's first part."""
     return (card["game"], card["number"].split("-")[0] if "-" in (card.get("number") or "") else card.get("set", ""))
+
+
+def in_english(card):
+    """The card with an English name only: Claude's translated name first, else the name without its Japanese part, else its number
+    (owner, 2026-12-24: "You could have just translated the way it is and just posted it without any delay")."""
+    import op_lists
+    import reel_check
+    name = card["name"]
+    if reel_check.FOREIGN.search(name):
+        key = ("ygo:" if card.get("game") == "ygo" else "") + card.get("number", "")
+        name = reel_check.english(op_lists._read(op_lists.DONE, {}).get(key, {}).get("name") or name)
+        if reel_check.FOREIGN.search(name):
+            name = reel_check.english(card["name"])
+        if reel_check.FOREIGN.search(name):
+            name = card.get("number") or name
+    sheet = {k: v.replace("\u25b3", "") if isinstance(v, str) else v for k, v in (card.get("sheet") or {}).items()}
+    return dict(card, name=name, **({"sheet": sheet} if sheet else {}))
+
+
+def text_coming(pending, ready):
+    """Sets with a ready card AND a card found with it whose English text is still being made: they go out as one post
+    (2026-12-24: two cards found at 8:10 AM went out an hour apart). Never longer than TEXT_MINUTES."""
+    young = {_set_of(c) for c in pending if not c.get("sheet") and not c.get("quiet") and _age(c.get("since")) < TEXT_MINUTES}
+    old = {_set_of(c) for c in ready if _age(c.get("since")) >= TEXT_MINUTES}
+    return young - old
 
 
 def holding(ready):
@@ -1306,7 +1332,7 @@ def check(yes):
     ready = [c for c in state["pending"] if c.get("sheet") and not looks_like_back(c)]  # both games: card sheet only
     short = {c["set"] for c in state["pending"] if c.get("file") and c not in ready}  # cards cut from one picture post together
     ready = [c for c in ready if not (c.get("file") and c["set"] in short)]
-    wait = holding(ready)
+    wait = holding(ready) | (text_coming(state["pending"], ready) & {_set_of(c) for c in ready})
     for game, name in sorted(wait):
         print("Spoilers: %s waits one more look, so its cards go out together." % name)
     ready = [c for c in ready if _set_of(c) not in wait]
@@ -1318,14 +1344,14 @@ def check(yes):
         if made >= MAX_POSTS_PER_RUN or posted_today(state) >= MAX_POSTS_PER_DAY:
             break
         try:
-            queue(cards)
+            queue([in_english(c) for c in cards])
         except Exception as error:  # a broken picture: the cards wait, nothing half-posted
             print("Spoilers: could not make the post (%s), will try again." % error)
             continue
         done = {c["key"] for c in cards}
         state = load()
         state["pending"] = [c for c in state["pending"] if c["key"] not in done]
-        state["names"] = sorted(set(state.get("names", [])) | {c["name"].lower() for c in cards if c["game"] == "ygo"})
+        state["names"] = sorted(set(state.get("names", [])) | {n.lower() for c in cards if c["game"] == "ygo" for n in (c["name"], in_english(c)["name"])})
         state["numbers"] = sorted(set(state.get("numbers", [])) | {c["number"] for c in cards if c["game"] == "ygo" and c.get("number")})
         state.setdefault("posted", []).append(today.isoformat())
         save(state)  # saved after each post so a failure never repeats one
