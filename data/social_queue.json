@@ -1354,13 +1354,17 @@
   "images": [
    "posts/20261224-142214-spoiler-v2.jpg"
   ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nZenet Swt Sth (PASO-JP063)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nZenet Swt Sth (PASO-JP063)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohcommunity #yugiohcards",
   "made": "20261224-142214",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
-  "tries": 0
+  "kit": true,
+  "tries": 0,
+  "trend_tags": [
+   "yugiohcommunity",
+   "yugiohcards"
+  ]
  },
  {
   "id": "20261224-142315-tracker",
