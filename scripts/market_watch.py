@@ -145,7 +145,7 @@ def maybe_post():
     else:
         print("Market watch: no big moves today." if state["prices"] else "Market watch: saved the first prices to compare tomorrow.")
     weekly(state, prices, names, stamp)
-    state.update(updated=stamp, prices=prices)
+    state.update(updated=stamp, prices=prices, look=social.LOOK.get("op", ""))  # "old" = the Bounty Wall look failed, the watchdog tells
     save(state)
 
 

@@ -1,175 +1,89 @@
-"""Bounty board: wanted posters for new members and for bounty rank-ups.
-
-Runs from the hourly bot. Each counted message adds 1,000,000 berries; only one message a
-minute per member counts. Ranks are poster words only, never server roles.
-"""
-import hashlib
-import hmac
-import json
+"""The Bounty Wall look for the daily One Piece Market Watch pictures (owner picked it 2026-12-24): a dark wall of old
+bounty posters (our own design and invented pirates, assets/bounty), the day's card on the front poster, price = bounty,
+green = up, red = down. pages() gives the HTML pages; render.py photographs them. If anything here fails,
+social.queue_market falls back to the old look and the watchdog says so ("op-bounty")."""
+import base64
 import os
-import tempfile
-from datetime import datetime, timezone
+import re
 
-import bot
+from manga import FONTS, esc, money, pct, size
 
-STATE = os.path.join(bot.DATA, "bounty.json")
-BOARD = "1577823128577376266"    # bounty-board
-WELCOME = "1575586578179301518"  # welcome
-SKIP = {BOARD}
-PER_MESSAGE = 1000000
-COOLDOWN = 60  # seconds
-RANKS = [(10, "Rookie"), (50, "Notorious"), (150, "Supernova"), (400, "Warlord"), (1000, "Emperor"), (3000, "Legend")]
-MAX_PAGES = 20  # per channel per run
+ART = os.path.abspath(os.path.join(FONTS, "..", "bounty"))
+INK, GREEN, RED = "#22120a", "#0f7a3b", "#b3152b"
+FILES = {"Rye": "Rye-Regular.ttf", "Anton": "Anton-Regular.ttf", "Kreon": "Kreon.ttf"}
+PRINTING = re.compile(r"art|parallel|manga|gold|silver|foil|\bsp\b|\btr\b|promo|reprint|pre-?release|tournament|winner|champion|box|pack|"
+                      r"collection|edition|vol|stamp|anniversary|event|judge|wanted|textured|jolly|full|super|store|regional|participa", re.I)
+CSS = "".join("@font-face{font-family:%s;src:url('file://%s/%s')}" % (k, FONTS, v) for k, v in FILES.items()) + (
+    "*{margin:0;box-sizing:border-box}html,body{width:1080px;height:1350px;overflow:hidden}body{position:relative;background:#120a06}.a{position:absolute;white-space:nowrap}")
 
 
-def key(user_id):
-    """A scrambled code per member, so the public data file never holds who anyone is."""
-    secret = os.environ.get("DISCORD_TOKEN", "").encode()
-    return hmac.new(secret, str(user_id).encode(), hashlib.sha256).hexdigest()[:20]
+def data(name):  # inside the page, so the picture upscaler spends its time on the cards only
+    with open(os.path.join(ART, name), "rb") as f:
+        return "data:image/jpeg;base64," + base64.b64encode(f.read()).decode()
 
 
-def snowflake_time(sid):
-    return ((int(sid) >> 22) + 1420070400000) / 1000.0
+def parts(r):
+    """("Mr.3 (Galdino)", "Full Art · ST38-011"): what tells the printing goes on the small line, a nickname stays in the name."""
+    name, number = r["name"], (r.get("number") or "").strip()
+    if number:
+        name = re.sub(r"\s+-\s+%s\b" % re.escape(number), "", name)
+    name, _, edition = name.partition(" · ")
+    small = [edition] if edition else []
+    for whole, tag in re.findall(r"(\(([^()]*)(?:\)|$))", name):
+        tag = re.split(r"\s+-", tag.strip())[0]
+        if re.fullmatch(r"[\d/ -]*", tag):  # only the card number again
+            name = name.replace(whole, " ")
+        elif PRINTING.search(tag) or not whole.endswith(")"):
+            name = name.replace(whole, " ")
+            small.append(tag if len(tag) <= 30 else tag[:30].rsplit(" ", 1)[0].rstrip(" -") + "…")
+    name = re.sub(r"(?<=[^\s(])\(", " (", re.sub(r"\s+", " ", name)).strip(" -")
+    return name or r["name"], " · ".join(small + ([number] if number else []))
 
 
-def now_snowflake():
-    return str(int((datetime.now(timezone.utc).timestamp() * 1000 - 1420070400000)) << 22)
+def text(t, x, y, w, px, font, color, extra=""):
+    return "<div class='a' style=\"left:%dpx;top:%dpx;width:%dpx;font:%dpx/1.12 %s;color:%s;%s\">%s</div>" % (
+        x, y, w, size(t, FILES[font], px, w, 14), font, color, extra, esc(t))
 
 
-def rank_of(count):
-    name = None
-    for need, title in RANKS:
-        if count >= need:
-            name = title
-    return name
+def title(t, x, y, w, px, h):
+    """The card name in a space h tall: one line, or two when one line would be too small to read."""
+    fit = lambda s, p: size(s, FILES["Rye"], p, w, 14)
+    p = fit(t, px)
+    if p >= px * .55 or " " not in t:
+        return text(t, x, y + (h - int(p * 1.12)) // 2, w, px, "Rye", INK, "text-align:center;")
+    ws = t.split()
+    k = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:]))))
+    a, b = " ".join(ws[:k]), " ".join(ws[k:])
+    p = min(fit(a, 46), fit(b, 46))
+    top = y + (h - int(p * 2.1)) // 2
+    return text(a, x, top, w, p, "Rye", INK, "text-align:center;") + text(b, x, top + int(p * 1.05), w, p, "Rye", INK, "text-align:center;")
 
 
-def load():
-    try:
-        with open(STATE, encoding="utf-8") as handle:
-            return json.load(handle)
-    except FileNotFoundError:
-        return {}
+def poster(r, i, wall, paper, img, then_day, now_day, cover=False):
+    up = r["percent"] > 0
+    color = GREEN if up else RED
+    name, small = parts(r)
+    line = lambda y: "<div class='a' style='left:222px;top:%dpx;width:636px;height:5px;background:%s'></div>" % (y, INK)
+    head = "MARKET WATCH" if cover else "BOUNTY UP" if up else "BOUNTY DOWN"
+    body = (
+        "<div class='a' style=\"inset:0;background:url('%s') center/cover\"></div><div class='a' style='inset:0;transform:rotate(%ddeg)'>" % (wall, -2 if up else 2)
+        + "<div class='a' style=\"left:176px;top:36px;width:728px;height:1278px;background:url('%s') center/112%% 108%%;box-shadow:0 0 0 3px #0007,0 24px 70px 20px #000\"></div>" % paper
+        + text(head, 210, 54, 660, 136, "Rye", INK if cover else color, "text-align:center;")
+        + "<div class='a' style='left:292px;top:196px;width:496px;height:692px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 14px #140c08'>"
+          "<img style='display:block;width:100%%;height:100%%;object-fit:contain' src='%s'></div>" % esc(img)
+        + title(name, 216, 904, 648, 82, 98) + line(1006)
+        + text(money(r["now"]), 220, 1014, 370, 124, "Rye", INK)
+        + text("WAS %s · %s" % (money(r["before"]), then_day.upper()), 224, 1170, 380, 38, "Anton", INK)
+        + "<div class='a' style='left:602px;top:1034px;width:262px;height:140px;background:%s;border:6px double #fff;border-radius:18px;transform:rotate(-6deg);box-shadow:0 6px 14px #0007'></div>" % color
+        + text(pct(r), 614, 1044, 238, 112, "Anton", "#fff", "text-align:center;height:120px;line-height:120px;transform:rotate(-6deg);")
+        + text("ONE PIECE CARD PRICES · %s" % now_day.upper() if cover else " · ".join(x for x in (small, now_day) if x), 224, 1222, 632, 32, "Anton", color)
+        + text("TCGplayer market price, this exact printing. A guide, not advice.", 224, 1266, 632, 24, "Kreon", INK) + "</div>")
+    return "<!doctype html><html><head><meta charset='utf-8'><style>" + CSS + "</style></head><body>" + body + "</body></html>"
 
 
-def save(state):
-    with open(STATE + ".tmp", "w", encoding="utf-8") as handle:
-        json.dump(state, handle, indent=1)
-    os.replace(STATE + ".tmp", STATE)
-
-
-def avatar(user):
-    if user.get("avatar"):
-        return "https://cdn.discordapp.com/avatars/%s/%s.png?size=512" % (user["id"], user["avatar"])
-    return "https://cdn.discordapp.com/embed/avatars/%d.png" % ((int(user["id"]) >> 22) % 6)
-
-
-def display(user, nick=None):
-    return (nick or user.get("global_name") or user.get("username") or "Pirate")[:32]
-
-
-def poster(channel, user, nick, bounty, stamp, top, text):
-    import server_art
-    path = os.path.join(tempfile.gettempdir(), "poster-%s.jpg" % user["id"])
-    if not server_art.render_poster(display(user, nick), avatar(user), bounty, stamp, path, top=top):
-        raise bot.BotError("The picture tool is missing.")
-    try:
-        bot.send_file(channel, path, text)
-    finally:
-        os.remove(path)
-
-
-def text_channels():
-    return [c for c in bot.channels() if c["type"] in (0, 5) and c["id"] not in SKIP]
-
-
-def count_messages(state, seen):
-    """Reads new messages in every channel the bot can see and adds up bounties.
-    seen collects this run's authors (kept in memory only) so posters can show them."""
-    people, last, ranked = state.setdefault("people", {}), state.setdefault("last", {}), []
-    for channel in text_channels():
-        after = last.get(channel["id"]) or state["since"]
-        for _ in range(MAX_PAGES):
-            try:
-                batch = bot.call("GET", "/channels/%s/messages?after=%s&limit=100" % (channel["id"], after))
-            except bot.BotError:
-                break  # a channel the bot cannot read
-            if not batch:
-                break
-            for m in sorted(batch, key=lambda m: int(m["id"])):
-                after = m["id"]
-                user = m["author"]
-                if user.get("bot") or m.get("webhook_id") or m.get("type") not in (0, 19):
-                    continue
-                k = key(user["id"])
-                seen[k] = user
-                p = people.setdefault(k, {"count": 0, "last": 0, "rank": None})
-                when = snowflake_time(m["id"])
-                if when - p["last"] < COOLDOWN:
-                    continue
-                p["last"] = when
-                p["count"] += 1
-                new = rank_of(p["count"])
-                if new and new != p["rank"]:
-                    p["rank"] = new
-                    ranked.append(k)
-            if len(batch) < 100:
-                break
-        last[channel["id"]] = after
-    return ranked
-
-
-def joins(state):
-    """New members since last time. Needs the Server Members Intent switched on."""
-    try:
-        members = bot.call("GET", "/guilds/%s/members?limit=1000" % bot.GUILD_ID)
-    except bot.BotError as error:
-        print("Bounty: cannot see members yet (%s). Turn on Server Members Intent." % error)
-        return []
-    humans = [m for m in members if not m["user"].get("bot")]
-    if "members" not in state:  # first time: everyone already here counts as known
-        state["members"] = sorted(key(m["user"]["id"]) for m in humans)
-        return []
-    known = set(state["members"])
-    new = [m for m in humans if key(m["user"]["id"]) not in known]
-    return new
-
-
-def run():
-    state = load()
-    if "since" not in state:
-        state["since"] = now_snowflake()  # counting starts now, nothing from before
-        save(state)
-    for member in joins(state):
-        user = member["user"]
-        try:
-            poster(WELCOME, user, member.get("nick"), 0, "Just joined the crew!", "NEW CREW MEMBER",
-                   "🏴‍☠️ A new pirate has joined the crew! Welcome aboard, **%s**." % display(user, member.get("nick")).replace("*", ""))
-        except bot.BotError as error:
-            print("Bounty: welcome poster failed: %s" % error)
-            break
-        state["members"] = sorted(set(state["members"]) | {key(user["id"])})
-        save(state)
-    pending = state.setdefault("pending", [])
-    seen = {}
-    pending += [u for u in count_messages(state, seen) if u not in pending]
-    save(state)
-    done = 0
-    for uid in list(pending):
-        p = state["people"][uid]
-        if uid not in seen:
-            continue  # posted when they next chat
-        try:
-            poster(BOARD, seen[uid], None, p["count"] * PER_MESSAGE, p["rank"], "DEAD OR ALIVE",
-                   "📜 **%s** is now a **%s**! New bounty: ฿%s" % (display(seen[uid]).replace("*", ""), p["rank"], "{:,}".format(p["count"] * PER_MESSAGE)))
-        except bot.BotError as error:
-            print("Bounty: rank poster failed, will retry: %s" % error)
-            break
-        pending.remove(uid)
-        done += 1
-        save(state)
-    print("Bounty: %d rank-up posters." % done)
-
-
-if __name__ == "__main__":
-    run()
+def pages(up, down, then_day, now_day, img_for):
+    rows = up + down
+    walls, paper = [data("wall%d.jpg" % k) for k in range(1, 5)], data("paper.jpg")
+    top = max(rows, key=lambda r: abs(r["percent"]))
+    make = lambda r, i, cover=False: poster(r, i, walls[i % 4], paper, img_for(r), then_day, now_day, cover)
+    return [make(top, 0, True)] + [make(r, i + 1) for i, r in enumerate(rows)]

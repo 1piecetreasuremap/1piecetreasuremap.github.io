@@ -54,6 +54,8 @@ def problems(now):
         found.append(("ygo-carousel", "the Yu-Gi-Oh! Market Watch carousel hasn't posted today"))
     if ygo.get("day") == today and ygo.get("look") == "old":  # Manga look since 2026-12-24
         found.append(("ygo-manga", "the Yu-Gi-Oh! Market Watch pictures went out in the old look, the Manga look failed"))
+    if landed_today and str(market.get("updated", "")).startswith(today) and market.get("look") == "old":  # Bounty Wall since 2026-12-24
+        found.append(("op-bounty", "the One Piece Market Watch pictures went out in the old look, the Bounty Wall look failed"))
     y = reel.get("ygo", {})
     if landed_today and after >= 80 and y.get("made") == today and y.get("posted") != today:
         found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
