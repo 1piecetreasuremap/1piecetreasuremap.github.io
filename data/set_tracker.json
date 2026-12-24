@@ -683,10 +683,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP034",
-  "set|PASO-JP063"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -730,6 +727,7 @@
     "PASO-JP029",
     "PASO-JP031",
     "PASO-JP032",
+    "PASO-JP034",
     "PASO-JP036",
     "PASO-JP037",
     "PASO-JP038",
@@ -750,6 +748,7 @@
     "PASO-JP059",
     "PASO-JP060",
     "PASO-JP061",
+    "PASO-JP063",
     "PASO-JP064",
     "PASO-JP065",
     "PASO-JP066",
@@ -760,7 +759,7 @@
     "PASO-JP075",
     "PASO-JP076"
    ],
-   "posted": "2026-12-23T18:01:31+00:00"
+   "posted": "2026-12-24T14:26:20+00:00"
   }
  },
  "texts": {
@@ -858,13 +857,5 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {
-  "PASO": {
-   "at": "2026-12-24T13:23:16+00:00",
-   "numbers": [
-    "PASO-JP034"
-   ]
-  }
- },
- "waiting_since": "2026-12-24T13:10:27+00:00"
+ "follow": {}
 }

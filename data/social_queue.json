@@ -1,41 +1,5 @@
 [
  {
-  "id": "20261214-235237-photo",
-  "images": [
-   "posts/20261214-235237-photo.jpg"
-  ],
-  "caption": "New pull \u2728 Yamato SR (EB05-046) from Extra Booster: One Piece Heroines Edition Vol. 2.\n\n#onepiecetcg #onepiececardgame #optcg #tcg",
-  "made": "20261214-235237-photo",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "tt": true
- },
- {
-  "id": "20261215-201547-market-ygo",
-  "images": [
-   "posts/20261215-201547-market-ygo-1.jpg",
-   "posts/20261215-201547-market-ygo-2.jpg",
-   "posts/20261215-201547-market-ygo-3.jpg",
-   "posts/20261215-201547-market-ygo-4.jpg",
-   "posts/20261215-201547-market-ygo-5.jpg",
-   "posts/20261215-201547-market-ygo-6.jpg",
-   "posts/20261215-201547-market-ygo-7.jpg",
-   "posts/20261215-201547-market-ygo-8.jpg",
-   "posts/20261215-201547-market-ygo-9.jpg"
-  ],
-  "caption": "Big Piece Golem went from $1.12 to $5.88 in one day \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 15\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 14:\n\n\ud83d\udfe2 Big Piece Golem (DT01-EN053): $1.12 \u2192 $5.88 (+425%)\n\ud83d\udfe2 Green Baboon, Defender of the Forest (RP02-EN099): $1.99 \u2192 $10.24 (+415%)\n\ud83d\udfe2 Giant Trunade (YSDJ-EN022): $1.28 \u2192 $2.22 (+73%)\n\ud83d\udfe2 Limiter Removal (Red) (DL16-EN013): $2.34 \u2192 $3.99 (+71%)\n\ud83d\udd34 Mobius the Mega Monarch (Ghost Rare) (LVAL-EN040): $59.99 \u2192 $19.90 (-67%)\n\ud83d\udd34 Elemental Hero Rampart Blaster (UTR) \u00b7 1st Edition (EEN-EN033): $189.99 \u2192 $119.95 (-37%)\n\ud83d\udd34 Carnot the Eternal Machine \u00b7 1st Edition (PHNI-EN024): $3.44 \u2192 $2.85 (-17%)\n\ud83d\udd34 Neo the Magic Swordsman \u00b7 1st Edition (MRL-E105): $5.95 \u2192 $4.99 (-16%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
-  "made": "20261215-201547",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "tt": true
- },
- {
   "id": "20261215-211244-market",
   "images": [
    "posts/20261215-211244-market-1.jpg",
@@ -1384,5 +1348,48 @@
   "tt": true,
   "st1": true,
   "st": true
+ },
+ {
+  "id": "20261224-142214-spoiler",
+  "images": [
+   "posts/20261224-142214-spoiler.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\n\u5149\u5e30\u306a\u308b\u738b\u9078 Zenet Swt Sth (PASO-JP063)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261224-142214",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true,
+  "hold": "a name is not in English: \u5149\u5e30\u306a\u308b\u738b\u9078 Zenet Swt Sth (PASO-JP063)",
+  "stories": [
+   "posts/20261224-142214-spoiler-story-1.jpg"
+  ]
+ },
+ {
+  "id": "20261224-142315-tracker",
+  "images": [
+   "posts/20261224-142315-tracker-1.jpg",
+   "posts/20261224-142315-tracker-2.jpg",
+   "posts/20261224-142315-tracker-3.jpg",
+   "posts/20261224-142315-tracker-4.jpg",
+   "posts/20261224-142315-tracker-5.jpg"
+  ],
+  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 52 of 80 cards revealed, 28 still hidden.\n\nNew cards:\n\u2022 Tau-Zenet Adjat the Unleashed Divine Light Gear (PASO-JP034)\n\u2022 Zenet Swt Sth (PASO-JP063)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261224-142315",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true,
+  "stories": [
+   "posts/20261224-142315-tracker-story-1.jpg",
+   "posts/20261224-142315-tracker-story-2.jpg",
+   "posts/20261224-142315-tracker-story-3.jpg",
+   "posts/20261224-142315-tracker-story-4.jpg",
+   "posts/20261224-142315-tracker-story-5.jpg"
+  ]
  }
 ]
