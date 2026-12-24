@@ -59,16 +59,16 @@ def title(t, x, y, w, px, h):
     return text(a, x, top, w, p, "Rye", INK, "text-align:center;") + text(b, x, top + int(p * 1.05), w, p, "Rye", INK, "text-align:center;")
 
 
-def poster(r, i, wall, paper, img, then_day, now_day, cover=False):
+def poster(r, wall, paper, img, then_day, now_day):
     up = r["percent"] > 0
     color = GREEN if up else RED
     name, small = parts(r)
     line = lambda y: "<div class='a' style='left:222px;top:%dpx;width:636px;height:5px;background:%s'></div>" % (y, INK)
-    head = "MARKET WATCH" if cover else "BOUNTY UP" if up else "BOUNTY DOWN"
+    head = "BOUNTY UP" if up else "BOUNTY DOWN"
     body = (
         "<div class='a' style=\"inset:0;background:url('%s') center/cover\"></div><div class='a' style='inset:0;transform:rotate(%ddeg)'>" % (wall, -2 if up else 2)
         + "<div class='a' style=\"left:176px;top:36px;width:728px;height:1278px;background:url('%s') center/112%% 108%%;box-shadow:0 0 0 3px #0007,0 24px 70px 20px #000\"></div>" % paper
-        + text(head, 210, 54, 660, 136, "Rye", INK if cover else color, "text-align:center;")
+        + text(head, 210, 54, 660, 136, "Rye", color, "text-align:center;")
         + "<div class='a' style='left:292px;top:196px;width:496px;height:692px;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 0 0 14px #140c08'>"
           "<img style='display:block;width:100%%;height:100%%;object-fit:contain' src='%s'></div>" % esc(img)
         + title(name, 216, 904, 648, 82, 98) + line(1006)
@@ -76,14 +76,40 @@ def poster(r, i, wall, paper, img, then_day, now_day, cover=False):
         + text("WAS %s · %s" % (money(r["before"]), then_day.upper()), 224, 1170, 380, 38, "Anton", INK)
         + "<div class='a' style='left:602px;top:1034px;width:262px;height:140px;background:%s;border:6px double #fff;border-radius:18px;transform:rotate(-6deg);box-shadow:0 6px 14px #0007'></div>" % color
         + text(pct(r), 614, 1044, 238, 112, "Anton", "#fff", "text-align:center;height:120px;line-height:120px;transform:rotate(-6deg);")
-        + text("ONE PIECE CARD PRICES · %s" % now_day.upper() if cover else " · ".join(x for x in (small, now_day) if x), 224, 1222, 632, 32, "Anton", color)
+        + text(" · ".join(x for x in (small, now_day) if x), 224, 1222, 632, 32, "Anton", color)
         + text("TCGplayer market price, this exact printing. A guide, not advice.", 224, 1266, 632, 24, "Kreon", INK) + "</div>")
+    return "<!doctype html><html><head><meta charset='utf-8'><style>" + CSS + "</style></head><body>" + body + "</body></html>"
+
+
+def cover(rows, wall, paper, img_for, now_day):
+    """The first picture: every card of the day pinned on the wall, so it never looks like the slide after it
+    (owner, 2026-12-24: "for one piece, there is a duplicate picture")."""
+    slip = lambda x, y, w, h, turn: ("<div class='a' style=\"left:%dpx;top:%dpx;width:%dpx;height:%dpx;transform:rotate(%.1fdeg);background:url('%s') center/115%% 115%%;"
+                                     "box-shadow:0 0 0 2px #0007,0 14px 34px 6px #000c\">" % (x, y, w, h, turn, paper))
+    body = ("<div class='a' style=\"inset:0;background:url('%s') center/cover\"></div>" % wall
+            + slip(50, 30, 980, 206, -1) + text("MARKET WATCH", 40, 8, 900, 124, "Rye", INK, "text-align:center;")
+            + text("ONE PIECE CARD PRICES · %s" % now_day.upper(), 40, 146, 900, 40, "Anton", INK, "text-align:center;") + "</div>")
+    groups = [g for g in ([r for r in rows if r["percent"] > 0], [r for r in rows if r["percent"] <= 0]) if g]
+    for k, group in enumerate(groups):
+        n = len(group)
+        w = min(250, (1040 - 14 * (n - 1)) // n)
+        cw = w - 24
+        ch = int(cw * 1.396)
+        h = ch + 112
+        x0 = (1080 - n * w - 14 * (n - 1)) // 2
+        y = (262 if k == 0 else 802) if len(groups) == 2 else 480
+        for i, r in enumerate(group):
+            color = GREEN if r["percent"] > 0 else RED
+            body += (slip(x0 + i * (w + 14), y + (i % 2) * 14, w, h, (-1.6, 1.4, -1.0, 1.8)[i % 4])
+                     + "<img class='a' style='left:12px;top:12px;width:%dpx;height:%dpx;object-fit:contain;border-radius:10px;background:#fff' src='%s'>" % (cw, ch, esc(img_for(r)))
+                     + "<div class='a' style='left:12px;top:%dpx;width:%dpx;height:80px;border-radius:10px;background:%s'></div>" % (ch + 22, cw, color)
+                     + text(pct(r), 20, ch + 24, cw - 16, 66, "Anton", "#fff", "text-align:center;") + "</div>")
+    body += text("TCGplayer market price. A guide, not advice.", 40, 1310, 1000, 24, "Kreon", "#e8d9b8", "text-align:center;text-shadow:0 0 6px #000,0 0 6px #000;")
     return "<!doctype html><html><head><meta charset='utf-8'><style>" + CSS + "</style></head><body>" + body + "</body></html>"
 
 
 def pages(up, down, then_day, now_day, img_for):
     rows = up + down
     walls, paper = [data("wall%d.jpg" % k) for k in range(1, 5)], data("paper.jpg")
-    top = max(rows, key=lambda r: abs(r["percent"]))
-    make = lambda r, i, cover=False: poster(r, i, walls[i % 4], paper, img_for(r), then_day, now_day, cover)
-    return [make(top, 0, True)] + [make(r, i + 1) for i, r in enumerate(rows)]
+    return [cover(rows, walls[0], paper, img_for, now_day)] + [
+        poster(r, walls[(i + 1) % 4], paper, img_for(r), then_day, now_day) for i, r in enumerate(rows)]
