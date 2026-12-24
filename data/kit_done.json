@@ -209,7 +209,8 @@
     "20261224-132217-spoiler.jpg"
    ],
    "videos": [],
-   "done": []
+   "done": [],
+   "videos_done": []
   },
   {
    "id": "20261224162808-2329",
@@ -222,7 +223,8 @@
     "20261224-142315-tracker-5.jpg"
    ],
    "videos": [],
-   "done": []
+   "done": [],
+   "videos_done": []
   }
  ],
  "mac": []
