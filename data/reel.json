@@ -130,86 +130,86 @@
  ],
  "posted": "2026-12-23",
  "ygo": {
-  "made": "2026-12-23",
+  "made": "2026-12-24",
   "input": {
-   "then": "Dec 22",
-   "now": "Dec 23",
+   "then": "Dec 23",
+   "now": "Dec 24",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "The End of Anubis",
-     "number": "DR2-EN224",
-     "percent": 204.62962962962962,
-     "before": 4.32,
-     "now": 13.16,
-     "pid": 24845,
-     "image": "https://images.ygoprodeck.com/images/cards/65403020.jpg"
+     "name": "Dark Lucius LV8 · 1st Edition",
+     "number": "CDIP-EN011",
+     "percent": 210.2409638554217,
+     "before": 1.66,
+     "now": 5.15,
+     "pid": 25504,
+     "image": "https://images.ygoprodeck.com/images/cards/58206034.jpg"
     },
     {
-     "name": "Phantom Dragon (UTR)",
-     "number": "LODT-EN041",
-     "percent": 155.87349397590359,
-     "before": 6.64,
-     "now": 16.99,
-     "pid": 562222,
-     "image": "https://images.ygoprodeck.com/images/cards/49879995.jpg"
+     "name": "Levia-Dragon - Daedalus",
+     "number": "IOC-EN083",
+     "percent": 69.53405017921148,
+     "before": 8.37,
+     "now": 14.19,
+     "pid": 477003,
+     "image": "https://images.ygoprodeck.com/images/cards/37721209.jpg"
     },
     {
-     "name": "D.D. Crow · 1st Edition",
-     "number": "LCGX-EN234",
-     "percent": 90.94339622641509,
-     "before": 5.3,
-     "now": 10.12,
-     "pid": 56759,
-     "image": "https://images.ygoprodeck.com/images/cards/24508238.jpg"
+     "name": "Jinzo - Returner · 1st Edition",
+     "number": "LED7-EN039",
+     "percent": 63.432835820895505,
+     "before": 1.34,
+     "now": 2.19,
+     "pid": 222815,
+     "image": "https://images.ygoprodeck.com/images/cards/9418534.jpg"
     },
     {
-     "name": "Reinforce Truth · 1st Edition",
-     "number": "ANPR-EN064",
-     "percent": 78.61635220125784,
-     "before": 1.59,
-     "now": 2.84,
-     "pid": 33187,
-     "image": "https://images.ygoprodeck.com/images/cards/10118318.jpg"
+     "name": "Arcana Knight Joker · 1st Edition",
+     "number": "LCYW-EN051",
+     "percent": 61.31725417439704,
+     "before": 10.78,
+     "now": 17.39,
+     "pid": 66851,
+     "image": "https://images.ygoprodeck.com/images/cards/6150044.jpg"
     }
    ],
    "down": [
     {
-     "name": "Elemental Mistress Doriado (UTR) · 1st Edition",
-     "number": "TLM-EN034",
-     "percent": -39.860759493670884,
-     "before": 79.0,
-     "now": 47.51,
-     "pid": 58761,
-     "image": "https://images.ygoprodeck.com/images/cards/99414168.jpg"
+     "name": "Dark Magician",
+     "number": "RP01-EN003",
+     "percent": -40.00266684445631,
+     "before": 149.99,
+     "now": 89.99,
+     "pid": 78073,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78073_in_1000x1000.jpg"
     },
     {
-     "name": "Colosseum - Cage of the Gladiator Beasts · 1st Edition",
-     "number": "GLAS-EN054",
-     "percent": -37.49999999999999,
-     "before": 2.4,
-     "now": 1.5,
-     "pid": 26301,
-     "image": "https://images.ygoprodeck.com/images/cards/52518793.jpg"
+     "name": "Left Leg of the Forbidden One",
+     "number": "YGLD-ENA19",
+     "percent": -36.36363636363637,
+     "before": 9.57,
+     "now": 6.09,
+     "pid": 615934,
+     "image": "https://images.ygoprodeck.com/images/cards/44519536.jpg"
+    },
+    {
+     "name": "Clown Crew Biancaviso (OTS Stamp)",
+     "number": "WI26-EN013",
+     "percent": -34.99742665980442,
+     "before": 19.43,
+     "now": 12.63,
+     "pid": 708843,
+     "image": "https://images.ygoprodeck.com/images/cards/82159583.jpg"
     },
     {
      "name": "Damage = Reptile",
      "number": "TAEV-EN067",
-     "percent": -24.096385542168672,
-     "before": 6.64,
-     "now": 5.04,
+     "percent": -31.944444444444443,
+     "before": 5.04,
+     "now": 3.43,
      "pid": 26155,
      "image": "https://images.ygoprodeck.com/images/cards/44584775.jpg"
-    },
-    {
-     "name": "Ultimate Ancient Gear Golem · 1st Edition",
-     "number": "LODT-EN043",
-     "percent": -22.31404958677686,
-     "before": 7.26,
-     "now": 5.64,
-     "pid": 26737,
-     "image": "https://images.ygoprodeck.com/images/cards/12652643.jpg"
     }
    ]
   },
