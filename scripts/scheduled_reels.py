@@ -127,8 +127,12 @@ def reel_post_kit(item):
     channel = social._kit_id()
     say = lambda t: bot.call("POST", "/channels/%s/messages" % channel, {"content": t, "allowed_mentions": {"parse": []}})
     caption, title = item["caption"], item.get("title") or social.youtube_title(item["caption"])
-    where = "Threads (Instagram is yours to post)" if item.get("ig_by_hand") else "Instagram and Threads"
-    say("🎬 **%s** · it's live on " % item["label"] + where + " · download the video: %s\nThen copy each text below: 1) X  2) TikTok (YouTube is automatic)" % item["url"])
+    hand = item.get("ig_by_hand")  # the owner posts it on Instagram: its caption comes in the kit too (2026-12-23)
+    say("🎬 **%s** · it's live on %s · download the video: %s\nThen copy each text below: %s (YouTube is automatic)" % (
+        item["label"], "Threads" if hand else "Instagram and Threads", item["url"],
+        "1) Instagram  2) X  3) TikTok" if hand else "1) X  2) TikTok"))
+    if hand:
+        say(caption)
     say(item.get("x_text") or social.x_text(caption, title, video=True))
     say(social.tiktok_text(caption))
 
