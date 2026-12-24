@@ -83,7 +83,7 @@
   ]
  },
  "done": {
-  "ig": "2026-12-23",
+  "ig": "2026-12-24",
   "th": "2026-12-23",
   "kit": "2026-12-23"
  },
@@ -127,7 +127,8 @@
   "market-watch-2026-12-22.mp4",
   "market-watch-ygo-2026-12-23.mp4",
   "market-watch-2026-12-23.mp4",
-  "market-watch-ygo-2026-12-24.mp4"
+  "market-watch-ygo-2026-12-24.mp4",
+  "market-watch-2026-12-24.mp4"
  ],
  "posted": "2026-12-23",
  "ygo": {
@@ -259,21 +260,23 @@
   "why": "sway clip skipped: TimeoutExpired; time ran out: 5 card(s) used the quick browser 3D",
   "upscaled": 8,
   "clips": 3,
-  "setup": 2,
-  "quick2x": 5,
+  "setup": 15,
+  "quick2x": 4,
   "seconds": 600,
-  "day": "2026-12-23",
+  "day": "2026-12-24",
   "check": "ok"
  },
  "youtube": {
-  "day": "2026-12-23",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-23.mp4",
-  "title": "Miss.Valentine CRASHES -35% to $2.51 | One Piece TCG Market Watch",
-  "caption": "📈 Market Watch · Dec 23\n\nThe biggest One Piece TCG price moves since Dec 22:\n\n🟢 Marco (PRB02-008): $4.77 → $6.01 (+26%)\n🟢 Nefeltari Vivi (EB04-025): $7.46 → $9.28 (+24%)\n🟢 DON!! Card: $5.18 → $6.16 (+19%)\n🟢 Miss Doublefinger (ST38-005): $8.89 → $10.27 (+16%)\n🔴 Miss.Valentine (P-147): $3.84 → $2.51 (-35%)\n🔴 Mr.3 (ST38-011): $2.18 → $1.54 (-29%)\n🔴 Mr.5 (ST38-013): $2.96 → $2.15 (-27%)\n🔴 Ms. Wednesday (ST38-002): $5.65 → $4.19 (-26%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
+  "day": "2026-12-24",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-24.mp4",
+  "title": "Haccha SURGES +53% to $4.08 | One Piece TCG Market Watch",
+  "caption": "📈 Market Watch · Dec 24\n\nThe biggest One Piece TCG price moves since Dec 23:\n\n🟢 Haccha (OP05-049): $2.67 → $4.08 (+53%)\n🟢 Emporio Energy Hormone (OP05-018): $7.47 → $9.31 (+25%)\n🟢 Nola (OP05-108): $3.43 → $4.11 (+20%)\n🟢 Jinbe (OP05-066): $62.67 → $71.50 (+14%)\n🔴 Trafalgar Law (OP05-027): $200.00 → $142.50 (-29%)\n🔴 Trafalgar Law (P-088): $37.71 → $28.08 (-26%)\n🔴 Ms. Wednesday (ST38-002): $4.19 → $3.16 (-25%)\n🔴 Hino Bird Zap (OP05-116): $16.90 → $12.87 (-24%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
   "label": "Market Watch reel"
  },
  "voices": {
   "2026-12-22": "Zoey",
-  "2026-12-23": "am_puck"
- }
+  "2026-12-23": "am_puck",
+  "2026-12-24": "af_bella"
+ },
+ "ig_by_hand": true
 }
