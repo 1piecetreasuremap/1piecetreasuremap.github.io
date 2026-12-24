@@ -8,6 +8,8 @@ import datetime as dt
 REELS_MADE = "day"             # "day" = each reel on its own day | "week" = all of next week from Friday 8 AM
 REELS = "owner"                # "owner" = EVERY reel (Market Watch too) only goes to the post kit, the owner posts it on Instagram, Threads, X and
                                # TikTok; YouTube stays automatic (2026-12-24: "no reel is posted automatically") | "bot" = as before
+PICTURES = "owner"             # the same for every PICTURE post and its stories (2026-12-24: "not to let you post any picture by yourself ... send
+                               # it to the post kit with its caption"). TikTok still gets a draft, which only the owner can post
 MARKET_WATCH_IG = "owner"      # "owner" = the owner posts it on Instagram, the bot does Threads + YouTube + the kit | "bot" = the bot posts it everywhere
 
 FIRST, LAST = "2026-12-25", "2027-01-07"

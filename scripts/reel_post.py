@@ -372,6 +372,7 @@ def post(mp4):
         if captions.moves("\n".join(lines)) and day:
             texts = captions.market(lines, day[1].strip(), game, shift=1)
             caption, title = texts["ig"], captions.market_title(captions.moves(caption), game)
+            captions.remember()
     except Exception as error:
         print("Reel: new caption skipped: %s" % type(error).__name__)
     _latest()  # another run may have posted while this one was rendering

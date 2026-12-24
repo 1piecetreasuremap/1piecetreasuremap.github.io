@@ -73,7 +73,7 @@ def kind(text):
         return "Market Watch " + game
     if "set tracker" in s:
         return "Set tracker"
-    if "revealed!" in s:
+    if "revealed!" in s or ("📦" in s and "📅" in s):
         return "Card reveal " + game
     if "new pull" in s:
         return "Pull"

@@ -458,7 +458,8 @@ def queue_market(up, down, then_day, now_day, game="op"):
                                                    " (%s)" % r["number"] if r["number"] else "", _money(r["before"]), _money(r["now"]), round(r["percent"]))
     ygo = game == "ygo"
     import captions
-    texts = captions.market([line(r) for r in rows], now_day, game)
+    # the plain facts are what _add() compares, so a second run never queues the same day twice; the real captions go in after
+    plain = "%s Market Watch · %s\n\n%s\n\n%s" % (captions.NAME[game], now_day, "\n".join(line(r) for r in rows), YGO_TAGS if ygo else TAGS)
     def draw(paths):
         import render
         big = lambda r: r.get("image") or card_url(r.get("pid"), "in_1000x1000")
@@ -480,11 +481,16 @@ def queue_market(up, down, then_day, now_day, game="op"):
             market_picture(up, down, "%s to %s" % (then_day, now_day), paths[0])
             for i, r in enumerate(rows):
                 card_slide(r, i + 1, then_day, now_day, paths[i + 1])
-    made = _add("market-ygo" if ygo else "market", texts["ig"], draw, count=1 + len(rows))
+    made = _add("market-ygo" if ygo else "market", plain, draw, count=1 + len(rows))
     q = _load()
-    if q and q[-1].get("caption") == texts["ig"]:
-        q[-1].update(th_text=texts["th"], x_text=texts["x"], tt_text=texts["tt"])
+    if made and q and q[-1]["id"].endswith("market-ygo" if ygo else "market"):
+        texts = captions.market([line(r) for r in rows], now_day, game)
+        q[-1].update(as_made=q[-1]["caption"], caption=texts["ig"], th_text=texts["th"], x_text=texts["x"], tt_text=texts["tt"], yp_text=texts["yp"])
         _save(q)
+        try:
+            captions.remember()
+        except Exception as error:
+            print("Caption lines not saved yet: %s" % type(error).__name__)
     return made
 
 
@@ -639,29 +645,30 @@ TT_DRAFTS = True  # back on 2026-12-20 (owner: "turn it on but send me to discor
 
 
 def send_kit(item):
-    """Pictures, then the X, YouTube and TikTok texts, each as its own message
-    so a long press, Copy Text, copies just that text."""
+    """The pictures, then one message per platform with its own caption, so a long press copies just that text. The owner posts
+    every picture (2026-12-24)."""
     import bot
-    channel = _kit_id()
-    paths = [os.path.join(SITE, r) for r in item.get("images_other") or item.get("images") or [item["image"]]]
-    # TikTok gets these pictures as a draft with its caption, so no TikTok text here (owner, 2026-12-14:
-    # "for caraousel no need for tt discription")
-    # Dec 17: TikTok says drafts are delivered but they don't show on the owner's phone, so the TikTok text is back in
-    # every kit (owner: "Not there"). Drafts are still sent; set TT_IN_KIT = False once they show up again.
-    tt = not TT_IN_KIT and bool(os.environ.get("TIKTOK_REFRESH_TOKEN", "").strip()) and _tt_pending(item)
-    for i in range(0, len(paths), 10):
-        if i:
-            note = ""
-        elif tt:
-            note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube · TikTok: it's in your TikTok drafts"
-        else:
-            note = "📦 **Post kit** · save the pictures · then copy each text below: 1) X  2) YouTube  3) TikTok" + (
-                " (also sent to your TikTok drafts)" if TT_DRAFTS and item.get("made", "") >= TT_START else "")
-        bot.send_files(channel, paths[i:i + 10], note)
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": item.get("x_text") or x_text(item["caption"]), "allowed_mentions": {"parse": []}})
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": youtube_post_text(item["caption"]), "allowed_mentions": {"parse": []}})
-    if not tt:
-        bot.call("POST", "/channels/%s/messages" % channel, {"content": tiktok_text(item.get("tt_text") or item["caption"]), "allowed_mentions": {"parse": []}})
+    import captions
+    import slot_times
+    channel, hand = _kit_id(), slot_times.PICTURES == "owner"
+    files = lambda rels: [os.path.join(SITE, r) for r in rels]
+    mine, other = item.get("images") or [item.get("image", "")], item.get("images_other")
+    cap = item["caption"]
+    texts = [("Instagram", cap, "ig"), ("Threads", item.get("th_text") or _threads_text(cap), "th")] if hand else []
+    texts += [("X", item.get("x_text") or x_text(cap), "x"), ("YouTube", item.get("yp_text") or youtube_post_text(cap), "yp"),
+              ("TikTok", item.get("tt_text") or tiktok_text(cap), "tt")]
+    note = "📦 **Post kit** · ready for you to post · save the pictures · then copy each text below: %s%s" % (
+        "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(texts)),
+        " (also in your TikTok drafts)" if TT_DRAFTS and item.get("made", "") >= TT_START else "")
+    sets = [(mine, note + ("\nThese first ones are cut for Instagram, the full ones follow" if hand and other else ""))] if hand or not other else []
+    if other:
+        sets.append((other, "The full pictures, for the other platforms" if hand else note))
+    for rels, words in sets:
+        paths = files(rels)
+        for i in range(0, len(paths), 10):
+            bot.send_files(channel, paths[i:i + 10], "" if i else words)
+    for _, text, where in texts:
+        bot.call("POST", "/channels/%s/messages" % channel, {"content": captions.limit_tags(text, where)[:1990], "allowed_mentions": {"parse": []}})
 
 
 def share_nudge(media_id, token):
@@ -1153,6 +1160,8 @@ def publish():
     if tt_on and not DRY and any(i.get("tt_wait") for i in q):
         tt_token = tt_token or tiktok_token() or None
         changed = bool(tt_token and tiktok_confirm(q, tt_token)) or changed
+    import slot_times
+    hand = slot_times.PICTURES == "owner"
     for item in q:
         item["caption"] = no_credit(item.get("caption", ""))
         if hold and "-spoiler" in item.get("id", ""):
@@ -1188,7 +1197,13 @@ def publish():
                 print("Post kit: sent (%s)." % item["id"])
             except (Exception) as error:  # the kit never blocks the real posts
                 print("Post kit: will try again later: %s" % error)
-        if not social_done:
+        if hand and not social_done:  # the owner posts it: in the kit = handed over, nothing goes on Instagram or Threads by itself
+            if item.get("kit") is True:
+                item["ig_by_hand"] = item["ig"] = item["th"] = True
+                saveflag.mark_queue(item["id"], "ig", item)
+                saveflag.mark_queue(item["id"], "th", item)
+                changed = True
+        elif not social_done:
             changed = _post_meta(item, urls, meta, token, page, ig, kit, th_token, th_user, saveflag, others) or changed
         if tt_wait and (item["ig"] or not meta or item["tries"] >= 5):
             try:

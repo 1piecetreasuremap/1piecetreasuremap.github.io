@@ -96,9 +96,9 @@ def options(item):
         import captions
         rows = captions.moves(cap)
         if rows:
-            used = {l.get("title") for l in _read("youtube.json", {}).get("log", [])}
-            made = captions.market_titles(rows, "ygo" if ygo else "op")
-            return set([t for t in made if t not in used] or made)
+            if "#" in (item.get("title") or ""):
+                return {item["title"]}  # made with the reel (captions.market_title), never one used before
+            return {captions.market_title(rows, "ygo" if ygo else "op")}
     base = [t for t in (item.get("title"),) if t]
     if re.search(r"^[🟢🔴] ", cap, re.M) or not base:
         made = social.youtube_title(cap)

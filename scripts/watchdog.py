@@ -129,6 +129,8 @@ def problems(now):
         # the checker looks at every picture post first (owner, 2026-12-23)
         if made >= PIC_CHECK_FROM and item.get("ig") and not item.get("checked"):
             found.append(("pic-check-" + item["id"], "the picture post %s went out without its check" % item["id"]))
+        if made >= "20261225" and item.get("kit") is False and not item.get("hold") and 60 <= age < 4320:
+            found.append(("kit-picture-" + item["id"], "a picture post (%s) hasn't reached the post kit" % item["id"]))  # the owner posts from there
         if item.get("hold") and not item.get("hold_msg") and not item.get("ig") and age >= 60:
             found.append(("pic-hold-" + item["id"], "a picture post is on hold but the message to you didn't go out (%s)" % item["id"]))
         if item.get("hold_msg") and not item.get("hold_ok") and not item.get("hold_no") and not item.get("ig"):

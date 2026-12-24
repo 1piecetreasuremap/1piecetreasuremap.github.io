@@ -7,9 +7,11 @@ A queue item gets "stories" (its story pictures) while it is still waiting for I
 before this was switched on never get stories. "st1", "st2"... = that story is up; "st" = all of them; "st_tries" max 5."""
 import os
 
+import slot_times
 import social
 
-ON = True  # owner, 2026-12-21, after the sample: "yeah, I think that makes sense ... just go ahead and do that"
+ON = slot_times.PICTURES != "owner"  # the owner posts pictures and stories (2026-12-24)
+# was: True  # owner, 2026-12-21, after the sample: "yeah, I think that makes sense ... just go ahead and do that"
 ALSO = ("20261222-042222-spoiler",)  # already live when this was switched on; the owner asked for its stories
 SIZE = (1080, 1920)
 KEEP_FREE = 25  # Instagram allows 100 posts a day, stories included: the last 25 are kept for the real posts
