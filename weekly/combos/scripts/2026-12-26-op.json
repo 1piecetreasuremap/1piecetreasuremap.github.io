@@ -1,0 +1,1414 @@
+{
+ "game": "op",
+ "date": "2026-12-26",
+ "deck": "Blue Buggy",
+ "life": 5,
+ "cards": {
+  "LDR": {
+   "id": "OP09-042",
+   "name": "Buggy"
+  },
+  "ALV": {
+   "id": "EB05-021",
+   "name": "Alvida"
+  },
+  "CRM": {
+   "id": "ST25-003",
+   "name": "Crocodile & Mihawk"
+  },
+  "PBG": {
+   "id": "P-084",
+   "name": "Buggy"
+  },
+  "MIH": {
+   "id": "OP09-048",
+   "name": "Dracule Mihawk"
+  },
+  "BUG": {
+   "id": "OP09-051",
+   "name": "Buggy"
+  },
+  "MRT": {
+   "id": "OP09-056",
+   "name": "Mr.3(Galdino)"
+  },
+  "GAL": {
+   "id": "OP16-056",
+   "name": "Mr.3(Galdino)"
+  },
+  "CGE": {
+   "id": "OP09-057",
+   "name": "Cross Guild"
+  },
+  "SEV": {
+   "id": "OP18-053",
+   "name": "Mr.7 & Miss.Father'sDay"
+  }
+ },
+ "names": [
+  {
+   "word": "Buggy",
+   "say": [
+    "Buggy"
+   ],
+   "heard": [
+    "bugg",
+    "buggi",
+    "bugy"
+   ]
+  },
+  {
+   "word": "Alvida",
+   "say": [
+    "[Alvida](/ælvˈidə/)"
+   ],
+   "heard": [
+    "alvid",
+    "alveed",
+    "elvid",
+    "alvita"
+   ]
+  },
+  {
+   "word": "Mihawk",
+   "say": [
+    "[Mihawk](/mˈihɔk/)",
+    "Mee hawk"
+   ],
+   "heard": [
+    "hawk",
+    "mihaw",
+    "meha"
+   ]
+  },
+  {
+   "word": "Dracule",
+   "say": [
+    "[Dracule](/dɹˈækjul/)"
+   ],
+   "heard": [
+    "drac",
+    "drak"
+   ]
+  },
+  {
+   "word": "Peoria",
+   "say": [
+    "Peoria"
+   ],
+   "heard": [
+    "peori",
+    "piori"
+   ]
+  },
+  {
+   "word": "ChinoizeCups",
+   "say": [
+    "[ChinoizeCups](/ʃɪnwˈɑz kˈʌps/)",
+    "Shin wahz cups"
+   ],
+   "heard": [
+    "cups",
+    "chin",
+    "shin"
+   ]
+  }
+ ],
+ "results": {
+  "title": [
+   "BLUE",
+   "BUGGY"
+  ],
+  "cards": [
+   "LDR",
+   "BUG"
+  ],
+  "rows": [
+   [
+    "ChinoizeCups",
+    "2 CHINOIZECUPS",
+    "WINNER",
+    "DEC 14 AND DEC 16"
+   ],
+   [
+    "Peoria",
+    "PEORIA REGIONAL",
+    "3RD PLACE",
+    "700+ PLAYERS"
+   ]
+  ]
+ },
+ "thumb": {
+  "big": "5 DON!!",
+  "small": [
+   "2 HUGE",
+   "PLAYS"
+  ],
+  "cards": [
+   "ALV",
+   "CRM",
+   "BUG"
+  ]
+ },
+ "long": {
+  "sections": {
+   "pay": [
+    "",
+    "THE FULL BOARD"
+   ],
+   "why": [
+    "",
+    "BLUE BUGGY"
+   ],
+   "ldr": [
+    "",
+    "THE LEADER"
+   ],
+   "d1": [
+    "1 DON!!",
+    "FIND ALVIDA"
+   ],
+   "d3": [
+    "3 DON!!",
+    "GET READY"
+   ],
+   "d5": [
+    "5 DON!!",
+    "THE BIG TURN"
+   ],
+   "d7": [
+    "7 DON!!",
+    "TWO MORE"
+   ],
+   "d9": [
+    "9 DON!!",
+    "THE BIGGEST BUGGY"
+   ],
+   "d10": [
+    "10 DON!!",
+    "THE LEADER TWICE"
+   ],
+   "opp": [
+    "",
+    "THEIR TURN"
+   ],
+   "tips": [
+    "",
+    "WHAT TO WATCH"
+   ]
+  },
+  "end": [
+   "BUG",
+   "ALV",
+   "CRM",
+   "PBG",
+   "MIH",
+   "LDR"
+  ],
+  "bg": {
+   "why": "LDR",
+   "d5": "ALV",
+   "main": "BUG"
+  },
+  "recap": {
+   "MRT": [
+    "SEARCH FIRST",
+    "Search"
+   ],
+   "ALV": [
+    "ALVIDA ON 5 DON!!",
+    "land"
+   ],
+   "BUG": [
+    "COUNT TO FIVE",
+    "count"
+   ]
+  },
+  "lines": [
+   {
+    "s": "pay",
+    "text": "This is where the Buggy deck wants to be by its fifth turn.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "Five huge characters, and Buggy himself on top with twelve thousand power.",
+    "spot": "BUG",
+    "label": "12,000 POWER",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "Their costs add up to forty DON!! cards.",
+    "spot": "ALV",
+    "label": "9 + 8 + 7 + 6 + 10 = 40",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "You only paid fifteen for them.",
+    "spot": "CRM",
+    "label": "5 + 5 + 5 = 15",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "And it's all because of this leader. Here's how it works, one turn at a time.",
+    "spot": "LDR",
+    "label": "THE LEADER",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "This is Blue Buggy, and right now it's one of the best leaders in the game.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "In mid December it won two ChinoizeCups in three days, and earlier this month it took third place at the Peoria Regional, with more than seven hundred players.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "The deck is full of big Cross Guild characters that are far too expensive to play the normal way.",
+    "spot": "",
+    "label": "",
+    "view": "fan:ALV,CRM,PBG,MIH,BUG",
+    "moves": []
+   },
+   {
+    "s": "ldr",
+    "text": "The leader is your way around that. Rest five DON!! cards, and trash one card from your hand.",
+    "spot": "LDR",
+    "label": "REST 5, TRASH 1",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset",
+      [
+       "ALV",
+       "CRM",
+       "B0",
+       "B1",
+       "B2"
+      ]
+     ],
+     [
+      0.0,
+      "don",
+      5,
+      0
+     ],
+     [
+      "Rest",
+      "don",
+      5,
+      5
+     ],
+     [
+      "trash",
+      "B0",
+      "trash",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "LDR",
+      "quote": "You may rest 5 of your DON!! cards and trash 1 card from your hand"
+     }
+    ]
+   },
+   {
+    "s": "ldr",
+    "text": "Then you play any Cross Guild character from your hand. The cost doesn't matter.",
+    "spot": "LDR",
+    "label": "ANY COST",
+    "view": "duel",
+    "moves": [
+     [
+      "any",
+      "glow",
+      "LDR"
+     ],
+     [
+      "cost",
+      "glow",
+      "ALV"
+     ]
+    ]
+   },
+   {
+    "s": "ldr",
+    "text": "So with five DON!! cards, a nine-cost or even a ten-cost can hit the field.",
+    "spot": "ALV",
+    "label": "5 DON!! FOR A 9-COST",
+    "view": "duel",
+    "moves": [
+     [
+      "nine-cost",
+      "glow",
+      "ALV"
+     ]
+    ]
+   },
+   {
+    "s": "d1",
+    "text": "Let's play it going first.",
+    "spot": "LDR",
+    "label": "GOING FIRST",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset",
+      [
+       "MRT",
+       "CGE",
+       "SEV",
+       "B0",
+       "B1"
+      ]
+     ]
+    ]
+   },
+   {
+    "s": "d1",
+    "text": "Turn one, with one DON!! card. Play the small Mr. 3.",
+    "spot": "MRT",
+    "label": "COST 1",
+    "view": "duel",
+    "moves": [
+     [
+      "with",
+      "don",
+      1,
+      0
+     ],
+     [
+      "small",
+      "MRT",
+      "c1",
+      "summon"
+     ],
+     [
+      "small",
+      "don",
+      1,
+      1
+     ]
+    ],
+    "rule": "Playing a Character from the hand by paying its cost of 1"
+   },
+   {
+    "s": "d1",
+    "text": "He looks at the top four cards of your deck, and you add a Cross Guild card to your hand. The one you want is Alvida.",
+    "spot": "MRT",
+    "label": "LOOK AT 4, TAKE 1",
+    "view": "duel",
+    "moves": [
+     [
+      "looks",
+      "glow",
+      "MRT"
+     ],
+     [
+      "Alvida.",
+      "ALV",
+      "hand",
+      "search"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "MRT",
+      "quote": "Look at 4 cards from the top of your deck; reveal up to 1 {Cross Guild} type card or card with a type including \"Baroque Works\" other than [Mr.3(Galdino)] and add it to your hand"
+     }
+    ]
+   },
+   {
+    "s": "d3",
+    "text": "Turn two, with three DON!! cards. You're still getting ready.",
+    "spot": "LDR",
+    "label": "STILL GETTING READY",
+    "view": "duel",
+    "moves": [
+     [
+      "three",
+      "don",
+      3,
+      0
+     ],
+     [
+      "ready.",
+      "draw",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "d3",
+    "text": "The Cross Guild event costs one, and looks at four more cards. This time, take Crocodile and Mihawk.",
+    "spot": "CGE",
+    "label": "COST 1: LOOK AT 4, TAKE 1",
+    "view": "duel",
+    "moves": [
+     [
+      "event",
+      "CGE",
+      "trash",
+      null
+     ],
+     [
+      "one,",
+      "don",
+      3,
+      1
+     ],
+     [
+      "Crocodile",
+      "CRM",
+      "hand",
+      "search"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "CGE",
+      "quote": "Look at 4 cards from the top of your deck; reveal up to 1 {Cross Guild} type card and add it to your hand"
+     }
+    ]
+   },
+   {
+    "s": "d3",
+    "text": "For the other two, play Mr. 7 and Miss Father's Day.",
+    "spot": "SEV",
+    "label": "COST 2",
+    "view": "duel",
+    "moves": [
+     [
+      "play",
+      "SEV",
+      "c2",
+      "summon"
+     ],
+     [
+      "play",
+      "don",
+      3,
+      3
+     ]
+    ],
+    "rule": "Playing a Character from the hand by paying its cost of 2"
+   },
+   {
+    "s": "d3",
+    "text": "They look at your top three cards, and put them on the top or the bottom in the order you like. That sets up your next draw.",
+    "spot": "SEV",
+    "label": "SET UP YOUR NEXT DRAW",
+    "view": "duel",
+    "moves": [
+     [
+      "look",
+      "glow",
+      "SEV"
+     ]
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "Turn three, with five DON!! cards. This is the turn the deck is built for.",
+    "spot": "LDR",
+    "label": "THE BIG TURN",
+    "view": "duel",
+    "moves": [
+     [
+      "five",
+      "don",
+      5,
+      0
+     ],
+     [
+      "turn",
+      "draw",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "Use the leader. Rest all five, trash a card, and play Alvida. She costs nine.",
+    "spot": "ALV",
+    "label": "9-COST FOR 5 DON!!",
+    "view": "duel",
+    "moves": [
+     [
+      "Rest",
+      "don",
+      5,
+      5
+     ],
+     [
+      "trash",
+      "B0",
+      "trash",
+      null
+     ],
+     [
+      "Alvida.",
+      "ALV",
+      "c3",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "LDR",
+      "quote": "You may rest 5 of your DON!! cards and trash 1 card from your hand: Play up to 1 {Cross Guild} type Character card from your hand"
+     }
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "Alvida draws you two cards, and plays another Cross Guild character from your hand, up to cost eight.",
+    "spot": "ALV",
+    "label": "DRAW 2 + PLAY 1 MORE",
+    "view": "duel",
+    "moves": [
+     [
+      "draws",
+      "draw",
+      1
+     ],
+     [
+      "two",
+      "PBG",
+      "hand",
+      "search"
+     ],
+     [
+      "another",
+      "glow",
+      "CRM"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "ALV",
+      "quote": "Draw 2 cards"
+     }
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "That's Crocodile and Mihawk, at exactly eight.",
+    "spot": "CRM",
+    "label": "8-COST FOR FREE",
+    "view": "duel",
+    "moves": [
+     [
+      "Crocodile",
+      "CRM",
+      "c4",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "ALV",
+      "quote": "Draw 2 cards and play up to 1 {Cross Guild} type Character card with a cost of 8 or less from your hand"
+     }
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "They draw you two more, and you trash one.",
+    "spot": "CRM",
+    "label": "DRAW 2, TRASH 1",
+    "view": "duel",
+    "moves": [
+     [
+      "draw",
+      "draw",
+      1
+     ],
+     [
+      "two",
+      "MIH",
+      "hand",
+      "search"
+     ],
+     [
+      "trash",
+      "B1",
+      "trash",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "CRM",
+      "quote": "Draw 2 cards and trash 1 card from your hand"
+     }
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "Now watch out, because this part is easy to get wrong.",
+    "spot": "ALV",
+    "label": "READ HER LAST LINE",
+    "view": "duel",
+    "moves": [
+     [
+      "watch",
+      "warn",
+      1
+     ]
+    ],
+    "warn": true
+   },
+   {
+    "s": "d5",
+    "text": "Crocodile and Mihawk would normally play one more small character. But after Alvida, you can't play any more characters this turn, so that part does nothing.",
+    "spot": "CRM",
+    "label": "NO THIRD CHARACTER",
+    "view": "duel",
+    "moves": [
+     [
+      "Alvida,",
+      "glow",
+      "ALV"
+     ]
+    ],
+    "warn": true
+   },
+   {
+    "s": "d5",
+    "text": "Still, look at what happened. Two seven thousand power characters, for five DON!! cards, and you drew four cards on the way.",
+    "spot": "ALV",
+    "label": "2 CHARACTERS, 4 CARDS DRAWN",
+    "view": "duel",
+    "moves": [
+     [
+      "Two",
+      "glow",
+      "ALV"
+     ],
+     [
+      "Two",
+      "glow",
+      "CRM"
+     ]
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "If you don't have Alvida yet, play the big Mr. 3 for four instead.",
+    "spot": "GAL",
+    "label": "PLAN B: COST 4",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "d5",
+    "text": "Trash him right away to draw two, and one of their characters, cost nine or less, can't attack until their next turn is over.",
+    "spot": "GAL",
+    "label": "DRAW 2 + STOP 1 ATTACKER",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "d7",
+    "text": "Say your opponent has taken out your two small characters by now.",
+    "spot": "",
+    "label": "",
+    "view": "duel",
+    "moves": [
+     [
+      "taken",
+      "MRT",
+      "trash",
+      null
+     ],
+     [
+      "small",
+      "SEV",
+      "trash",
+      null
+     ]
+    ],
+    "rule": "An example of what the opponent did in their turns"
+   },
+   {
+    "s": "d7",
+    "text": "Turn four, with seven DON!! cards. Use the leader again, and trash a card.",
+    "spot": "LDR",
+    "label": "REST 5, TRASH 1",
+    "view": "duel",
+    "moves": [
+     [
+      "seven",
+      "don",
+      7,
+      0
+     ],
+     [
+      "seven",
+      "draw",
+      1
+     ],
+     [
+      "leader",
+      "don",
+      7,
+      5
+     ],
+     [
+      "trash",
+      "D0",
+      "trash",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "LDR",
+      "quote": "You may rest 5 of your DON!! cards and trash 1 card from your hand"
+     }
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "This time it's the seven-cost Buggy.",
+    "spot": "PBG",
+    "label": "COST 7",
+    "view": "duel",
+    "moves": [
+     [
+      "Buggy.",
+      "PBG",
+      "c1",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "LDR",
+      "quote": "Play up to 1 {Cross Guild} type Character card from your hand"
+     }
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "He brings a friend too, up to cost six. Take Dracule Mihawk.",
+    "spot": "MIH",
+    "label": "6-COST FOR FREE",
+    "view": "duel",
+    "moves": [
+     [
+      "Mihawk.",
+      "MIH",
+      "c2",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "PBG",
+      "quote": "Play up to 1 {Cross Guild} type Character card with a cost of 6 or less from your hand"
+     }
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "Mihawk is a Blocker with seven thousand power. He also draws you two, and you trash one.",
+    "spot": "MIH",
+    "label": "BLOCKER, DRAW 2, TRASH 1",
+    "view": "duel",
+    "moves": [
+     [
+      "draws",
+      "draw",
+      1
+     ],
+     [
+      "two,",
+      "BUG",
+      "hand",
+      "search"
+     ],
+     [
+      "trash",
+      "D1",
+      "trash",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "MIH",
+      "quote": "Draw 2 cards and trash 1 card from your hand"
+     }
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "This Buggy can't attack. But while he's there, no character with a cost of three or four can attack either.",
+    "spot": "PBG",
+    "label": "COST 3 AND 4 CAN'T ATTACK",
+    "view": "duel",
+    "moves": [
+     [
+      "while",
+      "glow",
+      "PBG"
+     ]
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "You have two DON!! cards left. Give them to Alvida, and attack.",
+    "spot": "ALV",
+    "label": "+2000 POWER",
+    "view": "duel",
+    "moves": [
+     [
+      "Give",
+      "don",
+      7,
+      7
+     ],
+     [
+      "Alvida,",
+      "glow",
+      "ALV"
+     ]
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "When she attacks, she switches off the effect of one of their characters for the turn.",
+    "spot": "ALV",
+    "label": "NEGATE 1 CHARACTER",
+    "view": "duel",
+    "moves": [
+     [
+      "switches",
+      "glow",
+      "ALV"
+     ]
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "Turn five, with nine DON!! cards. If those four are still standing, it's time for the biggest Buggy.",
+    "spot": "BUG",
+    "label": "COST 10",
+    "view": "duel",
+    "moves": [
+     [
+      "nine",
+      "don",
+      9,
+      0
+     ],
+     [
+      "nine",
+      "draw",
+      1
+     ],
+     [
+      "biggest",
+      "glow",
+      "BUG"
+     ]
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "Leader effect, rest five, trash one, and play him.",
+    "spot": "BUG",
+    "label": "10-COST FOR 5 DON!!",
+    "view": "duel",
+    "moves": [
+     [
+      "rest",
+      "don",
+      9,
+      5
+     ],
+     [
+      "trash",
+      "D2",
+      "trash",
+      null
+     ],
+     [
+      "him.",
+      "BUG",
+      "c5",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "LDR",
+      "quote": "You may rest 5 of your DON!! cards and trash 1 card from your hand: Play up to 1 {Cross Guild} type Character card from your hand"
+     }
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "He puts one of their characters on the bottom of the deck. Any cost, any power.",
+    "spot": "BUG",
+    "label": "REMOVE ANY CHARACTER",
+    "view": "duel",
+    "moves": [
+     [
+      "puts",
+      "glow",
+      "BUG"
+     ]
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "Then he counts. If you don't have five characters that cost five or more, he goes to the bottom of the deck himself.",
+    "spot": "BUG",
+    "label": "YOU NEED 5 BIG CHARACTERS",
+    "view": "duel",
+    "moves": [
+     [
+      "counts.",
+      "warn",
+      1
+     ]
+    ],
+    "warn": true
+   },
+   {
+    "s": "d9",
+    "text": "Alvida, Crocodile and Mihawk, the other Buggy, Dracule Mihawk, and he counts himself. That's five, so he stays.",
+    "spot": "BUG",
+    "label": "5 OUT OF 5",
+    "view": "duel",
+    "moves": [
+     [
+      "Alvida,",
+      "glow",
+      "ALV"
+     ],
+     [
+      "Crocodile",
+      "glow",
+      "CRM"
+     ],
+     [
+      "other",
+      "glow",
+      "PBG"
+     ],
+     [
+      "Dracule",
+      "glow",
+      "MIH"
+     ],
+     [
+      "himself.",
+      "glow",
+      "BUG"
+     ]
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "And you still have four DON!! cards for your attacks.",
+    "spot": "LDR",
+    "label": "4 DON!! LEFT",
+    "view": "duel",
+    "moves": [
+     [
+      "attacks.",
+      "don",
+      9,
+      9
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "At ten DON!! cards, there's one more thing. The leader's effect doesn't say once per turn.",
+    "spot": "LDR",
+    "label": "NOT ONCE PER TURN",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "d10",
+    "text": "So with ten, you can use it twice. That's how you rebuild when your board gets cleared.",
+    "spot": "LDR",
+    "label": "5 + 5 = TWICE",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "d10",
+    "text": "Just play Alvida second. If she comes first, nobody else can come after her.",
+    "spot": "ALV",
+    "label": "ALVIDA GOES LAST",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "opp",
+    "text": "Now look at their turn.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "Dracule Mihawk can block.",
+    "spot": "MIH",
+    "label": "BLOCKER",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "The seven-cost Buggy keeps their three and four-cost characters from attacking.",
+    "spot": "PBG",
+    "label": "COST 3 AND 4 CAN'T ATTACK",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "And Crocodile and Mihawk protect the team. Once per turn, if your opponent's effect would remove one of your Cross Guild characters, you can trash a card from your hand instead.",
+    "spot": "CRM",
+    "label": "TRASH 1 TO SAVE 1",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "They don't stop a K.O. in battle, though, so be careful which characters you rest to attack.",
+    "spot": "CRM",
+    "label": "ONLY AGAINST EFFECTS",
+    "view": "board",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "tips",
+    "text": "A few things to remember.",
+    "spot": "",
+    "label": "",
+    "view": "fan:MRT,ALV,BUG",
+    "moves": []
+   },
+   {
+    "s": "tips",
+    "text": "Play your small characters before Alvida, never after.",
+    "spot": "ALV",
+    "label": "SMALL ONES FIRST",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "tips",
+    "text": "The big Buggy can still be right without five characters. He removes one of theirs first, and only then goes to the bottom.",
+    "spot": "BUG",
+    "label": "HE STILL REMOVES 1",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "tips",
+    "text": "And count your hand. Every use of the leader costs you a card, so the characters that draw are the ones that keep you going.",
+    "spot": "LDR",
+    "label": "1 CARD EVERY TIME",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "tips",
+    "text": "So here's the plan. Search with Mr. 3, land Alvida on five DON!! cards, and count to five before the big Buggy.",
+    "spot": "",
+    "label": "",
+    "view": "recap:MRT,ALV,BUG",
+    "moves": []
+   }
+  ]
+ },
+ "short": {
+  "sections": {
+   "a": [
+    "",
+    "5 DON!!, 2 HUGE CHARACTERS"
+   ],
+   "b": [
+    "5 DON!!",
+    "BLUE BUGGY"
+   ],
+   "c": [
+    "",
+    "THEIR TURN"
+   ]
+  },
+  "end": [
+   "LDR",
+   "ALV",
+   "CRM"
+  ],
+  "bg": {
+   "main": "ALV"
+  },
+  "lines": [
+   {
+    "s": "a",
+    "text": "Five DON!! cards. Two huge characters.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "a",
+    "text": "This is what the Buggy leader does on turn three.",
+    "spot": "LDR",
+    "label": "THE LEADER",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "b",
+    "text": "Rest five DON!! cards, trash one card, and play Alvida. She costs nine.",
+    "spot": "ALV",
+    "label": "9-COST FOR 5 DON!!",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset",
+      [
+       "ALV",
+       "B0",
+       "CRM",
+       "B1",
+       "B2"
+      ]
+     ],
+     [
+      0.0,
+      "don",
+      5,
+      0
+     ],
+     [
+      "Rest",
+      "don",
+      5,
+      5
+     ],
+     [
+      "trash",
+      "B0",
+      "trash",
+      null
+     ],
+     [
+      "Alvida.",
+      "ALV",
+      "c2",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "She draws two, and plays another Cross Guild character for free, up to cost eight.",
+    "spot": "ALV",
+    "label": "DRAW 2 + PLAY 1 MORE",
+    "view": "duel",
+    "moves": [
+     [
+      "draws",
+      "draw",
+      2
+     ],
+     [
+      "another",
+      "glow",
+      "CRM"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Crocodile and Mihawk. Exactly eight.",
+    "spot": "CRM",
+    "label": "8-COST FOR FREE",
+    "view": "duel",
+    "moves": [
+     [
+      "Crocodile",
+      "CRM",
+      "c4",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "They draw two more, and you trash one.",
+    "spot": "CRM",
+    "label": "DRAW 2, TRASH 1",
+    "view": "duel",
+    "moves": [
+     [
+      "draw",
+      "draw",
+      2
+     ],
+     [
+      "trash",
+      "B1",
+      "trash",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Careful, though. After Alvida, you can't play any more characters this turn.",
+    "spot": "ALV",
+    "label": "SHE GOES LAST",
+    "view": "duel",
+    "moves": [
+     [
+      "Alvida,",
+      "glow",
+      "ALV"
+     ]
+    ],
+    "warn": true
+   },
+   {
+    "s": "b",
+    "text": "That's seventeen cost for five DON!! cards.",
+    "spot": "LDR",
+    "label": "9 + 8 = 17",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "Now it's their turn.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "They're facing two characters with seven thousand power each.",
+    "spot": "ALV",
+    "label": "7000 POWER",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "If their effect would remove one, you can trash a card instead, once per turn.",
+    "spot": "CRM",
+    "label": "TRASH 1 TO SAVE 1",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "And two turns later, the ten-cost Buggy costs you five DON!! cards too.",
+    "spot": "BUG",
+    "label": "12,000 POWER",
+    "view": "solo",
+    "moves": []
+   }
+  ]
+ },
+ "texts": {
+  "long": {
+   "title": "Blue Buggy Game Plan: 40 Cost of Characters for 15 DON!!",
+   "ig": "Blue Buggy never pays full price. 🤡\n\nThe game plan going first: search on 1 and 3, Alvida into Crocodile & Mihawk on 5, the P-084 Buggy into Dracule Mihawk on 7, and the 12,000 power Buggy on 9.\n\nPlus the line on Alvida that stops a third character, and why you count to five before the big Buggy.\n\n#onepiecetcg #onepiececardgame #optcg #buggy #crossguild",
+   "th": "Blue Buggy going first, turn by turn. The leader has no once per turn, so at 10 DON!! you can use it twice, as long as Alvida goes last.\n\n#onepiecetcg",
+   "x": "Blue Buggy, turn by turn 🤡\n\n1 DON!! Mr.3\n3 Cross Guild\n5 Alvida + Crocodile & Mihawk\n7 Buggy + Dracule Mihawk\n9 Buggy, 12,000 power\n\n#OnePieceTCG #OPTCG",
+   "tt": "Blue Buggy game plan going first: five big characters on the board by the 9 DON!! turn, and what Alvida locks you out of 🤡 #onepiecetcg #optcg #onepiececardgame #buggy #crossguild",
+   "yt_title": "Blue Buggy Game Plan: 40 Cost of Characters for 15 DON!! #onepiecetcg",
+   "yt_tags": [
+    "blue buggy",
+    "buggy deck",
+    "buggy deck guide",
+    "op09-042",
+    "cross guild",
+    "alvida eb05",
+    "crocodile and mihawk",
+    "one piece tcg",
+    "one piece card game",
+    "optcg",
+    "op18 meta",
+    "one piece tcg meta",
+    "buggy game plan",
+    "one piece tcg deck guide"
+   ],
+   "yt_desc": "The Buggy leader rests 5 DON!! cards and plays a Cross Guild character of any cost. This is the whole Blue Buggy game plan for the One Piece Card Game, going first, one turn at a time: how to find Alvida, the 5 DON!! turn with Crocodile & Mihawk, the two Buggys on 7 and 9 DON!!, using the leader twice at 10, and the mistakes that cost you a turn.\n\n{chapters}\n\nFull board: Buggy (OP09-051), Alvida, Crocodile & Mihawk, Buggy (P-084) and Dracule Mihawk.\n\n#onepiecetcg #onepiececardgame #optcg",
+   "chapters": {
+    "pay": "The full board",
+    "why": "Why Blue Buggy is winning",
+    "ldr": "The leader: rest 5, trash 1",
+    "d1": "1 DON!!: Mr.3",
+    "d3": "3 DON!!: Cross Guild and Mr.7",
+    "d5": "5 DON!!: Alvida + Crocodile & Mihawk",
+    "d7": "7 DON!!: Buggy + Dracule Mihawk",
+    "d9": "9 DON!!: the 12,000 power Buggy",
+    "d10": "10 DON!!: the leader twice",
+    "opp": "What you have on their turn",
+    "tips": "What to watch out for"
+   }
+  },
+  "short": {
+   "title": "5 DON!!, 2 Huge Characters: Blue Buggy's Turn 3",
+   "ig": "A 9-cost and an 8-cost on the 5 DON!! turn. 🤡\n\n1️⃣ Buggy leader: rest 5 DON!!, trash 1, play Alvida (9)\n2️⃣ Alvida: draw 2, play Crocodile & Mihawk (8)\n3️⃣ Crocodile & Mihawk: draw 2, trash 1\n\nAlvida stops you from playing more characters that turn, so the small ones have to come down before her.\n\n#onepiecetcg #onepiececardgame #optcg #buggy #alvida",
+   "th": "9 + 8 = 17 cost on the field for 5 DON!!, and four cards drawn along the way. That's Blue Buggy's third turn going first.\n\n#onepiecetcg",
+   "x": "17 cost for 5 DON!! 🤡\n\nBuggy leader:\n• Rest 5, trash 1: Alvida\n• Draw 2, play Crocodile & Mihawk\n• Draw 2, trash 1\n\n#OnePieceTCG #OPTCG",
+   "tt": "Buggy leader, 5 DON!!, and suddenly Alvida and Crocodile & Mihawk are both on the field 🤡 #onepiecetcg #optcg #onepiececardgame #buggy #alvida"
+  }
+ },
+ "judge": {
+  "ok": false,
+  "notes": ""
+ },
+ "say": {
+  "Mr.": "Mister",
+  "nine-cost": "nine cost",
+  "ten-cost": "ten cost",
+  "seven-cost": "seven cost",
+  "four-cost": "four cost"
+ }
+}
