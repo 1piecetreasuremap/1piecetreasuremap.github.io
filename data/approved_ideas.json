@@ -7,7 +7,9 @@
    "at": "2026-12-25T20:30:45Z",
    "stage": "new",
    "plan": "One Yu-Gi-Oh! reel about Yugi and Kaiba's first duel, Tuesday, January 5 at 6 PM New York.",
-   "build": "wanted"
+   "build": "started",
+   "build_at": "2026-12-25T20:35:59Z",
+   "build_tries": 1
   }
  ],
  "closed": []
