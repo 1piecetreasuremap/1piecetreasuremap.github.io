@@ -1,0 +1,1413 @@
+{
+ "game": "op",
+ "made_by": "hand",
+ "date": "2026-12-25",
+ "deck": "Rocks.D.Xebec",
+ "life": 5,
+ "cards": {
+  "DON": {
+   "id": "OP17-052",
+   "name": "Don Marlon"
+  },
+  "KAI": {
+   "id": "OP17-042",
+   "name": "Kaido"
+  },
+  "KYO": {
+   "id": "OP17-045",
+   "name": "Kyo"
+  },
+  "LIN": {
+   "id": "OP17-049",
+   "name": "Charlotte Linlin"
+  },
+  "NEW": {
+   "id": "OP17-040",
+   "name": "Edward.Newgate"
+  },
+  "NOA": {
+   "id": "OP17-055",
+   "name": "There's No Authority in the World That Lasts Forever!!!"
+  },
+  "SHI": {
+   "id": "OP17-048",
+   "name": "Shiki"
+  },
+  "STR": {
+   "id": "OP17-050",
+   "name": "Streusen"
+  },
+  "STU": {
+   "id": "OP17-054",
+   "name": "Miss Buckingham Stussy"
+  },
+  "XEB": {
+   "id": "OP17-118",
+   "name": "Rocks.D.Xebec"
+  },
+  "GLO": {
+   "id": "OP17-046",
+   "name": "Gloriosa"
+  },
+  "LDR": {
+   "id": "OP17-039",
+   "name": "Rocks.D.Xebec"
+  },
+  "LIN2": {
+   "copy_of": "LIN"
+  }
+ },
+ "names": [
+  {
+   "word": "Xebec",
+   "say": [
+    "[Xebec](/zˈɛbɛk/)"
+   ],
+   "heard": [
+    "ebec",
+    "ebek",
+    "ebeck",
+    "ebac",
+    "zbek",
+    "zebe"
+   ]
+  },
+  {
+   "word": "Linlin",
+   "say": [
+    "[Linlin](/lˈɪnlɪn/)"
+   ],
+   "heard": [
+    "linlin",
+    "lin lin",
+    "lindl",
+    "lynn",
+    "linlen"
+   ]
+  },
+  {
+   "word": "Streusen",
+   "say": [
+    "[Streusen](/stɹˈɔɪzən/)"
+   ],
+   "heard": [
+    "stroy",
+    "stroi",
+    "streu",
+    "troys"
+   ]
+  },
+  {
+   "word": "Shiki",
+   "say": [
+    "[Shiki](/ʃˈiki/)"
+   ],
+   "heard": [
+    "shiki",
+    "shiky",
+    "sheeky",
+    "she key",
+    "shicky"
+   ]
+  },
+  {
+   "word": "Stussy",
+   "say": [
+    "[Stussy](/stˈusi/)"
+   ],
+   "heard": [
+    "stussy",
+    "stusy",
+    "stoos",
+    "stucy",
+    "stussi",
+    "stusey",
+    "stewsie",
+    "stuc",
+    "stoo"
+   ]
+  },
+  {
+   "word": "Gloriosa",
+   "say": [
+    "[Gloriosa](/ɡlˌɔɹiˈOsə/)"
+   ],
+   "heard": [
+    "glori"
+   ]
+  },
+  {
+   "word": "Kaido",
+   "say": [
+    "[Kaido](/kˈIdO/)"
+   ],
+   "heard": [
+    "kaido",
+    "kido",
+    "kyedo",
+    "kaedo",
+    "kaydo",
+    "kai do"
+   ]
+  }
+ ],
+ "results": {
+  "title": [
+   "ROCKS D.",
+   "XEBEC"
+  ],
+  "cards": [
+   "LDR",
+   "XEB"
+  ],
+  "rows": [
+   [
+    "played",
+    "LAST 25 ONLINE EVENTS",
+    "#1",
+    "MOST PLAYED LEADER"
+   ],
+   [
+    "won",
+    "TOURNAMENT WINS",
+    "5 OF 25",
+    "MORE THAN ANY LEADER"
+   ]
+  ]
+ },
+ "thumb": {
+  "big": "1 CARD",
+  "small": [
+   "3 PLAYS"
+  ],
+  "cards": [
+   "KAI",
+   "XEB",
+   "LIN"
+  ]
+ },
+ "long": {
+  "sections": {
+   "pay": [
+    "",
+    "THE 10 DON!! TURN"
+   ],
+   "why": [
+    "",
+    "ROCKS D. XEBEC"
+   ],
+   "ldr": [
+    "",
+    "THE LEADER"
+   ],
+   "d1": [
+    "1 DON!!",
+    "A GOOD FIRST TURN"
+   ],
+   "d3": [
+    "3 DON!!",
+    "THE DON MARLON TRICK"
+   ],
+   "d5": [
+    "5 DON!!",
+    "CHARLOTTE LINLIN"
+   ],
+   "d7": [
+    "7 DON!!",
+    "SHIKI, OR AN ANSWER"
+   ],
+   "d9": [
+    "9 DON!!",
+    "NEWGATE + STUSSY"
+   ],
+   "d10": [
+    "10 DON!!",
+    "THE PAYOFF"
+   ],
+   "opp": [
+    "",
+    "THEIR TURN"
+   ],
+   "tips": [
+    "",
+    "WHEN NOT TO"
+   ]
+  },
+  "end": [
+   "NEW",
+   "STU",
+   "XEB",
+   "KAI",
+   "LIN2",
+   "LDR"
+  ],
+  "bg": {
+   "why": "LDR",
+   "d9": "NEW",
+   "main": "XEB"
+  },
+  "recap": {
+   "LDR": [
+    "ATTACK EVERY TURN",
+    "Attack"
+   ],
+   "DON": [
+    "THE DON MARLON TRICK",
+    "Don"
+   ],
+   "XEB": [
+    "SAVE XEBEC",
+    "save"
+   ]
+  },
+  "lines": [
+   {
+    "s": "pay",
+    "text": "This is the turn every Rocks player is waiting for.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "Rocks D. Xebec hits the field with twelve thousand power.",
+    "spot": "XEB",
+    "label": "12,000 POWER",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "He draws you a card, and puts two more characters on the field for free.",
+    "spot": "XEB",
+    "label": "DRAW 1 + PLAY 2 FREE",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "Kaido, to shrink one of their characters.",
+    "spot": "KAI",
+    "label": "-3000 POWER",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "And Charlotte Linlin, who makes them pick their poison.",
+    "spot": "LIN2",
+    "label": "YOU DRAW 2 OR THEY TRASH 2",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "Here's how you get there, one turn at a time.",
+    "spot": "LDR",
+    "label": "THE LEADER",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "Rocks D. Xebec is the blue leader from OP-17, and right now he's the one to beat.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "In the last twenty-five online tournaments, he was the most played leader, and he won five of them, more than any other leader.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "Almost every card in the deck is a Rocks Pirates card, and that matters because of what the leader does.",
+    "spot": "",
+    "label": "",
+    "view": "fan:KAI,LIN,NEW,SHI,STU",
+    "moves": []
+   },
+   {
+    "s": "ldr",
+    "text": "When your leader attacks, you can trash one card from your hand.",
+    "spot": "LDR",
+    "label": "WHEN ATTACKING: TRASH 1",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset",
+      [
+       "STR",
+       "NOA",
+       "DON",
+       "B0",
+       "B1"
+      ]
+     ],
+     [
+      "attacks",
+      "glow",
+      "LDR"
+     ],
+     [
+      "trash",
+      "B1",
+      "trash",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "ldr",
+    "text": "Then you reveal the top card of your deck.",
+    "spot": "LDR",
+    "label": "REVEAL THE TOP CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "reveal",
+      "KYO",
+      "rev",
+      "place"
+     ]
+    ]
+   },
+   {
+    "s": "ldr",
+    "text": "If it's a Rocks Pirates card, you draw two.",
+    "spot": "KYO",
+    "label": "ROCKS PIRATES: DRAW 2",
+    "view": "duel",
+    "moves": [
+     [
+      "Rocks",
+      "glow",
+      "KYO"
+     ],
+     [
+      "draw",
+      "draw",
+      2
+     ]
+    ]
+   },
+   {
+    "s": "ldr",
+    "text": "With this list, that hits nearly every time.",
+    "spot": "KYO",
+    "label": "HITS NEARLY EVERY TIME",
+    "view": "duel",
+    "moves": [
+     [
+      "hits",
+      "KYO",
+      "deck",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "ldr",
+    "text": "That's one card in, two cards out, every turn you attack.",
+    "spot": "LDR",
+    "label": "+1 CARD EVERY TURN",
+    "view": "duel",
+    "moves": [
+     [
+      "two",
+      "glow",
+      "LDR"
+     ]
+    ]
+   },
+   {
+    "s": "d1",
+    "text": "Let's play it going first.",
+    "spot": "LDR",
+    "label": "GOING FIRST",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset",
+      [
+       "STR",
+       "NOA",
+       "DON",
+       "B0",
+       "B1"
+      ]
+     ]
+    ]
+   },
+   {
+    "s": "d1",
+    "text": "Turn one, with one DON!! card. Play Streusen.",
+    "spot": "STR",
+    "label": "COST 1",
+    "view": "duel",
+    "moves": [
+     [
+      "with",
+      "don",
+      1,
+      0
+     ],
+     [
+      "Streusen",
+      "STR",
+      "c1",
+      "summon"
+     ],
+     [
+      "Streusen",
+      "don",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "s": "d1",
+    "text": "He looks at the top two cards of your deck, puts them back in the order you want, on the top or the bottom, and then you draw one.",
+    "spot": "STR",
+    "label": "LOOK AT 2, THEN DRAW 1",
+    "view": "duel",
+    "moves": [
+     [
+      "looks",
+      "glow",
+      "STR"
+     ],
+     [
+      "draw",
+      "draw",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "d1",
+    "text": "It's a small play, but it fixes your next draw.",
+    "spot": "STR",
+    "label": "FIXES YOUR NEXT DRAW",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "d3",
+    "text": "Turn two, with three DON!! cards. Here's the trick.",
+    "spot": "LDR",
+    "label": "THE TRICK",
+    "view": "duel",
+    "moves": [
+     [
+      "three",
+      "don",
+      3,
+      0
+     ]
+    ]
+   },
+   {
+    "s": "d3",
+    "text": "Attack with your leader, and trash a two thousand counter event for its effect.",
+    "spot": "NOA",
+    "label": "TRASH THIS EVENT",
+    "view": "duel",
+    "moves": [
+     [
+      "Attack",
+      "glow",
+      "LDR"
+     ],
+     [
+      "trash",
+      "NOA",
+      "trash",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "d3",
+    "text": "Reveal a Rocks Pirates card, and draw two.",
+    "spot": "LDR",
+    "label": "DRAW 2",
+    "view": "duel",
+    "moves": [
+     [
+      "Reveal",
+      "KAI",
+      "rev",
+      "place"
+     ],
+     [
+      "draw",
+      "draw",
+      2
+     ],
+     [
+      "two.",
+      "KAI",
+      "deck",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "d3",
+    "text": "Then play Don Marlon for three.",
+    "spot": "DON",
+    "label": "COST 3",
+    "view": "duel",
+    "moves": [
+     [
+      "Marlon",
+      "DON",
+      "c2",
+      "summon"
+     ],
+     [
+      "three.",
+      "don",
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "s": "d3",
+    "text": "He brings a cost zero blue event back from your trash to your hand.",
+    "spot": "DON",
+    "label": "EVENT BACK TO YOUR HAND",
+    "view": "duel",
+    "moves": [
+     [
+      "back",
+      "NOA",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "d3",
+    "text": "So you used the event to draw, and you still get to keep it.",
+    "spot": "NOA",
+    "label": "USED IT, KEPT IT",
+    "view": "duel",
+    "moves": [
+     [
+      "keep",
+      "glow",
+      "NOA"
+     ]
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "Turn three, with five DON!! cards. Play Charlotte Linlin.",
+    "spot": "LIN",
+    "label": "COST 5",
+    "view": "duel",
+    "moves": [
+     [
+      "five",
+      "don",
+      5,
+      0
+     ],
+     [
+      "Linlin.",
+      "LIN",
+      "c3",
+      "summon"
+     ],
+     [
+      "Linlin.",
+      "don",
+      5,
+      5
+     ]
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "Your opponent has to choose. Either you draw two, or they trash two cards from their own hand.",
+    "spot": "LIN",
+    "label": "YOU DRAW 2 OR THEY TRASH 2",
+    "view": "duel",
+    "moves": [
+     [
+      "choose.",
+      "glow",
+      "LIN"
+     ]
+    ]
+   },
+   {
+    "s": "d5",
+    "text": "Both options are good for you.",
+    "spot": "LIN",
+    "label": "GOOD EITHER WAY",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "d5",
+    "text": "And on their turn, she can trash a card to give your leader or a character plus one thousand power.",
+    "spot": "LIN",
+    "label": "+1000 ON THEIR TURN",
+    "view": "duel",
+    "moves": [
+     [
+      "plus",
+      "glow",
+      "LDR"
+     ]
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "Turn four, with seven DON!! cards. Shiki is the strong play here.",
+    "spot": "SHI",
+    "label": "COST 7",
+    "view": "duel",
+    "moves": [
+     [
+      "seven",
+      "don",
+      7,
+      0
+     ],
+     [
+      "Shiki",
+      "SHI",
+      "c4",
+      "summon"
+     ],
+     [
+      "Shiki",
+      "don",
+      7,
+      7
+     ]
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "He has Rush, so he can attack one of their rested characters right away.",
+    "spot": "SHI",
+    "label": "RUSH: CHARACTER",
+    "view": "duel",
+    "moves": [
+     [
+      "Rush,",
+      "glow",
+      "SHI"
+     ]
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "When he attacks, trash a Rocks Pirates card to give one of their characters minus three thousand power.",
+    "spot": "SHI",
+    "label": "-3000 POWER",
+    "view": "duel",
+    "moves": [
+     [
+      "trash",
+      "B0",
+      "trash",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "d7",
+    "text": "But you don't have to play him. If they have a big five-cost, Gloriosa puts it on the bottom of their deck.",
+    "spot": "GLO",
+    "label": "BOTTOM A 5-COST",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "d7",
+    "text": "And Stussy can stop a six-cost from attacking.",
+    "spot": "STU",
+    "label": "A 6-COST CAN'T ATTACK",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "d9",
+    "text": "By now, your opponent has knocked out a couple of your characters.",
+    "spot": "",
+    "label": "",
+    "view": "duel",
+    "moves": [
+     [
+      "knocked",
+      "STR",
+      "trash",
+      null
+     ],
+     [
+      "couple",
+      "DON",
+      "trash",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "Turn five, with nine DON!! cards. Play Edward Newgate and Miss Buckingham Stussy. Six plus three.",
+    "spot": "NEW",
+    "label": "6 + 3 = 9",
+    "view": "duel",
+    "moves": [
+     [
+      "nine",
+      "don",
+      9,
+      0
+     ],
+     [
+      "Newgate",
+      "NEW",
+      "c1",
+      "summon"
+     ],
+     [
+      "Stussy.",
+      "STU",
+      "c2",
+      "summon"
+     ],
+     [
+      "Six",
+      "don",
+      9,
+      9
+     ]
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "Newgate draws you a card. After that, he can trash a card to give your leader plus three thousand when it attacks or gets attacked.",
+    "spot": "NEW",
+    "label": "LEADER +3000",
+    "view": "duel",
+    "moves": [
+     [
+      "draws",
+      "draw",
+      1
+     ],
+     [
+      "leader",
+      "glow",
+      "LDR"
+     ]
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "Stussy stops one of their characters, cost six or less, from attacking until after their next turn.",
+    "spot": "STU",
+    "label": "CAN'T ATTACK NEXT TURN",
+    "view": "duel",
+    "moves": [
+     [
+      "stops",
+      "glow",
+      "STU"
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "Say their turn takes out Linlin and Shiki. That leaves three open spots, and you have ten DON!! cards.",
+    "spot": "",
+    "label": "",
+    "view": "duel",
+    "moves": [
+     [
+      "Linlin",
+      "LIN",
+      "trash",
+      null
+     ],
+     [
+      "Shiki.",
+      "SHI",
+      "trash",
+      null
+     ],
+     [
+      "three",
+      "zone",
+      "c3"
+     ],
+     [
+      "three",
+      "zone",
+      "c4"
+     ],
+     [
+      "three",
+      "zone",
+      "c5"
+     ],
+     [
+      "ten",
+      "don",
+      10,
+      0
+     ],
+     [
+      "ten",
+      "XEB",
+      "hand",
+      "search"
+     ],
+     [
+      "ten",
+      "KAI",
+      "hand",
+      "search"
+     ],
+     [
+      "ten",
+      "LIN2",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "Play Rocks D. Xebec. That's all ten DON!! cards.",
+    "spot": "XEB",
+    "label": "COST 10",
+    "view": "duel",
+    "moves": [
+     [
+      "Xebec.",
+      "XEB",
+      "c3",
+      "summon"
+     ],
+     [
+      "ten",
+      "don",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "He draws you a card.",
+    "spot": "XEB",
+    "label": "DRAW 1",
+    "view": "duel",
+    "moves": [
+     [
+      "draws",
+      "draw",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "Then he plays two Rocks Pirates from your hand. They need different names, and their costs have to add up to nine or less.",
+    "spot": "XEB",
+    "label": "PLAY 2 · TOTAL COST 9 OR LESS",
+    "view": "duel",
+    "moves": [
+     [
+      "two",
+      "glow",
+      "KAI"
+     ],
+     [
+      "two",
+      "glow",
+      "LIN2"
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "Kaido is four, Linlin is five. That's exactly nine, and you don't pay a single DON!! card for them.",
+    "spot": "KAI",
+    "label": "4 + 5 = 9",
+    "view": "duel",
+    "moves": [
+     [
+      "Kaido",
+      "KAI",
+      "c4",
+      "summon"
+     ],
+     [
+      "Linlin",
+      "LIN2",
+      "c5",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "Kaido shows three Rocks Pirates cards from your hand, and one of their characters gets minus three thousand power.",
+    "spot": "KAI",
+    "label": "-3000 POWER",
+    "view": "duel",
+    "moves": [
+     [
+      "shows",
+      "glow",
+      "KAI"
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "And Linlin makes them choose again. You draw two, or they trash two.",
+    "spot": "LIN2",
+    "label": "YOU DRAW 2 OR THEY TRASH 2",
+    "view": "duel",
+    "moves": [
+     [
+      "choose",
+      "glow",
+      "LIN2"
+     ]
+    ]
+   },
+   {
+    "s": "d10",
+    "text": "Five characters on the field, and the biggest one has twelve thousand power.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "Now look at their turn.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "Kaido is a six thousand Blocker.",
+    "spot": "KAI",
+    "label": "BLOCKER",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "Newgate gives your leader plus three thousand when it gets attacked.",
+    "spot": "NEW",
+    "label": "LEADER +3000",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "Linlin gives plus one thousand to whatever they attack.",
+    "spot": "LIN2",
+    "label": "+1000",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "Newgate and Linlin each cost a card from your hand, and your leader keeps that hand full.",
+    "spot": "LDR",
+    "label": "YOUR HAND STAYS FULL",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "And a second Xebec in your hand is a two thousand counter, because none of your characters have a counter.",
+    "spot": "XEB",
+    "label": "+2000 COUNTER IN YOUR HAND",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "tips",
+    "text": "A few things to remember.",
+    "spot": "",
+    "label": "",
+    "view": "fan:XEB,NOA,GLO",
+    "moves": []
+   },
+   {
+    "s": "tips",
+    "text": "Don't play Xebec just because you hit ten DON!! cards. If your board is already strong, keep him in your hand as a counter.",
+    "spot": "XEB",
+    "label": "DON'T FORCE IT",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "tips",
+    "text": "Against a red Ace deck, a ten-cost on your side can make their own ten-cost Newgate cheaper.",
+    "spot": "XEB",
+    "label": "CAREFUL AGAINST RED ACE",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "tips",
+    "text": "When you go for the win, keep one DON!! card open. The event can rest it to make your leader unblockable.",
+    "spot": "NOA",
+    "label": "1 DON!!: UNBLOCKABLE",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "tips",
+    "text": "And Gloriosa can clear a five-cost Blocker out of the way before you attack.",
+    "spot": "GLO",
+    "label": "CLEAR A BLOCKER",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "tips",
+    "text": "So remember the plan. Attack with the leader every turn, use the Don Marlon trick, and save Xebec for the turn that counts.",
+    "spot": "",
+    "label": "",
+    "view": "recap:LDR,DON,XEB",
+    "moves": []
+   }
+  ]
+ },
+ "short": {
+  "sections": {
+   "a": [
+    "",
+    "1 CARD. 3 CHARACTERS."
+   ],
+   "b": [
+    "10 DON!!",
+    "ROCKS D. XEBEC"
+   ],
+   "c": [
+    "",
+    "THEIR TURN"
+   ]
+  },
+  "end": [
+   "LDR",
+   "XEB",
+   "KAI",
+   "LIN"
+  ],
+  "bg": {
+   "main": "XEB"
+  },
+  "lines": [
+   {
+    "s": "a",
+    "text": "This whole board came from one card.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "a",
+    "text": "Rocks D. Xebec.",
+    "spot": "XEB",
+    "label": "THE ONE CARD YOU NEED",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "b",
+    "text": "With ten DON!! cards, play him.",
+    "spot": "XEB",
+    "label": "COST 10",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset",
+      [
+       "XEB",
+       "B0",
+       "B1",
+       "KAI",
+       "LIN"
+      ]
+     ],
+     [
+      0.0,
+      "don",
+      10,
+      0
+     ],
+     [
+      "play",
+      "XEB",
+      "c3",
+      "summon"
+     ],
+     [
+      "him.",
+      "don",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "He draws you a card.",
+    "spot": "XEB",
+    "label": "DRAW 1",
+    "view": "duel",
+    "moves": [
+     [
+      "draws",
+      "draw",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Then he plays two Rocks Pirates from your hand for free, as long as their costs add up to nine or less.",
+    "spot": "XEB",
+    "label": "PLAY 2 FREE · COST 9 OR LESS",
+    "view": "duel",
+    "moves": [
+     [
+      "two",
+      "glow",
+      "KAI"
+     ],
+     [
+      "two",
+      "glow",
+      "LIN"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Kaido and Charlotte Linlin. Four plus five.",
+    "spot": "KAI",
+    "label": "4 + 5 = 9",
+    "view": "duel",
+    "moves": [
+     [
+      "Kaido",
+      "KAI",
+      "c2",
+      "summon"
+     ],
+     [
+      "Linlin.",
+      "LIN",
+      "c4",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Kaido shows three Rocks Pirates cards, and one of their characters loses three thousand power.",
+    "spot": "KAI",
+    "label": "-3000 POWER",
+    "view": "duel",
+    "moves": [
+     [
+      "shows",
+      "glow",
+      "KAI"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Linlin makes them choose. You draw two, or they trash two.",
+    "spot": "LIN",
+    "label": "YOU DRAW 2 OR THEY TRASH 2",
+    "view": "duel",
+    "moves": [
+     [
+      "choose.",
+      "glow",
+      "LIN"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "And your leader keeps the cards coming.",
+    "spot": "LDR",
+    "label": "WHEN ATTACKING: DRAW 2",
+    "view": "duel",
+    "moves": [
+     [
+      "leader",
+      "glow",
+      "LDR"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "When it attacks, trash a card and reveal the top of your deck. A Rocks Pirates card means you draw two.",
+    "spot": "LDR",
+    "label": "+1 CARD EVERY TURN",
+    "view": "duel",
+    "moves": [
+     [
+      "trash",
+      "B0",
+      "trash",
+      null
+     ],
+     [
+      "reveal",
+      "STR",
+      "rev",
+      "place"
+     ],
+     [
+      "two.",
+      "draw",
+      2
+     ],
+     [
+      "two.",
+      "STR",
+      "deck",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "c",
+    "text": "Now look at their turn.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "Xebec has twelve thousand power.",
+    "spot": "XEB",
+    "label": "12,000 POWER",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "Kaido is a Blocker.",
+    "spot": "KAI",
+    "label": "BLOCKER",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "Linlin gives plus one thousand to whatever they attack.",
+    "spot": "LIN",
+    "label": "+1000",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "Three characters. One card.",
+    "spot": "XEB",
+    "label": "ROCKS D. XEBEC",
+    "view": "solo",
+    "moves": []
+   }
+  ]
+ },
+ "texts": {
+  "long": {
+   "title": "Rocks.D.Xebec Game Plan: Turn by Turn to the 10 DON!! Payoff",
+   "ig": "The Rocks.D.Xebec game plan, turn by turn, going first. 🏴‍☠️\n\nStreusen on 1, the Don Marlon trick on 3 (use a counter event for the leader's draw, then get it back), Linlin on 5, Shiki on 7, Newgate + Stussy on 9, and the 10 DON!! turn: Xebec into Kaido and Linlin for free.\n\nPlus what each card does on their turn, and when it's better to keep Xebec in your hand.\n\n#onepiecetcg #onepiececardgame #optcg #op17 #xebec",
+   "th": "Every turn of the Rocks.D.Xebec deck going first, from Streusen on 1 DON!! to Xebec, Kaido and Linlin on 10, with the Don Marlon trick in between.\n\n#onepiecetcg",
+   "x": "Rocks.D.Xebec, turn by turn 🏴‍☠️\n\n1 DON!! Streusen\n3 Don Marlon trick\n5 Linlin\n7 Shiki\n9 Newgate + Stussy\n10 Xebec into Kaido + Linlin\n\n#OnePieceTCG #OPTCG",
+   "tt": "Rocks.D.Xebec game plan going first, 1 DON!! to 10, with the Don Marlon trick and the free Kaido + Linlin turn 🏴‍☠️ #onepiecetcg #optcg #onepiececardgame #op17 #xebec",
+   "yt_title": "Rocks.D.Xebec Game Plan: Turn by Turn to the 10 DON!! Payoff #onepiecetcg",
+   "yt_tags": [
+    "rocks d xebec",
+    "xebec deck",
+    "xebec deck guide",
+    "op17",
+    "one piece tcg",
+    "one piece card game",
+    "optcg",
+    "blue xebec",
+    "rocks pirates",
+    "one piece tcg meta",
+    "xebec game plan",
+    "op17 meta",
+    "one piece tcg deck guide"
+   ],
+   "yt_desc": "One Rocks.D.Xebec at 10 DON!! puts three characters on the field: Xebec at 12,000 power, plus Kaido and Charlotte Linlin for free. This is the whole Rocks.D.Xebec game plan for the One Piece Card Game, going first, one turn at a time: the Don Marlon trick, what to play at 5, 7 and 9 DON!!, the 10 DON!! payoff, and when it's better to keep Xebec in your hand.\n\n{chapters}\n\nEnd board: Rocks.D.Xebec, Kaido, Charlotte Linlin, Edward.Newgate and Miss Buckingham Stussy.\n\n#onepiecetcg #onepiececardgame #optcg",
+   "chapters": {
+    "pay": "The 10 DON!! turn",
+    "why": "Why Rocks.D.Xebec is the leader to beat",
+    "ldr": "The leader effect: trash 1, draw 2",
+    "d1": "1 DON!!: Streusen",
+    "d3": "3 DON!!: the Don Marlon trick",
+    "d5": "5 DON!!: Charlotte Linlin",
+    "d7": "7 DON!!: Shiki, Gloriosa or Stussy",
+    "d9": "9 DON!!: Newgate + Stussy",
+    "d10": "10 DON!!: Xebec into Kaido + Linlin",
+    "opp": "What you have on their turn",
+    "tips": "When not to play Xebec"
+   }
+  },
+  "short": {
+   "title": "1 Card, 3 Characters: Rocks.D.Xebec's 10 DON!! Turn",
+   "ig": "One card, three characters, and two of them cost you nothing. 🏴‍☠️\n\nRocks.D.Xebec at 10 DON!!:\n1️⃣ Draw 1\n2️⃣ Play up to 2 Rocks Pirates from your hand with different names and a total cost of 9 or less\n3️⃣ Kaido (4) + Charlotte Linlin (5) = exactly 9\n\nKaido gives one of their characters -3000, Linlin makes them choose between you drawing 2 or them trashing 2, and Xebec lands with 12,000 power.\n\n#onepiecetcg #onepiececardgame #optcg #op17 #rockspirates",
+   "th": "Rocks.D.Xebec at 10 DON!!: draw 1, then Kaido and Charlotte Linlin hit the field for free. Four plus five is exactly nine.\n\n#onepiecetcg",
+   "x": "1 card, 3 characters 🏴‍☠️\n\nRocks.D.Xebec at 10 DON!!:\n• Draw 1\n• Kaido + Linlin for free (4 + 5 = 9)\n• 12,000 power on board\n\n#OnePieceTCG #OPTCG",
+   "tt": "Rocks.D.Xebec turns 10 DON!! into three characters: Xebec, Kaido and Charlotte Linlin 🏴‍☠️ #onepiecetcg #optcg #onepiececardgame #op17 #rockspirates"
+  }
+ },
+ "judge": {
+  "ok": true,
+  "notes": "approved by the owner"
+ },
+ "say": {
+  "five-cost": "five cost",
+  "six-cost": "six cost",
+  "ten-cost": "ten cost",
+  "twenty-five": "twenty five"
+ }
+}

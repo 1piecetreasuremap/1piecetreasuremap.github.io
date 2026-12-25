@@ -52,6 +52,8 @@ IDEAS = {  # kind -> (series name = label start, series script, asset stem)
     "weekend": ("Weekend Events", "weekend.py", "weekend"), "holos": ("Holos Under $5", "holos.py", "holos-under-5"),
     "after-launch": ("After Launch", "after_launch.py", "after-launch")}
 GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
+COMBO_VOICE = "am_michael"   # both games, as the owner approved it, 2026-12-24
+COMBO_WAIT = 10              # New York hour: until then a script waits for its second check, after it the video is made but held
 QUIZ_VOICE = {"ygo": "am_puck", "op": "af_heart"}  # as the owner approved it, 2026-12-24
 
 
@@ -130,6 +132,26 @@ def _op_has_list(code, state):
         return True      # site down: let the build try (it reports the reason)
 
 
+def combo_script(day, kind, game):
+    """The script of the Friday this video belongs to (weekly/combos/README.md), or None while there is none / it waits for its second check."""
+    friday = day - dt.timedelta(days=2 if kind == "combo-short" else 0)
+    f = os.path.join(HERE, "combos", "scripts", f"{friday.isoformat()}-{game}.json")
+    if DRY and not os.path.exists(f):      # a test uses the newest script there is
+        f = max(glob.glob(os.path.join(HERE, "combos", "scripts", f"20*-{game}.json")), default="")
+    if not os.path.exists(f):
+        print(f"{day} {kind} {game}: no script yet", file=sys.stderr)
+        return None
+    if not DRY and not (json.load(open(f, encoding="utf-8")).get("judge") or {}).get("ok") and now_ny() < dt.datetime(day.year, day.month, day.day, COMBO_WAIT, tzinfo=NY):
+        print(f"{day} {kind} {game}: the script waits for its second check", file=sys.stderr)
+        return None
+    return os.path.relpath(f, HERE)
+
+
+def with_helpers(jobs):
+    """A long combo video needs two machines (weekly/combos/combo.py): the second one sharpens the cards and draws the second half."""
+    return [x for j in jobs for x in ([j, dict(j, id=j["id"] + "-help", kind="combo-help")] if j["kind"] == "combo-long" else [j])]
+
+
 def plan(week=None):
     days = days_to_build(week)
     monday = days[0] - dt.timedelta(days=days[0].weekday())
@@ -147,6 +169,10 @@ def plan(week=None):
             continue  # not its day yet
         job = {"id": f"{day.isoformat()}-{kind}" + ("" if kind in GAME else "-" + game), "at": at, "date": day.isoformat(),
                "kind": kind, "game": game}
+        if kind.startswith("combo"):
+            job["script"] = combo_script(day, kind, game)
+            if not job["script"]:
+                continue
         if kind == "top10":
             # the ranking counts the 7 days up to Monday: build it from Sunday (NY) on, so the weekend's events count
             if now_ny().date() < day - dt.timedelta(days=1) and os.environ.get("ONLY", "").find("top10") < 0:
@@ -178,6 +204,9 @@ def plan(week=None):
     for job in jobs:
         if job["kind"] == "quiz":
             job["voice"] = QUIZ_VOICE[job["game"]]
+            continue
+        if job["kind"].startswith("combo"):
+            job["voice"] = COMBO_VOICE
             continue
         g = "M" if g == "F" else "F"
         job["voice"] = rng.choice(VOICES[g])
@@ -228,13 +257,13 @@ def render_and_check(folder, episode, mp4, voice, check_cmd):
     return False, False, False
 
 
-def upload(mp4, asset):
+def upload(mp4, asset, ctype="video/mp4"):
     rel = api("GET", f"/repos/{REPO}/releases/tags/reels")
     for a in rel["assets"]:
         if a["name"] == asset:
             api("DELETE", a["url"])
     up = api("POST", f"https://uploads.github.com/repos/{REPO}/releases/{rel['id']}/assets?name={asset}",
-             raw_body=open(mp4, "rb").read(), ctype="video/mp4", timeout=900)
+             raw_body=open(mp4, "rb").read(), ctype=ctype, timeout=900)
     if up.get("size") != os.path.getsize(mp4):
         raise RuntimeError("upload size does not match")
     return up["browser_download_url"]
@@ -308,8 +337,51 @@ def build_quiz(job):
     return result
 
 
+def build_combo(job):
+    """Meta Decks - Combos (weekly/combos/): the long video (two machines) and the short, from the script the cloud helper wrote on Friday."""
+    folder, g, ver = os.path.join(HERE, "combos"), job["game"], "short" if job["kind"] == "combo-short" else "long"
+    script = os.path.join(HERE, job["script"])
+    deck = json.load(open(script, encoding="utf-8"))["deck"]
+    label = f"Meta Decks - Combos: {deck} ({ver})"
+    asset = f"combo-{re.sub(r'[^a-z0-9]+', '-', deck.lower()).strip('-')}-{ver}-{job['date']}.mp4"
+    keep = os.path.join(HERE, "out", asset)
+    os.makedirs(os.path.dirname(keep), exist_ok=True)
+    online = bool(os.environ.get("GITHUB_ACTIONS"))
+    role = "help" if job["kind"] == "combo-help" else "lead" if ver == "long" and online else "all"
+    run = os.environ.get("GITHUB_RUN_ID", "mac") + "-" + os.environ.get("GITHUB_RUN_ATTEMPT", "1")
+    if sh([PY, "combo.py", "--script", script, "--ver", ver, "--role", role, "--run", run, "--out", keep], folder) != 0:
+        return {"ok": False, "why": f"Combos {g} {ver} ({role}) failed (script, cards, voice or video)", "label": label, "voice": COMBO_VOICE}
+    if role == "help":
+        return {"ok": True, "label": label + " helper", "voice": COMBO_VOICE}
+    info = json.load(open(os.path.join(folder, "out", "info.json"), encoding="utf-8"))
+    t = info["texts"]
+    open(keep[:-4] + ".txt", "w", encoding="utf-8").write("\n\n---\n\n".join(f"{k}:\n{v}" for k, v in t.items() if k != "chapters") + f"\n\n---\n\nhold: {info['hold']}\n")
+    result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": info["voice"], "title": t["title"], "made": {}, "kind": job["kind"], "game": g, "variants": {},
+              "card3d": {"ok": True, "why": "flat cards, sharpened"},
+              "idea_state": {"combo": {"deck": deck, "date": job["date"], "lines": info["first_lines"]}} if ver == "long" else {}}
+    if DRY:
+        print(f"DRY RUN: would upload {asset} and queue '{label}' at {job['at']}, hold: {info['hold']}")
+        return result
+    if filled(load(QUEUE_REL, []), job["at"], job["kind"]):
+        return {"ok": True, "label": label, "voice": info["voice"], "why": "slot was filled meanwhile, nothing queued"}
+    url = upload(keep, asset)
+    result["item"] = {"at": job["at"], "label": label, "game": g, "ig_url": url, "url": url, "title": t["title"], "caption": t["ig"], "done": {},
+                      "th_text": t["th"], "x_text": t["x"], "tt_text": t["tt"]}
+    if ver == "long":
+        result["item"].update(yt_title=t["yt_title"], yt_desc=t["yt_desc"], yt_tags=t["yt_tags"],
+                              thumb=upload(os.path.join(folder, "out", "thumb.jpg"), asset[:-4] + "-thumb.jpg", "image/jpeg"))
+    if info["hold"]:  # something is not sure: waits for the owner's 👍
+        result["item"]["hold"] = "; ".join(info["hold"])[:300]
+    print(f"BUILT + UPLOADED: {label} for {job['at']} (New York) | {asset}")
+    return result
+
+
 def build(job):
+    if job["kind"] == "combo-help":
+        return build_combo(job)
     fix_listener()
+    if job["kind"].startswith("combo"):
+        return build_combo(job)
     if job["kind"] == "quiz":
         return build_quiz(job)
     if job["kind"] == "selftest-3d":  # dry-run check of the 3D cards + upscaler on GitHub (2026-12-17); queues nothing
@@ -495,6 +567,11 @@ def queue(results):
                 lst = ideas.setdefault("quiz_used", {}).setdefault(g, [])
                 if not any(u.get("at") == ist["quiz"]["at"] for u in lst):
                     lst.append(ist["quiz"])
+            if r["kind"] == "combo-long" and ist.get("combo"):
+                lst = ideas.setdefault("combo_used", {}).setdefault(g, [])
+                if not any(u.get("date") == ist["combo"]["date"] for u in lst):
+                    lst.append(ist["combo"])
+                ideas["combo_used"][g] = lst[-30:]
             s.setdefault("built", []).append({"at": r["item"]["at"], "label": r["label"], "asset": r["asset"], "voice": r["voice"] or "text-only",
                                               "made": r.get("made") or {}, "first": r["item"]["caption"].split("\n")[0].strip()})
             for b, v in (r.get("made") or {}).items():
@@ -597,6 +674,7 @@ if __name__ == "__main__":
             monday, jobs = now_ny().date(), [{"id": only, "kind": "idea-sample", "at": "", "date": "", "game": "", "voice": ""}]
         else:
             monday, jobs = plan(week)
+            jobs = with_helpers(jobs)
         if only:
             jobs = [j for j in jobs if any(o.strip() in j["id"] for o in only.split(","))]
         if only == "selftest-3d":

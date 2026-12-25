@@ -137,6 +137,7 @@ def problems(now):
     # late timed reels.
     found += _more(now, today, hm, reels, TT_START)
     found += _weekly_build(now, reels)
+    found += _combo_scripts(now, reels)
     for ahead in range(2):  # reels are made on their own day (owner, 2026-12-24), so only a slot that posts within 5 hours counts
         day = now + timedelta(days=ahead)
         date = day.strftime("%Y-%m-%d")
@@ -145,6 +146,28 @@ def problems(now):
             if -12 < left <= (2.2 if kind == "quiz" else 5) and not slot_times.filled(reels, at, kind):
                 found.append(("slot-%s-%s" % (at.replace(" ", "-"), game), "today's reel is not made yet: %s, %s (%s)%s" % (
                     slot_times.STARTS[kind].title(), {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}[game], at, _build_why())))
+    return found
+
+
+def _combo_scripts(now, reels, folder=os.path.join(DATA, "..", "weekly", "combos", "scripts")):
+    """Meta Decks - Combos (2026-12-25): on Friday the cloud helper writes both scripts (5 AM) and checks them again (7 and 9 AM).
+    Missing or unchecked at 9:45 = said early, long before the 6 PM slot, so there is time to make them."""
+    found = []
+    if now.hour * 60 + now.minute < 9 * 60 + 45:
+        return found
+    for at, kind, game in slot_times.slots_on(now.date()):
+        if kind != "combo-long" or at <= now.strftime("%Y-%m-%d %H:%M") or slot_times.filled(reels, at, kind):
+            continue
+        name = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}[game]
+        try:
+            with open(os.path.join(folder, "%s-%s.json" % (at[:10], game)), encoding="utf-8") as h:
+                ok = (json.load(h).get("judge") or {}).get("ok")
+        except (FileNotFoundError, ValueError):
+            found.append(("combo-script-%s-%s" % (at[:10], game), "today's %s Meta Decks video (%s) has no script: the Friday cloud helper did not write it. "
+                          "Tell the Social Agent \"write today's combo\"" % (name, at)))
+            continue
+        if not ok:
+            found.append(("combo-check-%s-%s" % (at[:10], game), "today's %s Meta Decks video (%s) did not pass its second check, so it will wait for your OK" % (name, at)))
     return found
 
 

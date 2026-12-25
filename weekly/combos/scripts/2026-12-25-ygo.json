@@ -1,0 +1,2217 @@
+{
+ "game": "ygo",
+ "made_by": "hand",
+ "date": "2026-12-25",
+ "deck": "Ars Magna Elfnote",
+ "cards": {
+  "LUC": {
+   "name": "Elfnote Lucina"
+  },
+  "EPP": {
+   "name": "Elfnote Power Patron"
+  },
+  "STR": {
+   "name": "Elfnote Seraphim Strelitzia"
+  },
+  "FOR": {
+   "name": "Elfnote Fortuna"
+  },
+  "RHA": {
+   "name": "Elfnotes: Rhapsodia of Madness"
+  },
+  "PUR": {
+   "name": "Purification Power Patron"
+  },
+  "TM": {
+   "name": "Theorealized Medius"
+  },
+  "PL": {
+   "name": "Theorealize Past Lull"
+  },
+  "MED": {
+   "name": "Medius the Pure"
+  },
+  "SP": {
+   "name": "S:P Little Knight"
+  },
+  "VID": {
+   "name": "Vidolium the Unstable Power Patron of Unity"
+  },
+  "FIN": {
+   "name": "Ars Magna the Finite and the Infinite"
+  },
+  "COR": {
+   "name": "Ars Magna the Corruption and the Purification"
+  },
+  "CIT": {
+   "name": "Ars Magna \"Citrinitas\""
+  },
+  "UNI": {
+   "name": "Ars Magna the Division and the Union"
+  },
+  "MDC": {
+   "name": "Mediclius the Extraordinary Power Patron"
+  },
+  "N90": {
+   "name": "Number 90: Galaxy-Eyes Photon Lord"
+  },
+  "JUN": {
+   "name": "Junoldo the Shadespirit Power Patron"
+  },
+  "JP": {
+   "name": "Elfnote June Pride"
+  },
+  "DIA": {
+   "name": "Artmage Diactorus"
+  },
+  "REG": {
+   "name": "Elfnote Regina"
+  },
+  "ASH": {
+   "name": "Ash Blossom & Joyous Spring"
+  },
+  "DRL": {
+   "name": "Droll & Lock Bird"
+  }
+ },
+ "names": [
+  {
+   "word": "Elfnote",
+   "say": [
+    "Elf Note"
+   ],
+   "heard": [
+    "elf"
+   ]
+  },
+  {
+   "word": "Lucina",
+   "say": [
+    "[Lucina](/lusˈinə/)"
+   ],
+   "heard": [
+    "lucina"
+   ]
+  },
+  {
+   "word": "Strelitzia",
+   "say": [
+    "[Strelitzia](/stɹəlˈɪtsiə/)"
+   ],
+   "heard": [
+    "strelit",
+    "trilliz",
+    "trelit"
+   ]
+  },
+  {
+   "word": "Theorealize",
+   "say": [
+    "Theo realize"
+   ],
+   "heard": [
+    "theo",
+    "realiz"
+   ]
+  },
+  {
+   "word": "Medius",
+   "say": [
+    "[Medius](/mˈidiəs/)"
+   ],
+   "heard": [
+    "medius",
+    "medias",
+    "media"
+   ]
+  },
+  {
+   "word": "Vidolium",
+   "say": [
+    "[Vidolium](/vɪdˈOliəm/)"
+   ],
+   "heard": [
+    "vidol",
+    "vidal",
+    "fidol"
+   ]
+  },
+  {
+   "word": "Mediclius",
+   "say": [
+    "[Mediclius](/mˌɛdɪklˈiəs/)"
+   ],
+   "heard": [
+    "medicl",
+    "medaicl",
+    "medikl",
+    "mediacl",
+    "medicli",
+    "medocl",
+    "medycl",
+    "medicle",
+    "clius",
+    "cleus",
+    "leus"
+   ]
+  },
+  {
+   "word": "Citrinitas",
+   "say": [
+    "[Citrinitas](/sˌɪtɹɪnˈitəs/)"
+   ],
+   "heard": [
+    "citr",
+    "sitr"
+   ]
+  },
+  {
+   "word": "Fortuna",
+   "say": [
+    "[Fortuna](/fɔɹtˈunə/)"
+   ],
+   "heard": [
+    "fortun"
+   ]
+  },
+  {
+   "word": "Droll",
+   "say": [
+    "[Droll](/dɹˈOl/)"
+   ],
+   "heard": [
+    "drol",
+    "droul",
+    "troll",
+    "drool"
+   ]
+  },
+  {
+   "word": "Diactorus",
+   "say": [
+    "[Diactorus](/dIˈæktəɹəs/)"
+   ],
+   "heard": [
+    "diact",
+    "diect",
+    "direct",
+    "deact",
+    "acterus"
+   ]
+  },
+  {
+   "word": "90",
+   "say": [
+    "Ninety"
+   ],
+   "heard": [
+    "90",
+    "ninety"
+   ]
+  },
+  {
+   "word": "Junoldo",
+   "say": [
+    "[Junoldo](/ʤunˈOldO/)"
+   ],
+   "heard": [
+    "junold"
+   ]
+  }
+ ],
+ "swap": [
+  [
+   "[Magna](/mˈæɡnə/) [Citr",
+   "[Magna](/mˈæɡnə/), [Citr"
+  ],
+  [
+   "Summon [Fortuna]",
+   "Summon, [Fortuna]"
+  ],
+  [
+   "Lock Bird hurts",
+   "Lock Bird, hurts"
+  ]
+ ],
+ "results": {
+  "title": [
+   "ARS MAGNA",
+   "ELFNOTE"
+  ],
+  "cards": [
+   "LUC",
+   "MDC"
+  ],
+  "rows": [
+   [
+    "Knoxville",
+    "KNOXVILLE REGIONAL",
+    "WINNER",
+    "ABOUT 300 PLAYERS"
+   ],
+   [
+    "Bologna",
+    "YCS BOLOGNA",
+    "TOP 32",
+    "THIS MONTH"
+   ]
+  ]
+ },
+ "thumb": {
+  "big": "1 CARD",
+  "small": [
+   "FULL",
+   "BOARD"
+  ],
+  "cards": [
+   "N90",
+   "LUC",
+   "MDC"
+  ]
+ },
+ "long": {
+  "sections": {
+   "pay": [
+    "",
+    "THE FINISHED BOARD"
+   ],
+   "why": [
+    "",
+    "ARS MAGNA ELFNOTE"
+   ],
+   "luc": [
+    "1-3",
+    "LUCINA STARTS IT"
+   ],
+   "pur": [
+    "4-6",
+    "THE SECOND ENGINE"
+   ],
+   "ars": [
+    "7",
+    "THE ARS MAGNA CHAIN"
+   ],
+   "mdc": [
+    "8-9",
+    "MEDICLIUS ARRIVES"
+   ],
+   "fin": [
+    "10-12",
+    "THE FINAL PUSH"
+   ],
+   "opp": [
+    "",
+    "YOUR OPPONENT'S TURN"
+   ],
+   "stop": [
+    "",
+    "WHAT CAN STOP IT"
+   ]
+  },
+  "end": [
+   "N90",
+   "MDC",
+   "JP",
+   "TM",
+   "RHA",
+   "CIT"
+  ],
+  "bg": {
+   "why": "FIN",
+   "opp": "JP",
+   "stop": "LUC",
+   "main": "MDC"
+  },
+  "recap": {
+   "LUC": [
+    "LUCINA",
+    "Lucina"
+   ],
+   "RHA": [
+    "THE TRAP",
+    "trap"
+   ],
+   "PUR": [
+    "PURIFICATION",
+    "Purification"
+   ],
+   "FIN": [
+    "ARS MAGNA",
+    "Ars"
+   ],
+   "JP": [
+    "JUNE PRIDE",
+    "June"
+   ]
+  },
+  "lines": [
+   {
+    "s": "pay",
+    "text": "This is the board you want to end on.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "A monster negate.",
+    "spot": "N90",
+    "label": "NEGATE 1 MONSTER EFFECT",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "A trap that negates again.",
+    "spot": "RHA",
+    "label": "NEGATE 1 FACE-UP CARD",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "A boss that turns into three monsters on your opponent's turn.",
+    "spot": "JP",
+    "label": "1 CARD BECOMES 3 MONSTERS",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "And a Link-3 that can banish every card they control.",
+    "spot": "MDC",
+    "label": "BANISH THEIR WHOLE FIELD",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "It all starts with one card in your hand. This one. Elfnote Lucina.",
+    "spot": "LUC",
+    "label": "THE ONE CARD YOU NEED",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "This is Ars Magna Elfnote, and it's one of the decks to beat in the TCG right now.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "This month it won the Knoxville Regional, with around three hundred players, and it reached the top thirty-two at YCS Bologna.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "The deck is two engines that feed each other.",
+    "spot": "",
+    "label": "",
+    "view": "fan:FOR,LUC,EPP|FIN,COR,UNI",
+    "moves": [],
+    "heads": [
+     "ELFNOTE",
+     "ARS MAGNA"
+    ]
+   },
+   {
+    "s": "why",
+    "text": "The Elfnote cards care about one spot, your center monster zone.",
+    "spot": "",
+    "label": "",
+    "view": "fan:FOR,LUC,EPP|FIN,COR,UNI",
+    "moves": [],
+    "heads": [
+     "ELFNOTE",
+     "ARS MAGNA"
+    ],
+    "hl": 0
+   },
+   {
+    "s": "why",
+    "text": "The Ars Magna cards banish themselves from your hand to find each other, and then come back when you summon something big.",
+    "spot": "",
+    "label": "",
+    "view": "fan:FOR,LUC,EPP|FIN,COR,UNI",
+    "moves": [],
+    "heads": [
+     "ELFNOTE",
+     "ARS MAGNA"
+    ],
+    "hl": 1
+   },
+   {
+    "s": "why",
+    "text": "Lucina is the best place to start learning it, because she touches both halves.",
+    "spot": "LUC",
+    "label": "START WITH HER",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset"
+     ],
+     [
+      0.1,
+      "LUC",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "why",
+    "text": "So put her in your hand, and forget the other four cards for now.",
+    "spot": "LUC",
+    "label": "START WITH HER",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "luc",
+    "text": "Step one. Special Summon Lucina from your hand to the center zone.",
+    "spot": "LUC",
+    "label": "SUMMON TO THE CENTER",
+    "view": "duel",
+    "moves": [
+     [
+      "center",
+      "LUC",
+      "m3",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "Use her effect and add Elfnote Power Patron.",
+    "spot": "LUC",
+    "label": "ADD 1 ELFNOTE MONSTER",
+    "view": "duel",
+    "moves": [
+     [
+      "effect",
+      "glow",
+      "LUC"
+     ],
+     [
+      "Power",
+      "EPP",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "Step two. Normal Summon Elfnote Power Patron.",
+    "spot": "EPP",
+    "label": "LEVEL 1 TUNER",
+    "view": "duel",
+    "moves": [
+     [
+      "Summon",
+      "EPP",
+      "m4",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "He's a level one Tuner, Lucina is level six, so Synchro Summon Elfnote Seraphim Strelitzia, level seven.",
+    "spot": "STR",
+    "label": "1 + 6 = LEVEL 7",
+    "view": "duel",
+    "moves": [
+     [
+      "one",
+      "glow",
+      "EPP"
+     ],
+     [
+      "six",
+      "glow",
+      "LUC"
+     ],
+     [
+      "Synchro",
+      "EPP",
+      "gy",
+      null
+     ],
+     [
+      "Synchro",
+      "LUC",
+      "gy",
+      null
+     ],
+     [
+      "Seraphim",
+      "STR",
+      "ex",
+      "synchro"
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "Put her in the Extra Monster Zone, because you need the center empty.",
+    "spot": "STR",
+    "label": "KEEP THE CENTER EMPTY",
+    "view": "duel",
+    "moves": [
+     [
+      "center",
+      "zone",
+      "m3"
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "One warning here. Leave Strelitzia's own effect alone.",
+    "spot": "STR",
+    "label": "DON'T USE HER EFFECT",
+    "view": "duel",
+    "moves": [
+     [
+      "warning",
+      "warn",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "If you use it, you can only bring Synchro Monsters out of your Extra Deck for the rest of the turn, and this combo ends right there.",
+    "spot": "STR",
+    "label": "IT LOCKS YOU INTO SYNCHROS",
+    "view": "duel",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "luc",
+    "text": "Elfnote Power Patron was used for a Synchro Summon, so he replaces himself. Add Elfnote Fortuna.",
+    "spot": "EPP",
+    "label": "USED FOR A SYNCHRO: ADD 1 ELFNOTE CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "replaces",
+      "glow",
+      "EPP"
+     ],
+     [
+      "Fortuna",
+      "FOR",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "Step three. Special Summon Fortuna to the center and use her effect.",
+    "spot": "FOR",
+    "label": "SUMMON TO THE CENTER",
+    "view": "duel",
+    "moves": [
+     [
+      "center",
+      "FOR",
+      "m3",
+      "summon"
+     ],
+     [
+      "effect",
+      "glow",
+      "FOR"
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "She places Elfnotes: Rhapsodia of Madness face-up, straight from your deck.",
+    "spot": "RHA",
+    "label": "TRAP FROM THE DECK, FACE-UP",
+    "view": "duel",
+    "moves": [
+     [
+      "Rhapsodia",
+      "RHA",
+      "s4",
+      "place"
+     ]
+    ]
+   },
+   {
+    "s": "luc",
+    "text": "That's a trap you don't have to draw, and don't have to set first.",
+    "spot": "RHA",
+    "label": "TRAP FROM THE DECK, FACE-UP",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "pur",
+    "text": "Step four. Link Strelitzia and Fortuna into Purification Power Patron.",
+    "spot": "PUR",
+    "label": "LINK-2: ANY 2 NON-LINK MONSTERS",
+    "view": "duel",
+    "moves": [
+     [
+      "Strelitzia",
+      "glow",
+      "STR"
+     ],
+     [
+      "Fortuna",
+      "glow",
+      "FOR"
+     ],
+     [
+      "into",
+      "STR",
+      "gy",
+      null
+     ],
+     [
+      "into",
+      "FOR",
+      "gy",
+      null
+     ],
+     [
+      "Purification",
+      "PUR",
+      "ex",
+      "link"
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "There's already a Power Patron in your Graveyard, so you get a search. Take Theorealized Medius.",
+    "spot": "PUR",
+    "label": "ADD 1 THEOREALIZE CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "Graveyard",
+      "glow",
+      "EPP"
+     ],
+     [
+      "Theorealized",
+      "TM",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "Step five. You control a Power Patron, so Theorealized Medius can Special Summon himself.",
+    "spot": "TM",
+    "label": "SUMMONS HIMSELF",
+    "view": "duel",
+    "moves": [
+     [
+      "Special",
+      "TM",
+      "m1",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "That adds Theorealize Past Lull.",
+    "spot": "TM",
+    "label": "ADD 1 THEOREALIZE SPELL",
+    "view": "duel",
+    "moves": [
+     [
+      "Theorealize",
+      "PL",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "Step six. Activate Past Lull. You need an Elfnote card on the field, and that's what the trap is doing there.",
+    "spot": "PL",
+    "label": "NEEDS AN ELFNOTE CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "Activate",
+      "PL",
+      "s3",
+      "place"
+     ],
+     [
+      "trap",
+      "glow",
+      "RHA"
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "Past Lull brings Medius the Pure out of your deck, and your opponent can't respond to that summon.",
+    "spot": "MED",
+    "label": "NO RESPONSES ALLOWED",
+    "view": "duel",
+    "moves": [
+     [
+      "Medius",
+      "MED",
+      "m2",
+      "summon"
+     ],
+     [
+      "opponent",
+      "PL",
+      "gy",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "Now slow down, because this is the part people get wrong.",
+    "spot": "MED",
+    "label": "THE CHAIN MATTERS",
+    "view": "duel",
+    "moves": [
+     [
+      "slow",
+      "warn",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "Medius the Pure has an effect when he's summoned. Put that on the chain first.",
+    "spot": "MED",
+    "label": "CHAIN LINK 1",
+    "view": "duel",
+    "moves": [
+     [
+      "chain",
+      "chain",
+      1,
+      "MED"
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "Then chain Purification's effect on top of it.",
+    "spot": "PUR",
+    "label": "CHAIN LINK 2",
+    "view": "duel",
+    "moves": [
+     [
+      "Purification's",
+      "chain",
+      2,
+      "PUR"
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "Purification goes first, and uses itself and Medius the Pure to Link Summon S:P Little Knight.",
+    "spot": "SP",
+    "label": "PURIFICATION + MEDIUS THE PURE",
+    "view": "duel",
+    "moves": [
+     [
+      "first",
+      "chain",
+      0,
+      ""
+     ],
+     [
+      "Link",
+      "PUR",
+      "gy",
+      null
+     ],
+     [
+      "Link",
+      "MED",
+      "gy",
+      null
+     ],
+     [
+      "S:P",
+      "SP",
+      "ex",
+      "link"
+     ]
+    ]
+   },
+   {
+    "s": "pur",
+    "text": "After that, the Medius effect still works, even though he's gone. Add Vidolium, and hold on to it. You'll need it later.",
+    "spot": "VID",
+    "label": "KEEP THIS FOR LATER",
+    "view": "duel",
+    "moves": [
+     [
+      "Vidolium",
+      "VID",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "Step seven. S:P Little Knight was made with a Link Monster, so she can banish a card.",
+    "spot": "SP",
+    "label": "BANISH 1 CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "banish",
+      "glow",
+      "SP"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "Pick your own Purification in the Graveyard.",
+    "spot": "SP",
+    "label": "BANISH YOUR OWN CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "Purification",
+      "PUR",
+      "ban",
+      "banish"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "That looks strange, but it's the key to the whole deck.",
+    "spot": "TM",
+    "label": "THE KEY TO THE DECK",
+    "view": "duel",
+    "moves": [
+     [
+      "key",
+      "glow",
+      "TM"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "When a monster is banished face-up, Theorealized Medius adds an Ars Magna card. Take the Finite and the Infinite.",
+    "spot": "TM",
+    "label": "WHEN BANISHED, ADD 1 ARS MAGNA",
+    "view": "duel",
+    "moves": [
+     [
+      "adds",
+      "glow",
+      "TM"
+     ],
+     [
+      "Finite",
+      "FIN",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "Now it's one search after another.",
+    "spot": "FIN",
+    "label": "SEARCH 1",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "ars",
+    "text": "Banish the Finite from your hand, and add the Corruption and the Purification.",
+    "spot": "FIN",
+    "label": "SEARCH 1",
+    "view": "duel",
+    "moves": [
+     [
+      "Finite",
+      "FIN",
+      "ban",
+      "banish"
+     ],
+     [
+      "Corruption",
+      "COR",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "Banish that one, and add the spell, Ars Magna Citrinitas.",
+    "spot": "COR",
+    "label": "SEARCH 2",
+    "view": "duel",
+    "moves": [
+     [
+      "that",
+      "COR",
+      "ban",
+      "banish"
+     ],
+     [
+      "Citrinitas",
+      "CIT",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "Activate Citrinitas, and use it to add the Division and the Union.",
+    "spot": "CIT",
+    "label": "SEARCH 3",
+    "view": "duel",
+    "moves": [
+     [
+      "Activate",
+      "CIT",
+      "s2",
+      "place"
+     ],
+     [
+      "Division",
+      "UNI",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "Banish the Union from your hand, and Special Summon the Corruption from your banished cards.",
+    "spot": "UNI",
+    "label": "BRING ONE BACK",
+    "view": "duel",
+    "moves": [
+     [
+      "Union",
+      "UNI",
+      "ban",
+      "banish"
+     ],
+     [
+      "Corruption",
+      "COR",
+      "m4",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "ars",
+    "text": "Make sure it's the Corruption. If you bring back the Finite instead, you end up one monster short later.",
+    "spot": "COR",
+    "label": "PICK THIS ONE",
+    "view": "duel",
+    "moves": [
+     [
+      "Corruption",
+      "glow",
+      "COR"
+     ]
+    ]
+   },
+   {
+    "s": "mdc",
+    "text": "Step eight. Link S:P Little Knight and the Corruption into Mediclius, the Extraordinary Power Patron.",
+    "spot": "MDC",
+    "label": "LINK-3",
+    "view": "duel",
+    "moves": [
+     [
+      "S:P",
+      "glow",
+      "SP"
+     ],
+     [
+      "Corruption",
+      "glow",
+      "COR"
+     ],
+     [
+      "into",
+      "SP",
+      "gy",
+      null
+     ],
+     [
+      "into",
+      "COR",
+      "gy",
+      null
+     ],
+     [
+      "Mediclius",
+      "MDC",
+      "ex",
+      "link"
+     ]
+    ]
+   },
+   {
+    "s": "mdc",
+    "text": "Put him in the Extra Monster Zone, on the same side as Theorealized Medius, so his arrows point down at your monsters.",
+    "spot": "MDC",
+    "label": "3 ARROWS POINT DOWN",
+    "view": "duel",
+    "moves": [
+     [
+      "arrows",
+      "zone",
+      "m1"
+     ],
+     [
+      "arrows",
+      "zone",
+      "m2"
+     ],
+     [
+      "arrows",
+      "zone",
+      "m3"
+     ]
+    ]
+   },
+   {
+    "s": "mdc",
+    "text": "You just Link Summoned, and two Ars Magna cards were waiting for that.",
+    "spot": "FIN",
+    "label": "WAITING IN THE BANISHED PILE",
+    "view": "duel",
+    "moves": [
+     [
+      "two",
+      "glow",
+      "FIN"
+     ],
+     [
+      "two",
+      "glow",
+      "UNI"
+     ]
+    ]
+   },
+   {
+    "s": "mdc",
+    "text": "The Finite and the Union both Special Summon themselves. Keep them out of the center zone.",
+    "spot": "UNI",
+    "label": "THEY COME BACK",
+    "view": "duel",
+    "moves": [
+     [
+      "Finite",
+      "FIN",
+      "m2",
+      "summon"
+     ],
+     [
+      "Union",
+      "UNI",
+      "m4",
+      "summon"
+     ],
+     [
+      "center",
+      "zone",
+      "m3"
+     ]
+    ]
+   },
+   {
+    "s": "mdc",
+    "text": "Before you use them, take a free card. The Union can banish the Corruption from your Graveyard and draw one.",
+    "spot": "UNI",
+    "label": "DRAW 1 CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "Corruption",
+      "COR",
+      "ban",
+      "banish"
+     ],
+     [
+      "draw",
+      "draw",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "mdc",
+    "text": "Step nine. Both of them are level eight, so overlay them into Number 90: Galaxy-Eyes Photon Lord.",
+    "spot": "N90",
+    "label": "8 + 8 = RANK 8",
+    "view": "duel",
+    "moves": [
+     [
+      "Both",
+      "glow",
+      "FIN"
+     ],
+     [
+      "Both",
+      "glow",
+      "UNI"
+     ],
+     [
+      "overlay",
+      "FIN",
+      "mat",
+      null
+     ],
+     [
+      "overlay",
+      "UNI",
+      "mat",
+      null
+     ],
+     [
+      "Number",
+      "N90",
+      "m2",
+      "xyz"
+     ]
+    ]
+   },
+   {
+    "s": "mdc",
+    "text": "And the Corruption, which you banished a second ago, sees that Xyz Summon and comes back too.",
+    "spot": "COR",
+    "label": "BACK AGAIN",
+    "view": "duel",
+    "moves": [
+     [
+      "sees",
+      "glow",
+      "COR"
+     ],
+     [
+      "comes",
+      "COR",
+      "m4",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "mdc",
+    "text": "If you had to stop here, this is already a strong board. But there's one more push.",
+    "spot": "MDC",
+    "label": "ALREADY A STRONG BOARD",
+    "view": "duel",
+    "moves": [
+     [
+      "board",
+      "glow",
+      "MDC"
+     ],
+     [
+      "board",
+      "glow",
+      "N90"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "Step ten. Remember Vidolium. Put it in your Pendulum Zone and use the effect.",
+    "spot": "VID",
+    "label": "PENDULUM EFFECT",
+    "view": "duel",
+    "moves": [
+     [
+      "Pendulum",
+      "VID",
+      "p1",
+      "pend"
+     ],
+     [
+      "effect",
+      "glow",
+      "VID"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "It destroys itself and brings back Elfnote Power Patron from the Graveyard.",
+    "spot": "VID",
+    "label": "BRING BACK 1 POWER PATRON",
+    "view": "duel",
+    "moves": [
+     [
+      "destroys",
+      "VID",
+      "extra",
+      null
+     ],
+     [
+      "Power",
+      "EPP",
+      "m5",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "And because Vidolium went to your Extra Deck face-up, you add another Power Patron card. Take Junoldo.",
+    "spot": "JUN",
+    "label": "ADD 1 POWER PATRON CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "Junoldo",
+      "JUN",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "Step eleven. Use the trap.",
+    "spot": "RHA",
+    "label": "SEND 1, BRING BACK 1",
+    "view": "duel",
+    "moves": [
+     [
+      "trap",
+      "glow",
+      "RHA"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "Send the Corruption from your field to the Graveyard, and Lucina comes back, right in the center.",
+    "spot": "LUC",
+    "label": "BACK IN THE CENTER",
+    "view": "duel",
+    "moves": [
+     [
+      "Corruption",
+      "COR",
+      "gy",
+      null
+     ],
+     [
+      "comes",
+      "LUC",
+      "m3",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "Step twelve. Place Junoldo in your Pendulum Zone.",
+    "spot": "JUN",
+    "label": "WAITS IN THE PENDULUM ZONE",
+    "view": "duel",
+    "moves": [
+     [
+      "Junoldo",
+      "JUN",
+      "p1",
+      "pend"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "Then use Elfnote Power Patron's effect on Lucina.",
+    "spot": "EPP",
+    "label": "LUCINA GOES UP 3 LEVELS",
+    "view": "duel",
+    "moves": [
+     [
+      "effect",
+      "glow",
+      "EPP"
+     ],
+     [
+      "Lucina",
+      "glow",
+      "LUC"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "She goes from level six to level nine, plus his one, and that makes ten.",
+    "spot": "LUC",
+    "label": "9 + 1 = LEVEL 10",
+    "view": "duel",
+    "moves": [
+     [
+      "nine",
+      "glow",
+      "LUC"
+     ],
+     [
+      "one",
+      "glow",
+      "EPP"
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "Synchro Summon Elfnote June Pride in the center zone.",
+    "spot": "JP",
+    "label": "LEVEL 10, IN THE CENTER",
+    "view": "duel",
+    "moves": [
+     [
+      "Synchro",
+      "EPP",
+      "gy",
+      null
+     ],
+     [
+      "Synchro",
+      "LUC",
+      "gy",
+      null
+     ],
+     [
+      "June",
+      "JP",
+      "m3",
+      "synchro"
+     ]
+    ],
+    "rule": "Lucina went from Level 6 to 9 in the step before"
+   },
+   {
+    "s": "fin",
+    "text": "Junoldo sees her arrive. He destroys himself, you draw two and discard one,",
+    "spot": "JUN",
+    "label": "DRAW 2, DISCARD 1",
+    "view": "duel",
+    "moves": [
+     [
+      "destroys",
+      "JUN",
+      "extra",
+      null
+     ],
+     [
+      "draw",
+      "draw",
+      2
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "and then he adds a card back from your Graveyard. Take Lucina.",
+    "spot": "JUN",
+    "label": "ADD 1 CARD BACK",
+    "view": "duel",
+    "moves": [
+     [
+      "Lucina",
+      "LUC",
+      "hand",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "fin",
+    "text": "The card that started everything is back in your hand.",
+    "spot": "LUC",
+    "label": "BACK IN YOUR HAND",
+    "view": "duel",
+    "moves": [
+     [
+      "back",
+      "glow",
+      "LUC"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "So here's their turn.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": [
+     [
+      "here's",
+      "B0",
+      "gy",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Number 90 negates a monster effect.",
+    "spot": "N90",
+    "label": "NEGATE 1 MONSTER EFFECT",
+    "view": "board",
+    "moves": [
+     [
+      "Number",
+      "glow",
+      "N90"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Rhapsodia of Madness sends a monster, brings back an Elfnote of a different Attribute, and because you control a Synchro Monster, it negates a face-up card too.",
+    "spot": "RHA",
+    "label": "REVIVE 1 + NEGATE 1",
+    "view": "board",
+    "moves": [
+     [
+      "Rhapsodia",
+      "glow",
+      "RHA"
+     ],
+     [
+      "Synchro",
+      "glow",
+      "JP"
+     ],
+     [
+      "negates",
+      "glow",
+      "RHA"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "June Pride can leave in the Main Phase and bring out one Elfnote from your hand, one from your deck, and one from your Graveyard.",
+    "spot": "JP",
+    "label": "HAND + DECK + GRAVEYARD",
+    "view": "duel",
+    "moves": [
+     [
+      "leave",
+      "JP",
+      "extra",
+      null
+     ],
+     [
+      "hand",
+      "LUC",
+      "m4",
+      "summon"
+     ],
+     [
+      "deck",
+      "REG",
+      "m3",
+      "summon"
+     ],
+     [
+      "Graveyard",
+      "FOR",
+      "m5",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Lucina can send a small monster back to the hand.",
+    "spot": "LUC",
+    "label": "RETURN A LEVEL 6 OR LOWER MONSTER",
+    "view": "duel",
+    "moves": [
+     [
+      "send",
+      "glow",
+      "LUC"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Fortuna can do the same to a face-up Spell or Trap.",
+    "spot": "FOR",
+    "label": "RETURN A FACE-UP SPELL OR TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      "same",
+      "glow",
+      "FOR"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Each one swaps places with the monster in the center to do it.",
+    "spot": "FOR",
+    "label": "THEY SWAP WITH THE CENTER",
+    "view": "duel",
+    "moves": [
+     [
+      "swaps",
+      "LUC",
+      "m3",
+      null
+     ],
+     [
+      "swaps",
+      "REG",
+      "m4",
+      null
+     ],
+     [
+      "center",
+      "FOR",
+      "m3",
+      null
+     ],
+     [
+      "center",
+      "LUC",
+      "m5",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "And Mediclius points at three monsters now, so your opponent's activated effects don't touch him.",
+    "spot": "MDC",
+    "label": "POINTING AT 3: UNAFFECTED",
+    "view": "duel",
+    "moves": [
+     [
+      "points",
+      "zone",
+      "m1"
+     ],
+     [
+      "points",
+      "zone",
+      "m2"
+     ],
+     [
+      "points",
+      "zone",
+      "m3"
+     ],
+     [
+      "touch",
+      "glow",
+      "MDC"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Once on their turn, he can banish himself, and every card they control.",
+    "spot": "MDC",
+    "label": "BANISH EVERYTHING THEY CONTROL",
+    "view": "duel",
+    "moves": [
+     [
+      "himself",
+      "MDC",
+      "ban",
+      "banish"
+     ],
+     [
+      "every",
+      "boom",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "That's a monster being banished face-up. So Theorealized Medius sees it, banishes himself, and brings out Artmage Diactorus.",
+    "spot": "DIA",
+    "label": "ONE MORE NEGATE",
+    "view": "duel",
+    "moves": [
+     [
+      "sees",
+      "glow",
+      "TM"
+     ],
+     [
+      "banishes",
+      "TM",
+      "ban",
+      "banish"
+     ],
+     [
+      "Artmage",
+      "DIA",
+      "m1",
+      "summon"
+     ]
+    ],
+    "rule": "Theorealized Medius Special Summons it from the Extra Deck by its own effect"
+   },
+   {
+    "s": "stop",
+    "text": "It does have weak points.",
+    "spot": "",
+    "label": "",
+    "view": "fan:ASH,DRL",
+    "moves": []
+   },
+   {
+    "s": "stop",
+    "text": "Ash Blossom on Lucina's first search hurts, because nothing else has started yet.",
+    "spot": "ASH",
+    "label": "STOPS THE FIRST SEARCH",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "stop",
+    "text": "And Droll and Lock Bird hurts even more, because after that first search, no more cards can be added from the deck this turn.",
+    "spot": "DRL",
+    "label": "NO MORE SEARCHES THIS TURN",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "stop",
+    "text": "If you hold a second starter, that's when it pays off.",
+    "spot": "",
+    "label": "",
+    "view": "fan:LUC,MED,FIN",
+    "moves": []
+   },
+   {
+    "s": "stop",
+    "text": "So learn this one line first. Lucina, the trap, Purification, the Ars Magna chain, and June Pride in the middle.",
+    "spot": "",
+    "label": "",
+    "view": "recap:LUC,RHA,PUR,FIN,JP",
+    "moves": []
+   },
+   {
+    "s": "stop",
+    "text": "Most of the deck's other combos go through the same steps.",
+    "spot": "LUC",
+    "label": "IT STARTS WITH ONE CARD",
+    "view": "solo",
+    "moves": []
+   }
+  ]
+ },
+ "short": {
+  "sections": {
+   "a": [
+    "",
+    "1 CARD. FULL BOARD."
+   ],
+   "b": [
+    "",
+    "ARS MAGNA ELFNOTE"
+   ],
+   "c": [
+    "",
+    "THEIR TURN"
+   ]
+  },
+  "end": [
+   "N90",
+   "MDC",
+   "JP",
+   "TM",
+   "RHA",
+   "CIT"
+  ],
+  "bg": {
+   "a": "JP",
+   "b": "LUC",
+   "c": "MDC",
+   "main": "MDC"
+  },
+  "lines": [
+   {
+    "s": "a",
+    "text": "This whole board came from one card.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "a",
+    "text": "Elfnote Lucina.",
+    "spot": "LUC",
+    "label": "THE ONE CARD YOU NEED",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "b",
+    "text": "Lucina finds Elfnote Power Patron.",
+    "spot": "EPP",
+    "label": "ADD 1 ELFNOTE MONSTER",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset"
+     ],
+     [
+      0.0,
+      "LUC",
+      "m3",
+      "summon"
+     ],
+     [
+      "Power",
+      "EPP",
+      "m4",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Together they make a level seven, and that finds Fortuna.",
+    "spot": "STR",
+    "label": "1 + 6 = LEVEL 7",
+    "view": "duel",
+    "moves": [
+     [
+      "Together",
+      "EPP",
+      "gy",
+      null
+     ],
+     [
+      "Together",
+      "LUC",
+      "gy",
+      null
+     ],
+     [
+      "make",
+      "STR",
+      "ex",
+      "synchro"
+     ],
+     [
+      "Fortuna",
+      "FOR",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Fortuna puts a trap on the field, straight from the deck.",
+    "spot": "FOR",
+    "label": "TRAP FROM THE DECK",
+    "view": "duel",
+    "moves": [
+     [
+      "Fortuna",
+      "FOR",
+      "m3",
+      "summon"
+     ],
+     [
+      "field",
+      "RHA",
+      "s4",
+      "place"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Then she and the level seven become Purification Power Patron.",
+    "spot": "PUR",
+    "label": "LINK-2",
+    "view": "duel",
+    "moves": [
+     [
+      "become",
+      "STR",
+      "gy",
+      null
+     ],
+     [
+      "become",
+      "FOR",
+      "gy",
+      null
+     ],
+     [
+      "Purification",
+      "PUR",
+      "ex",
+      "link"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Now it takes off.",
+    "spot": "PUR",
+    "label": "ADD 1 THEOREALIZE CARD",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "b",
+    "text": "Purification finds Theorealized Medius, Medius finds a spell, and the spell brings out Medius the Pure.",
+    "spot": "TM",
+    "label": "SUMMONS HIMSELF",
+    "view": "duel",
+    "moves": [
+     [
+      "Theorealized",
+      "TM",
+      "m1",
+      "summon"
+     ],
+     [
+      "spell",
+      "PL",
+      "s3",
+      "place"
+     ],
+     [
+      "out",
+      "MED",
+      "m2",
+      "summon"
+     ],
+     [
+      "Pure",
+      "PL",
+      "gy",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Link into S:P Little Knight, banish one of your own cards, and Theorealized Medius hands you your first Ars Magna.",
+    "spot": "SP",
+    "label": "BANISH YOUR OWN CARD",
+    "view": "duel",
+    "moves": [
+     [
+      "Link",
+      "PUR",
+      "gy",
+      null
+     ],
+     [
+      "Link",
+      "MED",
+      "gy",
+      null
+     ],
+     [
+      "S:P",
+      "SP",
+      "ex",
+      "link"
+     ],
+     [
+      "own",
+      "PUR",
+      "ban",
+      "banish"
+     ],
+     [
+      "hands",
+      "glow",
+      "TM"
+     ],
+     [
+      "first",
+      "FIN",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "One Ars Magna finds the next.",
+    "spot": "COR",
+    "label": "THEY FIND EACH OTHER",
+    "view": "duel",
+    "moves": [
+     [
+      "One",
+      "FIN",
+      "ban",
+      "banish"
+     ],
+     [
+      "Ars",
+      "COR",
+      "hand",
+      "search"
+     ],
+     [
+      "finds",
+      "COR",
+      "ban",
+      "banish"
+     ],
+     [
+      "finds",
+      "CIT",
+      "s2",
+      "place"
+     ],
+     [
+      "next",
+      "UNI",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Then you Link Summon Mediclius, and two of them come back by themselves.",
+    "spot": "MDC",
+    "label": "LINK-3",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "UNI",
+      "ban",
+      "banish"
+     ],
+     [
+      0.0,
+      "COR",
+      "m4",
+      "summon"
+     ],
+     [
+      "Link",
+      "SP",
+      "gy",
+      null
+     ],
+     [
+      "Link",
+      "COR",
+      "gy",
+      null
+     ],
+     [
+      "Mediclius",
+      "MDC",
+      "ex",
+      "link"
+     ],
+     [
+      "two",
+      "FIN",
+      "m2",
+      "summon"
+     ],
+     [
+      "come",
+      "UNI",
+      "m4",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Those two make Number 90. Then one last Synchro, June Pride, goes right in the center.",
+    "spot": "JP",
+    "label": "LEVEL 10, IN THE CENTER",
+    "view": "duel",
+    "moves": [
+     [
+      "Those",
+      "FIN",
+      "mat",
+      null
+     ],
+     [
+      "Those",
+      "UNI",
+      "mat",
+      null
+     ],
+     [
+      "Number",
+      "N90",
+      "m2",
+      "xyz"
+     ],
+     [
+      "June",
+      "JP",
+      "m3",
+      "synchro"
+     ]
+    ]
+   },
+   {
+    "s": "c",
+    "text": "Now look at what's waiting on the other side.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "Number 90 negates a monster.",
+    "spot": "N90",
+    "label": "NEGATE 1 MONSTER EFFECT",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "The trap negates a face-up card.",
+    "spot": "RHA",
+    "label": "NEGATE 1 FACE-UP CARD",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "June Pride turns into three more monsters.",
+    "spot": "JP",
+    "label": "1 CARD BECOMES 3 MONSTERS",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "And Mediclius can banish every card your opponent controls.",
+    "spot": "MDC",
+    "label": "BANISH THEIR WHOLE FIELD",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "One card did all of that.",
+    "spot": "LUC",
+    "label": "ELFNOTE LUCINA",
+    "view": "solo",
+    "moves": []
+   }
+  ]
+ },
+ "texts": {
+  "long": {
+   "title": "Ars Magna Elfnote: 1 Card Lucina Combo, Step by Step",
+   "ig": "Seven minutes, twelve steps, one card. 🧩\n\nThe whole Ars Magna Elfnote line from a single Elfnote Lucina: the Strelitzia warning, the Medius chain most players get wrong, the Ars Magna searches and the June Pride finish.\n\nIt ends on Number 90, Rhapsodia of Madness, June Pride and a Mediclius that can banish their whole field, plus what Ash Blossom and Droll & Lock Bird do to it.\n\n#yugioh #yugiohtcg #elfnote #arsmagna #yugiohcombo",
+   "th": "The full Ars Magna Elfnote combo from one Elfnote Lucina, all twelve steps, with the Medius chain order that trips people up and the two hand traps that stop it.\n\n#yugioh",
+   "x": "Every step of the 1-card Ars Magna Elfnote combo 🧩\n\nElfnote Lucina into Number 90, June Pride, Rhapsodia and Mediclius, plus the chain order that trips people up.\n\n#YuGiOh #YuGiOhTCG",
+   "tt": "Full Ars Magna Elfnote combo, step by step: one Elfnote Lucina into Number 90, June Pride, Rhapsodia and Mediclius 🧩 #yugioh #yugiohtcg #elfnote #arsmagna #yugiohcombo",
+   "yt_title": "Ars Magna Elfnote: 1 Card Lucina Combo, Step by Step #yugioh",
+   "yt_tags": [
+    "ars magna elfnote",
+    "elfnote combo",
+    "ars magna combo",
+    "elfnote lucina",
+    "yugioh combo",
+    "yugioh tcg",
+    "elfnote deck",
+    "ars magna deck",
+    "mediclius",
+    "june pride",
+    "number 90 galaxy-eyes photon lord",
+    "yugioh meta",
+    "one card combo",
+    "yugioh deck guide"
+   ],
+   "yt_desc": "One Elfnote Lucina turns into Number 90, June Pride, Rhapsodia of Madness and a Mediclius that can banish your opponent's whole field. This is the full Ars Magna Elfnote combo for the TCG, one step at a time, with the chain most players get wrong and the cards that can stop you.\n\n{chapters}\n\nEnd board: Mediclius the Extraordinary Power Patron, Number 90: Galaxy-Eyes Photon Lord, Elfnote June Pride, Theorealized Medius, Elfnotes: Rhapsodia of Madness and Ars Magna \"Citrinitas\".\n\n#yugioh #yugiohtcg #elfnote",
+   "chapters": {
+    "pay": "The finished board",
+    "why": "Why Ars Magna Elfnote is winning",
+    "luc": "Steps 1-3: Lucina starts it",
+    "pur": "Steps 4-6: Purification and Medius",
+    "ars": "Step 7: the Ars Magna chain",
+    "mdc": "Steps 8-9: Mediclius and Number 90",
+    "fin": "Steps 10-12: June Pride",
+    "opp": "What you do on your opponent's turn",
+    "stop": "What can stop the combo"
+   }
+  },
+  "short": {
+   "title": "1 Card = Full Board: Elfnote Lucina Combo (Yu-Gi-Oh! TCG)",
+   "ig": "One Elfnote Lucina. That's the whole starting hand you need for this board. 🔥\n\n1️⃣ Lucina finds Elfnote Power Patron, and together they make Seraphim Strelitzia\n2️⃣ Fortuna puts Rhapsodia of Madness on the field straight from the deck\n3️⃣ Purification Power Patron gets Theorealized Medius and Medius the Pure going\n4️⃣ S:P Little Knight banishes your own card, and the Ars Magna cards start finding each other\n5️⃣ Mediclius, Number 90 and June Pride finish it\n\nOn your opponent's turn that's a monster negate, a face-up card negate, three more monsters from June Pride, and Mediclius banishing every card they control.\n\n#yugioh #yugiohtcg #ygo #elfnote #arsmagna",
+   "th": "One Elfnote Lucina makes all of this:\n\n🔹 Number 90 to negate a monster\n🔹 Rhapsodia of Madness to negate a face-up card\n🔹 June Pride, who turns into three monsters\n🔹 Mediclius, who can banish your opponent's whole field\n\nArs Magna Elfnote is one of the best decks in the TCG right now, and this is why.\n\n#yugioh",
+   "x": "1 card. Full board. 🔥\n\nElfnote Lucina alone ends on:\n• Number 90 (monster negate)\n• Rhapsodia of Madness (face-up negate)\n• June Pride (becomes 3 monsters)\n• Mediclius (banishes their whole field)\n\n#YuGiOh #YuGiOhTCG",
+   "tt": "1 card Ars Magna Elfnote combo: Elfnote Lucina makes Number 90, June Pride and a Mediclius that can banish your opponent's whole field 🔥 #yugioh #yugiohtcg #yugiohcombo #elfnote #tcg"
+  }
+ },
+ "judge": {
+  "ok": true,
+  "notes": "approved by the owner"
+ },
+ "say": {
+  "Elfnotes": "Elf Notes",
+  "Seraphim": "[Seraphim](/sˈɛɹəfɪm/)",
+  "Theorealized": "Theo realized",
+  "Magna": "[Magna](/mˈæɡnə/)",
+  "Galaxy-Eyes": "Galaxy Eyes"
+ }
+}

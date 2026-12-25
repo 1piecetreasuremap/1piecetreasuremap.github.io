@@ -23,11 +23,15 @@ WEEK = [(0, "18:00", "top10", "ygo"), (0, "18:30", "top10", "op"),
         (2, "18:00", "rulings", "ygo"), (2, "18:30", "rulings", "op"),
         (3, "18:00", "cheap", "ygo"), (3, "18:30", "cheap", "op"),
         (5, "19:00", "quiz", "ygo"), (5, "19:30", "quiz", "op"),  # Saturday Quiz (owner, 2026-12-25), made after 3 PM with that day's prices
-        (6, "14:00", "ygo-starter", "ygo"), (6, "14:30", "op-starter", "op")]
+        (6, "14:00", "ygo-starter", "ygo"), (6, "14:30", "op-starter", "op"),
+        (4, "18:00", "combo-long", "ygo"), (4, "18:30", "combo-long", "op"),     # Meta Decks - Combos: the long video on Friday,
+        (6, "18:00", "combo-short", "ygo"), (6, "18:30", "combo-short", "op")]   # the short of the same deck on Sunday (2026-12-25)
 QUIZ_FROM = "2026-12-26"       # the quiz started one day before the rest of the week plan
+COMBO_FROM = "2026-12-28"      # the first two combo videos (Dec 25 + 27) were made by hand; from here the builder makes them
 WEEK_A = dt.date(2026, 12, 21)  # week A: One Piece gets Holos, Yu-Gi-Oh! gets After Launch; week B the other way round
 STARTS = {"top10": "top 10 decks", "rulings": "rulings", "holos": "holos under $5", "after-launch": "after launch",
-          "ygo-starter": "deck list", "op-starter": "deck list", "quiz": "quiz"}  # how the label of the queued reel starts
+          "ygo-starter": "deck list", "op-starter": "deck list", "quiz": "quiz",
+          "combo-long": "meta decks - combos", "combo-short": "meta decks - combos"}  # how the label of the queued reel starts
 
 
 def slots_on(day):
@@ -37,7 +41,7 @@ def slots_on(day):
     week_a = ((day - dt.timedelta(days=day.weekday())) - WEEK_A).days % 14 == 0
     out = []
     for wd, hm, kind, game in WEEK:
-        if wd == day.weekday() and day.isoformat() >= (QUIZ_FROM if kind == "quiz" else WEEK_FROM):
+        if wd == day.weekday() and day.isoformat() >= (QUIZ_FROM if kind == "quiz" else COMBO_FROM if kind.startswith("combo") else WEEK_FROM):
             if kind == "cheap":
                 kind = "holos" if (game == "op") == week_a else "after-launch"
             out.append(("%s %s" % (day.isoformat(), hm), kind, game))
