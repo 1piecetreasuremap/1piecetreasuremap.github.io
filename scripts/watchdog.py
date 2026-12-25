@@ -11,6 +11,7 @@ import slot_times
 NY = ZoneInfo("America/New_York")
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 STATE = os.path.join(DATA, "watchdog.json")
+CONFIRM = 8  # minutes between the first and the second look at a problem
 PIC_CHECK_FROM = "20261223-185845"  # picture posts made after this must have been checked (UTC)
 
 def _read(name):
@@ -451,8 +452,16 @@ def run():
     today = now.strftime("%Y-%m-%d")
     state = _read("watchdog.json")
     said = set(state.get(today, []))
-    new = [(k, text) for k, text in problems(now) if k not in said]
+    # Owner, 2026-12-25: "make sure that when they're sent, they are the real deal". A problem is only sent when a second
+    # look, CONFIRM minutes or more later, still finds it. Gone by then (a site hiccup, a slow run) = never sent.
+    seen, was = [(k, text) for k, text in problems(now) if k not in said], state.get("wait", {})
+    wait = {k: was.get(k) or now.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ") for k, _ in seen}
+    new = [(k, text) for k, text in seen if k in was and _ago(was[k], now) >= CONFIRM]
     if not new:
+        if wait != was:
+            with open(STATE, "w", encoding="utf-8") as h:
+                json.dump({**({today: sorted(said)} if said else {}), "wait": wait}, h)
+            print("Watchdog: %d problem(s) waiting for a second look." % len(wait))
         return
     import bot
     import social
@@ -464,7 +473,8 @@ def run():
     bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
         "content": "⚠️ **Watchdog** · " + "; ".join(t for _, t in new) + ". Tell the Social Agent in Claude to fix it." + (before if sum(len(t) for _, t in new) + len(before) < 1700 else ""),
         "allowed_mentions": {"parse": []}})
-    state = {today: sorted(said | {k for k, _ in new})}  # keeps only today
+    sent = {k for k, _ in new}
+    state = {today: sorted(said | sent), "wait": {k: t for k, t in wait.items() if k not in sent}}  # keeps only today
     with open(STATE, "w", encoding="utf-8") as h:
         json.dump(state, h)
     print("Watchdog: reported %d problem(s)." % len(new))
