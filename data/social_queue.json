@@ -1525,7 +1525,7 @@
   ],
   "caption": "\ud83d\udcc8 One Piece Market Watch \u00b7 Dec 25\n\nSet sail, Monkey.D.Luffy: $4.19 yesterday, $4.93 today.\n\nClimbing:\n\ud83d\udfe2 Monkey.D.Luffy (OP18 4th Anniversary) (P-161): $4.19 \u2192 $4.93 (+18%)\n\ud83d\udfe2 Monkey.D.Luffy (118) (OP18-118): $6.27 \u2192 $7.06 (+13%)\n\nDropping:\n\ud83d\udd34 Black Vortex (OP16-115): $5.82 \u2192 $4.58 (-21%)\n\ud83d\udd34 Monkey.D.Luffy (Gen Con 2023) (P-037): $89.85 \u2192 $73.30 (-18%)\n\ud83d\udd34 Monkey.D.Dragon (Regionals Finalist Card\u2026) (OP07-015): $39.85 \u2192 $32.59 (-18%)\n\ud83d\udd34 Van Augur (OP16-103): $6.00 \u2192 $4.95 (-17%)\n\nTCGplayer market prices. A guide, not buying advice.\n\n#onepiecetcg #optcg #tcgprices #luffy #onepiececardgame",
   "made": "20261225-203304",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1542,6 +1542,7 @@
    "tcgprices",
    "luffy",
    "onepiececardgame"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
