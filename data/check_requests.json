@@ -1,3 +1,10 @@
 {
- "open": []
+ "open": [
+  {
+   "id": "20261225161809",
+   "at": "2026-12-25T16:18:09Z",
+   "text": "⚠️ **Watchdog** · the Mac hasn't cleaned Done-tap copies for 3 days (Watchman: kit_done_mac.py). Tell the Social Agent in Claude to fix it.",
+   "message": "1585885388462096406"
+  }
+ ]
 }
