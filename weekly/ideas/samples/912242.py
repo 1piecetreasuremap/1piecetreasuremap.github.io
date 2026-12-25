@@ -1,5 +1,5 @@
-"""Sample of approved idea 912242 (2026-12-25): "Joey's anime aces under $5". Opens on the cheapest foil Flame Swordsman, then
-Red-Eyes Black Dragon, Time Wizard and more of Joey's cards, each with how he got it or used it in the anime.
+"""Sample of approved idea 912242 (2026-12-25): "Joey's anime aces under $5". Opens on the cheapest foil Flame Swordsman when
+one is under $5 (none was on 2026-12-25), else on Red-Eyes Black Dragon; then Time Wizard and more of Joey's cards, each with how he got it or used it in the anime.
 
     python3 ideas/samples/912242.py <out.mp4>      (run from weekly/ by weekly/idea_sample.py on GitHub)
 
@@ -156,7 +156,7 @@ def picks():
                 break
     names = [a[0] for a, _, _ in out]
     print("picked:", [(c["number"], c["rarity"], c["price"]) for _, c, _ in out])
-    missing = [a[0] for a in ACES[:3] if a[0] not in names]
+    missing = [a[0] for a in ACES[1:3] if a[0] not in names]   # no foil Flame Swordsman under $5 = the reel opens on Red-Eyes
     if missing or len(out) < 4:
         sys.exit(f"not enough sure foil printings under $5 (found {names}, must have {missing})")
     return out
@@ -164,13 +164,16 @@ def picks():
 
 def episode(got, today):
     day = f"{today:%b} {today.day}, {today.year}"
-    first, pic = got[0][1], got[0][2]
-    scenes = [{"id": "hook", "type": "hook", "bg": pic["art"], "color": RED, "small": "JOEY'S ACE", "big": ["FLAME SWORDSMAN", f"${first['price']:.2f}"],
+    lead, first, pic = got[0]
+    flame = lead[0] == "Flame Swordsman"
+    name = lead[0]
+    spoken = name.replace("-", " ")
+    scenes = [{"id": "hook", "type": "hook", "bg": pic["art"], "color": lead[2], "small": "JOEY'S ACE", "big": [lead[1].upper(), f"${first['price']:.2f}"],
                "sub": f"{first['rarity']} foil · {first['number']} · {day}", "cards": [pic], "min": 85}]
     said = say_price(first["price"])
-    voice = [{"scene": "hook", "say": f"A shiny Flame Swordsman, Joey's ace, for {said}.",
-              "show": f"A shiny Flame Swordsman, Joey's ace, for ${first['price']:.2f}.", "cue": "big",
-              "need": ["flame swordsman", "flame swordsmen", "flames swordsman", "flame swords man"]}]
+    voice = [{"scene": "hook", "say": f"A shiny {spoken}, Joey's ace, for {said}.",
+              "show": f"A shiny {name}, Joey's ace, for ${first['price']:.2f}.", "cue": "big",
+              "need": ["flame swordsman", "flame swordsmen", "flames swordsman", "flame swords man"] if flame else lead[5]}]
     for i, (ace, c, p) in enumerate(got):
         sid = f"c{i + 1}"
         scenes.append({"id": sid, "type": "card", "bg": p["art"], "color": ace[2], "card": p, "label": ace[0],
@@ -197,13 +200,13 @@ def episode(got, today):
     lines = "\n".join(f"✨ {c['name']} ({c['number']}, {c['rarity']}, {c['sub'] or 'any'}): ${c['price']:.2f}. {a[7]}." for a, c, _ in got)
     txt = f"""YouTube title: Joey's Anime Aces in Foil, All Under $5 (Yu-Gi-Oh!)
 
-Flame Swordsman, Red-Eyes, Time Wizard: the cards that made Joey Wheeler, in foil for under $5 each.
+{", ".join(a[1] for a, _, _ in got[:3])}: the cards that made Joey Wheeler, in foil for under $5 each.
 
 {lines}
 
 Prices are for the exact printing listed (edition in brackets). TCGplayer market prices via TCGCSV on {day}; they change daily, so this is a guide, not buying advice.
 
-#yugioh #joeywheeler #redeyesblackdragon #flameswordsman #yugiohtcg
+#yugioh #joeywheeler #redeyesblackdragon{" #flameswordsman" if flame else ""} #yugiohtcg
 """
     return ep, txt
 
