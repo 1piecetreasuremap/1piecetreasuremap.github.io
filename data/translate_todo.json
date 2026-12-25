@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "number": "ygo:PASO-JP033",
+  "game": "ygo",
+  "kind": "YGO CARD",
+  "name": "Diabellstar Saule of the Winter Raven's Forest",
+  "image": "https://cdn.ygorganization.com/2026/12/PASO-JP033.png",
+  "since": "2026-12-25T12:22:15+00:00",
+  "file": "data/translate_pics/ygo_PASO-JP033.jpg"
+ },
+ {
+  "number": "ygo:PASO-JP062",
+  "game": "ygo",
+  "kind": "YGO CARD",
+  "name": "Poplar of the Winter Raven's Forest",
+  "image": "https://cdn.ygorganization.com/2026/12/PASO-JP062.png",
+  "since": "2026-12-25T12:22:15+00:00",
+  "file": "data/translate_pics/ygo_PASO-JP062.jpg"
+ }
+]

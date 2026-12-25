@@ -683,7 +683,10 @@
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|PASO-JP033",
+  "set|PASO-JP062"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -787,6 +790,12 @@
   },
   "光帰なる王選 Zenet Swt Sth": {
    "asked": "2026-12-25"
+  },
+  "Diabellstar Saule of the Winter Raven's Forest": {
+   "asked": "2026-12-25"
+  },
+  "Poplar of the Winter Raven's Forest": {
+   "asked": "2026-12-25"
   }
  },
  "ygorg": {
@@ -853,9 +862,24 @@
     "img": "https://cdn.ygorganization.com/2026/12/PASO_JP063.png",
     "reprint": false
    }
+  ],
+  "https://ygorganization.com/burnyourdread": [
+   {
+    "number": "PASO-JP033",
+    "name": "Diabellstar Saule of the Winter Raven's Forest",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO-JP033.png",
+    "reprint": false
+   },
+   {
+    "number": "PASO-JP062",
+    "name": "Poplar of the Winter Raven's Forest",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO-JP062.png",
+    "reprint": false
+   }
   ]
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {}
+ "follow": {},
+ "waiting_since": "2026-12-25T12:22:15+00:00"
 }
