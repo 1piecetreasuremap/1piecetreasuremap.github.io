@@ -1,41 +1,5 @@
 [
  {
-  "id": "20261216-205251-market",
-  "images": [
-   "posts/20261216-205251-market-1.jpg",
-   "posts/20261216-205251-market-2.jpg",
-   "posts/20261216-205251-market-3.jpg",
-   "posts/20261216-205251-market-4.jpg",
-   "posts/20261216-205251-market-5.jpg",
-   "posts/20261216-205251-market-6.jpg",
-   "posts/20261216-205251-market-7.jpg",
-   "posts/20261216-205251-market-8.jpg",
-   "posts/20261216-205251-market-9.jpg"
-  ],
-  "caption": "Up 84% overnight: Brannew, now $45.00 \ud83d\udcc8\n\n\ud83d\udcc8 Market Watch \u00b7 Dec 16\nThe biggest One Piece TCG price moves since Dec 15:\n\n\ud83d\udfe2 Brannew (Offline Regional 2024) Finalist (OP03-089): $24.50 \u2192 $45.00 (+84%)\n\ud83d\udfe2 Lim (037) (Parallel) (OP09-037): $2.16 \u2192 $3.84 (+78%)\n\ud83d\udfe2 Lim (022) (Parallel) (OP09-022): $7.24 \u2192 $11.33 (+56%)\n\ud83d\udfe2 Lim (Parallel) (OP10-037): $2.09 \u2192 $3.12 (+49%)\n\ud83d\udd34 Monkey.D.Luffy (016) (OP18-016): $3.86 \u2192 $2.66 (-31%)\n\ud83d\udd34 Kamakiri (OP06-102): $2.72 \u2192 $2.01 (-26%)\n\ud83d\udd34 Donquixote Doflamingo (ST03-009): $8.54 \u2192 $6.38 (-25%)\n\ud83d\udd34 Kaido (003) (ST04-003): $9.77 \u2192 $7.31 (-25%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
-  "made": "20261216-205251",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "tt": true
- },
- {
-  "id": "20261214-235332-photo",
-  "images": [
-   "posts/20261214-235332-photo.jpg"
-  ],
-  "caption": "New pull \u2728 Monkey.D.Garp SR (OP12-056) from Legacy of the Master.\n\n#onepiecetcg #onepiececardgame #optcg #tcg",
-  "made": "20261214-235332-photo",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "tt": true
- },
- {
   "id": "20261217-201551-market-ygo",
   "images": [
    "posts/20261217-201551-market-ygo-1.jpg",
@@ -1482,5 +1446,38 @@
   "st8": true,
   "st9": true,
   "st": true
+ },
+ {
+  "id": "20261225-123221-spoiler",
+  "images": [
+   "posts/20261225-123221-spoiler-1.jpg",
+   "posts/20261225-123221-spoiler-2.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG cards revealed!\n\u2022 Diabellstar Saule of the Winter Raven's Forest (PASO-JP033)\n\u2022 Poplar of the Winter Raven's Forest (PASO-JP062)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261225-123221",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
+ },
+ {
+  "id": "20261225-123352-tracker",
+  "images": [
+   "posts/20261225-123352-tracker-1.jpg",
+   "posts/20261225-123352-tracker-2.jpg",
+   "posts/20261225-123352-tracker-3.jpg",
+   "posts/20261225-123352-tracker-4.jpg",
+   "posts/20261225-123352-tracker-5.jpg"
+  ],
+  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 54 of 80 cards revealed, 26 still hidden.\n\nNew cards:\n\u2022 Diabellstar Saule of the Winter Raven's Forest (PASO-JP033)\n\u2022 Poplar of the Winter Raven's Forest (PASO-JP062)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261225-123352",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
  }
 ]

@@ -65,6 +65,7 @@
   "set|PASO-JP029",
   "set|PASO-JP031",
   "set|PASO-JP032",
+  "set|PASO-JP033",
   "set|PASO-JP034",
   "set|PASO-JP036",
   "set|PASO-JP037",
@@ -86,6 +87,7 @@
   "set|PASO-JP059",
   "set|PASO-JP060",
   "set|PASO-JP061",
+  "set|PASO-JP062",
   "set|PASO-JP063",
   "set|PASO-JP064",
   "set|PASO-JP065",
@@ -226,53 +228,25 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "number": "PASO-JP033",
-   "name": "Diabellstar Saule of the Winter Raven's Forest",
-   "img": "https://cdn.ygorganization.com/2026/12/PASO-JP033.png",
-   "reprint": false,
-   "key": "ygorg|PASO-JP033",
-   "game": "ygo",
-   "rarity": "",
-   "region": "OCG",
-   "set": "Pride and Soul",
-   "date": "January 23, 2027",
-   "quiet": false,
-   "since": "2026-12-25T12:22:15+00:00"
-  },
-  {
-   "number": "PASO-JP062",
-   "name": "Poplar of the Winter Raven's Forest",
-   "img": "https://cdn.ygorganization.com/2026/12/PASO-JP062.png",
-   "reprint": false,
-   "key": "ygorg|PASO-JP062",
-   "game": "ygo",
-   "rarity": "",
-   "region": "OCG",
-   "set": "Pride and Soul",
-   "date": "January 23, 2027",
-   "quiet": false,
-   "since": "2026-12-25T12:22:15+00:00"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-22",
   "2026-12-22",
   "2026-12-23",
   "2026-12-24",
-  "2026-12-24"
+  "2026-12-24",
+  "2026-12-25"
  ],
  "live": false,
- "checked": "2026-12-25T12:23:39+00:00",
+ "checked": "2026-12-25T12:36:56+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-25T12:23:39+00:00",
-  "yugioh": "2026-12-25T12:23:39+00:00",
-  "spoilers": "2026-12-25T12:23:39+00:00",
-  "konami": "2026-12-25T12:23:39+00:00",
-  "sets": "2026-12-25T12:23:39+00:00",
-  "ygorg": "2026-12-25T12:23:39+00:00"
+  "products": "2026-12-25T12:36:56+00:00",
+  "yugioh": "2026-12-25T12:36:56+00:00",
+  "spoilers": "2026-12-25T12:36:56+00:00",
+  "konami": "2026-12-25T12:32:21+00:00",
+  "sets": "2026-12-25T12:32:21+00:00",
+  "ygorg": "2026-12-25T12:32:21+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -293,6 +267,7 @@
   "cyber-stein",
   "dandylion",
   "dark tuner infernity nightmare",
+  "diabellstar saule of the winter raven's forest",
   "diabellstar, the seeker of sinful spoils",
   "diabellze, heiress of the winter raven's forest",
   "dimensional ascension",
@@ -342,6 +317,7 @@
   "piña poppom",
   "piña punicore",
   "piña rapapan",
+  "poplar of the winter raven's forest",
   "power of the duelist",
   "saggi the dark clown of sacrifice",
   "salamangreat raging phoenix",
@@ -362,9 +338,11 @@
  "numbers": [
   "26TP-JP401",
   "26TP-JP402",
+  "PASO-JP033",
   "PASO-JP034",
   "PASO-JP041",
   "PASO-JP047",
+  "PASO-JP062",
   "PASO-JP063",
   "PASO-JP064",
   "PASO-JP065"

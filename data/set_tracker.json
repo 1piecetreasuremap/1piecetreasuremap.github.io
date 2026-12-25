@@ -509,6 +509,18 @@
    "stats": "",
    "text": "Show 1 Normal Monster Card in your hand, Deck, face-up field, or GY, then return 1 \"Zenet\" card you control or 1 card your opponent controls to the hand/Extra Deck, then if you showed a card in your hand by this effect, you can return 1 card your opponent controls to the hand. You can banish this card from your GY; Special Summon 1 \"Zenet\" monster from your hand or GY. You can only use each effect of \"Zenet Swt Sth\" once per turn.",
    "img": "https://img.yugipedia.com/6/6b/ZenetSwtSth-PASO-JP-OP.png"
+  },
+  "PASO|Diabellstar Saule of the Winter Raven's Forest": {
+   "line": "Level 8 · FIRE · Illusion / Fusion / Effect",
+   "stats": "ATK 2500  /  DEF 2100",
+   "text": "1 \"Winter Raven\" monster + 1 Spellcaster or Illusion monster\nMust be either Fusion Summoned, or Special Summoned (from your Extra Deck) by banishing the above cards from your field and/or GY. You can only Special Summon \"Diabellstar Saule of the Winter Raven's Forest\" once per turn this way, no matter which method you use. If this card is Special Summoned: You can target 1 \"Winter Raven\" monster or 1 Level 7 or 8 monster in your GY; place it face-up in your Spell & Trap Zone as a Continuous Spell, then if you control a \"Sinful Spoils\" card, you can Special Summon the placed card.",
+   "img": "https://img.yugipedia.com/6/68/DiabellstarSauleoftheWinterRavensForest-PASO-JP-OP.png"
+  },
+  "PASO|Poplar of the Winter Raven's Forest": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "Special Summon 1 \"Winter Raven\" monster from your Deck or GY, also you cannot Special Summon from the Extra Deck for the rest of this turn after this card resolves, except Illusion monsters. You can banish this card from your GY, then target 1 \"Winter Raven\" monster you control; apply these effects until the end of your opponent's turn.\n● The first time it would be destroyed by battle each turn, it is not destroyed.\n● Your opponent cannot target it with card effects.\nYou can only use each effect of \"Poplar of the Winter Raven's Forest\" once per turn.",
+   "img": "https://img.yugipedia.com/a/a3/PoplaroftheWinterRavensForest-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -632,7 +644,7 @@
     "PASO-JP030": "",
     "PASO-JP031": "Happy Pinya! Papaparty!!",
     "PASO-JP032": "Harpie's Pet Dragon - Loyal Servant",
-    "PASO-JP033": "",
+    "PASO-JP033": "Diabellstar Saule of the Winter Raven's Forest",
     "PASO-JP034": "Tau-Zenet Adjat the Unleashed Divine Light Gear",
     "PASO-JP035": "",
     "PASO-JP036": "Hundred Eyes Dragon the Eyes of the Underworld",
@@ -661,7 +673,7 @@
     "PASO-JP059": "Live☆Twin Premium",
     "PASO-JP060": "Sun God Synthesis",
     "PASO-JP061": "Amazoness Pride",
-    "PASO-JP062": "",
+    "PASO-JP062": "Poplar of the Winter Raven's Forest",
     "PASO-JP063": "Zenet Swt Sth",
     "PASO-JP064": "The Twinkling Lights of Raise Moon",
     "PASO-JP065": "Trirealm Rift Crusade",
@@ -683,10 +695,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP033",
-  "set|PASO-JP062"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -730,6 +739,7 @@
     "PASO-JP029",
     "PASO-JP031",
     "PASO-JP032",
+    "PASO-JP033",
     "PASO-JP034",
     "PASO-JP036",
     "PASO-JP037",
@@ -751,6 +761,7 @@
     "PASO-JP059",
     "PASO-JP060",
     "PASO-JP061",
+    "PASO-JP062",
     "PASO-JP063",
     "PASO-JP064",
     "PASO-JP065",
@@ -762,7 +773,7 @@
     "PASO-JP075",
     "PASO-JP076"
    ],
-   "posted": "2026-12-24T14:26:20+00:00"
+   "posted": "2026-12-25T12:36:54+00:00"
   }
  },
  "texts": {
@@ -880,6 +891,5 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {},
- "waiting_since": "2026-12-25T12:22:15+00:00"
+ "follow": {}
 }
