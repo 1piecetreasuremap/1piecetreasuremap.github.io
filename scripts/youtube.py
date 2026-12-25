@@ -174,7 +174,7 @@ def pending():
         if item.get("no_youtube") or item.get("label", "").startswith("Duel"):
             continue
         if item.get("yt_after") and datetime.now(NY).strftime("%Y-%m-%d %H:%M") < item["yt_after"]:
-            continue  # waits for a day with room in YouTube's daily limit (about 5 uploads)
+            continue  # waits for a day with room in YouTube's daily limit (100 uploads a day since June 2026)
         if item["at"][:10] >= START and item.get("done", {}).get("ig"):
             out.append(dict(item, key=item["url"].rsplit("/", 1)[-1]))
     return [i for i in out if i["key"] not in done]
@@ -304,7 +304,7 @@ def fix_lists(state, token=None):
         print("YouTube: %s is in %s" % (vid, name))
 
 
-RENAME_DAILY = 40  # each rename costs 51 of YouTube's 10,000 daily units; uploads (~1,760 each) keep the rest
+RENAME_DAILY = 40  # each rename costs 51 of YouTube's 10,000 daily units; uploads have their own limit (100 a day, developers.google.com, read 2026-12-25)
 
 
 def rename_old(state):
