@@ -7,7 +7,9 @@
    "at": "2026-12-25T21:10:34Z",
    "stage": "new",
    "plan": "One Yu-Gi-Oh! reel with Joey's anime cards, Tuesday, January 5 at 6 PM New York, with that day's prices.",
-   "build": "wanted"
+   "build": "started",
+   "build_at": "2026-12-25T21:15:59Z",
+   "build_tries": 1
   }
  ],
  "closed": [
