@@ -1,0 +1,1516 @@
+{
+ "game": "ygo",
+ "date": "2026-12-26",
+ "deck": "Angelechy",
+ "cards": {
+  "OPS": {
+   "name": "Angelechy Opposition"
+  },
+  "SEN": {
+   "name": "Angelechy Seneschal"
+  },
+  "DES": {
+   "name": "Angelechy Destrier"
+  },
+  "PRB": {
+   "name": "Angelechy Problem"
+  },
+  "BAS": {
+   "name": "Angelechy Bastion"
+  },
+  "ENL": {
+   "name": "Angelechy Enlisted"
+  },
+  "CAS": {
+   "name": "Angelechy Castellan"
+  },
+  "VER": {
+   "name": "Angelechy Verdict"
+  },
+  "BWD": {
+   "name": "Black-Winged Assault Dragon"
+  },
+  "SHA": {
+   "name": "Angelechy Shatranga"
+  },
+  "EFR": {
+   "name": "Angelechy Opening to e4"
+  },
+  "END": {
+   "name": "Angelechy Endgame Problem"
+  },
+  "ASH": {
+   "name": "Ash Blossom & Joyous Spring"
+  },
+  "DRL": {
+   "name": "Droll & Lock Bird"
+  },
+  "DESB": {
+   "copy_of": "DES"
+  },
+  "SHAB": {
+   "copy_of": "SHA"
+  }
+ },
+ "names": [
+  {
+   "word": "Angelechy",
+   "say": [
+    "[Angelechy](/ænʤˈɛləki/)",
+    "An-jelleh-key"
+   ],
+   "heard": [
+    "angel",
+    "anjel",
+    "jelek",
+    "gelec",
+    "jele",
+    "geleck"
+   ]
+  },
+  {
+   "word": "Opposition",
+   "say": [
+    "Opposition"
+   ],
+   "heard": [
+    "oppos"
+   ]
+  },
+  {
+   "word": "Seneschal",
+   "say": [
+    "[Seneschal](/sˈɛnəʃəl/)"
+   ],
+   "heard": [
+    "senes",
+    "senesh",
+    "senis",
+    "sinesh",
+    "sensh"
+   ]
+  },
+  {
+   "word": "Destrier",
+   "say": [
+    "[Destrier](/dˈɛstɹiəɹ/)"
+   ],
+   "heard": [
+    "destri",
+    "destre",
+    "destr"
+   ]
+  },
+  {
+   "word": "Bastion",
+   "say": [
+    "[Bastion](/bˈæsʧən/)"
+   ],
+   "heard": [
+    "bastion",
+    "bastian",
+    "baschen"
+   ]
+  },
+  {
+   "word": "Castellan",
+   "say": [
+    "[Castellan](/kˈæstələn/)"
+   ],
+   "heard": [
+    "castel",
+    "castl",
+    "castil",
+    "castal"
+   ]
+  },
+  {
+   "word": "Shatranga",
+   "say": [
+    "[Shatranga](/ʃətɹˈʌŋɡə/)",
+    "Shuh-trung-guh"
+   ],
+   "heard": [
+    "shatr",
+    "shutr",
+    "trang",
+    "trung",
+    "shetr"
+   ]
+  },
+  {
+   "word": "Enlisted",
+   "say": [
+    "Enlisted"
+   ],
+   "heard": [
+    "enlist",
+    "inlist"
+   ]
+  },
+  {
+   "word": "Badalona",
+   "say": [
+    "[Badalona](/bˌɑdəlˈOnə/)"
+   ],
+   "heard": [
+    "badal",
+    "badel",
+    "batal",
+    "lona"
+   ]
+  },
+  {
+   "word": "e4",
+   "say": [
+    "E four"
+   ],
+   "heard": [
+    "e4",
+    "e 4",
+    "four",
+    "efor"
+   ]
+  },
+  {
+   "word": "Droll",
+   "say": [
+    "[Droll](/dɹˈOl/)"
+   ],
+   "heard": [
+    "drol",
+    "droul",
+    "troll",
+    "drool"
+   ]
+  }
+ ],
+ "results": {
+  "title": [
+   "ANGELECHY"
+  ],
+  "cards": [
+   "OPS",
+   "SHA"
+  ],
+  "rows": [
+   [
+    "Orlando",
+    "YCS ORLANDO",
+    "WINNER",
+    "1,400+ PLAYERS"
+   ],
+   [
+    "Badalona",
+    "BADALONA REGIONAL",
+    "WINNER",
+    "THIS MONTH"
+   ]
+  ]
+ },
+ "thumb": {
+  "big": "2 CARDS",
+  "small": [
+   "FULL",
+   "WALL"
+  ],
+  "cards": [
+   "SHA",
+   "DES",
+   "BWD"
+  ]
+ },
+ "long": {
+  "sections": {
+   "pay": [
+    "",
+    "THE FINISHED WALL"
+   ],
+   "why": [
+    "",
+    "ANGELECHY"
+   ],
+   "one": [
+    "1",
+    "GIVE THEM A MONSTER"
+   ],
+   "two": [
+    "2",
+    "THE TUNER"
+   ],
+   "three": [
+    "3-4",
+    "CLEAN UP, THEN SYNCHRO"
+   ],
+   "four": [
+    "5-6",
+    "FINISH THE WALL"
+   ],
+   "opp": [
+    "",
+    "YOUR OPPONENT'S TURN"
+   ],
+   "stop": [
+    "",
+    "WHAT CAN STOP IT"
+   ]
+  },
+  "end": [
+   "BWD",
+   "DES",
+   "CAS",
+   "BAS",
+   "SHA",
+   "EFR"
+  ],
+  "bg": {
+   "why": "SHA",
+   "opp": "BWD",
+   "stop": "BAS",
+   "main": "BWD"
+  },
+  "recap": {
+   "OPS": [
+    "OPPOSITION",
+    "Opposition"
+   ],
+   "ENL": [
+    "ENLISTED",
+    "Enlisted"
+   ],
+   "BWD": [
+    "THE DRAGON",
+    "dragon"
+   ],
+   "VER": [
+    "VERDICT",
+    "Verdict"
+   ]
+  },
+  "lines": [
+   {
+    "s": "pay",
+    "text": "This is the wall you want to end on.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "A dragon that burns your opponent every time they use a monster effect.",
+    "spot": "BWD",
+    "label": "700 DAMAGE EACH TIME",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "A piece that burns them again, for every card or effect they use.",
+    "spot": "DES",
+    "label": "500 MORE EACH TIME",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "A piece that caps them at five monster effects for the whole turn.",
+    "spot": "SHA",
+    "label": "5 MONSTER EFFECTS, NO MORE",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "And a piece that only lets them use one card or effect in each chain.",
+    "spot": "CAS",
+    "label": "1 CARD PER CHAIN",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "It all starts with one spell, Angelechy Opposition, plus any other Spell or Trap to throw away.",
+    "spot": "OPS",
+    "label": "THIS + 1 SPELL OR TRAP",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "This is Angelechy, and it's one of the top decks in the TCG right now.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "It won YCS Orlando in November, with more than fourteen hundred players, and this month it won the Badalona Regional.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "Every Angelechy monster is a Synchro Monster, so they all wait in your Extra Deck.",
+    "spot": "",
+    "label": "",
+    "view": "fan:DES,CAS,BAS,SHA,ENL",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "But you rarely Synchro Summon them. You place them in your Spell and Trap Zone, as Continuous Spells, and four of them do something the moment they land there.",
+    "spot": "",
+    "label": "",
+    "view": "fan:DES,CAS,BAS,SHA",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "So think of it as building a wall, four pieces wide, with a dragon in front.",
+    "spot": "OPS",
+    "label": "START WITH THIS SPELL",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset"
+     ],
+     [
+      0.1,
+      "OPS",
+      "hand",
+      "search"
+     ]
+    ],
+    "rule": "This is the opening hand: Opposition and four other cards"
+   },
+   {
+    "s": "one",
+    "text": "Step one. Activate Angelechy Opposition.",
+    "spot": "OPS",
+    "label": "PICK 2 FROM THE EXTRA DECK",
+    "view": "duel",
+    "moves": [
+     [
+      "Activate",
+      "OPS",
+      "s3",
+      "place"
+     ]
+    ],
+    "rule": "Activating a Normal Spell from the hand"
+   },
+   {
+    "s": "one",
+    "text": "You pick two Angelechy monsters from your Extra Deck. One goes to your opponent's field, and the other goes in your Spell and Trap Zone.",
+    "spot": "OPS",
+    "label": "1 FOR THEM, 1 FOR YOU",
+    "view": "duel",
+    "moves": [
+     [
+      "pick",
+      "glow",
+      "OPS"
+     ]
+    ]
+   },
+   {
+    "s": "one",
+    "text": "Give your opponent Angelechy Seneschal.",
+    "spot": "SEN",
+    "label": "GOES TO THEIR FIELD",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "one",
+    "text": "And place Destrier on your own side.",
+    "spot": "DES",
+    "label": "THE FIRST PIECE",
+    "view": "duel",
+    "moves": [
+     [
+      "Destrier",
+      "DES",
+      "s1",
+      "place"
+     ],
+     [
+      "side",
+      "OPS",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "OPS",
+      "quote": "Special Summon 1 of them in your opponent's Main Monster Zone, and place the other in your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ]
+   },
+   {
+    "s": "one",
+    "text": "Handing them a monster with three thousand attack sounds wrong, but Seneschal is what gets you going.",
+    "spot": "SEN",
+    "label": "IT WORKS FOR YOU",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "one",
+    "text": "One warning first. In the turn you use Opposition, only LIGHT or DARK Synchro Monsters can come out of your Extra Deck, so don't start with anything else.",
+    "spot": "OPS",
+    "label": "LIGHT OR DARK SYNCHROS ONLY",
+    "view": "duel",
+    "moves": [
+     [
+      "warning",
+      "warn",
+      1
+     ]
+    ],
+    "warn": true
+   },
+   {
+    "s": "one",
+    "text": "Now two effects want to go off at the same time. Seneschal's has to activate, so it goes on the chain first, and Destrier goes on top.",
+    "spot": "DES",
+    "label": "DESTRIER GOES ON TOP",
+    "view": "duel",
+    "moves": [
+     [
+      "Destrier",
+      "glow",
+      "DES"
+     ]
+    ]
+   },
+   {
+    "s": "one",
+    "text": "That means Destrier goes first, and it adds Angelechy Problem to your hand.",
+    "spot": "DES",
+    "label": "ADD 1 ANGELECHY SPELL",
+    "view": "duel",
+    "moves": [
+     [
+      "adds",
+      "glow",
+      "DES"
+     ],
+     [
+      "Problem",
+      "PRB",
+      "hand",
+      "search"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "DES",
+      "quote": "You can add 1 \"Angelechy\" Spell from your Deck to your hand"
+     }
+    ]
+   },
+   {
+    "s": "one",
+    "text": "Then Seneschal lets each player Special Summon a Fairy Synchro Monster. Take Angelechy Bastion, level eight.",
+    "spot": "BAS",
+    "label": "LEVEL 8, FOR FREE",
+    "view": "duel",
+    "moves": [
+     [
+      "Bastion",
+      "BAS",
+      "m4",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "SEN",
+      "quote": "each player can Special Summon 1 Fairy Synchro Monster from their Extra Deck"
+     }
+    ],
+    "rule": "Seneschal's effect Special Summons it from the Extra Deck"
+   },
+   {
+    "s": "one",
+    "text": "Its effects are negated for now, but that's fine. You only need its level.",
+    "spot": "BAS",
+    "label": "YOU NEED THE LEVEL",
+    "view": "duel",
+    "moves": [
+     [
+      "level",
+      "glow",
+      "BAS"
+     ]
+    ]
+   },
+   {
+    "s": "one",
+    "text": "Just remember it says each player. In a mirror match, your opponent gets a monster too.",
+    "spot": "SEN",
+    "label": "CAREFUL IN A MIRROR MATCH",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "two",
+    "text": "Step two. Activate Angelechy Problem, your Field Spell.",
+    "spot": "PRB",
+    "label": "FIELD SPELL",
+    "view": "duel",
+    "moves": [
+     [
+      "Problem",
+      "PRB",
+      "field",
+      "place"
+     ]
+    ],
+    "rule": "Activating a Field Spell from the hand"
+   },
+   {
+    "s": "two",
+    "text": "Discard that extra Spell or Trap. Any one works, so throw away the one you need least.",
+    "spot": "PRB",
+    "label": "DISCARD 1 SPELL OR TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      "Discard",
+      "B0",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "PRB",
+      "quote": "You can discard 1 Spell/Trap"
+     }
+    ]
+   },
+   {
+    "s": "two",
+    "text": "That brings out Angelechy Enlisted, a level two Tuner, and it places one more piece. Choose Castellan.",
+    "spot": "ENL",
+    "label": "1 TUNER + 1 PIECE",
+    "view": "duel",
+    "moves": [
+     [
+      "Enlisted",
+      "ENL",
+      "m2",
+      "summon"
+     ],
+     [
+      "Castellan",
+      "CAS",
+      "s2",
+      "place"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "PRB",
+      "quote": "Special Summon 1 Level 2 \"Angelechy\" monster from your Extra Deck, and if you do, place 1 \"Angelechy\" monster from your Extra Deck to your Spell & Trap Zone"
+     }
+    ],
+    "rule": "Problem's effect Special Summons Enlisted from the Extra Deck"
+   },
+   {
+    "s": "two",
+    "text": "Put Enlisted in a column right next to the one where Seneschal is standing. You'll need that in a second.",
+    "spot": "ENL",
+    "label": "NEXT TO SENESCHAL'S COLUMN",
+    "view": "duel",
+    "moves": [
+     [
+      "column",
+      "zone",
+      "m2"
+     ]
+    ]
+   },
+   {
+    "s": "two",
+    "text": "Castellan just landed, so it sends a card from your deck to the Graveyard. Send Angelechy Verdict.",
+    "spot": "VER",
+    "label": "SEND THIS TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      "landed",
+      "glow",
+      "CAS"
+     ],
+     [
+      "Verdict",
+      "VER",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "CAS",
+      "quote": "You can send 1 \"Angelechy\" card from your Deck to the GY"
+     }
+    ]
+   },
+   {
+    "s": "two",
+    "text": "From here on, each player only gets one card or effect per chain, and that includes you.",
+    "spot": "CAS",
+    "label": "IT COUNTS FOR YOU TOO",
+    "view": "duel",
+    "moves": [
+     [
+      "each",
+      "warn",
+      1
+     ]
+    ],
+    "warn": true
+   },
+   {
+    "s": "three",
+    "text": "Step three. Clean up. Use Enlisted's effect, and target Seneschal to banish it.",
+    "spot": "ENL",
+    "label": "TARGET SENESCHAL",
+    "view": "duel",
+    "moves": [
+     [
+      "Enlisted's",
+      "glow",
+      "ENL"
+     ]
+    ]
+   },
+   {
+    "s": "three",
+    "text": "But Seneschal never gets banished. Its own text sends it back to your Extra Deck when it leaves the field.",
+    "spot": "SEN",
+    "label": "BACK TO YOUR EXTRA DECK",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "three",
+    "text": "So your opponent loses the monster you lent them. And because nothing was banished, Enlisted doesn't switch sides. It stays with you.",
+    "spot": "ENL",
+    "label": "ENLISTED STAYS",
+    "view": "duel",
+    "moves": [
+     [
+      "stays",
+      "glow",
+      "ENL"
+     ]
+    ]
+   },
+   {
+    "s": "three",
+    "text": "Don't skip this step. If you go straight to the Synchro Summon, they keep three thousand attack on their field.",
+    "spot": "SEN",
+    "label": "DON'T LEAVE IT THERE",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "three",
+    "text": "Step four. Enlisted is level two, Bastion is level eight. Synchro Summon Black-Winged Assault Dragon, level ten.",
+    "spot": "BWD",
+    "label": "2 + 8 = LEVEL 10",
+    "view": "duel",
+    "moves": [
+     [
+      "two,",
+      "glow",
+      "ENL"
+     ],
+     [
+      "eight.",
+      "glow",
+      "BAS"
+     ],
+     [
+      "Synchro",
+      "ENL",
+      "gy",
+      null
+     ],
+     [
+      "Synchro",
+      "BAS",
+      "extra",
+      null
+     ],
+     [
+      "Black-Winged",
+      "BWD",
+      "m3",
+      "synchro"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "BWD",
+      "quote": "1 Tuner Synchro Monster + 1+ non-Tuner monsters"
+     },
+     {
+      "card": "SEN",
+      "quote": "return them to the Extra Deck when they leave the field"
+     }
+    ]
+   },
+   {
+    "s": "three",
+    "text": "It asks for a Tuner that is a Synchro Monster itself, and that's exactly what Enlisted is.",
+    "spot": "BWD",
+    "label": "NEEDS A SYNCHRO TUNER",
+    "view": "duel",
+    "moves": [
+     [
+      "asks",
+      "glow",
+      "BWD"
+     ]
+    ]
+   },
+   {
+    "s": "three",
+    "text": "Put the dragon in a Main Monster Zone, and keep the Extra Monster Zone empty. Your trap may need it later.",
+    "spot": "BWD",
+    "label": "KEEP THIS ZONE EMPTY",
+    "view": "duel",
+    "moves": [
+     [
+      "Extra",
+      "zone",
+      "ex"
+     ]
+    ]
+   },
+   {
+    "s": "three",
+    "text": "And look where Bastion went. Seneschal brought it out, so it goes back to the Extra Deck, and you get to use it again.",
+    "spot": "BAS",
+    "label": "READY TO USE AGAIN",
+    "view": "duel",
+    "moves": [
+     [
+      "Bastion",
+      "glow",
+      "BAS"
+     ]
+    ]
+   },
+   {
+    "s": "four",
+    "text": "Step five. Now use Verdict from the Graveyard. Banish it, and send Angelechy Problem from your field to the Graveyard.",
+    "spot": "VER",
+    "label": "BANISH IT, SEND PROBLEM",
+    "view": "duel",
+    "moves": [
+     [
+      "Banish",
+      "VER",
+      "ban",
+      "banish"
+     ],
+     [
+      "Problem",
+      "PRB",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "VER",
+      "quote": "You can banish this card from your GY; send 1 \"Angelechy\" card from your hand or face-up field to the GY"
+     }
+    ]
+   },
+   {
+    "s": "four",
+    "text": "Problem did its job already, so it doesn't hurt to lose it.",
+    "spot": "PRB",
+    "label": "ITS JOB IS DONE",
+    "view": "duel",
+    "moves": [
+     [
+      "Problem",
+      "glow",
+      "PRB"
+     ]
+    ]
+   },
+   {
+    "s": "four",
+    "text": "In return, you place a piece with a name you don't have there yet. That's Bastion.",
+    "spot": "BAS",
+    "label": "PIECE NUMBER 3",
+    "view": "duel",
+    "moves": [
+     [
+      "Bastion",
+      "BAS",
+      "s4",
+      "place"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "VER",
+      "quote": "place 1 \"Angelechy\" monster with a different name than the cards in your Spell & Trap Zone, from your Extra Deck in your Spell & Trap Zone"
+     }
+    ]
+   },
+   {
+    "s": "four",
+    "text": "Bastion lands, and places Shatranga next to it.",
+    "spot": "SHA",
+    "label": "PIECE NUMBER 4",
+    "view": "duel",
+    "moves": [
+     [
+      "lands",
+      "glow",
+      "BAS"
+     ],
+     [
+      "Shatranga",
+      "SHA",
+      "s5",
+      "place"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "BAS",
+      "quote": "You can place 1 \"Angelechy Shatranga\" from your Extra Deck in your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ]
+   },
+   {
+    "s": "four",
+    "text": "Shatranga lands, and adds an Angelechy trap. Take Opening to e4.",
+    "spot": "EFR",
+    "label": "ADD 1 ANGELECHY TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      "lands",
+      "glow",
+      "SHA"
+     ],
+     [
+      "Opening",
+      "EFR",
+      "hand",
+      "search"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "SHA",
+      "quote": "You can add 1 \"Angelechy\" Trap from your Deck or GY to your hand"
+     }
+    ]
+   },
+   {
+    "s": "four",
+    "text": "Step six. Set it in your last open zone, and you're done.",
+    "spot": "EFR",
+    "label": "SET IT",
+    "view": "duel",
+    "moves": [
+     [
+      "Set",
+      "EFR",
+      "s3",
+      "place"
+     ]
+    ],
+    "rule": "Setting a Trap Card from the hand"
+   },
+   {
+    "s": "four",
+    "text": "Four pieces, a dragon and a set trap. It took two cards, so you still hold three more.",
+    "spot": "BWD",
+    "label": "3 CARDS STILL IN HAND",
+    "view": "duel",
+    "moves": [
+     [
+      "dragon",
+      "glow",
+      "BWD"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "So here's their turn.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "They use a monster effect. When it resolves, the dragon burns them for seven hundred, and Destrier adds five hundred.",
+    "spot": "BWD",
+    "label": "700 + 500",
+    "view": "duel",
+    "moves": [
+     [
+      "dragon",
+      "glow",
+      "BWD"
+     ],
+     [
+      "Destrier",
+      "glow",
+      "DES"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "That's twelve hundred damage for a single effect.",
+    "spot": "BWD",
+    "label": "1200 DAMAGE",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "Shatranga stops them after five. And using all five would cost them six thousand Life Points.",
+    "spot": "SHA",
+    "label": "5 EFFECTS = 6000 DAMAGE",
+    "view": "duel",
+    "moves": [
+     [
+      "Shatranga",
+      "glow",
+      "SHA"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Castellan keeps the chains short. If you answer their card with a hand trap, they can't chain anything else to save it.",
+    "spot": "CAS",
+    "label": "THEY CAN'T ANSWER BACK",
+    "view": "duel",
+    "moves": [
+     [
+      "Castellan",
+      "glow",
+      "CAS"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "And Bastion covers the rest. Their card effects can't destroy your other Angelechy cards.",
+    "spot": "BAS",
+    "label": "PROTECTS THE OTHERS",
+    "view": "duel",
+    "moves": [
+     [
+      "Bastion",
+      "glow",
+      "BAS"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "The set trap is your backup. Say they banish Castellan, so you have an open zone again.",
+    "spot": "CAS",
+    "label": "ONE PIECE GONE",
+    "view": "duel",
+    "moves": [
+     [
+      "Castellan,",
+      "CAS",
+      "ban",
+      "banish"
+     ]
+    ],
+    "rule": "An example of what the opponent might do"
+   },
+   {
+    "s": "opp",
+    "text": "Turn over Opening to e4. It places Angelechy Endgame Problem straight from your deck.",
+    "spot": "END",
+    "label": "NEW FIELD SPELL",
+    "view": "duel",
+    "moves": [
+     [
+      "Opening",
+      "glow",
+      "EFR"
+     ],
+     [
+      "Endgame",
+      "END",
+      "field",
+      "place"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "EFR",
+      "quote": "Place 1 \"Angelechy\" Field Spell from your hand, Deck, or GY, face-up on your field"
+     }
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "A second Destrier comes to the Extra Monster Zone, and a second Shatranga fills the gap in the wall.",
+    "spot": "DESB",
+    "label": "THE WALL IS BACK",
+    "view": "duel",
+    "moves": [
+     [
+      "Destrier",
+      "DESB",
+      "ex",
+      "summon"
+     ],
+     [
+      "Shatranga",
+      "SHAB",
+      "s2",
+      "place"
+     ],
+     [
+      "gap",
+      "EFR",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "EFR",
+      "quote": "Special Summon 1 Level 2 or 7 \"Angelechy\" monster from your Extra Deck to the Extra Monster Zone, and if you do that, place 1 \"Angelechy\" monster from your Extra Deck in your Spell & Trap Zone"
+     }
+    ],
+    "rule": "Opening to e4 Special Summons Destrier from the Extra Deck by its effect"
+   },
+   {
+    "s": "opp",
+    "text": "Now you have four pieces again, and with four, Endgame Problem can banish what they Special Summon, once per turn.",
+    "spot": "END",
+    "label": "BANISH WHAT THEY SUMMON",
+    "view": "duel",
+    "moves": [
+     [
+      "Endgame",
+      "glow",
+      "END"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "And the dragon has one last trick. It gets a counter for every monster effect they use. With four counters, you can Tribute it on their turn and destroy every card on the field.",
+    "spot": "BWD",
+    "label": "4 COUNTERS: DESTROY ALL",
+    "view": "duel",
+    "moves": [
+     [
+      "counter",
+      "glow",
+      "BWD"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "That includes your own wall, so keep it for an emergency.",
+    "spot": "BWD",
+    "label": "YOUR CARDS GO TOO",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "stop",
+    "text": "It does have weak points.",
+    "spot": "",
+    "label": "",
+    "view": "fan:ASH,DRL",
+    "moves": []
+   },
+   {
+    "s": "stop",
+    "text": "Ash Blossom on Destrier's search is the one that hurts. Without Problem in your hand, the combo ends there, and your opponent still has Seneschal.",
+    "spot": "ASH",
+    "label": "STOPS THE FIRST SEARCH",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "stop",
+    "text": "Droll and Lock Bird does less than you'd think. After Destrier's search, you can't add more cards from the deck, but the whole wall still goes up. You only miss the trap.",
+    "spot": "DRL",
+    "label": "YOU ONLY MISS THE TRAP",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "stop",
+    "text": "Bastion can't protect itself, so a good opponent goes after that piece first.",
+    "spot": "BAS",
+    "label": "THE WEAK SPOT",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "stop",
+    "text": "And nothing on this board negates a card. It makes every move expensive, so use the cards in your hand for the one play that really matters.",
+    "spot": "",
+    "label": "",
+    "view": "fan:BWD,DES,CAS,SHA",
+    "moves": []
+   },
+   {
+    "s": "stop",
+    "text": "So remember the order. Opposition starts it, Enlisted cleans up, the dragon comes next, and Verdict finishes the wall.",
+    "spot": "",
+    "label": "",
+    "view": "recap:OPS,ENL,BWD,VER",
+    "moves": []
+   }
+  ]
+ },
+ "short": {
+  "sections": {
+   "a": [
+    "",
+    "2 CARDS. FULL WALL."
+   ],
+   "b": [
+    "",
+    "ANGELECHY"
+   ],
+   "c": [
+    "",
+    "THEIR TURN"
+   ]
+  },
+  "end": [
+   "BWD",
+   "DES",
+   "CAS",
+   "BAS",
+   "SHA",
+   "EFR"
+  ],
+  "bg": {
+   "a": "BWD",
+   "b": "OPS",
+   "c": "SHA",
+   "main": "BWD"
+  },
+  "lines": [
+   {
+    "s": "a",
+    "text": "This whole wall came from one spell and one discard.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "a",
+    "text": "Angelechy Opposition.",
+    "spot": "OPS",
+    "label": "THE SPELL YOU NEED",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "b",
+    "text": "It gives your opponent a monster, and places Destrier on your side.",
+    "spot": "DES",
+    "label": "THE FIRST PIECE",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset"
+     ],
+     [
+      0.0,
+      "OPS",
+      "s3",
+      "place"
+     ],
+     [
+      0.0,
+      "B0",
+      "hand",
+      "search"
+     ],
+     [
+      "Destrier",
+      "DES",
+      "s1",
+      "place"
+     ],
+     [
+      "side",
+      "OPS",
+      "gy",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Destrier finds a Field Spell, and that monster brings you Bastion for free.",
+    "spot": "BAS",
+    "label": "LEVEL 8, FOR FREE",
+    "view": "duel",
+    "moves": [
+     [
+      "Field",
+      "PRB",
+      "field",
+      "place"
+     ],
+     [
+      "Bastion",
+      "BAS",
+      "m4",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Discard a card, and you get Enlisted plus Castellan.",
+    "spot": "ENL",
+    "label": "1 TUNER + 1 PIECE",
+    "view": "duel",
+    "moves": [
+     [
+      "Discard",
+      "B0",
+      "gy",
+      null
+     ],
+     [
+      "Enlisted",
+      "ENL",
+      "m2",
+      "summon"
+     ],
+     [
+      "Castellan",
+      "CAS",
+      "s2",
+      "place"
+     ],
+     [
+      "Castellan",
+      "VER",
+      "gy",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Enlisted takes your monster back from them.",
+    "spot": "SEN",
+    "label": "BACK TO YOUR EXTRA DECK",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "b",
+    "text": "Then two plus eight makes Black-Winged Assault Dragon.",
+    "spot": "BWD",
+    "label": "2 + 8 = LEVEL 10",
+    "view": "duel",
+    "moves": [
+     [
+      "eight",
+      "ENL",
+      "gy",
+      null
+     ],
+     [
+      "eight",
+      "BAS",
+      "extra",
+      null
+     ],
+     [
+      "Black-Winged",
+      "BWD",
+      "m3",
+      "synchro"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Verdict places Bastion, Bastion places Shatranga, and Shatranga finds a trap.",
+    "spot": "SHA",
+    "label": "THE WALL IS UP",
+    "view": "duel",
+    "moves": [
+     [
+      "Verdict",
+      "VER",
+      "ban",
+      "banish"
+     ],
+     [
+      "Verdict",
+      "PRB",
+      "gy",
+      null
+     ],
+     [
+      "Bastion",
+      "BAS",
+      "s4",
+      "place"
+     ],
+     [
+      "Shatranga",
+      "SHA",
+      "s5",
+      "place"
+     ],
+     [
+      "trap",
+      "EFR",
+      "s3",
+      "place"
+     ]
+    ]
+   },
+   {
+    "s": "c",
+    "text": "Now it's their turn.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "Every monster effect costs them twelve hundred damage.",
+    "spot": "BWD",
+    "label": "700 + 500",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "They only get five of those.",
+    "spot": "SHA",
+    "label": "5 MONSTER EFFECTS, NO MORE",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "One card or effect per chain.",
+    "spot": "CAS",
+    "label": "1 CARD PER CHAIN",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "And their effects can't destroy the pieces Bastion protects.",
+    "spot": "BAS",
+    "label": "PROTECTS THE OTHERS",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "c",
+    "text": "Two cards built all of that.",
+    "spot": "OPS",
+    "label": "OPPOSITION + 1 DISCARD",
+    "view": "solo",
+    "moves": []
+   }
+  ]
+ },
+ "texts": {
+  "long": {
+   "title": "Angelechy Combo: Opposition + 1 Discard, Step by Step",
+   "ig": "You start this combo by giving your opponent a 3000 ATK monster. ♟️\n\nThe full Angelechy line from Opposition and any spare Spell or Trap: why Seneschal goes to their field, how Enlisted takes it back without switching sides, and how Verdict puts up the last two pieces.\n\nIt ends on Black-Winged Assault Dragon, Destrier, Castellan, Bastion, Shatranga and a set Opening to e4. Ash Blossom on Destrier is the one that hurts.\n\n#yugioh #yugiohtcg #angelechy #synchro #yugiohcombo",
+   "th": "The Angelechy combo in six steps: lend them Seneschal, take it back with Enlisted, make Black-Winged Assault Dragon, and let Verdict finish the wall. Droll & Lock Bird only costs you the trap at the end.\n\n#yugioh",
+   "x": "Six steps from Angelechy Opposition to a full backrow ♟️\n\nDestrier, Castellan, Bastion and Shatranga placed, Black-Winged Assault Dragon in front, Opening to e4 set.\n\n#YuGiOh #YuGiOhTCG",
+   "tt": "Angelechy combo explained: Opposition plus one discard into Black-Winged Assault Dragon and four pieces in the backrow ♟️ #yugioh #yugiohtcg #angelechy #yugiohcombo #synchro",
+   "yt_title": "Angelechy Combo: Opposition + 1 Discard, Step by Step #yugioh",
+   "yt_tags": [
+    "angelechy",
+    "angelechy combo",
+    "angelechy deck",
+    "angelechy opposition",
+    "angelechy guide",
+    "black-winged assault dragon",
+    "angelechy shatranga",
+    "angelechy destrier",
+    "yugioh combo",
+    "yugioh tcg",
+    "yugioh meta",
+    "yugioh deck guide",
+    "opening to e4",
+    "synchro deck"
+   ],
+   "yt_desc": "Angelechy Opposition and one Spell or Trap to discard put four Angelechy pieces in your Spell & Trap Zone, with Black-Winged Assault Dragon in front and Opening to e4 set. This is the Angelechy combo for the TCG, one step at a time: why you hand your opponent Seneschal, how you get it back, what every piece does on their turn, and what Ash Blossom and Droll & Lock Bird do to it.\n\n{chapters}\n\nEnd board: Black-Winged Assault Dragon, Angelechy Destrier, Angelechy Castellan, Angelechy Bastion, Angelechy Shatranga and a set Angelechy Opening to e4.\n\n#yugioh #yugiohtcg #angelechy",
+   "chapters": {
+    "pay": "The finished wall",
+    "why": "Why Angelechy is winning",
+    "one": "Step 1: Opposition and Seneschal",
+    "two": "Step 2: Problem, Enlisted and Castellan",
+    "three": "Steps 3-4: Black-Winged Assault Dragon",
+    "four": "Steps 5-6: Verdict finishes the wall",
+    "opp": "What happens on your opponent's turn",
+    "stop": "What can stop the combo"
+   }
+  },
+  "short": {
+   "title": "2 Cards = Full Wall: Angelechy Opposition Combo (Yu-Gi-Oh! TCG)",
+   "ig": "1200 damage for every monster effect they use. ♟️🔥\n\n1️⃣ Opposition gives them Seneschal and places Destrier\n2️⃣ Problem brings Enlisted and Castellan\n3️⃣ Enlisted + Bastion = Black-Winged Assault Dragon\n4️⃣ Verdict places Bastion, Bastion places Shatranga\n\nThey get five monster effects a turn, and one card or effect per chain.\n\n#yugioh #yugiohtcg #ygo #angelechy #blackwing",
+   "th": "What your opponent plays into against Angelechy:\n\n🔹 700 damage per monster effect from Black-Winged Assault Dragon\n🔹 500 more per card or effect from Destrier\n🔹 Five monster effects a turn, thanks to Shatranga\n🔹 One card or effect per chain, thanks to Castellan\n\n#yugioh",
+   "x": "5 monster effects = 6000 damage 🔥\n\nAngelechy Opposition + 1 discard:\n• Black-Winged Assault Dragon (700 each)\n• Destrier (500 each)\n• Shatranga (max 5)\n• Castellan (1 per chain)\n\n#YuGiOh #YuGiOhTCG",
+   "tt": "Two cards build this Angelechy wall, and every monster effect costs your opponent 1200 damage 🔥 #yugioh #yugiohtcg #angelechy #ygo #tcg"
+  }
+ },
+ "judge": {
+  "ok": false,
+  "notes": ""
+ },
+ "say": {
+  "Black-Winged": "Black Winged"
+ }
+}
