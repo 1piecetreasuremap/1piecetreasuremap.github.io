@@ -623,7 +623,8 @@
   "thumb": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/ars-magna-elfnote-thumb-2026-12-25.jpg",
   "hold_msg": "1585852649310392320",
   "hold_ok": false,
-  "hold_no": false
+  "hold_no": false,
+  "checked": true
  },
  {
   "at": "2026-12-25 18:00",
