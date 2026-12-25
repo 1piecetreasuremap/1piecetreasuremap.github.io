@@ -103,7 +103,7 @@ def check_item(item):
     """A queued reel, once: puts "checked" or "hold" on it. A check that can't run never blocks a post (after() looks again)."""
     import scheduled_reels
     try:
-        found, _ = _check(item["ig_url"], own_footage=scheduled_reels.real_footage(item))
+        found, _ = _check(item["ig_url"], own_footage=scheduled_reels.real_footage(item), wide=bool(item.get("yt_desc")))
     except Exception as error:
         print("Reel check: could not look at %s yet (%s)" % (item["label"], type(error).__name__))
         return False

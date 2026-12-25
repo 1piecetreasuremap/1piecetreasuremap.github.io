@@ -68,7 +68,7 @@ def _longest(flags):
     return best / FPS
 
 
-def _basic(info, frames, own_footage):
+def _basic(info, frames, own_footage, wide=False):
     from PIL import ImageChops, ImageStat
     out = []
     bad = lambda what: out.append({"kind": "video", "what": what})
@@ -81,8 +81,9 @@ def _basic(info, frames, own_footage):
         bad("the video is only %.0f seconds long" % info["seconds"])
     if own_footage:  # the owner's own filming: dark, still or quiet can be on purpose
         return out
-    if abs(info["size"][0] / info["size"][1] - 9 / 16) > 0.02:
-        bad("the video is not upright 9:16 (%dx%d)" % info["size"])
+    shape = 16 / 9 if wide else 9 / 16  # long YouTube videos are wide on purpose (Meta Decks - Combos, 2026-12-24)
+    if abs(info["size"][0] / info["size"][1] - shape) > 0.02:
+        bad("the video is not %s (%dx%d)" % (("wide 16:9" if wide else "upright 9:16",) + tuple(info["size"])))
     if not info["sound"] or info["db"] is None or info["db"] < QUIET_DB:
         bad("no sound")
     grey = [f.convert("L").resize((54, 96)) for f in frames]
@@ -201,10 +202,10 @@ def _pictures(moves, frames, game, notes):
     return out
 
 
-def faults(path, moves=None, game="op", own_footage=False, table=None):
+def faults(path, moves=None, game="op", own_footage=False, table=None, wide=False):
     notes = []
     info, frames = look(path)
-    out = _basic(info, frames, own_footage)
+    out = _basic(info, frames, own_footage, wide)
     if moves:
         out += _prices(moves, game, notes, table)
         if frames:
