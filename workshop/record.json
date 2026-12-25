@@ -1,7 +1,7 @@
 [
  {
   "week": "2026-12-21",
-  "at": "2026-12-25 18:09",
+  "at": "2026-12-25 18:11",
   "updater": {
    "checked": 14,
    "newer": [
@@ -61,31 +61,6 @@
     }
    ]
   },
-  "seeker": [
-   {
-    "name": "lymvista/DeskDive",
-    "url": "https://github.com/lymvista/DeskDive",
-    "about": "Native Rust alternative to OpenAI Skydive (= 21 MiB) for Linux, macOS & Windows. 6 ms capture, instant takeover, zero telemetry, any model +",
-    "stars": 6353,
-    "gain": null,
-    "licence": "Apache-2.0"
-   },
-   {
-    "name": "heydamir/unslop",
-    "url": "https://github.com/heydamir/unslop",
-    "about": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
-    "stars": 33811,
-    "gain": null,
-    "licence": "CC-BY-4.0"
-   },
-   {
-    "name": "erkamyaman/rust-anything",
-    "url": "https://github.com/erkamyaman/rust-anything",
-    "about": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, J",
-    "stars": 18379,
-    "gain": null,
-    "licence": "MIT"
-   }
-  ]
+  "seeker": []
  }
 ]
