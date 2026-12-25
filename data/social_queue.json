@@ -1513,7 +1513,7 @@
   ],
   "caption": "\ud83d\udc40 Yu-Gi-Oh! Market Watch \u00b7 Dec 25\n\nSomebody's binder had a great night: Convulsion of Nature went $1.36 to $3.68.\n\nLosers:\n\ud83d\udd34 Quickdraw Synchron (Blue) (DL17-EN008): $6.57 \u2192 $4.29 (-35%)\n\ud83d\udd34 Junk Synchron (Green) (DL12-EN010): $2.98 \u2192 $2.00 (-33%)\n\ud83d\udd34 Painful Choice (SRL-EN049): $14.99 \u2192 $10.29 (-31%)\n\ud83d\udd34 Dark Magician Girl (STP1-EN002): $5.06 \u2192 $3.52 (-30%)\n\nWinners:\n\ud83d\udfe2 Convulsion of Nature (DB2-EN193): $1.36 \u2192 $3.68 (+171%)\n\ud83d\udfe2 Divine Punishment (OP07-EN010): $1.21 \u2192 $2.18 (+80%)\n\ud83d\udfe2 Armityle the Chaos Phantom \u00b7 1st Edition (DUSA-EN099): $1.87 \u2192 $2.95 (+58%)\n\ud83d\udfe2 Yubel \u00b7 1st Edition (RYMP-EN070): $2.43 \u2192 $3.47 (+43%)\n\nTCGplayer market prices, and they change daily. Not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcards #yugiohcommunity",
   "made": "20261225-201623",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1530,6 +1530,7 @@
    "yugiohmarketwatch",
    "yugiohcards",
    "yugiohcommunity"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
