@@ -157,6 +157,10 @@ def _weekly_build(now, reels):
     if bank and bank.get("weeks_left", 99) < 4:
         found.append(("rulings-bank-" + now.strftime("%Y-%m-%d"), "the rulings bank has only %s week(s) left (%s): "
                       "the daily Claude cloud timer 'Treasure Map: refill rulings bank' (3 AM) did not refill it: tell the Social Agent \"fill the rulings bank\"" % (bank.get("weeks_left"), bank.get("detail", ""))))
+    # Starter Decks go strictly in order, never skipped (owner, 2026-12-25): a coming One Piece starter with no card list = ask the owner
+    for code in _read("weekly_build.json").get("op_lists_needed", []) or []:
+        found.append(("op-list-" + code, "Starter Decks: I can't find the card list (how many of each card) for One Piece %s. "
+                      "Please send it here and the Social Agent will use it. Nothing is skipped: the decks wait in order until it comes" % code))
     # 3D cards + upscaled pictures in every reel (owner, 2026-12-17): any built reel or today's Market Watch reel without them
     for r in _read("weekly_build.json").get("results", []) or []:
         c3 = r.get("card3d")

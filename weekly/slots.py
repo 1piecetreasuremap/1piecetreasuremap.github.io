@@ -18,7 +18,7 @@ FIRST, LAST = "2026-12-25", "2027-01-07"
 # THE WEEK (owner, 2026-12-24: "Build it, go live"; New York, Monday = 0). The builder (weekly/run.py) and the watchdog both read
 # this list, so they can never differ. Monday = Meta Decks, Wednesday = Rulings, Thursday = Cheap Finds, Sunday = Starter Decks,
 # Yu-Gi-Oh! first, One Piece 30 min later. "cheap" = Holos Under $5 for one game, After Launch for the other, swapped every week.
-WEEK_FROM = "2026-12-28"       # the first day of the new week plan; the reels already made for Dec 25-27 go out as they were
+WEEK_FROM = "2026-12-27"       # the first day of the new week plan (Sun Dec 27 starters too: owner, 2026-12-25, ST-06 next from the store counts)
 WEEK = [(0, "18:00", "top10", "ygo"), (0, "18:30", "top10", "op"),
         (2, "18:00", "rulings", "ygo"), (2, "18:30", "rulings", "op"),
         (3, "18:00", "cheap", "ygo"), (3, "18:30", "cheap", "op"),

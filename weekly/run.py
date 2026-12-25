@@ -495,6 +495,14 @@ def report(monday=None, results=None):
     if not missing:
         status["last_ok"] = status["last_run"]
     status["rulings_bank"] = rulings_bank()
+    # owner, 2026-12-25: "Do not skip ... if there is a list that you cannot find, notify me through Discord. I will find it for you":
+    # the next One Piece starters in order that have no card counts (Limitless or state.json op_counts), told by the watchdog days ahead
+    try:
+        state, cats = load(STATE_REL, {}), catalogs()
+        done = set(state.get("starters", {}).get("op", {}).get("done", []))
+        status["op_lists_needed"] = [c for c in [c for c in cats["op"] if c not in done][:3] if not op_has_list(c, state)]
+    except Exception as error:
+        print(f"op lists check skipped ({type(error).__name__})", file=sys.stderr)
 
     def change(old):
         s = json.loads(old) if old else {}

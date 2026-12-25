@@ -527,7 +527,8 @@ if args.kind == "op-starter":
     ORDER = {"Character": 0, "Event": 1, "Stage": 2}
     main = sorted([cards[n] for n in others], key=lambda c: (ORDER.get(c["type"], 3), -c["n"], c["card"]["name"]))
     total = round(sum(c["n"] * c["each"] for c in cards.values()), 2)
-    ep = ep_base("ONE PIECE DECK LIST", "Counts: Limitless TCG · Prices: TCGplayer",
+    from_store = bool(args.counts) and limitless_page(code)[1] is None   # counts from state.json op_counts, never called Limitless (2026-12-25)
+    ep = ep_base("ONE PIECE DECK LIST", "Prices: TCGplayer" if from_store else "Counts: Limitless TCG · Prices: TCGplayer",
                  name, 0.716)
     ep["title"] = f"{short_code} {name} Deck List"
     after = first_fit([f"{short_code} · {name}", name, short_code], 58, CHIP(58), 2)
@@ -636,7 +637,7 @@ if args.kind == "op-starter":
                + f"Leader + key cards: {leader_name} (leader) · " + " · ".join(f"{c['card']['name']} x{c['n']}" for c in k) + "\n"
                + twist_cap + "\n"
                + f"Every card inside, as singles: about ${round(total)}" + (f". Sealed: about ${round(sealed)}." if sealed else ".") + "\n\n"
-               + f"Counts: Limitless TCG. Prices: TCGplayer, cheapest printing, {today_note}.\n"
+               + ("" if from_store else "Counts: Limitless TCG. ") + f"Prices: TCGplayer, cheapest printing, {today_note}.\n"
                + f"#onepiecetcg #onepiececardgame #optcg #tcg #optcgdecklist #{short_code.replace('-', '').lower()}")
     info.update(label=f"Deck List: {short_code} {name} (One Piece starter)", slug=f"op-{short_code.lower()}-{re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')}",
                 game="op", code=code, deck=name)
