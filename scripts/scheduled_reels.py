@@ -14,6 +14,15 @@ STATE = os.path.join(HERE, "..", "data", "scheduled_reels.json")
 NY = ZoneInfo("America/New_York")
 
 
+def _lead(now):
+    """The owner posts by hand, so the kit comes 20 min before the reel's time ("The kit must arrive BEFORE the time", 2026-12-24)."""
+    import slot_times
+    if slot_times.REELS != "owner":
+        return now
+    from datetime import timedelta
+    return (datetime.strptime(now, "%Y-%m-%d %H:%M") + timedelta(minutes=20)).strftime("%Y-%m-%d %H:%M")
+
+
 def real_footage(item):
     """The owner's own filmed video (pack openings, or "real_footage": true): posts without the AI label."""
     return bool(item.get("real_footage")) or item.get("label", "").startswith("Pack Opening")
@@ -38,7 +47,7 @@ def run():
                 if not item.get("hold_ok"):
                     continue
         done = item.setdefault("done", {})
-        if item["at"] > now or (done.get("ig") and done.get("th") and done.get("kit")) or item.get("tries", 0) >= 3:
+        if item["at"] > _lead(now) or (done.get("ig") and done.get("th") and done.get("kit")) or item.get("tries", 0) >= 3:
             continue
         if any((item.get("pulled") or {}).get(k) for k in ("open", "dead")):
             continue  # taken down (reel_watch.py)

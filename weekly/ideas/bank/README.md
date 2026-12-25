@@ -1,7 +1,7 @@
 # Rulings bank
 
 The weekly GitHub build (`weekly/run.py`, `weekly/ideas/series/rulings.py`) renders the next unused episode here for
-Tue 7 AM (7 PM from Dec 25, 2026 to Jan 7, 2027) and Sat 2 PM. One game on Tuesday, the other on Saturday, swapped every week, so each game uses one a week.
+Wednesday: Yu-Gi-Oh! 6 PM, One Piece 6:30 PM (New York), so each game uses one a week.
 Used ids: `weekly/state.json` → `ideas.rulings_used`. Weeks left = the fewest unused files of either game.
 
 ## Files
