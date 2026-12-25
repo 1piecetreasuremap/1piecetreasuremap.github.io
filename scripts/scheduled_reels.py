@@ -156,9 +156,11 @@ def send_texts(say, what, url, texts, ig_hand, th_hand):
     """One message per platform, in the order the first message says, so a long press copies just that text."""
     todo = [(n, texts[k]) for n, k, on in (("Instagram", "ig", ig_hand), ("Threads", "th", th_hand), ("X", "x", True), ("TikTok", "tt", True)) if on]
     live = [n for n, on in (("Instagram", not ig_hand), ("Threads", not th_hand)) if on]
-    say("%s%s · download the video: %s\nThen copy each text below: %s (YouTube uploads itself, unlisted)" % (
+    import youtube
+    yt = "YouTube texts come in their own messages" if datetime.now(youtube.NY).strftime("%Y-%m-%d") in youtube.BY_HAND else "YouTube uploads itself, unlisted"
+    say("%s%s · download the video: %s\nThen copy each text below: %s (%s)" % (
         what, " · live on " + " and ".join(live) if live else " · ready for you to post", url,
-        "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(todo))))
+        "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(todo)), yt))
     for _, text in todo:
         say(text if len(text) <= 1990 else social._fit_text(text, 1990, 5))
 

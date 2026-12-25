@@ -236,7 +236,36 @@ def upload(token, item, state):
     return _upload(token, item, state, title, description, tags, topic, common, own)
 
 
+# days the owner uploads to YouTube by hand (owner, 2026-12-25: "upload all videos and reels myself today on YouTube ... send me captions also titles, hashtags, tags")
+BY_HAND = {"2026-12-25"}
+
+
+def _send_texts(item, state, title, description, tags):
+    """A by-hand day: the title, description and tags go to the post kit to copy, nothing is uploaded."""
+    import bot
+    steps = "▶️ **YouTube: %s**\nUpload it yourself, then copy the title, description and tags below (tags are under **Show more**). Not made for kids." % item.get("label", title)
+    name = playlist_for(item)
+    if name:
+        steps += "\nPlaylist: **%s**" % name
+    if item.get("thumb"):
+        steps += "\nThumbnail: " + item["thumb"]
+    parts, rest = [steps, title], description[:4900].strip()
+    while rest:  # a Discord message holds 2000 characters
+        cut = len(rest) if len(rest) <= 1900 else max(rest.rfind("\n", 0, 1900), 0) or 1900
+        parts.append(rest[:cut].strip())
+        rest = rest[cut:].strip()
+    if tags:
+        parts.append(", ".join(tags))
+    channel = social._kit_id()
+    for text in parts:
+        bot.call("POST", "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}})
+    state.setdefault("uploaded", {})[item["key"]] = "by hand"
+    return "by hand", title, name, PRIVACY
+
+
 def _upload(token, item, state, title, description, tags, topic, common, own):
+    if (item.get("day") or item.get("at", ""))[:10] in BY_HAND:
+        return _send_texts(item, state, title, description, tags)
     with urllib.request.urlopen(item.get("ig_url") or item["url"], timeout=120) as r:
         video = r.read()
     meta = {"snippet": {"title": title, "description": description[:4900], "tags": tags, "categoryId": "20"},
