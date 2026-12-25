@@ -667,6 +667,13 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "plan"
     week = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--week=")), None) or os.environ.get("WEEK") or None
     if cmd == "due":
+        try:      # Friday 4 AM: tournament results + winning lists for the helper that writes the combo scripts at 5 (2026-12-25)
+            sys.path.insert(0, os.path.join(HERE, "combos"))
+            import facts
+            if not DRY:
+                facts.refresh()
+        except Exception as e:
+            print("combo facts not saved:", type(e).__name__, file=sys.stderr)
         print("yes" if due() else "no")
     elif cmd == "plan":
         only = os.environ.get("ONLY", "").strip()

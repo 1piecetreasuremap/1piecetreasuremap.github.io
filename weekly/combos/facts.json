@@ -1,0 +1,2904 @@
+{
+ "made": "2026-12-25T01:45-05:00",
+ "days": 14,
+ "ygo": {
+  "events": [
+   "Aracaju WCQ Regional",
+   "Asuncion WCQ Regional",
+   "Athens WCQ Regional",
+   "Auckland WCQ Regional",
+   "Badalona WCQ Regional",
+   "Belfast WCQ Regional",
+   "Buenos Aires WCQ Regional",
+   "Cardiff WCQ Regional",
+   "Catskill WCQ Regional",
+   "CoreTCG Remote Duel WCQ Regional",
+   "Edmonton WCQ Regional",
+   "Geneva WCQ Regional",
+   "Győr WCQ Regional",
+   "Johannesburg WCQ Regional",
+   "Knoxville WCQ Regional",
+   "Los Angeles WCQ Regional",
+   "Mallorca WCQ Regional",
+   "Manaus WCQ Regional",
+   "Minneapolis WCQ Regional",
+   "Moonee Ponds WCQ Regional",
+   "New Haven WCQ Regional",
+   "North and Latin America Remote Duel YCS",
+   "Osijek WCQ Regional",
+   "Peterborough WCQ Regional",
+   "Preston WCQ Regional",
+   "Providence WCQ Regional",
+   "Queretaro WCQ Regional",
+   "Salzgitter WCQ Regional",
+   "Southport WCQ Regional",
+   "Swiss Open Madiswil 2027",
+   "The Side Deck Remote Duel WCQ Regional",
+   "Tirana WCQ Regional",
+   "Toulouse WCQ Regional",
+   "YCS Bologna",
+   "Yuma WCQ Regional"
+  ],
+  "decks": [
+   {
+    "deck": "Ars Magna",
+    "top8": 39,
+    "wins": 5,
+    "results": [
+     {
+      "event": "Knoxville WCQ Regional",
+      "place": 1,
+      "players": 300,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Athens WCQ Regional",
+      "place": 1,
+      "players": 121,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Athens WCQ Regional",
+      "place": 1,
+      "players": 87,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Manaus WCQ Regional",
+      "place": 1,
+      "players": 59,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Mallorca WCQ Regional",
+      "place": 1,
+      "players": 50,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Buenos Aires WCQ Regional",
+      "place": 2,
+      "players": 162,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Preston WCQ Regional",
+      "place": 2,
+      "players": 60,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Edmonton WCQ Regional",
+      "place": 2,
+      "players": 50,
+      "when": "put online 1 week ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "Knoxville WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Elfnote Lucina",
+        "3x Elfnote Regina",
+        "1x Elfnote Fortuna",
+        "2x Elfnote Power Patron",
+        "2x Medius the Pure",
+        "1x Theorealized Medius",
+        "2x Ars Magna the Finite and the Infinite",
+        "1x Ars Magna the Division and the Union",
+        "1x Ars Magna the Corruption and the Purification",
+        "1x Vidolium the Unstable Power Patron of Unity",
+        "1x Nervedo the Shadebeast Power Patron",
+        "1x Junoldo the Shadespirit Power Patron",
+        "2x Skull Meister",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "1x Theorealize",
+        "1x Theorealize Past Lull",
+        "2x Ars Magna \"Citrinitas\"",
+        "1x Prohibited Power Patron Portal - Terminus",
+        "2x Pendulum Treasure",
+        "1x Elfnotes: Rhapsodia of Madness"
+       ],
+       "extra": [
+        "1x Elfnote June Pride",
+        "1x Elfnote Seraphim Strelitzia",
+        "1x Psychic End Punisher",
+        "1x Kuibelt the Blade Dragon",
+        "1x Shooting Riser Dragon",
+        "1x Ravenous Crocodragon Archethys",
+        "1x The Executor of the Underworld - Pluto",
+        "1x Chaos Angel",
+        "1x Number 90: Galaxy-Eyes Photon Lord",
+        "1x Evolzar Lars",
+        "1x Artmage Diactorus",
+        "1x Purification Power Patron",
+        "1x Mediclius the Extraordinary Power Patron",
+        "1x Dharc the Dark Charmer, Gloomy",
+        "1x S:P Little Knight"
+       ],
+       "side": [
+        "1x Ars Magna the Corruption and the Purification",
+        "1x Skull Meister",
+        "3x Kuriboh - Multiply!",
+        "3x Mulcharmy Purulia",
+        "2x Nibiru, the Primal Being",
+        "1x Elfnotes: Welcome Home",
+        "3x Typhoon",
+        "1x Ars Magna \"Philosophorum\""
+       ]
+      }
+     },
+     {
+      "event": "Athens WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "1x Artmage Finmel",
+        "1x Artmage Graflare",
+        "1x Artmage Litera",
+        "1x Artmage Power Patron",
+        "2x Medius the Pure",
+        "3x Nervedo the Shadebeast Power Patron",
+        "1x Jupredo the Shademachine Power Patron",
+        "2x Vidolium the Unstable Power Patron of Unity",
+        "1x Theorealized Medius",
+        "1x Ars Magna the Finite and the Infinite",
+        "1x Ars Magna the Corruption and the Purification",
+        "3x Ash Blossom & Joyous Spring",
+        "2x Ghost Ogre & Snow Rabbit",
+        "3x Mulcharmy Fuwalos",
+        "1x Artmage Academic Arcane Arts Acropolis",
+        "1x Artmage Varnish -Alteration-",
+        "1x Artmage Vandalism -Assault-",
+        "2x Ars Magna \"Citrinitas\"",
+        "1x Prohibited Power Patron Portal - Terminus",
+        "1x Theorealize Past Lull",
+        "3x Pendulum Treasure",
+        "2x Pot of Sloth",
+        "3x Super Polymerization",
+        "1x Artmage Pact -Awakening-",
+        "1x Artmage Impasto -Recapture-"
+       ],
+       "extra": [
+        "1x Hyperinvoked Aeon",
+        "1x Starving Venom Fusion Dragon, Four Heavenly Dragons",
+        "1x Predaplant Dragostapelia",
+        "1x Favorite HERO Flame Wingman",
+        "1x Mudragon of the Swamp",
+        "1x Elder Entity Norden",
+        "1x Nerva the Power Patron of Creation",
+        "1x Artmage Diactorus",
+        "2x Artmage Non-Finito",
+        "1x Mediclius the Extraordinary Power Patron",
+        "1x Purification Power Patron",
+        "1x Dharc the Dark Charmer, Gloomy",
+        "1x S:P Little Knight",
+        "1x Linkuriboh"
+       ],
+       "side": [
+        "1x Ars Magna the Division and the Union",
+        "3x The Winged Dragon of Ra - Sphere Mode",
+        "2x Nibiru, the Primal Being",
+        "2x Skull Meister",
+        "1x Droll & Lock Bird",
+        "2x Gordian Slicer",
+        "1x Ars Magna \"Philosophorum\"",
+        "3x Typhoon"
+       ]
+      }
+     },
+     {
+      "event": "Athens WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "1x Artmage Finmel",
+        "1x Artmage Graflare",
+        "2x Artmage Power Patron",
+        "2x Medius the Pure",
+        "2x Nervedo the Shadebeast Power Patron",
+        "1x Jupredo the Shademachine Power Patron",
+        "1x Junoldo the Shadespirit Power Patron",
+        "2x Vidolium the Unstable Power Patron of Unity",
+        "1x Theorealized Medius",
+        "1x Ars Magna the Finite and the Infinite",
+        "1x Ars Magna the Corruption and the Purification",
+        "1x Ars Magna the Division and the Union",
+        "3x Kuriboh - Multiply!",
+        "3x The Great Gallant Bandit",
+        "3x Mulcharmy Fuwalos",
+        "1x Droll & Lock Bird",
+        "1x Theorealize Past Lull",
+        "1x Theorealize",
+        "1x Artmage Academic Arcane Arts Acropolis",
+        "1x Artmage Varnish -Alteration-",
+        "1x Artmage Vandalism -Assault-",
+        "2x Ars Magna \"Citrinitas\"",
+        "1x Prohibited Power Patron Portal - Terminus",
+        "3x Pendulum Treasure",
+        "3x Hey, Space Trunade!",
+        "3x Super Polymerization",
+        "1x Artmage Pact -Awakening-",
+        "1x Artmage Impasto -Recapture-"
+       ],
+       "extra": [
+        "1x Junora the Power Patron of Tuning",
+        "1x Nerva the Power Patron of Creation",
+        "1x Artmage Diactorus",
+        "2x Artmage Non-Finito",
+        "1x Starving Venom Fusion Dragon, Four Heavenly Dragons",
+        "1x Predaplant Dragostapelia",
+        "1x Garura, Wings of Resonant Life",
+        "1x Elder Entity Norden",
+        "1x Mudragon of the Swamp",
+        "1x Number 38: Hope Harbinger Dragon Titanic Galaxy",
+        "1x Mediclius the Extraordinary Power Patron",
+        "1x Purification Power Patron",
+        "1x Dharc the Dark Charmer, Gloomy",
+        "1x S:P Little Knight"
+       ],
+       "side": [
+        "1x Artmage Litera",
+        "3x Mulcharmy Purulia",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Ars Magna \"Philosophorum\"",
+        "3x Typhoon",
+        "1x Solemn Judgment"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Angelechy",
+    "top8": 34,
+    "wins": 7,
+    "results": [
+     {
+      "event": "Los Angeles WCQ Regional",
+      "place": 1,
+      "players": 362,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "The Side Deck Remote Duel WCQ Regional",
+      "place": 1,
+      "players": 100,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Auckland WCQ Regional",
+      "place": 1,
+      "players": 60,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Győr WCQ Regional",
+      "place": 1,
+      "players": 48,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Badalona WCQ Regional",
+      "place": 1,
+      "players": 35,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Johannesburg WCQ Regional",
+      "place": 1,
+      "players": 35,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "CoreTCG Remote Duel WCQ Regional",
+      "place": 1,
+      "players": 32,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "North and Latin America Remote Duel YCS",
+      "place": 2,
+      "players": 341,
+      "when": "put online 2 weeks ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "Los Angeles WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "1x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "2x Angelechy Problem",
+        "3x Angelechy Strategy Score",
+        "3x Angelechy Opposition",
+        "2x Rainbow Bridge Bifrost",
+        "1x Terraforming",
+        "3x Dominus Impulse",
+        "3x Angelechy Opening to e4",
+        "1x Angelechy Verdict",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "2x Angelechy Shatranga",
+        "2x Angelechy Enlisted",
+        "1x Angelechy Castellan",
+        "1x Angelechy Seneschal",
+        "2x Angelechy Bastion",
+        "2x Angelechy Destrier",
+        "1x Chaos Angel",
+        "1x Centur-Ion Legatia",
+        "1x Tri-Edge Master",
+        "1x Masterflare Hyperion",
+        "1x Assault Blackwing - Kusanagi the Gathering Storm"
+       ],
+       "side": [
+        "3x Skull Meister",
+        "3x Mulcharmy Purulia",
+        "3x Nibiru, the Primal Being",
+        "3x Hey, Space Trunade!",
+        "1x Toon Terror",
+        "1x Angelechy Verdict"
+       ]
+      }
+     },
+     {
+      "event": "The Side Deck Remote Duel WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "1x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "2x Angelechy Problem",
+        "3x Angelechy Strategy Score",
+        "3x Angelechy Opposition",
+        "1x Angelechy Endgame Problem",
+        "2x Rainbow Bridge Bifrost",
+        "1x Terraforming",
+        "3x Dominus Impulse",
+        "3x Angelechy Opening to e4",
+        "2x Angelechy Verdict",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "2x Angelechy Shatranga",
+        "2x Angelechy Enlisted",
+        "1x Angelechy Castellan",
+        "1x Angelechy Seneschal",
+        "2x Angelechy Bastion",
+        "2x Angelechy Destrier",
+        "1x Chaos Angel",
+        "1x Centur-Ion Legatia",
+        "1x Tri-Edge Master",
+        "1x Assault Blackwing - Kusanagi the Gathering Storm",
+        "1x Black-Winged Assault Dragon"
+       ],
+       "side": [
+        "2x Veidos the Eruption Dragon of Extinction",
+        "3x Skull Meister",
+        "3x Mulcharmy Purulia",
+        "2x Nibiru, the Primal Being",
+        "1x Angelechy Brilliant Move",
+        "3x Hey, Space Trunade!",
+        "1x Toon Terror"
+       ]
+      }
+     },
+     {
+      "event": "Auckland WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "1x Magician of Dark Chaos - Black Chaos",
+        "2x Black Chaos",
+        "1x Skull Archfiend of Chaos",
+        "1x Griffoh",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "1x Light and Darkness Ritual",
+        "3x Ragged Records of Rites",
+        "3x Angelechy Problem",
+        "3x Angelechy Strategy Score",
+        "3x Angelechy Opposition",
+        "1x Angelechy Endgame Problem",
+        "3x Foolish Burial Goods",
+        "3x Dominus Impulse",
+        "3x Angelechy Opening to e4",
+        "1x Angelechy Disturbance",
+        "1x Angelechy Verdict",
+        "1x Mind Shuffle"
+       ],
+       "extra": [
+        "2x Angelechy Shatranga",
+        "2x Angelechy Enlisted",
+        "1x Angelechy Castellan",
+        "1x Angelechy Seneschal",
+        "2x Angelechy Bastion",
+        "2x Angelechy Destrier",
+        "1x Chaos Angel",
+        "1x Centur-Ion Legatia",
+        "1x Masterflare Hyperion",
+        "1x Assault Blackwing - Kusanagi the Gathering Storm",
+        "1x Black-Winged Assault Dragon"
+       ],
+       "side": [
+        "2x The Great Gallant Bandit",
+        "3x Mulcharmy Purulia",
+        "1x Angelechy Brilliant Move",
+        "2x Hey, Space Trunade!",
+        "3x Heat Wave",
+        "2x Gordian Slicer",
+        "2x Dominus Purge"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Raise Moon",
+    "top8": 9,
+    "wins": 4,
+    "results": [
+     {
+      "event": "North and Latin America Remote Duel YCS",
+      "place": 1,
+      "players": 341,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Queretaro WCQ Regional",
+      "place": 1,
+      "players": 300,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Peterborough WCQ Regional",
+      "place": 1,
+      "players": 59,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "The Side Deck Remote Duel WCQ Regional",
+      "place": 1,
+      "players": 40,
+      "when": "put online 5 days ago"
+     },
+     {
+      "event": "Auckland WCQ Regional",
+      "place": 2,
+      "players": 60,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Salzgitter WCQ Regional",
+      "place": 8,
+      "players": 160,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Providence WCQ Regional",
+      "place": 8,
+      "players": 124,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Moonee Ponds WCQ Regional",
+      "place": 8,
+      "players": 63,
+      "when": "put online 5 days ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "North and Latin America Remote Duel YCS",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Squeeze, the New Moon of Raise Moon",
+        "3x Cielo, the Veil of Raise Moon",
+        "3x Sharna, the Blade of Raise Moon",
+        "3x Carol, the Elegance of Raise Moon",
+        "3x Lapi, the Wings of Raise Moon",
+        "3x Kulshe, the Beacon of Raise Moon",
+        "1x Blue-Eyes White Dragon, the White Phantom Beast",
+        "3x Mulcharmy Fuwalos",
+        "1x Nibiru, the Primal Being",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "3x Effect Veiler",
+        "3x Stars of Raise Moon",
+        "2x Pot of Desires",
+        "3x The Bright Lights of Raise Moon"
+       ],
+       "extra": [
+        "3x Cielo, the Night Sky of Raise Moon - No More Bets!",
+        "2x Squeeze, the Full Moon of Raise Moon - JACKPOT!",
+        "1x Neo Galaxy-Eyes Photon Dragon - Photon Howling",
+        "1x Galaxy-Eyes Antimatter Dragon",
+        "1x Galaxy-Eyes Full Armor Photon Dragon",
+        "1x Dark Ceruvim Irisfil",
+        "1x Number 76: Harmonizer Gradielle",
+        "2x Divine Arsenal AA-ZEUS - Sky Thunder",
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Swordsoul Supreme Sovereign - Chengying",
+        "1x Maple Maiden"
+       ],
+       "side": [
+        "1x Blue-Eyes White Dragon, the White Phantom Beast",
+        "3x Veidos the Eruption Dragon of Extinction",
+        "3x Dinowrestler Pankratops",
+        "3x Mulcharmy Purulia",
+        "1x Nibiru, the Primal Being",
+        "1x Mistaken Arrest",
+        "3x Typhoon"
+       ]
+      }
+     },
+     {
+      "event": "Queretaro WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Squeeze, the New Moon of Raise Moon",
+        "3x Cielo, the Veil of Raise Moon",
+        "2x Sharna, the Blade of Raise Moon",
+        "3x Carol, the Elegance of Raise Moon",
+        "3x Lapi, the Wings of Raise Moon",
+        "2x Kulshe, the Beacon of Raise Moon",
+        "3x Mulcharmy Fuwalos",
+        "1x Nibiru, the Primal Being",
+        "2x Ash Blossom & Joyous Spring",
+        "2x Ghost Ogre & Snow Rabbit",
+        "2x Effect Veiler",
+        "3x Raise Moon - The City that Never Sleeps",
+        "3x Stars of Raise Moon",
+        "2x Super Polymerization",
+        "1x Deck Lockdown",
+        "1x Pot of Desires",
+        "1x Foolish Burial Goods",
+        "3x The Bright Lights of Raise Moon"
+       ],
+       "extra": [
+        "3x Cielo, the Night Sky of Raise Moon - No More Bets!",
+        "2x Squeeze, the Full Moon of Raise Moon - JACKPOT!",
+        "1x Galaxy-Eyes Antimatter Dragon",
+        "1x Dark Ceruvim Irisfil",
+        "1x Number 76: Harmonizer Gradielle",
+        "1x Divine Arsenal AA-ZEUS - Sky Thunder",
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Favorite HERO Shining Flare Wingman",
+        "1x Favorite HERO Flame Wingman",
+        "1x Starving Venom Fusion Dragon, Four Heavenly Dragons",
+        "1x Garura, Wings of Resonant Life",
+        "1x Mudragon of the Swamp"
+       ],
+       "side": [
+        "1x Blue-Eyes White Dragon, the White Phantom Beast",
+        "2x The Great Gallant Bandit",
+        "2x Mulcharmy Purulia",
+        "1x Nibiru, the Primal Being",
+        "2x Shared Ride",
+        "1x Mistaken Arrest",
+        "1x Gordian Slicer",
+        "1x Super Polymerization",
+        "1x Pot of Sloth",
+        "2x Typhoon",
+        "1x Solemn Accusation"
+       ]
+      }
+     },
+     {
+      "event": "Peterborough WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Squeeze, the New Moon of Raise Moon",
+        "3x Cielo, the Veil of Raise Moon",
+        "3x Sharna, the Blade of Raise Moon",
+        "3x Carol, the Elegance of Raise Moon",
+        "3x Lapi, the Wings of Raise Moon",
+        "3x Kulshe, the Beacon of Raise Moon",
+        "1x Blue-Eyes White Dragon, the White Phantom Beast",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "3x Effect Veiler",
+        "1x Raise Moon - The City that Never Sleeps",
+        "3x Stars of Raise Moon",
+        "2x Pot of Desires",
+        "3x The Bright Lights of Raise Moon"
+       ],
+       "extra": [
+        "3x Cielo, the Night Sky of Raise Moon - No More Bets!",
+        "2x Squeeze, the Full Moon of Raise Moon - JACKPOT!",
+        "1x Exstellarknight Constellar Ptolemy Ω7",
+        "1x Neo Galaxy-Eyes Photon Dragon - Photon Howling",
+        "1x Galaxy-Eyes Antimatter Dragon",
+        "1x Galaxy-Eyes Full Armor Photon Dragon",
+        "1x Dark Ceruvim Irisfil",
+        "1x Number 76: Harmonizer Gradielle",
+        "2x Divine Arsenal AA-ZEUS - Sky Thunder",
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Swordsoul Supreme Sovereign - Chengying"
+       ],
+       "side": [
+        "1x Blue-Eyes White Dragon, the White Phantom Beast",
+        "3x Veidos the Eruption Dragon of Extinction",
+        "3x Dinowrestler Pankratops",
+        "3x Mulcharmy Purulia",
+        "2x Reload",
+        "3x Typhoon"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Radiant Typhoon",
+    "top8": 9,
+    "wins": 3,
+    "results": [
+     {
+      "event": "Edmonton WCQ Regional",
+      "place": 1,
+      "players": 50,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Tirana WCQ Regional",
+      "place": 1,
+      "players": 41,
+      "when": "put online 5 days ago"
+     },
+     {
+      "event": "Belfast WCQ Regional",
+      "place": 1,
+      "players": 30,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Queretaro WCQ Regional",
+      "place": 2,
+      "players": 300,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Aracaju WCQ Regional",
+      "place": 4,
+      "players": 100,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "YCS Bologna",
+      "place": 8,
+      "players": 2395,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Preston WCQ Regional",
+      "place": 8,
+      "players": 60,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Asuncion WCQ Regional",
+      "place": 8,
+      "players": 47,
+      "when": "put online 2 weeks ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "Edmonton WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "1x Radiant Typhoon Fonix, the Great Flame",
+        "3x Radiant Typhoon Swen",
+        "3x Radiant Typhoon Krosea",
+        "3x Radiant Typhoon Eldam",
+        "2x Radiant Typhoon Meghala",
+        "1x Radiant Typhoon Varuroon, the Vibrant Vortex",
+        "1x Noble Knight's Shield-Bearer",
+        "3x Shiina, Twin Tempests of Celestial Thunder",
+        "3x The Great Gallant Bandit",
+        "3x Mulcharmy Fuwalos",
+        "1x Droll & Lock Bird",
+        "1x Radiant Typhoon Chant",
+        "3x Radiant Typhoon Vision",
+        "3x Radiant Typhoon Ascendance",
+        "3x Radiant Typhoon Manifestation",
+        "3x Mystical Space Typhoon",
+        "2x Pot of Extravagance",
+        "1x Radiant Typhoon Mandate"
+       ],
+       "extra": [
+        "3x Radiant Typhoon Varuroon, the Marine Eidolon",
+        "1x Wynn the Wind Charmer, Verdant",
+        "1x S:P Little Knight",
+        "1x Ritual Beast Ulti-Reirautari",
+        "1x Greatfly",
+        "1x Hraesvelgr, the Desperate Doom Eagle",
+        "2x Totem Bird",
+        "2x Phantom Fortress Enterblathnir",
+        "1x Number 75: Bamboozling Gossip Shadow",
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Maple Maiden"
+       ],
+       "side": [
+        "1x Radiant Typhoon Fonix, the Great Flame",
+        "1x Radiant Typhoon Meghala",
+        "1x Noble Knight's Shield-Bearer",
+        "3x Artifact Lancea",
+        "3x Mulcharmy Purulia",
+        "3x Hey, Space Trunade!",
+        "3x Pot of Sloth"
+       ]
+      }
+     },
+     {
+      "event": "Tirana WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "1x Radiant Typhoon Fonix, the Great Flame",
+        "3x Radiant Typhoon Swen",
+        "3x Radiant Typhoon Krosea",
+        "3x Radiant Typhoon Eldam",
+        "2x Radiant Typhoon Meghala",
+        "1x Radiant Typhoon Varuroon, the Vibrant Vortex",
+        "1x Noble Knight's Shield-Bearer",
+        "3x Shiina, Twin Tempests of Celestial Thunder",
+        "3x The Great Gallant Bandit",
+        "3x Mulcharmy Fuwalos",
+        "1x Droll & Lock Bird",
+        "1x Radiant Typhoon Chant",
+        "3x Radiant Typhoon Vision",
+        "3x Radiant Typhoon Ascendance",
+        "3x Radiant Typhoon Manifestation",
+        "3x Mystical Space Typhoon",
+        "2x Pot of Extravagance",
+        "1x Radiant Typhoon Mandate"
+       ],
+       "extra": [
+        "3x Radiant Typhoon Varuroon, the Marine Eidolon",
+        "1x Wynn the Wind Charmer, Verdant",
+        "1x S:P Little Knight",
+        "1x Ritual Beast Ulti-Reirautari",
+        "2x Greatfly",
+        "1x Hraesvelgr, the Desperate Doom Eagle",
+        "2x Totem Bird",
+        "2x Phantom Fortress Enterblathnir",
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Maple Maiden"
+       ],
+       "side": [
+        "1x Radiant Typhoon Fonix, the Great Flame",
+        "1x Radiant Typhoon Meghala",
+        "1x Noble Knight's Shield-Bearer",
+        "3x Artifact Lancea",
+        "3x Mulcharmy Purulia",
+        "2x Ash Blossom & Joyous Spring",
+        "2x Hey, Space Trunade!",
+        "2x Pot of Sloth"
+       ]
+      }
+     },
+     {
+      "event": "Belfast WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "1x Radiant Typhoon Fonix, the Great Flame",
+        "1x Radiant Typhoon Varuroon, the Vibrant Vortex",
+        "3x Radiant Typhoon Krosea",
+        "3x Radiant Typhoon Swen",
+        "3x Radiant Typhoon Eldam",
+        "3x Radiant Typhoon Meghala",
+        "1x The Great Gallant Bandit",
+        "2x Shiina, Twin Tempests of Celestial Thunder",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "3x Mystical Space Typhoon",
+        "3x Radiant Typhoon Vision",
+        "1x Radiant Typhoon Chant",
+        "3x Radiant Typhoon Ascendance",
+        "1x Radiant Typhoon Manifestation",
+        "3x Forbidden Droplet",
+        "2x Pot of Extravagance",
+        "1x Radiant Typhoon Mandate"
+       ],
+       "extra": [
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "2x Phantom Fortress Enterblathnir",
+        "1x Totem Bird",
+        "2x The Dragon that Devours the Dogma",
+        "1x Ecclesia and the Dark Dragon",
+        "1x Maple Maiden",
+        "1x Hraesvelgr, the Desperate Doom Eagle",
+        "1x Wynn the Wind Charmer, Verdant",
+        "1x S:P Little Knight",
+        "1x Greatfly",
+        "3x Radiant Typhoon Varuroon, the Marine Eidolon"
+       ],
+       "side": [
+        "1x Shiina, Twin Tempests of Celestial Thunder",
+        "1x Bystial Magnamhut",
+        "1x Droll & Lock Bird",
+        "3x Nibiru, the Primal Being",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Fire Formation - Tenki",
+        "1x Hey, Space Trunade!",
+        "2x The Fallen & The Virtuous"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Witchcrafter",
+    "top8": 9,
+    "wins": 2,
+    "results": [
+     {
+      "event": "Minneapolis WCQ Regional",
+      "place": 1,
+      "players": 152,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Moonee Ponds WCQ Regional",
+      "place": 1,
+      "players": 63,
+      "when": "put online 5 days ago"
+     },
+     {
+      "event": "Aracaju WCQ Regional",
+      "place": 2,
+      "players": 100,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Peterborough WCQ Regional",
+      "place": 2,
+      "players": 59,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Badalona WCQ Regional",
+      "place": 2,
+      "players": 35,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Preston WCQ Regional",
+      "place": 4,
+      "players": 60,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Győr WCQ Regional",
+      "place": 4,
+      "players": 48,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Preston WCQ Regional",
+      "place": 8,
+      "players": 60,
+      "when": "put online 6 days ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "Minneapolis WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "2x Fairy Tail - Luna",
+        "1x Fairy Tail - Snow",
+        "1x Fairy Tail - Matchgiru",
+        "1x Genia of the Ring",
+        "2x Witchcrafter Marka",
+        "1x Witchcrafter Terracottan",
+        "1x Witchcrafter Schmietta",
+        "1x Witchcrafter Genni",
+        "1x Genni, the Maid of Endymion",
+        "2x Verre, the Maid of Endymion",
+        "1x Regulus, the Prince of Endymion",
+        "1x Crowley, the Gifted Magistus",
+        "1x Rilliona, the Magistus of Verre",
+        "1x Spenta, the Magistus Sealer",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "1x Instant Fusion",
+        "1x Tails of the Fairy Tails",
+        "1x Once Upon a Fairy Tail",
+        "2x Fairy Tail Ball",
+        "2x Witchcrafter Walpurgis",
+        "1x Witchcrafter Celebration",
+        "1x Witchcrafter Draping",
+        "3x Witchcrafter Creation",
+        "3x Verre Magic - Lacrima of Light",
+        "2x Spell Power Attainment",
+        "1x Spell Power Mastery",
+        "1x Empire of Endymion",
+        "1x Witchcrafter Distortion"
+       ],
+       "extra": [
+        "1x Weaver of Fairy Tails",
+        "1x Teller of Fairy Tails",
+        "2x Witchcrafter Vice-Madame",
+        "1x Witchcrafter Pupils",
+        "1x Zoroa, the Magistus Verethragna",
+        "1x Magistus Chorozo",
+        "1x Invoked De Anima",
+        "1x Artemis, the Magistus Moon Maiden",
+        "1x Endymion, the Crescent Magistus",
+        "1x Akashic Magician",
+        "1x Summon Sorceress",
+        "1x Selene, Queen of the Master Magicians",
+        "1x Ninaruru, the Magistus Glass Goddess",
+        "1x Fairy Tail - Wiccat"
+       ],
+       "side": [
+        "3x Skull Meister",
+        "2x Artifact Lancea",
+        "2x Gordian Slicer",
+        "2x Pot of Sloth",
+        "1x Pot of Prosperity",
+        "1x Solemn Judgment",
+        "2x Solemn Warning",
+        "2x Typhoon"
+       ]
+      }
+     },
+     {
+      "event": "Moonee Ponds WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "2x Fairy Tail - Luna",
+        "1x Fairy Tail - Snow",
+        "1x Fairy Tail - Matchgiru",
+        "1x Genia of the Ring",
+        "3x Witchcrafter Marka",
+        "1x Witchcrafter Terracottan",
+        "1x Witchcrafter Haine",
+        "1x Witchcrafter Schmietta",
+        "1x Witchcrafter Genni",
+        "1x Genni, the Maid of Endymion",
+        "2x Verre, the Maid of Endymion",
+        "2x Regulus, the Prince of Endymion",
+        "1x Crowley, the Gifted Magistus",
+        "1x Rilliona, the Magistus of Verre",
+        "2x Spenta, the Magistus Sealer",
+        "3x The Great Gallant Bandit",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "1x Tails of the Fairy Tails",
+        "2x Fairy Tail Ball",
+        "3x Witchcrafter Walpurgis",
+        "3x Witchcrafter Creation",
+        "2x Witchcrafter Celebration",
+        "1x Witchcrafter Draping",
+        "3x Verre Magic - Lacrima of Light",
+        "1x Spell Power Mastery",
+        "1x Empire of Endymion",
+        "1x Spell Power Attainment",
+        "1x Instant Fusion",
+        "1x Terraforming"
+       ],
+       "extra": [
+        "1x Weaver of Fairy Tails",
+        "1x Teller of Fairy Tails",
+        "1x Witchcrafter Madame Rilliona",
+        "2x Witchcrafter Vice-Madame",
+        "1x Witchcrafter Pupils",
+        "1x Zoroa, the Magistus Verethragna",
+        "1x Magistus Chorozo",
+        "1x Summon Sorceress",
+        "1x Akashic Magician",
+        "1x Artemis, the Magistus Moon Maiden",
+        "1x Selene, Queen of the Master Magicians",
+        "1x Endymion, the Crescent Magistus",
+        "1x Rilliona, the Wondrous Magistus Witch Wardrobe",
+        "1x Fairy Tail - Wiccat"
+       ],
+       "side": [
+        "1x Fairy Tail - Luna",
+        "1x Witchcrafter Madame Verre",
+        "2x Artifact Lancea",
+        "1x Nibiru, the Primal Being",
+        "2x Spell Power Mastery",
+        "1x Spell Power Attainment",
+        "3x Pot of Sloth",
+        "3x Typhoon",
+        "1x Witchcrafter Distortion"
+       ]
+      }
+     },
+     {
+      "event": "Aracaju WCQ Regional",
+      "place": 2,
+      "list": {
+       "main": [
+        "3x Fairy Tail - Luna",
+        "1x Fairy Tail - Snow",
+        "1x Fairy Tail - Matchgiru",
+        "1x Genia of the Ring",
+        "2x Witchcrafter Marka",
+        "1x Witchcrafter Genni",
+        "1x Genni, the Maid of Endymion",
+        "1x Verre, the Maid of Endymion",
+        "1x Regulus, the Prince of Endymion",
+        "1x Crowley, the Gifted Magistus",
+        "1x Spenta, the Magistus Sealer",
+        "1x Rilliona, the Magistus of Verre",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "1x Tails of the Fairy Tails",
+        "2x Fairy Tail Ball",
+        "1x Witchcrafter Walpurgis",
+        "1x Witchcrafter Creation",
+        "1x Witchcrafter Celebration",
+        "3x Verre Magic - Lacrima of Light",
+        "1x Spell Power Mastery",
+        "1x Empire of Endymion",
+        "1x Instant Fusion"
+       ],
+       "extra": [
+        "1x Teller of Fairy Tails",
+        "1x Weaver of Fairy Tails",
+        "2x Witchcrafter Vice-Madame",
+        "1x Witchcrafter Pupils",
+        "1x Zoroa, the Magistus Verethragna",
+        "1x Invoked Mechaba",
+        "1x Magistus Chorozo",
+        "1x Summon Sorceress",
+        "1x Akashic Magician",
+        "1x Artemis, the Magistus Moon Maiden",
+        "1x Selene, Queen of the Master Magicians",
+        "1x Endymion, the Crescent Magistus",
+        "1x Ninaruru, the Magistus Glass Goddess",
+        "1x Fairy Tail - Wiccat"
+       ],
+       "side": [
+        "1x Witchcrafter Terracottan",
+        "1x Witchcrafter Schmietta",
+        "3x Artifact Lancea",
+        "3x Skull Meister",
+        "3x Nibiru, the Primal Being",
+        "1x Once Upon a Fairy Tail",
+        "1x Witchcrafter Draping",
+        "1x Witchcrafter Creation",
+        "1x Witchcrafter Distortion"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Toon",
+    "top8": 7,
+    "wins": 1,
+    "results": [
+     {
+      "event": "Osijek WCQ Regional",
+      "place": 1,
+      "players": 33,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Knoxville WCQ Regional",
+      "place": 2,
+      "players": 300,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Geneva WCQ Regional",
+      "place": 4,
+      "players": 65,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Aracaju WCQ Regional",
+      "place": 8,
+      "players": 100,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Manaus WCQ Regional",
+      "place": 8,
+      "players": 59,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Asuncion WCQ Regional",
+      "place": 8,
+      "players": 47,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "CoreTCG Remote Duel WCQ Regional",
+      "place": 8,
+      "players": 32,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "North and Latin America Remote Duel YCS",
+      "place": 32,
+      "players": 341,
+      "when": "put online 2 weeks ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "Osijek WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "3x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "2x Skull Meister",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "3x Perfect Toon World",
+        "2x Rainbow Bridge Bifrost",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "1x Pot of Prosperity",
+        "1x Terraforming",
+        "3x Infinite Impermanence",
+        "3x Dominus Impulse",
+        "1x Toon Terror",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "1x Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+        "1x Evilswarm Ophion",
+        "1x Exosister Karmael",
+        "1x Number 39: Utopia, Emissary of Light",
+        "1x Divine Arsenal AA-ZEUS - Sky Thunder",
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Relinquished Anima",
+        "1x Tri-Brigade Arms Bucephalus II",
+        "1x Tri-Brigade Arms Mouser",
+        "1x Tri-Brigade Ferrijit the Barren Blossom",
+        "1x S:P Little Knight",
+        "1x Chaos Angel",
+        "1x Odin, Father of the Aesir",
+        "1x Psychic End Punisher",
+        "1x Chimera the King of Phantom Beasts"
+       ],
+       "side": [
+        "3x Veidos the Eruption Dragon of Extinction",
+        "1x Skull Meister",
+        "2x Nibiru, the Primal Being",
+        "3x Dominus Spark",
+        "3x Typhoon",
+        "3x Mind Crush"
+       ]
+      }
+     },
+     {
+      "event": "Knoxville WCQ Regional",
+      "place": 2,
+      "list": {
+       "main": [
+        "1x Blue-Eyes Toon Dragon",
+        "3x Funny Dark Rabbit",
+        "3x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "3x Skull Meister",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "3x Rainbow Bridge Bifrost",
+        "1x Pot of Prosperity",
+        "1x Terraforming",
+        "3x Infinite Impermanence",
+        "3x Dominus Impulse",
+        "1x Toon Terror",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "2x Blue-Eyes Toon Ultimate Dragon",
+        "1x Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+        "1x Evilswarm Ophion",
+        "1x Exosister Karmael",
+        "1x Evilswarm Exciton Knight",
+        "1x Divine Arsenal AA-ZEUS - Sky Thunder",
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Dharc the Dark Charmer, Gloomy",
+        "1x W:P Fancy Ball",
+        "1x I:P Masquerena",
+        "1x S:P Little Knight",
+        "1x Chaos Angel",
+        "1x Odin, Father of the Aesir",
+        "1x Despian Luluwalilith"
+       ],
+       "side": [
+        "3x Mulcharmy Purulia",
+        "3x Hey, Space Trunade!",
+        "3x Gordian Slicer",
+        "3x Pot of Sloth",
+        "3x Mind Crush"
+       ]
+      }
+     },
+     {
+      "event": "Geneva WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "1x Blue-Eyes Toon Dragon",
+        "3x Funny Dark Rabbit",
+        "3x Animimicat",
+        "1x Evil Box",
+        "2x Dark-Eyes Illusionist Faceless Mage",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "3x Rainbow Bridge Bifrost",
+        "1x Pot of Prosperity",
+        "1x Terraforming",
+        "2x Infinite Impermanence",
+        "3x Dominus Impulse",
+        "3x Typhoon",
+        "1x Toon Terror",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "1x Blue-Eyes Toon Ultimate Dragon",
+        "1x Berfomet the Mythical King of Phantom Beasts",
+        "1x Necroquip Princess",
+        "1x Fiendsmith's Desirae",
+        "1x Fiendsmith's Sequence",
+        "1x Fiendsmith's Requiem",
+        "1x A Bao A Qu, the Lightless Shadow",
+        "1x S:P Little Knight",
+        "1x Odin, Father of the Aesir",
+        "1x Chaos Angel",
+        "1x Psychic End Punisher",
+        "1x Tornado Dragon",
+        "1x Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+        "1x Evilswarm Ophion",
+        "1x Evilswarm Exciton Knight"
+       ],
+       "side": [
+        "2x Fiendsmith Engraver",
+        "1x Fabled Lurrie",
+        "1x Diabellze the Original Sinkeeper",
+        "3x Artifact Lancea",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "2x Fiendsmith's Tract"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Ryzeal",
+    "top8": 7,
+    "wins": 0,
+    "results": [
+     {
+      "event": "Los Angeles WCQ Regional",
+      "place": 4,
+      "players": 362,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Queretaro WCQ Regional",
+      "place": 4,
+      "players": 300,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Manaus WCQ Regional",
+      "place": 4,
+      "players": 59,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Queretaro WCQ Regional",
+      "place": 8,
+      "players": 300,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Tirana WCQ Regional",
+      "place": 8,
+      "players": 41,
+      "when": "put online 5 days ago"
+     },
+     {
+      "event": "Badalona WCQ Regional",
+      "place": 8,
+      "players": 35,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Johannesburg WCQ Regional",
+      "place": 8,
+      "players": 35,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "North and Latin America Remote Duel YCS",
+      "place": 32,
+      "players": 341,
+      "when": "put online 2 weeks ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "Los Angeles WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "2x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "1x Ext Ryzeal",
+        "2x Ice Ryzeal",
+        "2x Sword Ryzeal",
+        "1x Node Ryzeal",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "3x Ash Blossom & Joyous Spring",
+        "2x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "1x Bonfire",
+        "2x Rainbow Bridge Bifrost",
+        "1x One for One",
+        "1x Terraforming",
+        "3x Dominus Impulse",
+        "1x Toon Terror",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "1x Ryzeal Detonator",
+        "1x Ryzeal Duo Drive",
+        "1x Eclipse Twins",
+        "1x Mereologic Aggregator",
+        "1x Tornado Dragon",
+        "1x Evilswarm Ophion",
+        "1x Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+        "1x Exosister Karmael",
+        "1x Evilswarm Exciton Knight",
+        "1x Vallon, the Super Psy Skyblaster",
+        "1x Primathmech Alembertian",
+        "1x Number 39: Utopia, Emissary of Light",
+        "1x Chaos Angel",
+        "1x Fabled Leviathan",
+        "1x Black-Winged Assault Dragon"
+       ],
+       "side": [
+        "3x Artifact Lancea",
+        "3x Veidos the Eruption Dragon of Extinction",
+        "2x Fantastical Dragon Phantazmay",
+        "3x Mulcharmy Meowls",
+        "1x Pot of Sloth",
+        "2x Solemn Accusation",
+        "1x Unbreakable Xyz Barrier"
+       ]
+      }
+     },
+     {
+      "event": "Queretaro WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "2x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "1x Ext Ryzeal",
+        "1x Ice Ryzeal",
+        "2x Sword Ryzeal",
+        "1x Node Ryzeal",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "2x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "1x Bonfire",
+        "2x Rainbow Bridge Bifrost",
+        "1x Pot of Prosperity",
+        "1x Terraforming",
+        "2x Infinite Impermanence",
+        "2x Dominus Spark",
+        "3x Dominus Impulse",
+        "1x Toon Terror",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "1x Ryzeal Detonator",
+        "1x Ryzeal Duo Drive",
+        "1x Eclipse Twins",
+        "1x Mereologic Aggregator",
+        "1x Evilswarm Ophion",
+        "1x Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+        "1x Exosister Karmael",
+        "1x Evilswarm Exciton Knight",
+        "1x Vallon, the Super Psy Skyblaster",
+        "1x Divine Arsenal AA-ZEUS - Sky Thunder",
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x S:P Little Knight",
+        "1x Odin, Father of the Aesir",
+        "1x Chaos Angel",
+        "1x Psychic End Punisher"
+       ],
+       "side": [
+        "2x Mulcharmy Purulia",
+        "2x Hey, Space Trunade!",
+        "2x Gordian Slicer",
+        "2x Pot of Sloth",
+        "2x Typhoon",
+        "1x Mind Crush",
+        "2x Solemn Warning",
+        "1x Solemn Strike",
+        "1x Solemn Judgment"
+       ]
+      }
+     },
+     {
+      "event": "Manaus WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "1x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "1x Ext Ryzeal",
+        "2x Ice Ryzeal",
+        "2x Sword Ryzeal",
+        "1x Node Ryzeal",
+        "2x Skull Meister",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "1x Nibiru, the Primal Being",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "1x Bonfire",
+        "1x Pot of Prosperity",
+        "1x One for One",
+        "1x Terraforming",
+        "3x Infinite Impermanence",
+        "1x Toon Terror",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "1x Ryzeal Detonator",
+        "1x Ryzeal Duo Drive",
+        "1x Eclipse Twins",
+        "1x Mereologic Aggregator",
+        "1x Tornado Dragon",
+        "1x Evilswarm Ophion",
+        "1x Dark Rebellion Xyz Dragon, Four Heavenly Dragons",
+        "1x Exosister Karmael",
+        "1x Evilswarm Exciton Knight",
+        "1x Gallant Granite",
+        "1x Vallon, the Super Psy Skyblaster",
+        "1x Daigusto Emeral",
+        "1x Primathmech Alembertian",
+        "1x Number 39: Utopia, Emissary of Light",
+        "1x Super Starslayer TY-PHON - Sky Crisis"
+       ],
+       "side": [
+        "2x Veidos the Eruption Dragon of Extinction",
+        "2x Artifact Lancea",
+        "3x Cosmic Cyclone",
+        "2x Typhoon",
+        "2x Different Dimension Ground",
+        "3x Mind Crush",
+        "1x Solemn Judgment"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Tri-Brigade",
+    "top8": 6,
+    "wins": 2,
+    "results": [
+     {
+      "event": "New Haven WCQ Regional",
+      "place": 1,
+      "players": 229,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Preston WCQ Regional",
+      "place": 1,
+      "players": 60,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Moonee Ponds WCQ Regional",
+      "place": 4,
+      "players": 63,
+      "when": "put online 5 days ago"
+     },
+     {
+      "event": "Mallorca WCQ Regional",
+      "place": 4,
+      "players": 50,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Los Angeles WCQ Regional",
+      "place": 8,
+      "players": 362,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "Asuncion WCQ Regional",
+      "place": 8,
+      "players": 47,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "North and Latin America Remote Duel YCS",
+      "place": 16,
+      "players": 341,
+      "when": "put online 2 weeks ago"
+     },
+     {
+      "event": "North and Latin America Remote Duel YCS",
+      "place": 32,
+      "players": 341,
+      "when": "put online 2 weeks ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "New Haven WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "2x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "3x Tri-Brigade Fraktall",
+        "1x Tri-Brigade Springans Kitt",
+        "1x Tri-Brigade Kitt",
+        "1x Tri-Brigade Nervall",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "3x Skull Meister",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "1x Pot of Prosperity",
+        "1x Terraforming",
+        "3x Rainbow Bridge Bifrost",
+        "2x Fire Formation - Tenki",
+        "3x Infinite Impermanence",
+        "1x Toon Terror",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "1x Accesscode Talker",
+        "1x S:P Little Knight",
+        "1x Ancient Warriors Oath - Double Dragon Lords",
+        "2x Tri-Brigade Shuraig the Ominous Omen",
+        "1x Tri-Brigade Arms Bucephalus II",
+        "1x Tri-Brigade Arms Mouser",
+        "1x Tri-Brigade Ferrijit the Barren Blossom",
+        "1x Tri-Brigade Bearbrumm the Rampant Rampager",
+        "1x Salamangreat Almiraj",
+        "1x Yummy★Snatchy",
+        "1x Assault Blackwing - Onimaru the Divine Thunder",
+        "1x Chaos Angel",
+        "1x Odin, Father of the Aesir",
+        "1x Chimera the King of Phantom Beasts"
+       ],
+       "side": [
+        "3x Mulcharmy Purulia",
+        "1x PSY-Framegear Gamma",
+        "2x PSY-Framegear Delta",
+        "1x PSY-Frame Driver",
+        "2x Hey, Space Trunade!",
+        "1x One for One",
+        "1x Fire Formation - Tenki",
+        "1x Tri-Brigade Revolt",
+        "3x Typhoon"
+       ]
+      }
+     },
+     {
+      "event": "Preston WCQ Regional",
+      "place": 1,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "2x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "3x Tri-Brigade Fraktall",
+        "1x Tri-Brigade Nervall",
+        "1x Tri-Brigade Springans Kitt",
+        "1x Tri-Brigade Kitt",
+        "2x Skull Meister",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "3x Effect Veiler",
+        "3x Perfect Toon World",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "3x Rainbow Bridge Bifrost",
+        "2x Fire Formation - Tenki",
+        "1x Pot of Prosperity",
+        "1x Foolish Burial",
+        "1x Terraforming",
+        "3x Infinite Impermanence",
+        "3x Typhoon",
+        "1x Toon Terror",
+        "1x Mind Scan"
+       ],
+       "extra": [
+        "2x Tri-Brigade Shuraig the Ominous Omen",
+        "1x Tri-Brigade Rugal the Silver Sheller",
+        "1x Tri-Brigade Arms Bucephalus II",
+        "1x Tri-Brigade Arms Mouser",
+        "1x Tri-Brigade Ferrijit the Barren Blossom",
+        "1x Tri-Brigade Bearbrumm the Rampant Rampager",
+        "1x Ancient Warriors Oath - Double Dragon Lords",
+        "1x Accesscode Talker",
+        "1x Salamangreat Almiraj",
+        "1x Yummy★Snatchy",
+        "1x Chaos Angel",
+        "1x Thor, Lord of the Aesir",
+        "1x Odin, Father of the Aesir",
+        "1x Chimera the King of Phantom Beasts"
+       ],
+       "side": [
+        "1x PSY-Frame Driver",
+        "1x PSY-Framegear Gamma",
+        "2x PSY-Framegear Delta",
+        "1x Skull Meister",
+        "3x Mulcharmy Purulia",
+        "2x Nibiru, the Primal Being",
+        "1x One for One",
+        "3x Mind Crush",
+        "1x Tri-Brigade Revolt"
+       ]
+      }
+     },
+     {
+      "event": "Moonee Ponds WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "3x Funny Dark Rabbit",
+        "1x Animimicat",
+        "1x Evil Box",
+        "1x Dark-Eyes Illusionist Faceless Mage",
+        "3x Tri-Brigade Fraktall",
+        "1x Tri-Brigade Springans Kitt",
+        "1x Tri-Brigade Kitt",
+        "1x Tri-Brigade Nervall",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "3x Ghost Ogre & Snow Rabbit",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Effect Veiler",
+        "1x Droll & Lock Bird",
+        "1x Toon Table of Contents",
+        "1x Toon Bookmark",
+        "3x Perfect Toon World",
+        "3x Rainbow Bridge Bifrost",
+        "3x Fire Formation - Tenki",
+        "1x Terraforming",
+        "1x Foolish Burial",
+        "1x Pot of Prosperity",
+        "1x One for One",
+        "1x Toon Terror",
+        "1x Mind Scan",
+        "3x Infinite Impermanence"
+       ],
+       "extra": [
+        "1x Tri-Brigade Arms Bucephalus II",
+        "1x Tri-Brigade Arms Mouser",
+        "1x Tri-Brigade Bearbrumm the Rampant Rampager",
+        "1x Tri-Brigade Ferrijit the Barren Blossom",
+        "1x Tri-Brigade Rugal the Silver Sheller",
+        "2x Tri-Brigade Shuraig the Ominous Omen",
+        "1x Accesscode Talker",
+        "1x Ancient Warriors Oath - Double Dragon Lords",
+        "1x Yummy★Snatchy",
+        "1x Salamangreat Almiraj",
+        "1x Chaos Angel",
+        "1x Odin, Father of the Aesir",
+        "1x Thor, Lord of the Aesir",
+        "1x Chimera the King of Phantom Beasts"
+       ],
+       "side": [
+        "3x Artifact Lancea",
+        "3x Skull Meister",
+        "2x Hey, Space Trunade!",
+        "1x Tri-Brigade Revolt",
+        "3x Mind Crush",
+        "3x Typhoon"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Despia",
+    "top8": 5,
+    "wins": 0,
+    "results": [
+     {
+      "event": "Peterborough WCQ Regional",
+      "place": 4,
+      "players": 59,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Győr WCQ Regional",
+      "place": 4,
+      "players": 48,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Badalona WCQ Regional",
+      "place": 4,
+      "players": 35,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Osijek WCQ Regional",
+      "place": 4,
+      "players": 33,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Mallorca WCQ Regional",
+      "place": 8,
+      "players": 50,
+      "when": "put online 6 days ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "Peterborough WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "3x Aluber the Jester of Despia",
+        "2x Fallen of the White Dragon",
+        "1x Fallen of Albaz",
+        "2x Blazing Cartesia, the Virtuous",
+        "1x Guiding Quem, the Virtuous",
+        "2x Incredible Ecclesia, the Virtuous",
+        "1x Dogmatika Ecclesia, the Virtuous",
+        "1x Dogmatika Fleurdelis, the Knighted",
+        "1x Tri-Brigade Springans Kitt",
+        "1x Springans Kitt",
+        "1x Cocatorium the Heavy Metal Avian",
+        "1x Tri-Brigade Mercourier",
+        "3x Mulcharmy Fuwalos",
+        "3x Ash Blossom & Joyous Spring",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "2x Effect Veiler",
+        "1x Branded Fusion",
+        "1x Branded in High Spirits",
+        "1x Branded Opening",
+        "3x Nadir Servant",
+        "3x The Fallen & The Virtuous",
+        "3x Super Polymerization",
+        "1x Gold Sarcophagus"
+       ],
+       "extra": [
+        "1x Despian Quaeritis",
+        "1x Mirrorjade the Iceblade Dragon",
+        "1x Lubellion the Searing Dragon",
+        "1x Granguignol the Dusk Dragon",
+        "1x Titaniklad the Ash Dragon",
+        "1x Rindbrumm the Striking Dragon",
+        "1x Sprind the Irondash Dragon",
+        "2x The Dragon that Devours the Dogma",
+        "1x Hyperinvoked Aeon",
+        "1x Mixousia the Confounder",
+        "1x Secreterion Dragon",
+        "1x Garura, Wings of Resonant Life",
+        "1x The Three Champions of Swordsoul",
+        "1x Ecclesia and the Dark Dragon"
+       ],
+       "side": [
+        "3x Mulcharmy Purulia",
+        "2x Nibiru, the Primal Being",
+        "1x Bystial Magnamhut",
+        "2x Cosmic Cyclone",
+        "3x Mistaken Arrest",
+        "2x Pot of Sloth",
+        "2x Typhoon"
+       ]
+      }
+     },
+     {
+      "event": "Győr WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "2x Aluber the Jester of Despia",
+        "2x Fallen of the White Dragon",
+        "1x Fallen of Albaz",
+        "2x Blazing Cartesia, the Virtuous",
+        "1x Guiding Quem, the Virtuous",
+        "2x Incredible Ecclesia, the Virtuous",
+        "1x Dogmatika Ecclesia, the Virtuous",
+        "1x The Golden Swordsoul",
+        "1x Tri-Brigade Springans Kitt",
+        "2x Skull Archfiend of Chaos",
+        "1x Magician of Dark Chaos - Black Chaos",
+        "3x Mulcharmy Fuwalos",
+        "1x Droll & Lock Bird",
+        "1x Branded Fusion",
+        "1x Branded in High Spirits",
+        "1x Branded Opening",
+        "3x Nadir Servant",
+        "1x Light and Darkness Ritual",
+        "3x Fusion Deployment",
+        "3x The Fallen & The Virtuous",
+        "3x Radiant Typhoon Vision",
+        "1x Mystical Space Typhoon",
+        "2x Cosmic Cyclone",
+        "3x Super Polymerization"
+       ],
+       "extra": [
+        "1x Mirrorjade the Iceblade Dragon",
+        "1x Lubellion the Searing Dragon",
+        "2x Granguignol the Dusk Dragon",
+        "2x Titaniklad the Ash Dragon",
+        "1x Rindbrumm the Striking Dragon",
+        "2x The Dragon that Devours the Dogma",
+        "1x Hyperinvoked Aeon",
+        "1x Mixousia the Confounder",
+        "1x Mudragon of the Swamp",
+        "1x Chaos Angel",
+        "1x The Three Champions of Swordsoul",
+        "1x Ecclesia and the Dark Dragon"
+       ],
+       "side": [
+        "2x The Winged Dragon of Ra - Sphere Mode",
+        "3x Mulcharmy Meowls",
+        "3x Mulcharmy Purulia",
+        "3x Nibiru, the Primal Being",
+        "1x Cosmic Cyclone",
+        "3x Typhoon"
+       ]
+      }
+     },
+     {
+      "event": "Badalona WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "3x Aluber the Jester of Despia",
+        "1x Albion the Shrouded Dragon",
+        "2x Fallen of the White Dragon",
+        "1x Fallen of Albaz",
+        "3x Blazing Cartesia, the Virtuous",
+        "2x Guiding Quem, the Virtuous",
+        "3x Incredible Ecclesia, the Virtuous",
+        "1x Dogmatika Ecclesia, the Virtuous",
+        "1x The Golden Swordsoul",
+        "1x Tri-Brigade Springans Kitt",
+        "1x Springans Kitt",
+        "1x Cocatorium the Heavy Metal Avian",
+        "1x Tri-Brigade Mercourier",
+        "1x Skull Archfiend of Chaos",
+        "1x Magician of Dark Chaos - Black Chaos",
+        "3x The Great Gallant Bandit",
+        "3x Mulcharmy Fuwalos",
+        "3x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "1x Branded Fusion",
+        "1x Branded in High Spirits",
+        "1x Branded Opening",
+        "1x Branded in Red",
+        "3x Nadir Servant",
+        "1x Light and Darkness Ritual",
+        "3x The Fallen & The Virtuous",
+        "3x Super Polymerization",
+        "1x Branded Retribution"
+       ],
+       "extra": [
+        "1x Despian Quaeritis",
+        "1x Albion the Sanctifire Dragon",
+        "1x Mirrorjade the Iceblade Dragon",
+        "1x Lubellion the Searing Dragon",
+        "1x Alba-Lenatus the Abyss Dragon",
+        "2x Granguignol the Dusk Dragon",
+        "1x Titaniklad the Ash Dragon",
+        "1x Rindbrumm the Striking Dragon",
+        "2x The Dragon that Devours the Dogma",
+        "1x Favorite HERO Flame Wingman",
+        "1x Favorite HERO Shining Flare Wingman",
+        "1x The Three Champions of Swordsoul",
+        "1x Ecclesia and the Dark Dragon"
+       ],
+       "side": [
+        "3x Veidos the Eruption Dragon of Extinction",
+        "3x Ash Blossom & Joyous Spring",
+        "1x Hey, Space Trunade!",
+        "3x Mistaken Arrest",
+        "3x Pot of Sloth",
+        "2x Typhoon"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "deck": "Trirealm Rift",
+    "top8": 5,
+    "wins": 0,
+    "results": [
+     {
+      "event": "The Side Deck Remote Duel WCQ Regional",
+      "place": 4,
+      "players": 40,
+      "when": "put online 5 days ago"
+     },
+     {
+      "event": "Belfast WCQ Regional",
+      "place": 4,
+      "players": 30,
+      "when": "put online 1 week ago"
+     },
+     {
+      "event": "Geneva WCQ Regional",
+      "place": 8,
+      "players": 65,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Preston WCQ Regional",
+      "place": 8,
+      "players": 60,
+      "when": "put online 6 days ago"
+     },
+     {
+      "event": "Peterborough WCQ Regional",
+      "place": 8,
+      "players": 59,
+      "when": "put online 1 week ago"
+     }
+    ],
+    "lists": [
+     {
+      "event": "The Side Deck Remote Duel WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "3x Trirealm Rift Hollows",
+        "2x Trirealm Rift Heavens",
+        "3x Trirealm Rift Blizzards",
+        "3x Trirealm Rift Blaze",
+        "2x Trirealm Rift Havocs",
+        "3x Trirealm Rift Gorging Gorge",
+        "3x Trirealm Rift Savage Storms",
+        "1x Trirealm Rift Darkness",
+        "3x Squeeze, the New Moon of Raise Moon",
+        "1x Droll & Lock Bird",
+        "1x Ghost Ogre & Snow Rabbit",
+        "3x Trirealm Rift Vilvortex",
+        "3x Trirealm Rift Delectation",
+        "3x Emergency Teleport",
+        "3x Pot of Desires",
+        "3x Gordian Slicer"
+       ],
+       "extra": [
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Chaos Angel",
+        "1x Maple Maiden",
+        "1x Underworld Goddess of the Closed World",
+        "1x Topologic Zeroboros",
+        "1x Topologic Trisbaena",
+        "1x Mediclius the Extraordinary Power Patron",
+        "1x Knightmare Unicorn",
+        "1x Gorgon of Zilofthonia",
+        "1x Dharc the Dark Charmer, Gloomy",
+        "1x Rahamu, Envoy of the Sacred Tome",
+        "1x S:P Little Knight",
+        "1x I:P Masquerena",
+        "1x Relinquished Anima",
+        "1x Salamangreat Almiraj"
+       ],
+       "side": [
+        "3x Shiina, Twin Tempests of Celestial Thunder",
+        "3x Mulcharmy Fuwalos",
+        "3x Mulcharmy Purulia",
+        "3x Ash Blossom & Joyous Spring",
+        "2x Ghost Ogre & Snow Rabbit",
+        "1x Mystical Space Typhoon"
+       ]
+      }
+     },
+     {
+      "event": "Belfast WCQ Regional",
+      "place": 4,
+      "list": {
+       "main": [
+        "3x Trirealm Rift Blaze",
+        "3x Trirealm Rift Gorging Gorge",
+        "3x Trirealm Rift Savage Storms",
+        "3x Trirealm Rift Havocs",
+        "2x Trirealm Rift Heavens",
+        "3x Trirealm Rift Hollows",
+        "2x Trirealm Rift Blizzards",
+        "1x Trirealm Rift Darkness",
+        "3x Gizmek Orochi, the Serpentron Sky Slasher",
+        "3x Squeeze, the New Moon of Raise Moon",
+        "3x Mind Procedure",
+        "3x Mulcharmy Fuwalos",
+        "3x Trirealm Rift Vilvortex",
+        "2x Trirealm Rift Delectation",
+        "3x Emergency Teleport",
+        "3x Pot of Desires",
+        "1x Trirealm Rift Verdict"
+       ],
+       "extra": [
+        "1x Relinquished Anima",
+        "1x Topologic Zeroboros",
+        "1x Gorgon of Zilofthonia",
+        "1x Mediclius the Extraordinary Power Patron",
+        "1x Underworld Goddess of the Closed World",
+        "1x I:P Masquerena",
+        "1x S:P Little Knight",
+        "1x Odin, Father of the Aesir",
+        "1x Chaos Angel",
+        "1x Psychic End Punisher",
+        "1x PSY-Framelord Zeta",
+        "1x Psychic Blaster Mk-II",
+        "1x Silent Psychic Magician",
+        "1x Serene Psychic Sorceress",
+        "1x Mind Castlin"
+       ],
+       "side": [
+        "1x Mind Master",
+        "2x Mulcharmy Meowls",
+        "3x Mulcharmy Purulia",
+        "3x Ghost Ogre & Snow Rabbit",
+        "3x Parallel Teleport",
+        "3x Heat Wave"
+       ]
+      }
+     },
+     {
+      "event": "Geneva WCQ Regional",
+      "place": 8,
+      "list": {
+       "main": [
+        "3x Trirealm Rift Hollows",
+        "2x Trirealm Rift Heavens",
+        "3x Trirealm Rift Blizzards",
+        "3x Trirealm Rift Blaze",
+        "2x Trirealm Rift Havocs",
+        "3x Trirealm Rift Gorging Gorge",
+        "3x Trirealm Rift Savage Storms",
+        "1x Trirealm Rift Darkness",
+        "3x Squeeze, the New Moon of Raise Moon",
+        "3x Mulcharmy Fuwalos",
+        "2x Ghost Ogre & Snow Rabbit",
+        "1x Droll & Lock Bird",
+        "1x Trirealm Rift Delectation",
+        "3x Trirealm Rift Vilvortex",
+        "3x Emergency Teleport",
+        "3x Pot of Desires",
+        "1x Trirealm Rift Verdict"
+       ],
+       "extra": [
+        "1x Super Starslayer TY-PHON - Sky Crisis",
+        "1x Odin, Father of the Aesir",
+        "1x Perfectron Hydradrive Dragon",
+        "1x Underworld Goddess of the Closed World",
+        "1x Topologic Zeroboros",
+        "1x Mediclius the Extraordinary Power Patron",
+        "1x Knightmare Unicorn",
+        "1x Knightmare Phoenix",
+        "1x Gorgon of Zilofthonia",
+        "1x W:P Fancy Ball",
+        "1x Rahamu, Envoy of the Sacred Tome",
+        "1x S:P Little Knight",
+        "1x I:P Masquerena",
+        "1x Linkuriboh",
+        "1x Salamangreat Almiraj"
+       ],
+       "side": [
+        "3x Mulcharmy Purulia",
+        "3x Heat Wave",
+        "3x Gordian Slicer",
+        "3x Hey, Space Trunade!",
+        "3x Typhoon"
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "op": {
+  "events": [
+   "[OP18] ChinoizeCup #148 MONDAY (2026-12-14, 102 players)",
+   "[OP18] ChinoizeCup #151 MONDAY (2026-12-21, 94 players)",
+   "[OP18] ChinoizeCup #149 TUESDAY (2026-12-15, 82 players)",
+   "[OP18] ChinoizeCup #153 WEDNESDAY (2026-12-23, 76 players)",
+   "[OP18] ChinoizeCup #152 TUESDAY (2026-12-22, 75 players)",
+   "[OP18] ChinoizeCup #150 WEDNESDAY (2026-12-16, 67 players)"
+  ],
+  "decks": [
+   {
+    "deck": "Buggy OP09-042",
+    "top8": 8,
+    "wins": 2,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #148 MONDAY",
+      "place": 1,
+      "players": 102,
+      "when": "2026-12-14"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #150 WEDNESDAY",
+      "place": 1,
+      "players": 67,
+      "when": "2026-12-16"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #149 TUESDAY",
+      "place": 3,
+      "players": 82,
+      "when": "2026-12-15"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 3,
+      "players": 75,
+      "when": "2026-12-22"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #151 MONDAY",
+      "place": 5,
+      "players": 94,
+      "when": "2026-12-21"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 5,
+      "players": 76,
+      "when": "2026-12-23"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 5,
+      "players": 75,
+      "when": "2026-12-22"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 6,
+      "players": 76,
+      "when": "2026-12-23"
+     }
+    ],
+    "lists": [
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 3,
+      "list": [
+       "4x Mr.3(Galdino) OP09-056",
+       "3x Mr.1(Daz.Bonez) OP18-047",
+       "3x Mr.4 & Miss.MerryChristmas OP18-051",
+       "2x Miss Buckingham Stussy OP17-054",
+       "4x Cabaji ST25-002",
+       "4x Mr.3(Galdino) OP16-056",
+       "3x Mohji ST25-005",
+       "3x Marco PRB02-008",
+       "1x Boa Hancock EB05-028",
+       "4x Dracule Mihawk OP09-048",
+       "2x Buggy OP12-049",
+       "4x Crocodile & Mihawk ST25-003",
+       "4x Alvida EB05-021",
+       "2x Buggy OP09-051",
+       "3x I Pray For Your Success. OP18-059",
+       "4x Cross Guild OP09-057"
+      ]
+     },
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 5,
+      "list": [
+       "4x Mr.3(Galdino) OP09-056",
+       "2x Mr.1(Daz.Bonez) OP18-047",
+       "2x Mr.4 & Miss.MerryChristmas OP18-051",
+       "4x Cabaji ST25-002",
+       "4x Buggy ST25-004",
+       "4x Mohji ST25-005",
+       "4x Mr.3(Galdino) OP16-056",
+       "4x Dracule Mihawk OP09-048",
+       "3x Mohji & Cabaji OP16-051",
+       "4x Crocodile & Mihawk ST25-003",
+       "4x Alvida EB05-021",
+       "4x Buggy OP09-051",
+       "3x I Pray For Your Success. OP18-059",
+       "4x Cross Guild OP09-057"
+      ]
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 5,
+      "list": [
+       "4x Mr.3(Galdino) OP09-056",
+       "4x Mr.1(Daz.Bonez) OP18-047",
+       "4x Mr.4 & Miss.MerryChristmas OP18-051",
+       "4x Mohji ST25-005",
+       "4x Marco PRB02-008",
+       "4x Mr.3(Galdino) OP16-056",
+       "2x Cabaji ST25-002",
+       "4x Dracule Mihawk OP09-048",
+       "4x Crocodile & Mihawk ST25-003",
+       "4x Alvida EB05-021",
+       "2x Buggy OP09-051",
+       "4x I Pray For Your Success. OP18-059",
+       "4x Cross Guild OP09-057",
+       "2x Emptee Bluffs Island OP09-060"
+      ]
+     }
+    ]
+   },
+   {
+    "deck": "Mr.0(Crocodile) ST38-001",
+    "top8": 8,
+    "wins": 1,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #149 TUESDAY",
+      "place": 1,
+      "players": 82,
+      "when": "2026-12-15"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #150 WEDNESDAY",
+      "place": 2,
+      "players": 67,
+      "when": "2026-12-16"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #150 WEDNESDAY",
+      "place": 5,
+      "players": 67,
+      "when": "2026-12-16"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 6,
+      "players": 75,
+      "when": "2026-12-22"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #151 MONDAY",
+      "place": 7,
+      "players": 94,
+      "when": "2026-12-21"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #149 TUESDAY",
+      "place": 7,
+      "players": 82,
+      "when": "2026-12-15"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 7,
+      "players": 75,
+      "when": "2026-12-22"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #150 WEDNESDAY",
+      "place": 7,
+      "players": 67,
+      "when": "2026-12-16"
+     }
+    ],
+    "lists": [
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 6,
+      "list": [
+       "4x Miss.Valentine(Mikita) OP14-087",
+       "2x Shirahoshi OP05-082",
+       "2x Mr.3(Galdino) OP09-056",
+       "4x Mr.8 & Ms. Monday OP18-054",
+       "2x Roronoa Zoro OP17-095",
+       "1x Miss Buckingham Stussy OP17-054",
+       "4x Mr.2.Bon.Kurei(Bentham) OP14-091",
+       "2x Mr.3(Galdino) OP16-056",
+       "4x Mr.1(Daz.Bonez) EB01-027",
+       "3x Miss Doublefinger(Zala) OP14-086",
+       "2x Mr.3 & Miss.Goldenweek OP18-050",
+       "4x Mr.0(Crocodile) ST38-008",
+       "2x Crocodile OP14-120",
+       "2x Mr.0 & Ms. All Sunday OP18-046",
+       "4x I Pray For Your Success. OP18-059",
+       "4x Disappointed? OP14-099",
+       "2x Ground Death OP14-096",
+       "2x Do You Realize Who I Am?! ST38-016"
+      ]
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 7,
+      "list": [
+       "4x Shirahoshi OP05-082",
+       "4x Miss.Valentine(Mikita) OP14-087",
+       "4x Roronoa Zoro OP17-095",
+       "3x Mr.8 & Ms. Monday OP18-054",
+       "4x Mr.2.Bon.Kurei(Bentham) OP14-091",
+       "2x Mr.3(Galdino) OP16-056",
+       "4x Mr.1(Daz.Bonez) EB01-027",
+       "2x Mr.3 & Miss.Goldenweek OP18-050",
+       "1x Miss Doublefinger(Zala) OP14-086",
+       "4x Mr.0(Crocodile) ST38-008",
+       "3x Crocodile OP14-120",
+       "3x I Pray For Your Success. OP18-059",
+       "4x Tempest Kick OP07-096",
+       "4x Disappointed? OP14-099",
+       "3x Ground Death OP14-096",
+       "1x Do You Realize Who I Am?! ST38-016"
+      ]
+     }
+    ]
+   },
+   {
+    "deck": "Rocks.D.Xebec OP17-039",
+    "top8": 7,
+    "wins": 2,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 1,
+      "players": 76,
+      "when": "2026-12-23"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 1,
+      "players": 75,
+      "when": "2026-12-22"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #151 MONDAY",
+      "place": 4,
+      "players": 94,
+      "when": "2026-12-21"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 4,
+      "players": 75,
+      "when": "2026-12-22"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #148 MONDAY",
+      "place": 5,
+      "players": 102,
+      "when": "2026-12-14"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #149 TUESDAY",
+      "place": 8,
+      "players": 82,
+      "when": "2026-12-15"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #150 WEDNESDAY",
+      "place": 8,
+      "players": 67,
+      "when": "2026-12-16"
+     }
+    ],
+    "lists": [
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 1,
+      "list": [
+       "3x Streusen OP17-050",
+       "2x Buckin OP08-051",
+       "4x Kyo OP17-045",
+       "4x Don Marlon OP17-052",
+       "4x Miss Buckingham Stussy OP17-054",
+       "4x Gloriosa OP17-046",
+       "3x Kaido OP17-042",
+       "2x Captain John OP17-044",
+       "4x Charlotte Linlin OP17-049",
+       "4x Edward.Newgate OP17-040",
+       "4x Shiki OP17-048",
+       "4x Rocks.D.Xebec OP17-118",
+       "4x There's No Authority in the World That Lasts Forever!!! OP17-055",
+       "4x Rocks Pirates OP17-056"
+      ]
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 1,
+      "list": [
+       "4x Buckin OP08-051",
+       "4x Kyo OP17-045",
+       "4x Don Marlon OP17-052",
+       "4x Miss Buckingham Stussy OP17-054",
+       "4x Gloriosa OP17-046",
+       "3x Kaido OP17-042",
+       "3x Captain John OP17-044",
+       "4x Charlotte Linlin OP17-049",
+       "4x Edward.Newgate OP17-040",
+       "4x Shiki OP17-048",
+       "4x Rocks.D.Xebec OP17-118",
+       "4x There's No Authority in the World That Lasts Forever!!! OP17-055",
+       "4x Rocks Pirates OP17-056"
+      ]
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 4,
+      "list": [
+       "3x Buckin OP08-051",
+       "3x Streusen OP17-050",
+       "4x Kyo OP17-045",
+       "4x Don Marlon OP17-052",
+       "4x Miss Buckingham Stussy OP17-054",
+       "4x Kaido OP17-042",
+       "4x Gloriosa OP17-046",
+       "4x Charlotte Linlin OP17-049",
+       "4x Edward.Newgate OP17-040",
+       "4x Shiki OP17-048",
+       "4x Rocks.D.Xebec OP17-118",
+       "4x There's No Authority in the World That Lasts Forever!!! OP17-055",
+       "4x Rocks Pirates OP17-056"
+      ]
+     }
+    ]
+   },
+   {
+    "deck": "Monkey.D.Luffy ST10-002",
+    "top8": 6,
+    "wins": 1,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #151 MONDAY",
+      "place": 1,
+      "players": 94,
+      "when": "2026-12-21"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #151 MONDAY",
+      "place": 3,
+      "players": 94,
+      "when": "2026-12-21"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 3,
+      "players": 76,
+      "when": "2026-12-23"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #150 WEDNESDAY",
+      "place": 3,
+      "players": 67,
+      "when": "2026-12-16"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #150 WEDNESDAY",
+      "place": 4,
+      "players": 67,
+      "when": "2026-12-16"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #148 MONDAY",
+      "place": 7,
+      "players": 102,
+      "when": "2026-12-14"
+     }
+    ],
+    "lists": [
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 3,
+      "list": [
+       "4x Nami OP01-016",
+       "4x Jewelry Bonney EB04-002",
+       "4x Nico Robin EB05-033",
+       "2x Sanji ST21-003",
+       "4x Yamato OP17-074",
+       "3x Zoro-Juurou OP05-067",
+       "3x Uso-Hachi ST18-001",
+       "4x Mr.2.Bon.Kurei(Bentham) EB01-061",
+       "4x Roronoa Zoro EB04-007",
+       "3x Gol.D.Roger P-107",
+       "4x Monkey.D.Luffy OP05-119",
+       "4x Mamaragan OP15-078",
+       "3x Gum-Gum Giant OP09-078",
+       "4x Thousand Sunny ST31-005"
+      ]
+     }
+    ]
+   },
+   {
+    "deck": "Luffy & Ace ST30-001",
+    "top8": 6,
+    "wins": 0,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #151 MONDAY",
+      "place": 2,
+      "players": 94,
+      "when": "2026-12-21"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #149 TUESDAY",
+      "place": 2,
+      "players": 82,
+      "when": "2026-12-15"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 2,
+      "players": 76,
+      "when": "2026-12-23"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 2,
+      "players": 75,
+      "when": "2026-12-22"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #150 WEDNESDAY",
+      "place": 6,
+      "players": 67,
+      "when": "2026-12-16"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 8,
+      "players": 75,
+      "when": "2026-12-22"
+     }
+    ],
+    "lists": [
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 2,
+      "list": [
+       "4x Nami OP01-016",
+       "4x Nami EB02-017",
+       "1x Jewelry Bonney EB04-002",
+       "4x Monkey.D.Luffy OP12-015",
+       "2x Monkey.D.Luffy PRB02-005",
+       "2x Monkey.D.Luffy ST30-012",
+       "4x Monkey.D.Luffy ST21-014",
+       "4x Sanji ST31-001",
+       "1x Brook OP15-032",
+       "4x Bad Manners Kick Course OP04-016",
+       "4x Shoot Down That Flag. OP18-038",
+       "3x Ga Ha Ha Ha!! OP17-017",
+       "2x You Can Be My Samurai!! OP01-055",
+       "2x Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game OP12-037",
+       "2x I Know You're Strong... So I'll Go All Out from the Very Start!!! OP13-040",
+       "1x For Fun OP14-037",
+       "2x Gum-Gum King Kong Gatling OP06-018",
+       "4x Thousand Sunny ST31-005"
+      ]
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 2,
+      "list": [
+       "4x Nami OP01-016",
+       "4x Nami EB02-017",
+       "1x Jewelry Bonney EB04-002",
+       "4x Monkey.D.Luffy OP12-015",
+       "2x Monkey.D.Luffy PRB02-005",
+       "2x Monkey.D.Luffy ST30-012",
+       "4x Monkey.D.Luffy ST21-014",
+       "4x Sanji ST31-001",
+       "1x Brook OP15-032",
+       "4x Bad Manners Kick Course OP04-016",
+       "4x Shoot Down That Flag. OP18-038",
+       "3x Ga Ha Ha Ha!! OP17-017",
+       "2x You Can Be My Samurai!! OP01-055",
+       "2x Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game OP12-037",
+       "2x I Know You're Strong... So I'll Go All Out from the Very Start!!! OP13-040",
+       "1x For Fun OP14-037",
+       "2x Gum-Gum King Kong Gatling OP06-018",
+       "4x Thousand Sunny ST31-005"
+      ]
+     },
+     {
+      "event": "[OP18] ChinoizeCup #152 TUESDAY",
+      "place": 8,
+      "list": [
+       "4x Nami OP01-016",
+       "4x Nami EB02-017",
+       "2x Jewelry Bonney EB04-002",
+       "4x Monkey.D.Luffy OP12-015",
+       "4x Monkey.D.Luffy ST30-012",
+       "4x Monkey.D.Luffy ST21-014",
+       "4x Sanji ST31-001",
+       "2x Brook OP15-032",
+       "3x Bad Manners Kick Course OP04-016",
+       "4x I Know You're Strong... So I'll Go All Out from the Very Start!!! OP13-040",
+       "4x Ga Ha Ha Ha!! OP17-017",
+       "4x Shoot Down That Flag. OP18-038",
+       "2x Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game OP12-037",
+       "1x Gum-Gum Giant Pistol EB02-021",
+       "4x Thousand Sunny ST31-005"
+      ]
+     }
+    ]
+   },
+   {
+    "deck": "Enel OP15-058",
+    "top8": 3,
+    "wins": 0,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #149 TUESDAY",
+      "place": 6,
+      "players": 82,
+      "when": "2026-12-15"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #151 MONDAY",
+      "place": 8,
+      "players": 94,
+      "when": "2026-12-21"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 8,
+      "players": 76,
+      "when": "2026-12-23"
+     }
+    ],
+    "lists": [
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 8,
+      "list": [
+       "4x Charlotte Pudding OP12-071",
+       "4x Ohm OP15-061",
+       "4x Shura OP15-067",
+       "3x Satori OP15-066",
+       "4x Trafalgar Law ST10-010",
+       "1x Franky OP09-072",
+       "1x Senor Pink OP10-067",
+       "4x Enel OP15-118",
+       "1x Enel OP15-060",
+       "4x Varie OP15-074",
+       "4x El Thor OP15-075",
+       "4x Lightning Beast Kiten OP15-076",
+       "4x Lightning Dragon OP15-077",
+       "4x Mamaragan OP15-078",
+       "3x Gamma Knife OP05-077",
+       "1x Gum-Gum Lightning OP09-077"
+      ]
+     }
+    ]
+   },
+   {
+    "deck": "Saint Gunko OP18-060",
+    "top8": 3,
+    "wins": 0,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #148 MONDAY",
+      "place": 2,
+      "players": 102,
+      "when": "2026-12-14"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #148 MONDAY",
+      "place": 3,
+      "players": 102,
+      "when": "2026-12-14"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #149 TUESDAY",
+      "place": 5,
+      "players": 82,
+      "when": "2026-12-15"
+     }
+    ],
+    "lists": []
+   },
+   {
+    "deck": "Monkey.D.Luffy OP13-001",
+    "top8": 2,
+    "wins": 0,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #148 MONDAY",
+      "place": 4,
+      "players": 102,
+      "when": "2026-12-14"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #149 TUESDAY",
+      "place": 4,
+      "players": 82,
+      "when": "2026-12-15"
+     }
+    ],
+    "lists": []
+   },
+   {
+    "deck": "Nico Robin EB05-010",
+    "top8": 2,
+    "wins": 0,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #148 MONDAY",
+      "place": 6,
+      "players": 102,
+      "when": "2026-12-14"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #148 MONDAY",
+      "place": 8,
+      "players": 102,
+      "when": "2026-12-14"
+     }
+    ],
+    "lists": []
+   },
+   {
+    "deck": "Trafalgar Law OP14-001",
+    "top8": 2,
+    "wins": 0,
+    "results": [
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 4,
+      "players": 76,
+      "when": "2026-12-23"
+     },
+     {
+      "event": "[OP18] ChinoizeCup #151 MONDAY",
+      "place": 6,
+      "players": 94,
+      "when": "2026-12-21"
+     }
+    ],
+    "lists": [
+     {
+      "event": "[OP18] ChinoizeCup #153 WEDNESDAY",
+      "place": 4,
+      "list": [
+       "4x Monkey.D.Luffy OP14-013",
+       "4x Koby OP15-009",
+       "4x Cavendish OP14-004",
+       "3x Nefeltari Vivi OP18-011",
+       "2x Bartolomeo OP14-011",
+       "4x Urouge OP14-002",
+       "3x Rakuyo OP17-016",
+       "1x Carina OP07-005",
+       "4x Lucky.Roux PRB02-003",
+       "4x Jewelry Bonney EB05-001",
+       "4x Jewelry Bonney OP14-007",
+       "3x Monkey.D.Luffy ST37-007",
+       "3x Trafalgar Law OP14-009",
+       "3x Edward.Newgate OP17-005",
+       "4x I Have a Plan to Take Down One of the Four Emperors!! OP14-019"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
