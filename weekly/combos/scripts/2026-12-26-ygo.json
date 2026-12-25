@@ -1507,10 +1507,15 @@
   }
  },
  "judge": {
-  "ok": false,
-  "notes": ""
+  "ok": true,
+  "notes": "Checked all card texts, the chain order, the LIGHT/DARK Synchro lock, once per turn limits, levels and materials, zones, cards in hand, copies in a real winning list, their turn, Ash and Droll, both tournament results. Enlisted staying after targeting Seneschal follows from the words 'banish it, then' and is what several player guides say; no official Konami ruling was found."
  },
  "say": {
   "Black-Winged": "Black Winged"
- }
+ },
+ "sources": [
+  "facts.json (2026-12-25): the winning list of The Side Deck Remote Duel WCQ Regional has every card and copy of the line, Black-Winged Assault Dragon and Angelechy Endgame Problem included",
+  "Badalona WCQ Regional, 1st: facts.json and YGOPRODeck (December 12, 35 players)",
+  "YCS Orlando, November 7-8, 1st: Yugipedia and Card Cluster; 1,417 players: Konami event coverage"
+ ]
 }
