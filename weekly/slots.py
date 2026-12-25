@@ -28,16 +28,20 @@ WEEK = [(0, "18:00", "top10", "ygo"), (0, "18:30", "top10", "op"),
         (6, "18:00", "combo-short", "ygo"), (6, "18:30", "combo-short", "op")]   # the short of the same deck on Sunday (2026-12-25)
 QUIZ_FROM = "2026-12-26"       # the quiz started one day before the rest of the week plan
 COMBO_FROM = "2026-12-28"      # the first two combo videos (Dec 25 + 27) were made by hand; from here the builder makes them
+ONE_OFF = {"2027-01-05": [("18:00", "joey-aces", "ygo")]}  # reels that run once: ideas the owner tapped Use it on (912242, 2026-12-25)
+DAY_PRICES = ("quiz", "joey-aces")  # made after 3 PM, only with that day's prices
 WEEK_A = dt.date(2026, 12, 21)  # week A: One Piece gets Holos, Yu-Gi-Oh! gets After Launch; week B the other way round
 STARTS = {"top10": "top 10 decks", "rulings": "rulings", "holos": "holos under $5", "after-launch": "after launch",
           "ygo-starter": "deck list", "op-starter": "deck list", "quiz": "quiz",
-          "combo-long": "meta decks - combos", "combo-short": "meta decks - combos"}  # how the label of the queued reel starts
+          "combo-long": "meta decks - combos", "combo-short": "meta decks - combos",
+          "joey-aces": "anime aces"}  # how the label of the queued reel starts
 
 
 def slots_on(day):
     """The reels of one date: [("YYYY-MM-DD HH:MM", kind, game)]."""
+    once = [("%s %s" % (day.isoformat(), hm), kind, game) for hm, kind, game in ONE_OFF.get(day.isoformat(), [])]
     if day.isoformat() < min(WEEK_FROM, QUIZ_FROM):
-        return []
+        return once
     week_a = ((day - dt.timedelta(days=day.weekday())) - WEEK_A).days % 14 == 0
     out = []
     for wd, hm, kind, game in WEEK:
@@ -45,7 +49,7 @@ def slots_on(day):
             if kind == "cheap":
                 kind = "holos" if (game == "op") == week_a else "after-launch"
             out.append(("%s %s" % (day.isoformat(), hm), kind, game))
-    return out
+    return out + once
 
 
 def filled(queue, at, kind):
@@ -61,7 +65,7 @@ def build_from(when, kind=""):
     """When the reel for this slot is made (owner, 2026-12-24: "Monday morning, you will build Monday's reels, and then Tuesday you
     will build Tuesday ... I don't want to have a lot to fix when something goes wrong"): from 6 AM New York on its own day, so a
     failed try can run again before it posts. A morning slot (7 AM) can't be made that same morning: from 6 PM the evening before."""
-    if kind == "quiz":  # shows prices: only with that day's own (they land about 3:05 PM New York, 4:05 PM in summer)
+    if kind in DAY_PRICES:  # shows prices: only with that day's own (they land about 3:05 PM New York, 4:05 PM in summer)
         return when.replace(hour=15, minute=5)
     if REELS_MADE == "week":
         return (when - dt.timedelta(days=when.weekday() + 3)).replace(hour=8, minute=0)

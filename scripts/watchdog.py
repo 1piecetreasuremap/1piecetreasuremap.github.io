@@ -144,7 +144,7 @@ def problems(now):
         date = day.strftime("%Y-%m-%d")
         for at, kind, game in slot_times.slots_on(day.date()):  # the week plan lives in weekly/slots.py (2026-12-24)
             left = (datetime.strptime(at, "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo) - now).total_seconds() / 3600
-            if -12 < left <= (2.2 if kind == "quiz" else 5) and not slot_times.filled(reels, at, kind):
+            if -12 < left <= (2.2 if kind in slot_times.DAY_PRICES else 5) and not slot_times.filled(reels, at, kind):
                 found.append(("slot-%s-%s" % (at.replace(" ", "-"), game), "today's reel is not made yet: %s, %s (%s)%s" % (
                     slot_times.STARTS[kind].title(), {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}[game], at, _build_why())))
     return found

@@ -50,10 +50,12 @@ GAME = {"ygo-starter": "ygo", "ygo-meta": "ygo", "op-starter": "op", "op-meta": 
 IDEAS = {  # kind -> (series name = label start, series script, asset stem)
     "rulings": ("Rulings", "rulings.py", "rulings"),
     "weekend": ("Weekend Events", "weekend.py", "weekend"), "holos": ("Holos Under $5", "holos.py", "holos-under-5"),
-    "after-launch": ("After Launch", "after_launch.py", "after-launch")}
+    "after-launch": ("After Launch", "after_launch.py", "after-launch"),
+    "joey-aces": ("Anime Aces", "joey_aces.py", "joey-aces")}  # runs once (slots.ONE_OFF, 2027-01-05)
 GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
 COMBO_VOICE = "am_michael"   # both games, as the owner approved it, 2026-12-24
 COMBO_WAIT = 12              # New York hour: until then a script waits for its second check, after it the video is made but held
+JOEY_VOICE = "am_michael"    # as in the sample the owner approved, 2026-12-25
 QUIZ_VOICE = {"ygo": "am_puck", "op": "af_heart"}  # as the owner approved it, 2026-12-24
 
 
@@ -161,9 +163,9 @@ def plan(week=None):
     jobs, cats = [], None
     taken = {"ygo": [], "op": []}
     for day, at, kind, game in [(d,) + s for d in days for s in slot_times.slots_on(d)]:
-        if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(minutes=45 if kind == "quiz" else 120):
+        if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(minutes=45 if kind in slot_times.DAY_PRICES else 120):
             continue
-        if kind == "quiz" and not (DRY and os.environ.get("ONLY")) and (day != now_ny().date() or not prices_of_today()):
+        if kind in slot_times.DAY_PRICES and not (DRY and os.environ.get("ONLY")) and (day != now_ny().date() or not prices_of_today()):
             continue  # that day's prices only
         if not week and now_ny() < slot_times.build_from(dt.datetime.fromisoformat(at).replace(tzinfo=NY), kind):
             continue  # not its day yet
@@ -204,6 +206,9 @@ def plan(week=None):
     for job in jobs:
         if job["kind"] == "quiz":
             job["voice"] = QUIZ_VOICE[job["game"]]
+            continue
+        if job["kind"] == "joey-aces":
+            job["voice"] = JOEY_VOICE
             continue
         if job["kind"].startswith("combo"):
             job["voice"] = COMBO_VOICE
@@ -552,7 +557,7 @@ def queue(results):
                 s["wording"][beat] = s["wording"][beat][-4:]
             ist = r.get("idea_state") or {}
             ideas = s.setdefault("ideas", {})
-            if r["kind"] == "holos" and ist.get("used"):
+            if r["kind"] in ("holos", "joey-aces") and ist.get("used"):
                 lst = ideas.setdefault("holos_used", {}).setdefault(g, [])
                 lst += [u for u in ist["used"] if u not in lst]
             if r["kind"] == "after-launch" and ist.get("done"):

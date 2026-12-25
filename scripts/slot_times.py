@@ -3,4 +3,4 @@ import os
 import sys
 
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "weekly"))
-from slots import MARKET_WATCH_IG, PICTURES, REELS, STARTS, at, filled, slots_on, words  # noqa: E402,F401
+from slots import DAY_PRICES, MARKET_WATCH_IG, PICTURES, REELS, STARTS, at, filled, slots_on, words  # noqa: E402,F401
