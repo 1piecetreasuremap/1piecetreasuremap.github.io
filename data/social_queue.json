@@ -1498,7 +1498,7 @@
   ],
   "caption": "Kaiba would hang this one over the fireplace. \ud83d\udc09\n\nBlue-Eyes Ultimate Dragon, the God-Surpassing Servant. 4500 ATK, three heads, and a Secret Rare foil that refuses to sit still under the light.\n\nYAC1-JP004, Japanese print.\n\n#yugioh #yugiohocg #yugiohcollection #blueeyes #blueeyesultimatedragon",
   "made": "20261221-201102-photo",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1517,6 +1517,7 @@
    "yugiohcollection",
    "blueeyes",
    "blueeyesultimatedragon"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
