@@ -1,0 +1,156 @@
+{
+ "id": "ygo-ruling-08",
+ "series": "rulings",
+ "game": "ygo",
+ "topic": "Cyber Dragon's own Special Summon is not an effect activation, so no Chain can respond to it, but Solemn Strike can negate the Summon itself (Rulebook v10, Other Rules: Actions which cannot be Chained to; Glossary: Effects of Cards)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Other Rules: Actions which cannot be Chained to (p. 50-51); Glossary: Effects of Cards (p. 52-53)"
+  }
+ ],
+ "checked": "2026-12-25",
+ "title": "Yu-Gi-Oh! Cyber Dragon Starts No Chain",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Cyber Dragon",
+    "color": "#2a8cff",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "NO CHAIN",
+     "TO RESPOND",
+     "TO"
+    ],
+    "cards": [
+     "@ygo:Cyber Dragon"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Cyber Dragon",
+    "color": "#2a8cff",
+    "card": "@ygo:Cyber Dragon",
+    "label": "Cyber Dragon",
+    "chips": [
+     {
+      "t": "EFFECT MONSTER",
+      "c": "#ffd23f"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Cyber Dragon",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "CHAINING TO IT",
+    "cards": [
+     "@ygo:Cyber Dragon"
+    ],
+    "wrong": "Chaining a Quick Effect to Cyber Dragon's Special Summon",
+    "right": "Summoning a monster is not an effect activation, so it can't be Chained to.",
+    "source": "Konami Official TCG Rulebook v10 · Actions which cannot be Chained to",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Solemn Strike",
+    "color": "#19d36b",
+    "n": "THE ANSWER",
+    "title": "NEGATE THE SUMMON",
+    "cards": [
+     "@ygo:Solemn Strike"
+    ],
+    "wrong": "Thinking nothing can stop it",
+    "right": "Solemn Strike stops it, because it negates the Summon itself, not an effect.",
+    "source": "Konami Official TCG Rulebook v10 · Glossary: Effects of Cards",
+    "min": 250
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Cyber Dragon",
+    "color": "#2a8cff",
+    "title": "CYBER DRAGON",
+    "rows": [
+     {
+      "img": "@ygo:Cyber Dragon",
+      "big": "Own Special Summon",
+      "small": "starts no Chain",
+      "color": "#ff3b3b"
+     },
+     {
+      "img": "@ygo:Solemn Strike",
+      "big": "Negates Summons",
+      "small": "can stop it",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10 · Actions which cannot be Chained to",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Cyber Dragon summons itself, and there is no Chain to respond to.",
+    "cue": "big",
+    "need": [
+     "cyber dragon",
+     "cyberdragon"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "If only your opponent controls a monster, it Special Summons itself from your hand.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "That is a way to Summon it, and it is not an effect.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "Summoning a monster is not an activation, so it can't be Chained to.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "But a card that negates a Summon still works.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "Solemn Strike negates the Summon and destroys it. That's the T C G rulebook.",
+    "show": "Solemn Strike negates the Summon and destroys it. That's the TCG rulebook.",
+    "cue": "right",
+    "need": [
+     "solemn strike"
+    ]
+   },
+   {
+    "scene": "recap",
+    "say": "No Chain for the Summon, but a Summon negation still stops it.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! Why You Can't Chain to Cyber Dragon's Summon\n\nCyber Dragon summons itself, and there is no Chain to respond to.\n\nKonami's rulebook: you can only create a Chain by responding to the activation of a card or effect. Summoning a monster, Tributing, changing a monster's battle position and paying costs are not effect activations. The conditions that describe how to play a Special Summon Monster are also not an effect. A card that negates the Summon itself, like Solemn Strike, still stops it.\n\nSource: Konami Official TCG Rulebook v10, Other Rules: Actions which cannot be Chained to, and Glossary: Effects of Cards. This is a TCG rule.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

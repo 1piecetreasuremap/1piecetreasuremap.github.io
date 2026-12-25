@@ -1,0 +1,157 @@
+{
+ "id": "ygo-ruling-06",
+ "series": "rulings",
+ "game": "ygo",
+ "topic": "A monster equipped to another monster is treated as an Equip Spell, so Mystical Space Typhoon can destroy the monster Relinquished absorbed (Rulebook v10, Glossary: Equip Cards)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Glossary: Equip Cards (p. 52-53)"
+  }
+ ],
+ "checked": "2026-12-25",
+ "title": "Yu-Gi-Oh! Relinquished vs Mystical Space Typhoon",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Relinquished",
+    "color": "#ff3b3b",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "A MONSTER",
+     "BECOMES",
+     "A SPELL"
+    ],
+    "cards": [
+     "@ygo:Relinquished"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Relinquished",
+    "color": "#ff3b3b",
+    "card": "@ygo:Relinquished",
+    "label": "Relinquished",
+    "chips": [
+     {
+      "t": "RITUAL MONSTER",
+      "c": "#2a8cff"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Relinquished",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "STILL A MONSTER",
+    "cards": [
+     "@ygo:Relinquished"
+    ],
+    "wrong": "Treating the absorbed monster as a monster",
+    "right": "A monster equipped to another monster is considered an Equip Spell.",
+    "source": "Konami Official TCG Rulebook v10 · Glossary: Equip Cards",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Mystical Space Typhoon",
+    "color": "#19d36b",
+    "n": "THE ANSWER",
+    "title": "TYPHOON HITS IT",
+    "cards": [
+     "@ygo:Mystical Space Typhoon"
+    ],
+    "wrong": "Thinking only monster removal can touch it",
+    "right": "Mystical Space Typhoon can target it as a Spell and destroy it.",
+    "source": "Konami Official TCG Rulebook v10 · Glossary: Equip Cards",
+    "min": 250
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Relinquished",
+    "color": "#2a8cff",
+    "title": "RELINQUISHED",
+    "rows": [
+     {
+      "img": "@ygo:Relinquished",
+      "big": "Absorbed monster",
+      "small": "counts as an Equip Spell",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Mystical Space Typhoon",
+      "big": "Spell removal",
+      "small": "can destroy it",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10 · Glossary: Equip Cards",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Mystical Space Typhoon can destroy the monster that Relinquished absorbed.",
+    "cue": "big",
+    "need": [
+     "relinquished",
+     "relinquish"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "Relinquished takes your monster and equips it to itself.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "That card is still a monster card, but it is not treated as a monster now.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "A monster equipped to another monster is considered an Equip Spell.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "So Spell and Trap removal can hit it.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "Mystical Space Typhoon targets it and destroys it. That's the T C G rulebook.",
+    "show": "Mystical Space Typhoon targets it and destroys it. That's the TCG rulebook.",
+    "cue": "right",
+    "need": [
+     "mystical space typhoon",
+     "space typhoon"
+    ]
+   },
+   {
+    "scene": "recap",
+    "say": "Once a monster is equipped, it is a Spell for removal.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! Mystical Space Typhoon Can Hit Relinquished's Monster\n\nMystical Space Typhoon can destroy the monster that Relinquished absorbed.\n\nKonami's rulebook: equipped monsters are considered to be Equip Spells, and the term Equip Card includes standard Equip Spells, equipped Traps and monsters equipped to other monsters. Mystical Space Typhoon targets 1 Spell/Trap on the field, so the monster equipped to Relinquished is a legal target.\n\nSource: Konami Official TCG Rulebook v10, Glossary: Equip Cards. This is a TCG rule.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

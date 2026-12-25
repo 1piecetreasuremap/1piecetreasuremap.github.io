@@ -1,0 +1,157 @@
+{
+ "id": "ygo-ruling-05",
+ "series": "rulings",
+ "game": "ygo",
+ "topic": "Xyz Materials are not cards on the field, so a detached Sangan is not 'sent from the field to the GY' and does not search (Rulebook v10, Other Rules: Xyz Materials, Leaves the Field)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Other Rules: Xyz Materials; Leaves the Field (p. 50-51)"
+  }
+ ],
+ "checked": "2026-12-25",
+ "title": "Yu-Gi-Oh! Detached Sangan Gets No Search",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Sangan",
+    "color": "#a04dff",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "DETACHED",
+     "STILL",
+     "NO SEARCH"
+    ],
+    "cards": [
+     "@ygo:Sangan"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Sangan",
+    "color": "#a04dff",
+    "card": "@ygo:Sangan",
+    "label": "Sangan",
+    "chips": [
+     {
+      "t": "EFFECT MONSTER",
+      "c": "#ffd23f"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Sangan",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "SEARCH ON DETACH",
+    "cards": [
+     "@ygo:Sangan"
+    ],
+    "wrong": "Detaching Sangan and searching with its effect",
+    "right": "Xyz Materials are not treated as cards on the field.",
+    "source": "Konami Official TCG Rulebook v10 · Xyz Materials / Leaves the Field",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Sangan",
+    "color": "#19d36b",
+    "n": "THE RULE",
+    "title": "NOT FROM THE FIELD",
+    "cards": [
+     "@ygo:Sangan"
+    ],
+    "wrong": "Thinking the detached Sangan was sent from the field",
+    "right": "It goes to the GY from under the Xyz Monster, not from the field, so no search.",
+    "source": "Konami Official TCG Rulebook v10 · Xyz Materials / Leaves the Field",
+    "min": 250
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Sangan",
+    "color": "#2a8cff",
+    "title": "SANGAN",
+    "rows": [
+     {
+      "img": "@ygo:Sangan",
+      "big": "Sent from the field",
+      "small": "search works",
+      "color": "#19d36b"
+     },
+     {
+      "img": "@ygo:Sangan",
+      "big": "Detached as material",
+      "small": "no search",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10 · Xyz Materials / Leaves the Field",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Detach Sangan from an Ik-seez Monster, and you get no search at all.",
+    "show": "Detach Sangan from an Xyz Monster, and you get no search at all.",
+    "cue": "big",
+    "need": [
+     "sangan",
+     "sang an"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "Read the trigger. If this card is sent from the field to the Graveyard.",
+    "show": "Read the trigger. If this card is sent from the field to the GY.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "Once Sangan becomes Ik-seez Material, it sits under the Ik-seez Monster.",
+    "show": "Once Sangan becomes Xyz Material, it sits under the Xyz Monster.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "And Ik-seez Materials are not treated as cards on the field.",
+    "show": "And Xyz Materials are not treated as cards on the field.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "So when you detach it, it never left the field.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "No search. That's the T C G rulebook.",
+    "show": "No search. That's the TCG rulebook.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Sangan only searches when it really goes from the field to the Graveyard.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! Why a Detached Sangan Gets No Search\n\nDetach Sangan from an Xyz Monster, and you get no search at all.\n\nSangan's effect needs it to be sent from the field to the GY. Konami's rulebook says monsters that have become Xyz Materials are not treated as cards on the field, and a monster that becomes an Xyz Material does not activate its \"leaves the field\" effects either. So Sangan gets no search when it is used as Xyz Material, and none when it is detached later.\n\nSource: Konami Official TCG Rulebook v10, Other Rules: Xyz Materials and Leaves the Field. This is a TCG rule.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}

@@ -1,0 +1,154 @@
+{
+ "id": "ygo-ruling-07",
+ "series": "rulings",
+ "game": "ygo",
+ "topic": "When control of an Xyz Monster changes, its Xyz Materials stay attached, so the new controller can detach them (Snatch Steal on Number 39: Utopia; Rulebook v10, Other Rules: Xyz Materials, Glossary: Control / Possess)",
+ "sources": [
+  {
+   "name": "Yu-Gi-Oh! TRADING CARD GAME Official Rulebook v10 (Konami)",
+   "url": "https://img.yugioh-card.com/en/downloads/rulebook/SD_RuleBook_EN_10.pdf",
+   "section": "Other Rules: Xyz Materials (p. 50-51); Glossary: Control / Possess (p. 52-53)"
+  }
+ ],
+ "checked": "2026-12-25",
+ "title": "Yu-Gi-Oh! Steal Utopia, Keep Its Materials",
+ "episode": {
+  "comp": "Beats",
+  "chip": "YU-GI-OH RULINGS",
+  "tag": "TCG RULEBOOK",
+  "source": "Source: Konami Official TCG Rulebook v10",
+  "credit": "Rules: Konami Official TCG Rulebook v10",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@ygo:Number 39: Utopia",
+    "color": "#ffd23f",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "STEAL IT",
+     "MATERIALS",
+     "INCLUDED"
+    ],
+    "cards": [
+     "@ygo:Number 39: Utopia"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@ygo:Number 39: Utopia",
+    "color": "#ffd23f",
+    "card": "@ygo:Number 39: Utopia",
+    "label": "Number 39: Utopia",
+    "chips": [
+     {
+      "t": "XYZ MONSTER",
+      "c": "#fff"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@ygo:Snatch Steal",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "MATERIALS DROP OFF",
+    "cards": [
+     "@ygo:Snatch Steal",
+     "@ygo:Number 39: Utopia"
+    ],
+    "wrong": "Sending Utopia's materials to the GY when control changes",
+    "right": "The Xyz Materials are not sent to the GY. They stay attached.",
+    "source": "Konami Official TCG Rulebook v10 · Xyz Materials / Control",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@ygo:Number 39: Utopia",
+    "color": "#19d36b",
+    "n": "THE RESULT",
+    "title": "YOUR MATERIALS NOW",
+    "cards": [
+     "@ygo:Number 39: Utopia"
+    ],
+    "wrong": "Thinking the old owner still has the materials",
+    "right": "Materials attached to monsters you control are in your possession, so you can detach them.",
+    "source": "Konami Official TCG Rulebook v10 · Xyz Materials / Control",
+    "min": 250
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@ygo:Number 39: Utopia",
+    "color": "#2a8cff",
+    "title": "STOLEN UTOPIA",
+    "rows": [
+     {
+      "img": "@ygo:Snatch Steal",
+      "big": "Control changes",
+      "small": "materials stay attached",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@ygo:Number 39: Utopia",
+      "big": "New controller",
+      "small": "detaches to negate attacks",
+      "color": "#19d36b"
+     }
+    ],
+    "note": "Konami Official TCG Rulebook v10 · Xyz Materials / Control",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Steal Utopia with Snatch Steal, and its materials come with it.",
+    "cue": "big",
+    "need": [
+     "utopia"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "Utopia detaches one material to negate an attack.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "When an Ik-seez Monster changes control, the materials are not sent to the Graveyard.",
+    "show": "When an Xyz Monster changes control, the materials are not sent to the GY.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "They stay attached to it.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "And materials on a monster you control are yours to use.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "So you can detach them and negate their attacks. That's the T C G rulebook.",
+    "show": "So you can detach them and negate their attacks. That's the TCG rulebook.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Take the monster, and you take every material under it too.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: Yu-Gi-Oh! Steal Number 39: Utopia and Its Materials Come Too\n\nSteal Number 39: Utopia with Snatch Steal, and its materials come with it.\n\nKonami's rulebook: if an Xyz Monster is flipped face-down or becomes controlled by the opponent, the Xyz Materials are not sent to the Graveyard. They remain attached to the Xyz Monster. Cards in your possession include Xyz Materials attached to monsters you control, so the new controller can detach them for Utopia's effect.\n\nSource: Konami Official TCG Rulebook v10, Other Rules: Xyz Materials, and Glossary: Control / Possess. This is a TCG rule.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #yugiohrules"
+}
