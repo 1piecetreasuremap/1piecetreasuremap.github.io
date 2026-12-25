@@ -52,6 +52,17 @@ IDEAS = {  # kind -> (series name = label start, series script, asset stem)
     "weekend": ("Weekend Events", "weekend.py", "weekend"), "holos": ("Holos Under $5", "holos.py", "holos-under-5"),
     "after-launch": ("After Launch", "after_launch.py", "after-launch")}
 GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
+QUIZ_VOICE = {"ygo": "am_puck", "op": "af_heart"}  # as the owner approved it, 2026-12-24
+
+
+def prices_of_today():
+    """True once TCGplayer's prices of today (New York) are out: a quiz never shows older ones (owner, 2026-12-24)."""
+    try:
+        s = get("https://tcgcsv.com/last-updated.txt", raw=True).decode().strip()
+        return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z").astimezone(NY).date() == now_ny().date()
+    except Exception as e:
+        print("price stamp not readable:", type(e).__name__, file=sys.stderr)
+        return False
 
 
 STATE_REL, QUEUE_REL, LOG_REL, STATUS_REL = "weekly/state.json", "data/scheduled_reels.json", "weekly/voice_log.md", "data/weekly_build.json"
@@ -128,9 +139,11 @@ def plan(week=None):
     jobs, cats = [], None
     taken = {"ygo": [], "op": []}
     for day, at, kind, game in [(d,) + s for d in days for s in slot_times.slots_on(d)]:
-        if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(hours=2):
+        if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(minutes=45 if kind == "quiz" else 120):
             continue
-        if not week and now_ny() < slot_times.build_from(dt.datetime.fromisoformat(at).replace(tzinfo=NY)):
+        if kind == "quiz" and not (DRY and os.environ.get("ONLY")) and (day != now_ny().date() or not prices_of_today()):
+            continue  # that day's prices only
+        if not week and now_ny() < slot_times.build_from(dt.datetime.fromisoformat(at).replace(tzinfo=NY), kind):
             continue  # not its day yet
         job = {"id": f"{day.isoformat()}-{kind}" + ("" if kind in GAME else "-" + game), "at": at, "date": day.isoformat(),
                "kind": kind, "game": game}
@@ -163,6 +176,9 @@ def plan(week=None):
     g = last_gender(log)
     rng = random.Random(days[0].isoformat())
     for job in jobs:
+        if job["kind"] == "quiz":
+            job["voice"] = QUIZ_VOICE[job["game"]]
+            continue
         g = "M" if g == "F" else "F"
         job["voice"] = rng.choice(VOICES[g])
     return monday, jobs
@@ -260,8 +276,42 @@ def fix_listener():
         raise RuntimeError("the listening tool (whisper) does not work on this machine")
 
 
+def build_quiz(job):
+    """Saturday Quiz (weekly/quiz/quiz.py): its own look, voices and texts for every platform."""
+    folder, g = os.path.join(HERE, "quiz"), job["game"]
+    os.makedirs(os.path.join(folder, "out"), exist_ok=True)
+    uf = os.path.join(folder, "out", "used.json")
+    json.dump(load(STATE_REL, {}).get("ideas", {}).get("quiz_used", {}).get(g, []), open(uf, "w"))
+    d = dt.date.fromisoformat(job["date"])
+    label, asset = f"Quiz: {GAME_NAME[g]} ({d:%b} {d.day})", f"quiz-{g}-{job['date']}.mp4"
+    if sh([PY, "quiz.py", "--slot", job["date"], "--game", g, "--used", uf], folder) != 0:
+        return {"ok": False, "why": f"Quiz {g} build failed (prices, cards, pictures or video)", "label": label}
+    info = json.load(open(os.path.join(folder, "out", "info.json"), encoding="utf-8"))
+    t = info["texts"]
+    keep = os.path.join(HERE, "out", asset)
+    os.makedirs(os.path.dirname(keep), exist_ok=True)
+    shutil.copy2(os.path.join(folder, "out", "quiz.mp4"), keep)
+    open(keep[:-4] + ".txt", "w", encoding="utf-8").write("\n\n---\n\n".join(f"{k}:\n{v}" for k, v in t.items()) + "\n")
+    result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": info["voice"], "title": t["title"], "made": {}, "kind": "quiz", "game": g,
+              "variants": {}, "idea_state": {"quiz": info["quiz"]}, "card3d": {"ok": True, "why": "flat cards, sharpened"}, "prices": info["prices"]}
+    if DRY:
+        print(f"DRY RUN: would upload {asset} and queue '{label}' at {job['at']}, hold: {info['hold']}")
+        return result
+    if filled(load(QUEUE_REL, []), job["at"], "quiz"):
+        return {"ok": True, "label": label, "why": "slot was filled meanwhile, nothing queued"}
+    url = upload(keep, asset)
+    result["item"] = {"at": job["at"], "label": label, "game": g, "ig_url": url, "url": url, "title": t["title"], "caption": t["ig"], "done": {}, "ig_by_hand": True,
+                      "th_text": t["th"], "x_text": t["x"], "tt_text": t["tt"], "yt_title": t["yt"]}
+    if info["hold"]:  # something is not right: waits for the owner's 👍
+        result["item"]["hold"] = "; ".join(info["hold"])[:300]
+    print(f"BUILT + UPLOADED: {label} for {job['at']} (New York) | {asset} | prices {info['prices']}")
+    return result
+
+
 def build(job):
     fix_listener()
+    if job["kind"] == "quiz":
+        return build_quiz(job)
     if job["kind"] == "selftest-3d":  # dry-run check of the 3D cards + upscaler on GitHub (2026-12-17); queues nothing
         import card3d
         return {"ok": True, "selftest": card3d.selftest()}
@@ -441,6 +491,10 @@ def queue(results):
                 lst = ideas.setdefault("rulings_used", [])
                 if ist["bank_id"] not in lst:
                     lst.append(ist["bank_id"])
+            if r["kind"] == "quiz" and ist.get("quiz"):
+                lst = ideas.setdefault("quiz_used", {}).setdefault(g, [])
+                if not any(u.get("at") == ist["quiz"]["at"] for u in lst):
+                    lst.append(ist["quiz"])
             s.setdefault("built", []).append({"at": r["item"]["at"], "label": r["label"], "asset": r["asset"], "voice": r["voice"] or "text-only",
                                               "made": r.get("made") or {}, "first": r["item"]["caption"].split("\n")[0].strip()})
             for b, v in (r.get("made") or {}).items():
@@ -486,6 +540,15 @@ def rulings_bank():
     return {"weeks_left": weeks, "detail": ", ".join(f"{k}: {v}" for k, v in left.items())}
 
 
+def quiz_bank():
+    """Saturdays the quiz cards still cover (weekly/quiz/bank.py); the watchdog warns when under 4."""
+    sys.path.insert(0, os.path.join(HERE, "quiz"))
+    import bank
+    used = load(STATE_REL, {}).get("ideas", {}).get("quiz_used", {})
+    left = {g: len({r[0] for r in bank.R3[g]} - {u.get("r3") for u in used.get(g, [])}) for g in ("ygo", "op")}
+    return {"weeks_left": min(left.values()), "detail": ", ".join(f"{k}: {v}" for k, v in left.items())}
+
+
 def report(monday=None, results=None):
     """data/weekly_build.json for the watchdog: when the build last ran and which reel that should be made by now is still missing."""
     monday_d, missing = plan(monday)
@@ -495,6 +558,7 @@ def report(monday=None, results=None):
     if not missing:
         status["last_ok"] = status["last_run"]
     status["rulings_bank"] = rulings_bank()
+    status["quiz_bank"] = quiz_bank()
     # owner, 2026-12-25: "Do not skip ... if there is a list that you cannot find, notify me through Discord. I will find it for you":
     # the next One Piece starters in order that have no card counts (Limitless or state.json op_counts), told by the watchdog days ahead
     try:

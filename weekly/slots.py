@@ -22,20 +22,22 @@ WEEK_FROM = "2026-12-27"       # the first day of the new week plan (Sun Dec 27 
 WEEK = [(0, "18:00", "top10", "ygo"), (0, "18:30", "top10", "op"),
         (2, "18:00", "rulings", "ygo"), (2, "18:30", "rulings", "op"),
         (3, "18:00", "cheap", "ygo"), (3, "18:30", "cheap", "op"),
+        (5, "19:00", "quiz", "ygo"), (5, "19:30", "quiz", "op"),  # Saturday Quiz (owner, 2026-12-25), made after 3 PM with that day's prices
         (6, "14:00", "ygo-starter", "ygo"), (6, "14:30", "op-starter", "op")]
+QUIZ_FROM = "2026-12-26"       # the quiz started one day before the rest of the week plan
 WEEK_A = dt.date(2026, 12, 21)  # week A: One Piece gets Holos, Yu-Gi-Oh! gets After Launch; week B the other way round
 STARTS = {"top10": "top 10 decks", "rulings": "rulings", "holos": "holos under $5", "after-launch": "after launch",
-          "ygo-starter": "deck list", "op-starter": "deck list"}  # how the label of the queued reel starts
+          "ygo-starter": "deck list", "op-starter": "deck list", "quiz": "quiz"}  # how the label of the queued reel starts
 
 
 def slots_on(day):
     """The reels of one date: [("YYYY-MM-DD HH:MM", kind, game)]."""
-    if day.isoformat() < WEEK_FROM:
+    if day.isoformat() < min(WEEK_FROM, QUIZ_FROM):
         return []
     week_a = ((day - dt.timedelta(days=day.weekday())) - WEEK_A).days % 14 == 0
     out = []
     for wd, hm, kind, game in WEEK:
-        if wd == day.weekday():
+        if wd == day.weekday() and day.isoformat() >= (QUIZ_FROM if kind == "quiz" else WEEK_FROM):
             if kind == "cheap":
                 kind = "holos" if (game == "op") == week_a else "after-launch"
             out.append(("%s %s" % (day.isoformat(), hm), kind, game))
@@ -51,10 +53,12 @@ def at(date, hm):
     return "19:00" if hm == "07:00" and FIRST <= date <= LAST else hm
 
 
-def build_from(when):
+def build_from(when, kind=""):
     """When the reel for this slot is made (owner, 2026-12-24: "Monday morning, you will build Monday's reels, and then Tuesday you
     will build Tuesday ... I don't want to have a lot to fix when something goes wrong"): from 6 AM New York on its own day, so a
     failed try can run again before it posts. A morning slot (7 AM) can't be made that same morning: from 6 PM the evening before."""
+    if kind == "quiz":  # shows prices: only with that day's own (they land about 3:05 PM New York, 4:05 PM in summer)
+        return when.replace(hour=15, minute=5)
     if REELS_MADE == "week":
         return (when - dt.timedelta(days=when.weekday() + 3)).replace(hour=8, minute=0)
     if when.hour >= 12:

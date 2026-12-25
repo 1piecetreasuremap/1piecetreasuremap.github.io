@@ -142,7 +142,7 @@ def problems(now):
         date = day.strftime("%Y-%m-%d")
         for at, kind, game in slot_times.slots_on(day.date()):  # the week plan lives in weekly/slots.py (2026-12-24)
             left = (datetime.strptime(at, "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo) - now).total_seconds() / 3600
-            if -12 < left <= 5 and not slot_times.filled(reels, at, kind):
+            if -12 < left <= (2.2 if kind == "quiz" else 5) and not slot_times.filled(reels, at, kind):
                 found.append(("slot-%s-%s" % (at.replace(" ", "-"), game), "today's reel is not made yet: %s, %s (%s)%s" % (
                     slot_times.STARTS[kind].title(), {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}[game], at, _build_why())))
     return found
@@ -157,6 +157,10 @@ def _weekly_build(now, reels):
     if bank and bank.get("weeks_left", 99) < 4:
         found.append(("rulings-bank-" + now.strftime("%Y-%m-%d"), "the rulings bank has only %s week(s) left (%s): "
                       "the daily Claude cloud timer 'Treasure Map: refill rulings bank' (3 AM) did not refill it: tell the Social Agent \"fill the rulings bank\"" % (bank.get("weeks_left"), bank.get("detail", ""))))
+    bank = _read("weekly_build.json").get("quiz_bank") or {}  # Saturday Quiz cards (2026-12-25)
+    if bank and bank.get("weeks_left", 99) < 4:
+        found.append(("quiz-bank-" + now.strftime("%Y-%m-%d"), "the Saturday quiz has cards for only %s more week(s) (%s): tell the Social Agent \"fill the quiz bank\""
+                      % (bank.get("weeks_left"), bank.get("detail", ""))))
     # Starter Decks go strictly in order, never skipped (owner, 2026-12-25): a coming One Piece starter with no card list = ask the owner
     for code in _read("weekly_build.json").get("op_lists_needed", []) or []:
         found.append(("op-list-" + code, "Starter Decks: I can't find the card list (how many of each card) for One Piece %s. "

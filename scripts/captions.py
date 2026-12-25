@@ -48,7 +48,7 @@ def kind_tag(text, game, label=""):
     ygo = game == "ygo"
     for words, tag in ((r"market watch", "yugiohmarketwatch" if ygo else "tcgprices"), (r"ruling|read it again", "yugiohrulings" if ygo else "optcgrulings"),
                        (r"deck list|top \d+ decks", "yugiohdeck" if ygo else "optcgdecklist"), (r"pack opening|card flip", "packopening"),
-                       (r"mail day", "mailday"), (r"weekend events", "optcgevents"), (r"revealed|set tracker|new .* product", "yugiohocg" if ygo else "onepiececards"),
+                       (r"^quiz:", "cardquiz"), (r"mail day", "mailday"), (r"weekend events", "optcgevents"), (r"revealed|set tracker|new .* product", "yugiohocg" if ygo else "onepiececards"),
                        (r"after launch|holos under", "tcgprices")):
         if re.search(words, s):
             return tag
