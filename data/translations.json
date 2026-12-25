@@ -16,5 +16,17 @@
   "line": "Normal Spell Card",
   "stats": "",
   "text": "You can only use each of the (1) and (2) effects of \"Zenet Swt Sth\" once per turn.\n(1) Choose 1 Normal Monster Card in your hand, Deck, field (face-up), or GY, and both players confirm it, then return either 1 \"Zenet\" card you control or 1 card your opponent controls to the hand/Extra Deck. If you confirmed a card in your hand with this effect, you can also return 1 card your opponent controls to the hand.\n(2) You can banish this card from your GY; Special Summon 1 \"Zenet\" monster from your hand or GY."
+ },
+ "ygo:PASO-JP033": {
+  "name": "Diabellstar Saule of the Winter Raven's Forest",
+  "line": "Level 8 · Fire · Illusion/Fusion/Effect",
+  "stats": "ATK 2500  /  DEF 2100",
+  "text": "1 \"Winter Raven\" monster + 1 Spellcaster or Illusion monster\nMust be either Fusion Summoned, or Special Summoned from your Extra Deck by banishing the above cards from your field and/or GY. You can only Special Summon \"Diabellstar Saule of the Winter Raven's Forest\" once per turn.\n(1) If this card is Special Summoned: You can target 1 \"Winter Raven\" monster or 1 Level 7 or 8 monster in your GY; place that monster face-up in your Spell & Trap Zone as a Continuous Spell. Then, if a \"Sinful Spoils\" card is on your field, you can Special Summon that placed card."
+ },
+ "ygo:PASO-JP062": {
+  "name": "Poplar of the Winter Raven's Forest",
+  "line": "Normal Spell Card",
+  "stats": "",
+  "text": "You can only use each of the following effects of \"Poplar of the Winter Raven's Forest\" once per turn.\n(1) Special Summon 1 \"Winter Raven\" monster from your Deck or GY. For the rest of this turn after this card resolves, you cannot Special Summon from the Extra Deck, except Illusion monsters.\n(2) You can banish this card from your GY, then target 1 \"Winter Raven\" monster you control; apply the following effects until the end of your opponent's turn.\n● Once per turn, that monster cannot be destroyed by battle.\n● Your opponent cannot target that monster with card effects."
  }
 }
