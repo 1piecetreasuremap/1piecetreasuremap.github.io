@@ -352,12 +352,11 @@ def run():
     item = items[0]  # one per run keeps the bot inside its 10 minutes
     try:
         vid, title, name, privacy = upload(token, item, state)
-        note = "" if privacy == "public" else ("\n🔒 **Unlisted.** Ready? Open https://studio.youtube.com/video/%s/edit → Visibility → Public → Save" % vid
-                                               if privacy == PRIVACY else " · ⚠️ YouTube made it **%s** (the app is waiting for YouTube's API review): "
-                                               "please switch it to Public in YouTube Studio" % privacy)
-        bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
-            "content": "▶️ **On YouTube** · %s%s\nhttps://youtu.be/%s%s" % (title, " · playlist: " + name if name else "", vid, note),
-            "allowed_mentions": {"parse": []}})
+        # no message and no link after a normal upload (owner, 2026-12-24: "I don't want to receive any link to YouTube")
+        if privacy not in ("public", PRIVACY):
+            bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
+                "content": "⚠️ YouTube made \"%s\" **%s** instead of %s. Tell the Social Agent in Claude." % (title, privacy, PRIVACY),
+                "allowed_mentions": {"parse": []}})
         print("YouTube: uploaded %s" % item["key"])
     except Exception as error:
         tries = state.setdefault("tries", {})

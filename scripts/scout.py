@@ -324,6 +324,8 @@ def weekly_note(now_ny):
     import approved_ideas
     import bot
     import social
+    # no YouTube links on Discord (owner, 2026-12-24); they stay in scout.md
+    ideas = re.sub(r"[ \t]*(?:Proof:[ \t]*)?<?https?://(?:[\w-]+\.)*(?:youtube\.com|youtu\.be)/[^\s)>]*>?", "", ideas)
     text = ("🔭 **Scout: top 3 ideas this week** (tap Make and you get a sample first; nothing posts until you say Use it)\n" + ideas)[:1900]
     bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
         "content": text, "components": approved_ideas.scout_buttons(text, now_ny),
