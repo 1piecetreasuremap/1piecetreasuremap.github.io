@@ -561,7 +561,8 @@
   "ig_url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/combo-ars-magna-long-2026-12-25.mp4",
   "done": {
    "ig": true,
-   "th": true
+   "th": true,
+   "kit": true
   },
   "thumb": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/ars-magna-elfnote-thumb-2026-12-25.jpg",
   "hold_msg": "1585852649310392320",
