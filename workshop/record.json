@@ -1,0 +1,91 @@
+[
+ {
+  "week": "2026-12-21",
+  "at": "2026-12-25 18:09",
+  "updater": {
+   "checked": 14,
+   "newer": [
+    {
+     "n": "piper-tts",
+     "used": "1.9.0",
+     "latest": "1.9.2",
+     "what": "backup voice"
+    },
+    {
+     "n": "torch",
+     "used": "2.15.0",
+     "latest": "2.16.0",
+     "what": "voice engine"
+    },
+    {
+     "n": "@remotion/cli",
+     "used": "4.0.548 / 4.0.544",
+     "latest": "4.0.551",
+     "what": "video maker"
+    },
+    {
+     "n": "remotion",
+     "used": "4.0.548 / 4.0.544",
+     "latest": "4.0.551",
+     "what": "video maker"
+    },
+    {
+     "n": "@remotion/google-fonts",
+     "used": "4.0.544",
+     "latest": "4.0.551",
+     "what": "video fonts"
+    },
+    {
+     "n": "@remotion/three",
+     "used": "4.0.544",
+     "latest": "4.0.551",
+     "what": "3D in videos"
+    },
+    {
+     "n": "react",
+     "used": "19.1.0",
+     "latest": "19.3.1",
+     "what": "video building blocks"
+    },
+    {
+     "n": "react-dom",
+     "used": "19.1.0",
+     "latest": "19.3.1",
+     "what": "video building blocks"
+    },
+    {
+     "n": "three",
+     "used": "0.187.0",
+     "latest": "0.188.0",
+     "what": "3D cards"
+    }
+   ]
+  },
+  "seeker": [
+   {
+    "name": "lymvista/DeskDive",
+    "url": "https://github.com/lymvista/DeskDive",
+    "about": "Native Rust alternative to OpenAI Skydive (= 21 MiB) for Linux, macOS & Windows. 6 ms capture, instant takeover, zero telemetry, any model +",
+    "stars": 6353,
+    "gain": null,
+    "licence": "Apache-2.0"
+   },
+   {
+    "name": "heydamir/unslop",
+    "url": "https://github.com/heydamir/unslop",
+    "about": "A Claude skill that turns vibecoded, AI-looking UI into a designed interface",
+    "stars": 33811,
+    "gain": null,
+    "licence": "CC-BY-4.0"
+   },
+   {
+    "name": "erkamyaman/rust-anything",
+    "url": "https://github.com/erkamyaman/rust-anything",
+    "about": "Rewrite your app in Rust, piece by piece, checked against the original at every step. Works with TypeScript, JavaScript, Python, Go, Ruby, J",
+    "stars": 18379,
+    "gain": null,
+    "licence": "MIT"
+   }
+  ]
+ }
+]
