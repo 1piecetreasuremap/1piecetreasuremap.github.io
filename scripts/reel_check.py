@@ -23,6 +23,7 @@ BLACK_MAX, FROZEN_MAX = 2.0, 8.0  # seconds
 QUIET_DB = -45.0
 PICTURE_MIN = 0.72               # how alike the card in the video and its own picture must be (1 = same). 15 real reels: right 0.78-0.99, wrong up to 0.67
 TOMB_BOX = (68, 65, 200, 290)     # the same for the Yu-Gi-Oh! Tomb look (reel/tomb, 2026-12-24)
+SEA_BOX = (49, 69, 197, 275)      # the same for the One Piece Sea Map look (reel/seamap, 2026-12-24)
 BOX = (62, 115, 188, 292)        # where the big card stands in a Market Watch slide (render.mjs template), at 270x480
 
 
@@ -191,7 +192,7 @@ def score_cards(moves, frames, notes, get=_get, boxes=None):
 
 def _pictures(moves, frames, game, notes):
     out = []
-    for pid, (score, raw, m) in score_cards(moves, frames, notes, boxes=(BOX, TOMB_BOX) if game == "ygo" else None).items():
+    for pid, (score, raw, m) in score_cards(moves, frames, notes, boxes=(BOX, TOMB_BOX if game == "ygo" else SEA_BOX)).items():
         name = m.get("name", "?")[:50]
         if _is_back(io.BytesIO(raw), game):
             out.append({"kind": "picture", "what": "%s: shows a card back" % name, "pid": pid})

@@ -108,7 +108,7 @@ if (game === 'Yu-Gi-Oh!' && process.env.TOMB !== '0') {
   try {
     await getVoices();
     const raw = path.join(RUN, 'tomb-raw.mp4');
-    execFileSync(PY, [path.join(ROOT, 'tomb/make.py'), path.resolve(inputPath), raw], {stdio: 'inherit', timeout: 41 * 60 * 1000, env: {...process.env, VOICES: VOICES + '/'}});
+    execFileSync(PY, [path.join(ROOT, 'tomb/make.py'), path.resolve(inputPath), raw], {stdio: 'inherit', timeout: 52 * 60 * 1000  /* job limit 60 min since 2026-12-24 (owner: "Yes, raise it"); leaves room to finish and post */, env: {...process.env, VOICES: VOICES + '/'}});
     const loud = finalize(raw, out);
     console.log(`Tomb look: loudness ${loud.lufs} LUFS, true peak ${loud.truePeak} dBTP`);
     fs.mkdirSync(path.dirname(card3dFile), {recursive: true});
@@ -116,7 +116,23 @@ if (game === 'Yu-Gi-Oh!' && process.env.TOMB !== '0') {
     usedVoice = 'am_michael'; tomb = true;
   } catch (e) { console.error('TOMB LOOK FAILED, old look instead:', e.message.split('\n')[0]); }
 }
-if (!tomb) {
+// ---------- One Piece = the Sea Map look (owner, 2026-12-24: "I like the [Sea Map] more" ... "Go ahead") ----------
+// seamap/make.py makes the whole video, same rules as the Tomb; the alarm is "op-seamap". SEA_MAP = false = the old look again.
+const SEA_MAP = true;  // owner, 2026-12-24: "Looks good, go"
+let seamap = false;
+if (game === 'One Piece' && (process.env.SEAMAP || (SEA_MAP ? '1' : '0')) === '1') {
+  try {
+    await getVoices();
+    const raw = path.join(RUN, 'seamap-raw.mp4');
+    execFileSync(PY, [path.join(ROOT, 'seamap/make.py'), path.resolve(inputPath), raw], {stdio: 'inherit', timeout: 52 * 60 * 1000  /* job limit 60 min since 2026-12-24 (owner: "Yes, raise it"); leaves room to finish and post */, env: {...process.env, VOICES: VOICES + '/'}});
+    const loud = finalize(raw, out);
+    console.log(`Sea Map look: loudness ${loud.lufs} LUFS, true peak ${loud.truePeak} dBTP`);
+    fs.mkdirSync(path.dirname(card3dFile), {recursive: true});
+    fs.writeFileSync(card3dFile, JSON.stringify({ok: true, why: '', look: 'seamap'}));
+    usedVoice = 'am_puck'; seamap = true;
+  } catch (e) { console.error('SEA MAP LOOK FAILED, old look instead:', e.message.split('\n')[0]); }
+}
+if (!tomb && !seamap) {
 // ---------- voice: Kokoro (free, local, most natural), Piper as the fallback ----------
 const jobs = lines.map((text, i) => ({text, file: path.join(RUN, `vo-${i}.wav`)}));
 const speakKokoro = async (voice) => {
@@ -311,7 +327,7 @@ execFileSync('npx', ['remotion', 'render', 'src/index.ts', 'MarketWatch', rawOut
 const loud = finalize(rawOut, out);
 console.log(`loudness ${loud.lufs} LUFS, true peak ${loud.truePeak} dBTP`);
 
-if (game === 'Yu-Gi-Oh!') try { fs.writeFileSync(card3dFile, JSON.stringify({...JSON.parse(fs.readFileSync(card3dFile, 'utf8')), look: 'old'})); } catch { /* no 3D status: reel_post.py says so */ }
+if (game === 'Yu-Gi-Oh!' || SEA_MAP) try { fs.writeFileSync(card3dFile, JSON.stringify({...JSON.parse(fs.readFileSync(card3dFile, 'utf8')), look: 'old'})); } catch { /* no 3D status: reel_post.py says so */ }
 }  // end of the old look
 
 // ---------- caption next to the video (same name, .txt) for the posting step ----------
