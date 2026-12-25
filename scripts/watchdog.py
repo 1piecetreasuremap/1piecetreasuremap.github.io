@@ -405,6 +405,12 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("team-boss", "the Draw Phase boss on Discord isn't working (Cloudflare team-boss)"))
     elif boss.get("stuck"):
         found.append(("team-boss-stuck", "a job you started with the Draw Phase boss hasn't been finished for hours"))
+    # 3c5b. Gear Captain, the Workshop's weekly tools report in #gear-captain (owner, 2026-12-25: step 2 "Go ahead")
+    if boss.get("name") == "team-boss":
+        if not 0 <= boss.get("gear_days", -1) <= 8:
+            found.append(("gear-captain", "Gear Captain's weekly Workshop report in #gear-captain is late (Cloudflare team-boss)"))
+        elif boss.get("gear_error"):
+            found.append(("gear-captain-error", "Gear Captain hit a problem: %s" % str(boss["gear_error"])[:120]))
     # 3c6. Same post live twice (2026-12-22: the Raise Moon card went out at 9:09 and 9:12 AM and nobody was told).
     # Reads the live accounts, not the bot's own notes, so a repeat shows even when the notes were lost. Reels too.
     for where, name, user, key in (("ig", "Instagram", "META_IG_ID", "META_PAGE_TOKEN"), ("th", "Threads", "THREADS_ID", "THREADS_TOKEN")):
