@@ -1,0 +1,161 @@
+{
+ "id": "op-ruling-07",
+ "series": "rulings",
+ "game": "op",
+ "topic": "Activating an Event's [Trigger] is not activating an Event, so Crocodile Leader OP01-062 draws nothing (Bandai OP01 card Q&A, OP01-062; CR 8-5-2)",
+ "sources": [
+  {
+   "name": "ONE PIECE CARD GAME official card Q&A, ROMANCE DAWN [OP01] (Bandai)",
+   "url": "https://en.onepiece-cardgame.com/pdf/qa_op01.pdf",
+   "section": "OP01-062 Crocodile: [Trigger] of an Event"
+  },
+  {
+   "name": "ONE PIECE CARD GAME Comprehensive Rules v1.2.2 (Bandai, updated Dec 24, 2026)",
+   "url": "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf",
+   "section": "8-5-2 Card activation, 10-1-5-1 [Trigger]"
+  }
+ ],
+ "checked": "2026-12-25",
+ "title": "One Piece Crocodile Trigger Gets No Draw",
+ "episode": {
+  "comp": "Beats",
+  "chip": "ONE PIECE RULINGS",
+  "tag": "OFFICIAL Q&A",
+  "source": "Source: Bandai OP01 card Q&A",
+  "credit": "Rules: Bandai OP01 card Q&A and Comprehensive Rules v1.2.2",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@op:OP01-062",
+    "color": "#2a8cff",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "EVENT",
+     "TRIGGERED",
+     "NO DRAW"
+    ],
+    "cards": [
+     "@op:OP01-062"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@op:OP01-062",
+    "color": "#2a8cff",
+    "card": "@op:OP01-062",
+    "label": "Crocodile · OP01-062",
+    "chips": [
+     {
+      "t": "LEADER",
+      "c": "#ffd23f"
+     },
+     {
+      "t": "[DON!! x1]",
+      "c": "#fff"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@op:OP01-062",
+    "color": "#ffd23f",
+    "n": "THE MISTAKE",
+    "title": "DRAWING OFF A TRIGGER",
+    "cards": [
+     "@op:OP01-062"
+    ],
+    "wrong": "Drawing with Crocodile when an Event's [Trigger] activates",
+    "right": "Activating a [Trigger] is not the same as activating an Event.",
+    "source": "Bandai OP01 card Q&A · OP01-062 · CR 8-5-2",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@op:OP01-062",
+    "color": "#19d36b",
+    "n": "THE RULE",
+    "title": "EVENTS FROM YOUR HAND",
+    "cards": [
+     "@op:OP01-062"
+    ],
+    "wrong": "Counting any Event effect as activating an Event",
+    "right": "Card activation means using an Event card from your hand.",
+    "source": "Bandai Comprehensive Rules v1.2.2 · 8-5-2",
+    "min": 250
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@op:OP01-062",
+    "color": "#2a8cff",
+    "title": "CROCODILE LEADER",
+    "rows": [
+     {
+      "img": "@op:OP01-062",
+      "big": "Event from your hand",
+      "small": "draw works",
+      "color": "#19d36b"
+     },
+     {
+      "img": "@op:OP01-062",
+      "big": "Event [Trigger] from Life",
+      "small": "no draw",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Bandai OP01 card Q&A · OP01-062 · CR 8-5-2",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Your Event Triggers from Life, and Crocodile still draws nothing.",
+    "cue": "big",
+    "need": [
+     "crocodile"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "His Leader effect draws when you activate an Event.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "A Trigger flips up from your Life, not from your hand.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "Bandai's answer: activating a Trigger is not the same as activating an Event.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Activating a card means using an Event card from your hand.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "That's rule eight five two.",
+    "show": "That's rule 8-5-2.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Crocodile only draws for Events you play from your hand.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: One Piece TCG: Why Crocodile Leader Doesn't Draw on a Trigger\n\nYour Event Triggers from Life, and OP01-062 Crocodile still draws nothing.\n\nCrocodile's [DON!! x1] effect draws when you activate an Event. Bandai's official OP01 Q&A: activating a [Trigger] is not the same as activating an Event, so there is no draw. The Comprehensive Rules split card activation (using an Event card from your hand) from effect activation.\n\nSource: ONE PIECE CARD GAME official card Q&A OP01 (Bandai), OP01-062, and Comprehensive Rules v1.2.2, rule 8-5-2.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #onepiecerules"
+}

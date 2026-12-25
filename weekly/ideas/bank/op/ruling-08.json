@@ -1,0 +1,161 @@
+{
+ "id": "op-ruling-08",
+ "series": "rulings",
+ "game": "op",
+ "topic": "Setting your attacked Character active in the Counter Step does not stop the attack, and it can't [Blocker] because the Block Step is over (Paradise Waterfall OP01-057; Bandai OP01 card Q&A; CR 7-1-2, 7-1-3)",
+ "sources": [
+  {
+   "name": "ONE PIECE CARD GAME official card Q&A, ROMANCE DAWN [OP01] (Bandai)",
+   "url": "https://en.onepiece-cardgame.com/pdf/qa_op01.pdf",
+   "section": "OP01-057 Paradise Waterfall: set as active during the Counter Step"
+  },
+  {
+   "name": "ONE PIECE CARD GAME Comprehensive Rules v1.2.2 (Bandai, updated Dec 24, 2026)",
+   "url": "https://en.onepiece-cardgame.com/pdf/rule_comprehensive.pdf",
+   "section": "7-1-2 Block Step, 7-1-3 Counter Step"
+  }
+ ],
+ "checked": "2026-12-25",
+ "title": "One Piece Paradise Waterfall No Late Blocker",
+ "episode": {
+  "comp": "Beats",
+  "chip": "ONE PIECE RULINGS",
+  "tag": "OFFICIAL Q&A",
+  "source": "Source: Bandai OP01 card Q&A",
+  "credit": "Rules: Bandai OP01 card Q&A and Comprehensive Rules v1.2.2",
+  "scenes": [
+   {
+    "id": "hook",
+    "type": "hook",
+    "bg": "@op:OP01-057",
+    "color": "#19d36b",
+    "small": "OFFICIAL RULING",
+    "big": [
+     "ACTIVE",
+     "AGAIN",
+     "STILL HIT"
+    ],
+    "cards": [
+     "@op:OP01-057"
+    ],
+    "min": 150
+   },
+   {
+    "id": "c1",
+    "type": "card",
+    "bg": "@op:OP01-057",
+    "color": "#19d36b",
+    "card": "@op:OP01-057",
+    "label": "Paradise Waterfall · OP01-057",
+    "chips": [
+     {
+      "t": "[COUNTER]",
+      "c": "#ffd23f"
+     },
+     {
+      "t": "EVENT",
+      "c": "#fff"
+     }
+    ],
+    "min": 200
+   },
+   {
+    "id": "r1",
+    "type": "rule",
+    "bg": "@op:OP01-057",
+    "color": "#ffd23f",
+    "n": "MISTAKE 1",
+    "title": "ATTACK CANCELLED",
+    "cards": [
+     "@op:OP01-057"
+    ],
+    "wrong": "Untapping the attacked Character to stop the attack",
+    "right": "The attack goes on. The attack target was already set.",
+    "source": "Bandai OP01 card Q&A · OP01-057 · CR 7-1-2, 7-1-3",
+    "min": 260
+   },
+   {
+    "id": "r2",
+    "type": "rule",
+    "bg": "@op:OP01-057",
+    "color": "#19d36b",
+    "n": "MISTAKE 2",
+    "title": "A LATE BLOCKER",
+    "cards": [
+     "@op:OP01-057"
+    ],
+    "wrong": "Untapping a [Blocker] in the Counter Step to block",
+    "right": "No [Blocker] this battle. The Block Step has already ended.",
+    "source": "Bandai OP01 card Q&A · OP01-057 · CR 7-1-2, 7-1-3",
+    "min": 250
+   },
+   {
+    "id": "recap",
+    "type": "recap",
+    "bg": "@op:OP01-057",
+    "color": "#2a8cff",
+    "title": "PARADISE WATERFALL",
+    "rows": [
+     {
+      "img": "@op:OP01-057",
+      "big": "Target set active",
+      "small": "attack goes on",
+      "color": "#ffd23f"
+     },
+     {
+      "img": "@op:OP01-057",
+      "big": "Blocker set active",
+      "small": "can't block this battle",
+      "color": "#ff3b3b"
+     }
+    ],
+    "note": "Bandai OP01 card Q&A · OP01-057 · CR 7-1-2, 7-1-3",
+    "min": 170
+   }
+  ],
+  "voice": [
+   {
+    "scene": "hook",
+    "say": "Paradise Waterfall stands your Character back up, and the attack still goes on.",
+    "cue": "big",
+    "need": [
+     "paradise waterfall"
+    ]
+   },
+   {
+    "scene": "c1",
+    "say": "It's a Counter that sets up to one of your Characters as active.",
+    "cue": "name"
+   },
+   {
+    "scene": "r1",
+    "say": "Set the attacked Character active, and the attack is not cancelled.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r1",
+    "say": "Bandai says the attack target has already been set.",
+    "cue": "right"
+   },
+   {
+    "scene": "r2",
+    "say": "Set a Blocker active, and it still can't block.",
+    "cue": "wrong",
+    "at": "end"
+   },
+   {
+    "scene": "r2",
+    "say": "The Counter Step comes after the Block Step, rules seven one two and seven one three.",
+    "show": "The Counter Step comes after the Block Step, rules 7-1-2 and 7-1-3.",
+    "cue": "right"
+   },
+   {
+    "scene": "recap",
+    "say": "Paradise Waterfall gives you power, but it can't give you a late block.",
+    "cue": "rows"
+   }
+  ]
+ },
+ "txt": "YouTube title: One Piece TCG: Paradise Waterfall Can't Stop the Attack\n\nOP01-057 Paradise Waterfall stands your Character back up, and the attack still goes on.\n\nBandai's official OP01 Q&A: setting the attacked Character as active does not invalidate the attack, because the attack target has already been set. And a Character set as active with this [Counter] can't activate [Blocker] during that battle, because the Block Step has already ended.\n\nSource: ONE PIECE CARD GAME official card Q&A OP01 (Bandai), OP01-057, and Comprehensive Rules v1.2.2, rules 7-1-2 and 7-1-3.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #onepiecerules"
+}
