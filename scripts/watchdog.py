@@ -245,7 +245,7 @@ def _build_why():
 def _ago(stamp, now):
     """Minutes since an ISO time (UTC or with offset); a huge number when missing or unreadable."""
     try:
-        t = datetime.fromisoformat(str(stamp))
+        t = datetime.fromisoformat(str(stamp).replace("Z", "+00:00"))  # the Mac's older Python can't read Z
         return (now - (t if t.tzinfo else t.replace(tzinfo=ZoneInfo("UTC")))).total_seconds() / 60
     except ValueError:
         return 10 ** 6
