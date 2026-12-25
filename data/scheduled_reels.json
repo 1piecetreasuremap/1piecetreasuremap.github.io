@@ -623,7 +623,8 @@
   "done": {},
   "thumb": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/ars-magna-elfnote-thumb-2026-12-25.jpg",
   "checked": true,
-  "hold": "the video is not upright 9:16 (1920x1080)"
+  "hold": "the video is not upright 9:16 (1920x1080)",
+  "hold_msg": "1585852649310392320"
  },
  {
   "at": "2026-12-25 18:00",
