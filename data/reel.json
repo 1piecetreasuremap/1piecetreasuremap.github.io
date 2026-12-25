@@ -1,84 +1,66 @@
 {
- "made": "2026-12-24",
+ "made": "2026-12-25",
  "input": {
-  "then": "Dec 23",
-  "now": "Dec 24",
+  "then": "Dec 24",
+  "now": "Dec 25",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Haccha",
-    "number": "OP05-049",
-    "percent": 52.80898876404495,
-    "before": 2.67,
-    "now": 4.08,
-    "pid": 530919,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530919_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (OP18 4th Anniversary)",
+    "number": "P-161",
+    "percent": 17.66109785202862,
+    "before": 4.19,
+    "now": 4.93,
+    "pid": 733375,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733375_in_1000x1000.jpg"
    },
    {
-    "name": "Emporio Energy Hormone",
-    "number": "OP05-018",
-    "percent": 24.6318607764391,
-    "before": 7.47,
-    "now": 9.31,
-    "pid": 530898,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530898_in_1000x1000.jpg"
-   },
-   {
-    "name": "Nola",
-    "number": "OP05-108",
-    "percent": 19.82507288629738,
-    "before": 3.43,
-    "now": 4.11,
-    "pid": 530955,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530955_in_1000x1000.jpg"
-   },
-   {
-    "name": "Jinbe",
-    "number": "OP05-066",
-    "percent": 14.089676081059514,
-    "before": 62.67,
-    "now": 71.5,
-    "pid": 530930,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530930_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (118)",
+    "number": "OP18-118",
+    "percent": 12.599681020733653,
+    "before": 6.27,
+    "now": 7.06,
+    "pid": 733015,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733015_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Trafalgar Law (027)",
-    "number": "OP05-027",
-    "percent": -28.75,
-    "before": 200.0,
-    "now": 142.5,
-    "pid": 530904,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530904_in_1000x1000.jpg"
+    "name": "Black Vortex",
+    "number": "OP16-115",
+    "percent": -21.305841924398628,
+    "before": 5.82,
+    "now": 4.58,
+    "pid": 696801,
+    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP16/OP16-115_EN.webp"
    },
    {
-    "name": "Trafalgar Law (CS 26-27 Event Pack)",
-    "number": "P-088",
-    "percent": -25.536992840095472,
-    "before": 37.71,
-    "now": 28.08,
-    "pid": 710262,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/710262_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (Gen Con 2023)",
+    "number": "P-037",
+    "percent": -18.419588202559822,
+    "before": 89.85,
+    "now": 73.3,
+    "pid": 510578,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/510578_in_1000x1000.jpg"
    },
    {
-    "name": "Ms. Wednesday (Full Art)",
-    "number": "ST38-002",
-    "percent": -24.582338902147974,
-    "before": 4.19,
-    "now": 3.16,
-    "pid": 739375,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739375_in_1000x1000.jpg"
+    "name": "Monkey.D.Dragon (Regionals Finalist Card Set 26-27 Vol.2)",
+    "number": "OP07-015",
+    "percent": -18.218318695106642,
+    "before": 39.85,
+    "now": 32.59,
+    "pid": 710733,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/710733_in_1000x1000.jpg"
    },
    {
-    "name": "Hino Bird Zap",
-    "number": "OP05-116",
-    "percent": -23.846153846153843,
-    "before": 16.9,
-    "now": 12.87,
-    "pid": 530962,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/530962_in_1000x1000.jpg"
+    "name": "Van Augur",
+    "number": "OP16-103",
+    "percent": -17.499999999999996,
+    "before": 6.0,
+    "now": 4.95,
+    "pid": 696798,
+    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP16/OP16-103_EN.webp"
    }
   ]
  },
@@ -132,86 +114,86 @@
  ],
  "posted": "2026-12-24",
  "ygo": {
-  "made": "2026-12-24",
+  "made": "2026-12-25",
   "input": {
-   "then": "Dec 23",
-   "now": "Dec 24",
+   "then": "Dec 24",
+   "now": "Dec 25",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Dark Lucius LV8 · 1st Edition",
-     "number": "CDIP-EN011",
-     "percent": 210.2409638554217,
-     "before": 1.66,
-     "now": 5.15,
-     "pid": 25504,
-     "image": "https://images.ygoprodeck.com/images/cards/58206034.jpg"
+     "name": "Convulsion of Nature",
+     "number": "DB2-EN193",
+     "percent": 170.58823529411765,
+     "before": 1.36,
+     "now": 3.68,
+     "pid": 24307,
+     "image": "https://images.ygoprodeck.com/images/cards/62966332.jpg"
     },
     {
-     "name": "Levia-Dragon - Daedalus",
-     "number": "IOC-EN083",
-     "percent": 69.53405017921148,
-     "before": 8.37,
-     "now": 14.19,
-     "pid": 477003,
-     "image": "https://images.ygoprodeck.com/images/cards/37721209.jpg"
+     "name": "Divine Punishment",
+     "number": "OP07-EN010",
+     "percent": 80.16528925619836,
+     "before": 1.21,
+     "now": 2.18,
+     "pid": 164870,
+     "image": "https://images.ygoprodeck.com/images/cards/81066751.jpg"
     },
     {
-     "name": "Jinzo - Returner · 1st Edition",
-     "number": "LED7-EN039",
-     "percent": 63.432835820895505,
-     "before": 1.34,
-     "now": 2.19,
-     "pid": 222815,
-     "image": "https://images.ygoprodeck.com/images/cards/9418534.jpg"
+     "name": "Armityle the Chaos Phantom · 1st Edition",
+     "number": "DUSA-EN099",
+     "percent": 57.75401069518716,
+     "before": 1.87,
+     "now": 2.95,
+     "pid": 129673,
+     "image": "https://images.ygoprodeck.com/images/cards/43378048.jpg"
     },
     {
-     "name": "Arcana Knight Joker · 1st Edition",
-     "number": "LCYW-EN051",
-     "percent": 61.31725417439704,
-     "before": 10.78,
-     "now": 17.39,
-     "pid": 66851,
-     "image": "https://images.ygoprodeck.com/images/cards/6150044.jpg"
+     "name": "Yubel · 1st Edition",
+     "number": "RYMP-EN070",
+     "percent": 42.79835390946502,
+     "before": 2.43,
+     "now": 3.47,
+     "pid": 58011,
+     "image": "https://images.ygoprodeck.com/images/cards/78371393.jpg"
     }
    ],
    "down": [
     {
-     "name": "Dark Magician",
-     "number": "RP01-EN003",
-     "percent": -40.00266684445631,
-     "before": 149.99,
-     "now": 89.99,
-     "pid": 78073,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/78073_in_1000x1000.jpg"
+     "name": "Quickdraw Synchron (Blue)",
+     "number": "DL17-EN008",
+     "percent": -34.70319634703197,
+     "before": 6.57,
+     "now": 4.29,
+     "pid": 80561,
+     "image": "https://images.ygoprodeck.com/images/cards/20932152.jpg"
     },
     {
-     "name": "Left Leg of the Forbidden One",
-     "number": "YGLD-ENA19",
-     "percent": -36.36363636363637,
-     "before": 9.57,
-     "now": 6.09,
-     "pid": 615934,
-     "image": "https://images.ygoprodeck.com/images/cards/44519536.jpg"
+     "name": "Junk Synchron (Green)",
+     "number": "DL12-EN010",
+     "percent": -32.88590604026846,
+     "before": 2.98,
+     "now": 2.0,
+     "pid": 80383,
+     "image": "https://images.ygoprodeck.com/images/cards/63977008.jpg"
     },
     {
-     "name": "Clown Crew Biancaviso (OTS Stamp)",
-     "number": "WI26-EN013",
-     "percent": -34.99742665980442,
-     "before": 19.43,
-     "now": 12.63,
-     "pid": 708843,
-     "image": "https://images.ygoprodeck.com/images/cards/82159583.jpg"
+     "name": "Painful Choice",
+     "number": "SRL-EN049",
+     "percent": -31.3542361574383,
+     "before": 14.99,
+     "now": 10.29,
+     "pid": 478869,
+     "image": "https://images.ygoprodeck.com/images/cards/74191942.jpg"
     },
     {
-     "name": "Damage = Reptile",
-     "number": "TAEV-EN067",
-     "percent": -31.944444444444443,
-     "before": 5.04,
-     "now": 3.43,
-     "pid": 26155,
-     "image": "https://images.ygoprodeck.com/images/cards/44584775.jpg"
+     "name": "Dark Magician Girl",
+     "number": "STP1-EN002",
+     "percent": -30.43478260869565,
+     "before": 5.06,
+     "now": 3.52,
+     "pid": 188972,
+     "image": "https://images.ygoprodeck.com/images/cards/38033121.jpg"
     }
    ]
   },
@@ -253,7 +235,8 @@
     "check": "ok"
    }
   },
-  "ig_by_hand": true
+  "ig_by_hand": true,
+  "made_at": "2026-12-25T20:19:38+00:00"
  },
  "card3d": {
   "ok": true,
@@ -278,5 +261,6 @@
   "2026-12-23": "am_puck",
   "2026-12-24": "af_bella"
  },
- "ig_by_hand": true
+ "ig_by_hand": true,
+ "made_at": "2026-12-25T20:15:12+00:00"
 }
