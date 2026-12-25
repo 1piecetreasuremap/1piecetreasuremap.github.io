@@ -149,10 +149,10 @@ def problems(now):
     return found
 
 
-def _combo_scripts(now, reels, folder=os.path.join(DATA, "..", "weekly", "combos", "scripts")):
+def _combo_scripts(now, reels, folder=None):
     """Meta Decks - Combos (2026-12-25): on Friday the cloud helper writes both scripts (5 AM) and checks them again (7, 9 and 11 AM).
     Missing at 9:45 or unchecked at 11:45 = said early, long before the 6 PM slot, so there is time to make them."""
-    found = []
+    found, folder = [], folder or os.path.join(DATA, "..", "weekly", "combos", "scripts")
     if now.hour * 60 + now.minute < 9 * 60 + 45:
         return found
     for at, kind, game in slot_times.slots_on(now.date()):
