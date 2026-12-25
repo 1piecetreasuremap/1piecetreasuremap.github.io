@@ -10,6 +10,7 @@ import html
 import json
 import os
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -172,6 +173,8 @@ def pending():
             continue
         if item.get("no_youtube") or item.get("label", "").startswith("Duel"):
             continue
+        if item.get("yt_after") and datetime.now(NY).strftime("%Y-%m-%d %H:%M") < item["yt_after"]:
+            continue  # waits for a day with room in YouTube's daily limit (about 5 uploads)
         if item["at"][:10] >= START and item.get("done", {}).get("ig"):
             out.append(dict(item, key=item["url"].rsplit("/", 1)[-1]))
     return [i for i in out if i["key"] not in done]
@@ -198,8 +201,25 @@ def describe(title, caption):
 PRIVACY = "unlisted"  # owner, 2026-12-24: "make it unlisted and I will make it public myself" ("public" = visible at once)
 
 
+def _thumb(token, vid, url):
+    """A long video's own thumbnail (owner, 2026-12-24: "a great thumbnail for the long version")."""
+    with urllib.request.urlopen(url, timeout=60) as r:
+        pic = r.read()
+    req = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=" + vid, data=pic, method="POST",
+                                 headers={"Authorization": "Bearer " + token, "Content-Type": "image/jpeg"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        r.read()
+
+
+def _quota_day():
+    """YouTube's daily limit starts again at midnight Pacific time."""
+    return datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+
+
 def upload(token, item, state):
     topic = _topic(item)
+    if item.get("yt_desc"):  # a long video: its own title, description with chapters, tags and thumbnail (owner, 2026-12-24)
+        return _upload(token, item, state, item["yt_title"], item["yt_desc"], item.get("yt_tags", [])[:30], topic, [], [])
     top, common = niche(token, topic)
     try:  # + title words the niche's winners share now (scout feed, owner 2026-12-21 "let's give it a try")
         import scout
@@ -213,6 +233,10 @@ def upload(token, item, state):
         import captions
         title = captions.yt(title, "ygo" if topic.startswith("yugioh") else "op", item.get("label", ""))
     description, tags = describe(title, item["caption"])
+    return _upload(token, item, state, title, description, tags, topic, common, own)
+
+
+def _upload(token, item, state, title, description, tags, topic, common, own):
     with urllib.request.urlopen(item.get("ig_url") or item["url"], timeout=120) as r:
         video = r.read()
     meta = {"snippet": {"title": title, "description": description[:4900], "tags": tags, "categoryId": "20"},
@@ -227,6 +251,14 @@ def upload(token, item, state):
     with urllib.request.urlopen(put, timeout=300) as r:
         made = json.load(r)
     vid, privacy = made["id"], made.get("status", {}).get("privacyStatus")
+    if item.get("thumb"):
+        try:
+            _thumb(token, vid, item["thumb"])
+        except Exception as error:
+            import bot
+            bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
+                "content": "⚠️ YouTube: the thumbnail for \"%s\" did not go up (%s). Tell the Social Agent in Claude." % (title, type(error).__name__),
+                "allowed_mentions": {"parse": []}})
     name = playlist_for(item)
     if name:  # put there by fix_lists() on the next runs, which also checks it is really in it
         state.setdefault("lists", {})[vid] = name
@@ -345,6 +377,9 @@ def run():
         with open(STATE, "w", encoding="utf-8") as h:
             json.dump(state, h, indent=1, ensure_ascii=False)
         return
+    if state.get("quota_day") == _quota_day():  # YouTube's daily limit is used up: try again after midnight Pacific
+        print("YouTube: daily limit reached, uploads wait until tomorrow")
+        return
     token = _token()
     if not token:
         return
@@ -358,14 +393,25 @@ def run():
                 "content": "⚠️ YouTube made \"%s\" **%s** instead of %s. Tell the Social Agent in Claude." % (title, privacy, PRIVACY),
                 "allowed_mentions": {"parse": []}})
         print("YouTube: uploaded %s" % item["key"])
+    except urllib.error.HTTPError as error:
+        body = error.read().decode("utf-8", "replace")
+        if error.code == 403 and "quota" in body.lower():  # not the video's fault: never counted as a failed try
+            state["quota_day"] = _quota_day()
+            print("YouTube: daily limit reached")
+        else:
+            _failed(bot, state, item, error)
     except Exception as error:
-        tries = state.setdefault("tries", {})
-        tries[item["key"]] = tries.get(item["key"], 0) + 1
-        if tries[item["key"]] >= 3:
-            state.setdefault("uploaded", {})[item["key"]] = "failed"
-            bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
-                "content": "⚠️ YouTube: \"%s\" failed 3 times (%s). Tell the Social Agent in Claude." % (item.get("label", item["key"]), type(error).__name__),
-                "allowed_mentions": {"parse": []}})
-        print("YouTube: %s" % type(error).__name__)
+        _failed(bot, state, item, error)
     with open(STATE, "w", encoding="utf-8") as h:
         json.dump(state, h, indent=1, ensure_ascii=False)
+
+
+def _failed(bot, state, item, error):
+    tries = state.setdefault("tries", {})
+    tries[item["key"]] = tries.get(item["key"], 0) + 1
+    if tries[item["key"]] >= 3:
+        state.setdefault("uploaded", {})[item["key"]] = "failed"
+        bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
+            "content": "⚠️ YouTube: \"%s\" failed 3 times (%s). Tell the Social Agent in Claude." % (item.get("label", item["key"]), type(error).__name__),
+            "allowed_mentions": {"parse": []}})
+    print("YouTube: %s" % type(error).__name__)

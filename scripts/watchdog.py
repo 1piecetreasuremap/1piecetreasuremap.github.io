@@ -272,9 +272,11 @@ def _more(now, today, hm, reels, tt_start):
             waiting = []
             found.append(("youtube-check", "the YouTube check couldn't run (%s)" % type(error).__name__))
         for item in waiting:
+            if _read("youtube.json").get("quota_day") == youtube._quota_day():
+                continue  # YouTube's daily limit is used up: they go after midnight Pacific by themselves
             if "at" in item:
                 try:
-                    late = (now - datetime.strptime(item["at"], "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
+                    late = (now - datetime.strptime(max(item["at"], item.get("yt_after", "")), "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
                 except ValueError:
                     continue
                 overdue = late >= 180
