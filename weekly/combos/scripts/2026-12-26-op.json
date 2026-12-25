@@ -1152,7 +1152,7 @@
    },
    {
     "s": "d10",
-    "text": "Just play Alvida second. If she comes first, nobody else can come after her.",
+    "text": "Just play Alvida second. After her effect brings out one more character, you can't play any others that turn.",
     "spot": "ALV",
     "label": "ALVIDA GOES LAST",
     "view": "solo",
@@ -1441,7 +1441,7 @@
  "texts": {
   "long": {
    "title": "Blue Buggy Game Plan: 39 Cost of Characters for 19 DON!!",
-   "ig": "Blue Buggy never pays full price. 🤡\n\nThe game plan going first: search on 1 and 3, Alvida into Crocodile & Mihawk on 5, Dracule Mihawk on 7, then the 4-cost Buggy into Mohji & Cabaji and the 12,000 power Buggy on 9.\n\nPlus the line on Alvida that stops a third character, and why you count to five before the big Buggy.\n\n#onepiecetcg #onepiececardgame #optcg #buggy #crossguild",
+   "ig": "A 9-cost, a 10-cost, 5 DON!! each: that's the Blue Buggy leader. 🤡\n\nThe game plan going first: search on 1 and 3, Alvida into Crocodile & Mihawk on 5, Dracule Mihawk on 7, then the 4-cost Buggy into Mohji & Cabaji and the 12,000 power Buggy on 9.\n\nPlus the line on Alvida that stops a third character, and why you count to five before the big Buggy.\n\n#onepiecetcg #onepiececardgame #optcg #buggy #crossguild",
    "th": "Blue Buggy going first, turn by turn. The leader has no once per turn, so at 10 DON!! you can use it twice, as long as Alvida goes last.\n\n#onepiecetcg",
    "x": "Blue Buggy, turn by turn 🤡\n\n1 DON!! Mr.3\n3 Cross Guild\n5 Alvida + Crocodile & Mihawk\n7 Dracule Mihawk\n9 Mohji & Cabaji + 12,000 power Buggy\n\n#OnePieceTCG #OPTCG",
    "tt": "Blue Buggy game plan going first: five big characters on the board by the 9 DON!! turn, and what Alvida locks you out of 🤡 #onepiecetcg #optcg #onepiececardgame #buggy #crossguild",
@@ -1486,8 +1486,8 @@
   }
  },
  "judge": {
-  "ok": false,
-  "notes": "The turns with 3, 7 and 9 DON!! were rewritten in the second check (two cards were in no list of facts.json), so the new steps still need a fresh pair of eyes."
+  "ok": true,
+  "notes": "Checked every card text, the line move by move (cards in hand, DON!! per turn, field spots, costs, 5 big characters), every card and copy in the 5th place Buggy list of ChinoizeCup #153, the ban list, both ChinoizeCup wins and Peoria 3rd place. Bandai's own Q&A for Alvida (EB05-021) says that Crocodile & Mihawk played by her can't play another character; Bandai's Blue Buggy deck feature shows the same plan for the 10-cost Buggy. Reworded one line about playing Alvida second and the Instagram opener."
  },
  "say": {
   "Mr.": "Mister",
