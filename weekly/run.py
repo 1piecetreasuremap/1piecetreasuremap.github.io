@@ -17,13 +17,8 @@ mp4 to the release "reels" and adds them to data/scheduled_reels.json exactly li
     python3 weekly/run.py report              -> saves data/weekly_build.json (the watchdog reads it)
 DRY_RUN=1: builds and checks everything, uploads nothing, queues nothing, saves nothing (the videos stay in weekly/out/).
 
-Slots (owner's schedule, rules.md): Mon 7 AM YGO starter · Mon 2 PM Top 10 Decks (One Piece on week A = Mondays
-Dec 21 2026, Jan 4 2027, every 2 weeks) · Tue 2 PM YGO meta · Wed 7 AM OP starter · Thu 2 PM OP meta ·
-Fri 7 AM YGO starter · Sat 7 AM OP starter.
-Idea reels (added 2026-12-15; code weekly/ideas/): Tue 7 AM Rulings,
-Fri 2 PM Weekend Events, Sat 2 PM Rulings (the other game), Sun 7 AM Holos Under $5, Sun 2 PM After Launch. Games swap weekly (rules.md):
-week A (Dec 21 2026, Jan 4 2027, ...) = One Piece Top 10 / Weekend / Holos, Yu-Gi-Oh! Tuesday Rulings / After Launch;
-week B = the other way round. Top 10 Yu-Gi-Oh! = topdecks/build_ygo.py (YGOPRODeck, last 2 weeks).
+Slots: weekly/slots.py WEEK (owner, 2026-12-24): Mon Top 10 Decks, Wed Rulings, Thu Holos / After Launch, Sun starter decks,
+both games each time. Top 10 Yu-Gi-Oh! = topdecks/build_ygo.py (YGOPRODeck, last 2 weeks).
 Rulings (one name since 2026-12-24, both games every week) come from the researched bank weekly/ideas/bank/<game>/ (rulings sub-agent fills it);
 report() counts the weeks left so the watchdog warns 4 weeks before it runs out.
 Rules kept: a reel that fails the card picture check is never queued (the slot stays empty and the watchdog says so);
@@ -51,13 +46,7 @@ from common import (NY, REPO, VOICES, api, gender, get, last_gender, now_ny, pus
 SITE = os.path.dirname(HERE)
 DRY = os.environ.get("DRY_RUN") == "1"
 PY = os.environ.get("PY") or sys.executable
-WEEK_A = dt.date(2026, 12, 21)        # Top 10 Decks: One Piece on week A, Yu-Gi-Oh! on week B (games swap weekly)
-SLOTS = [  # (weekday, time, kind)
-    (0, "07:00", "ygo-starter"), (0, "14:00", "top10"), (1, "07:00", "rulings"), (1, "14:00", "ygo-meta"), (2, "07:00", "op-starter"),
-    (3, "14:00", "op-meta"), (4, "07:00", "ygo-starter"), (4, "14:00", "weekend"), (5, "07:00", "op-starter"), (5, "14:00", "rulings"),
-    (6, "07:00", "holos"), (6, "14:00", "after-launch")]
 GAME = {"ygo-starter": "ygo", "ygo-meta": "ygo", "op-starter": "op", "op-meta": "op"}
-WEEK_A_GAME = {"top10": "op", "weekend": "op", "holos": "op", "rulings": "ygo", "after-launch": "ygo"}
 IDEAS = {  # kind -> (series name = label start, series script, asset stem)
     "rulings": ("Rulings", "rulings.py", "rulings"),
     "weekend": ("Weekend Events", "weekend.py", "weekend"), "holos": ("Holos Under $5", "holos.py", "holos-under-5"),
@@ -65,15 +54,6 @@ IDEAS = {  # kind -> (series name = label start, series script, asset stem)
 GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
 
 
-def game_of(kind, monday, weekday=0):
-    """Deck Lists have fixed games; the weekly idea slots swap games every week (week A = Dec 21 2026).
-    Rulings: Tuesday one game, Saturday the other, so both games get one every week (owner, 2026-12-24)."""
-    if kind in GAME:
-        return GAME[kind]
-    g = WEEK_A_GAME[kind]
-    if kind == "rulings" and weekday == 5:
-        g = "ygo" if g == "op" else "op"
-    return g if (monday - WEEK_A).days % 14 == 0 else ("ygo" if g == "op" else "op")
 STATE_REL, QUEUE_REL, LOG_REL, STATUS_REL = "weekly/state.json", "data/scheduled_reels.json", "weekly/voice_log.md", "data/weekly_build.json"
 
 
@@ -98,9 +78,7 @@ def days_to_build(week=None):
     return [today + dt.timedelta(days=n) for n in range(11 if slot_times.REELS_MADE == "week" else 2)]
 
 
-def filled(queue, at, kind):
-    want = "top 10 decks" if kind == "top10" else IDEAS[kind][0].lower() if kind in IDEAS else "deck list"
-    return any(i.get("at") == at and i.get("label", "").lower().startswith(want) for i in queue)
+filled = slot_times.filled
 
 
 def catalogs():
@@ -147,16 +125,15 @@ def plan(week=None):
     queue = load(QUEUE_REL, [])
     state = load(STATE_REL, {})
     log = load(LOG_REL, "")
-    jobs, cats, skipped_now = [], None, {}
+    jobs, cats = [], None
     taken = {"ygo": [], "op": []}
-    for day, hm, kind in [(d, hm, kind) for d in days for wd, hm, kind in SLOTS if wd == d.weekday()]:
-        at = f"{day.isoformat()} {slot_times.at(day.isoformat(), hm)}"  # 7 AM slots at 7 PM during the test
+    for day, at, kind, game in [(d,) + s for d in days for s in slot_times.slots_on(d)]:
         if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(hours=2):
             continue
         if not week and now_ny() < slot_times.build_from(dt.datetime.fromisoformat(at).replace(tzinfo=NY)):
             continue  # not its day yet
-        job = {"id": f"{day.isoformat()}-{kind}", "at": at, "date": day.isoformat(), "kind": kind,
-               "game": game_of(kind, day - dt.timedelta(days=day.weekday()), day.weekday())}
+        job = {"id": f"{day.isoformat()}-{kind}" + ("" if kind in GAME else "-" + game), "at": at, "date": day.isoformat(),
+               "kind": kind, "game": game}
         if kind == "top10":
             # the ranking counts the 7 days up to Monday: build it from Sunday (NY) on, so the weekend's events count
             if now_ny().date() < day - dt.timedelta(days=1) and os.environ.get("ONLY", "").find("top10") < 0:
@@ -165,15 +142,15 @@ def plan(week=None):
         if kind.endswith("starter"):
             cats = cats or catalogs()
             g = GAME[kind]
-            done = set(state.get("starters", {}).get(g, {}).get("done", [])) | set(state.get("starters", {}).get(g, {}).get("skipped", []))
+            done = set(state.get("starters", {}).get(g, {}).get("done", []))
             nxt = None
             for c in cats[g]:
                 if c in done or c in taken[g]:
                     continue
                 if g == "op" and not op_has_list(c, state):
-                    skipped_now.setdefault(g, []).append(c)
-                    print(f"{c}: no checkable decklist (Limitless none, op_counts none): skipped", file=sys.stderr)
-                    continue
+                    # owner, 2026-12-24: NEVER skip one ("you're just skipping sets but by your own"): build() says which list is missing,
+                    # the watchdog tells, and the counts go into state.json op_counts
+                    print(f"{c}: no checkable decklist yet (Limitless none, op_counts none)", file=sys.stderr)
                 nxt = c
                 break
             if not nxt:
@@ -182,14 +159,6 @@ def plan(week=None):
             taken[g].append(nxt)
             job["code"] = nxt
         jobs.append(job)
-    if skipped_now and not DRY and os.environ.get("GITHUB_ACTIONS"):
-        def sk(old):
-            s = json.loads(old) if old else {}
-            for g, codes in skipped_now.items():
-                lst = s.setdefault("starters", {}).setdefault(g, {}).setdefault("skipped", [])
-                lst += [c for c in codes if c not in lst]
-            return json.dumps(s, indent=1, ensure_ascii=False) + "\n"
-        push_files({STATE_REL: sk}, "Weekly build: starters with no checkable decklist skipped")
     # voices: female one time, male the next (owner 2026-12-13), random within the gender, in posting order
     g = last_gender(log)
     rng = random.Random(days[0].isoformat())

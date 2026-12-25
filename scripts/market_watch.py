@@ -95,14 +95,43 @@ def card(m, names):
     return e
 
 
+OP_WAIT = 25  # minutes after the prices land (~3:05 PM): the next bot run (every 10 min) makes the photos, out ~3:35 PM
+
+
 def op_waits(stamp):
-    """Owner, 2026-12-11: each game's carousel and reel are a pair, but One Piece never waits for Yu-Gi-Oh! posts.
-    One Piece simply starts 45 min after the prices land, so the two pairs do not mix. Only the clock decides."""
+    """Owner, 2026-12-24: One Piece photos 15 min after the Yu-Gi-Oh! ones (3:20 and 3:35 PM; was 45 min after the prices).
+    Only the clock decides, One Piece never waits for the Yu-Gi-Oh! post itself."""
     try:
         landed = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")
     except ValueError:
         return False
-    return (datetime.now(timezone.utc) - landed).total_seconds() / 60 < 45
+    return (datetime.now(timezone.utc) - landed).total_seconds() / 60 < OP_WAIT
+
+
+def reel_early(state, stamp):
+    """The One Piece reel is made as soon as the prices land, before its photos (owner, 2026-12-24). Same moves as the photos.
+    Any trouble here = the reel simply starts with the photos, as before."""
+    try:
+        import reel_post
+        nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
+        now = reel_post._load()
+        if now.get("made") == datetime.now(NY).strftime("%Y-%m-%d") and (now.get("input") or {}).get("now") == nice(stamp[:10]):
+            return
+        prices, names = today_prices()
+        if len(prices) < 500 or not state["prices"]:
+            return
+        up, down = movers(state["prices"], prices)
+        if up or down:
+            reel_post.remember(*rows(up, down, names), nice(state["updated"][:10]), nice(stamp[:10]))
+            print("Market watch: One Piece reel moves saved, the reel can start.")
+    except Exception as error:
+        print("Market watch: early One Piece reel skipped (%s)." % type(error).__name__)
+
+
+def rows(up, down, names):
+    row = lambda m: dict(zip(("name", "number"), names.get(int(m[4].rstrip("f")), ("Unknown product", ""))),
+                         percent=m[0], before=m[2], now=m[3], pid=int(m[4].rstrip("f")))
+    return social.with_images([row(m) for m in up]), social.with_images([row(m) for m in down])
 
 
 def maybe_post():
@@ -111,7 +140,8 @@ def maybe_post():
     if not state["channel"] or stamp == state["updated"]:
         return
     if op_waits(stamp):
-        print("Market watch: One Piece starts 45 min after the prices land.")
+        reel_early(state, stamp)
+        print("Market watch: the One Piece photos start %d min after the prices land." % OP_WAIT)
         return
     prices, names = today_prices()
     if len(prices) < 500:
@@ -159,10 +189,8 @@ def weekly(state, prices, names, stamp):
 
 def to_socials(up, down, names, then, day):
     """The same moves as the Discord post, as a carousel for Instagram, Facebook and Threads."""
-    row = lambda m: dict(zip(("name", "number"), names.get(int(m[4].rstrip("f")), ("Unknown product", ""))),
-                         percent=m[0], before=m[2], now=m[3], pid=int(m[4].rstrip("f")))
     nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
-    ups, downs = social.with_images([row(m) for m in up]), social.with_images([row(m) for m in down])
+    ups, downs = rows(up, down, names)
     pictures = None
     try:
         pictures = social.queue_market(ups, downs, nice(then), nice(day))

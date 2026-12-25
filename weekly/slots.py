@@ -15,6 +15,37 @@ MARKET_WATCH_IG = "owner"      # "owner" = the owner posts it on Instagram, the 
 FIRST, LAST = "2026-12-25", "2027-01-07"
 
 
+# THE WEEK (owner, 2026-12-24: "Build it, go live"; New York, Monday = 0). The builder (weekly/run.py) and the watchdog both read
+# this list, so they can never differ. Monday = Meta Decks, Wednesday = Rulings, Thursday = Cheap Finds, Sunday = Starter Decks,
+# Yu-Gi-Oh! first, One Piece 30 min later. "cheap" = Holos Under $5 for one game, After Launch for the other, swapped every week.
+WEEK_FROM = "2026-12-28"       # the first day of the new week plan; the reels already made for Dec 25-27 go out as they were
+WEEK = [(0, "18:00", "top10", "ygo"), (0, "18:30", "top10", "op"),
+        (2, "18:00", "rulings", "ygo"), (2, "18:30", "rulings", "op"),
+        (3, "18:00", "cheap", "ygo"), (3, "18:30", "cheap", "op"),
+        (6, "14:00", "ygo-starter", "ygo"), (6, "14:30", "op-starter", "op")]
+WEEK_A = dt.date(2026, 12, 21)  # week A: One Piece gets Holos, Yu-Gi-Oh! gets After Launch; week B the other way round
+STARTS = {"top10": "top 10 decks", "rulings": "rulings", "holos": "holos under $5", "after-launch": "after launch",
+          "ygo-starter": "deck list", "op-starter": "deck list"}  # how the label of the queued reel starts
+
+
+def slots_on(day):
+    """The reels of one date: [("YYYY-MM-DD HH:MM", kind, game)]."""
+    if day.isoformat() < WEEK_FROM:
+        return []
+    week_a = ((day - dt.timedelta(days=day.weekday())) - WEEK_A).days % 14 == 0
+    out = []
+    for wd, hm, kind, game in WEEK:
+        if wd == day.weekday():
+            if kind == "cheap":
+                kind = "holos" if (game == "op") == week_a else "after-launch"
+            out.append(("%s %s" % (day.isoformat(), hm), kind, game))
+    return out
+
+
+def filled(queue, at, kind):
+    return any(i.get("at") == at and i.get("label", "").lower().startswith(STARTS[kind]) for i in queue)
+
+
 def at(date, hm):
     """date "YYYY-MM-DD" + the slot's normal time -> the time it really goes out."""
     return "19:00" if hm == "07:00" and FIRST <= date <= LAST else hm

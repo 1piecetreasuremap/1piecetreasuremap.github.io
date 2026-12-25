@@ -196,6 +196,8 @@ if risers:
                riser_prev_w=w(rz["prev"]), riser_now=rz["top8"], riser_now_w=w(rz["top8"]))
 last_used = {e["id"]: e["week"] for e in log if not (e.get("week") == END.isoformat() and e.get("game") == "op")}
 valid = [h for h in bank["hooks"] if ok.get(h["if"])]
+# both games post on the same Monday (2026-12-24): each has its own hooks, so the two reels never open the same way
+valid = [h for h in valid if bank["hooks"].index(h) % 2 == 0] or valid
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import lean  # what our own study says (2026-12-22); no opinion = least recently used, as before
 _pick = lean.best("top10-hook", [h["id"] for h in valid], sorted(last_used, key=last_used.get)[-2:])

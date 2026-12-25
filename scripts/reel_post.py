@@ -30,7 +30,9 @@ STATE = os.path.join(SITE, "data", "reel.json")
 TODAY_INPUT = os.path.join(SITE, "reel", "today.json")
 TODAY_GAME = os.path.join(SITE, "reel", "game.txt")  # which game today.json is for
 NY = ZoneInfo("America/New_York")
-POST_HOUR = {"ygo": 0, "op": 1}  # no clock wait: each reel follows its own carousel (owner 2026-12-11); order = Yu-Gi-Oh! first
+POST_HOUR = {"op": 0, "ygo": 1}  # no clock wait. Order since 2026-12-24 (owner: "the reel can be ready by three 50 for One Piece, and then after
+# that work on Yu-Gi-Oh's reel"): One Piece starts when the prices land, the Tomb (~40 min) only when that one is finished
+OP_FIRST = 75  # minutes: a One Piece reel that keeps failing never blocks the Yu-Gi-Oh! one longer than this
 GAME = {"op": ("One Piece", "OP TCG MARKET", ""), "ygo": ("Yu-Gi-Oh!", "YGO TCG MARKET", "Yu-Gi-Oh! ")}
 RELEASE_TAG = "reels"
 # Music = ONLY the user's saved Instagram sounds, matched to the game, never the user's own (user, 2026-12-06,
@@ -111,8 +113,11 @@ def remember(up, down, then_day, now_day, game="op"):
     """Called when a daily Market Watch carousel is queued: keeps its moves for that game's reel."""
     state = _load()
     name, market, _ = GAME[game]
+    today = datetime.now(NY).strftime("%Y-%m-%d")
+    if game == "op" and _part(state, game).get("made") == today and (_part(state, game).get("input") or {}).get("now") == now_day:
+        return  # already saved when the prices landed; the video may be in the making (changing it would throw it away)
     _part(state, game).pop("pulled", None)  # yesterday's takedown is closed
-    _part(state, game).update(made=datetime.now(NY).strftime("%Y-%m-%d"),
+    _part(state, game).update(made=today, made_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
                               input={"then": then_day, "now": now_day, "game": name, "market": market, "up": up[:4], "down": down[:4]})
     _save(state)
 
@@ -155,12 +160,24 @@ def hold_check():
         _save(state)
 
 
+def _order(state, today):
+    """One Piece first, unless it is still not out OP_FIRST minutes after its moves were saved: then Yu-Gi-Oh! goes first."""
+    games = sorted(POST_HOUR, key=POST_HOUR.get)
+    try:
+        waited = (datetime.now(timezone.utc) - datetime.fromisoformat(state["made_at"])).total_seconds() / 60
+        if state.get("made") == today and state.get("posted") != today and waited > OP_FIRST:
+            games.reverse()
+    except (KeyError, ValueError):
+        pass
+    return games
+
+
 def due(force=False):
     """Writes reel/today.json and reel/game.txt for the first reel that is due (one per run)."""
     _latest()
     state, now = _load(), datetime.now(NY)
     today = now.strftime("%Y-%m-%d")
-    for game in sorted(POST_HOUR, key=POST_HOUR.get):  # earliest slot first, so a late run never skips Yu-Gi-Oh!
+    for game in _order(state, today):
         part = _part(state, game)
         if not part.get("input") or part.get("made") != today or part.get("posted") == today:
             continue
@@ -168,7 +185,7 @@ def due(force=False):
             continue  # on hold: waits for the owner's 👍 (hold_check), never rebuilt forever
         if now.hour < POST_HOUR[game] and not force:
             continue
-        if not force and _carousel_first(game):
+        if game != "op" and not force and _carousel_first(game):  # One Piece: made at once, not after its photos (owner, 2026-12-24)
             continue  # checked again after the next bot run (every ~20 min)
         os.makedirs(os.path.dirname(TODAY_INPUT), exist_ok=True)
         with open(TODAY_INPUT, "w", encoding="utf-8") as h:

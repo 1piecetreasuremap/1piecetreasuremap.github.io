@@ -11,20 +11,7 @@ import slot_times
 NY = ZoneInfo("America/New_York")
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 STATE = os.path.join(DATA, "watchdog.json")
-# Weekly Deck List reels from schedule/Schedule.md (Mon=0). Added 2026-12-07 after the Mon 7 AM reel was missed:
-# "Please do not ignore the schedule from now on and take it seriously."
-DECK_SLOTS = {0: "7 AM Yu-Gi-Oh! starter deck", 1: "2 PM Yu-Gi-Oh! meta deck", 2: "7 AM One Piece starter deck",
-              3: "2 PM One Piece meta deck", 4: "7 AM Yu-Gi-Oh! starter deck", 5: "7 AM One Piece starter deck"}
-# Weekly idea reels in the open slots (owner, 2026-12-14: "Find an opening per day, per week for each of the ideas and
-# schedule them accordingly and include them in the routine"). Games alternate by week (see schedule/Schedule.md).
-# (time, label word the queued reel must contain, what). Checked from IDEAS_FROM on.
-# Underdog Deck + How It Wins removed 2026-12-14: they repeat the Deck List meta reels (owner: no duplicate ideas).
-IDEAS_FROM = "2026-12-21"
 PIC_CHECK_FROM = "20261223-185845"  # picture posts made after this must have been checked (UTC)
-IDEA_SLOTS = {0: ("14", "top 10", "2 PM Top 10 Decks"), 1: ("07", "rulings", "7 AM Rulings"),
-              4: ("14", "weekend", "2 PM Weekend Events"), 5: ("14", "rulings", "2 PM Rulings"),
-              6: [("07", "holos under", "7 AM Holos Under $5"), ("14", "after launch", "2 PM Starter Cards After Launch")]}
-
 
 def _read(name):
     try:
@@ -38,6 +25,7 @@ def problems(now):
     today, hm = now.strftime("%Y-%m-%d"), now.hour * 100 + now.minute
     found = []
     ygo, reel, market = _read("ygo_market.json"), _read("reel.json"), _read("market.json")
+    # Since 2026-12-24 (new schedule): YGO photos ~+15 min, OP photos ~+30, OP reel ~+45, then the Tomb reel ~+115. Before that:
     # Owner 2026-12-11: YGO carousel ~+30 min after prices, YGO reel ~+40, OP carousel ~+70, OP reel ~+80
     # (a reel waits up to 35 min for its own carousel, so the reel alarms allow for that). 2026-12-24: the Tomb look takes
     # ~41 min to make and the One Piece reel waits in the same line, so both reel alarms wait 30-35 min longer.
@@ -58,15 +46,15 @@ def problems(now):
     if landed_today and str(market.get("updated", "")).startswith(today) and market.get("look") == "old":  # Bounty Wall since 2026-12-24
         found.append(("op-bounty", "the One Piece Market Watch pictures went out in the old look, the Bounty Wall look failed"))
     y = reel.get("ygo", {})
-    if landed_today and after >= 110 and y.get("made") == today and y.get("posted") != today:
+    if landed_today and after >= 150 and y.get("made") == today and y.get("posted") != today:
         found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
     if (y.get("card3d") or {}).get("day") == today and y["card3d"].get("look") == "old":  # Tomb look since 2026-12-24
         found.append(("ygo-tomb", "the Yu-Gi-Oh! Market Watch reel went out in the old look, the Tomb look failed"))
     if (reel.get("card3d") or {}).get("day") == today and reel["card3d"].get("look") == "old":  # Sea Map look since 2026-12-24
         found.append(("op-seamap", "the One Piece Market Watch reel went out in the old look, the Sea Map look failed"))
-    if landed_today and after >= 110 and not str(market.get("updated", "")).startswith(today):
+    if landed_today and after >= 65 and not str(market.get("updated", "")).startswith(today):
         found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today"))
-    if landed_today and after >= 175 and reel.get("made") == today and reel.get("posted") != today:
+    if landed_today and after >= 100 and reel.get("made") == today and reel.get("posted") != today:
         found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
     try:  # the Cloudflare helper behind Card Watch AND the #post-kit Done button must answer (owner, 2026-12-21: "Add the button")
         import urllib.request
@@ -152,14 +140,11 @@ def problems(now):
     for ahead in range(2):  # reels are made on their own day (owner, 2026-12-24), so only a slot that posts within 5 hours counts
         day = now + timedelta(days=ahead)
         date = day.strftime("%Y-%m-%d")
-        slot, ideas = DECK_SLOTS.get(day.weekday()), IDEA_SLOTS.get(day.weekday(), [])
-        plan = [("deck-" + date, "deck list", slot, "Deck List")] if slot else []
-        plan += [("idea-%s-%s" % (date, hour), word, what, "") for hour, word, what in ([ideas] if isinstance(ideas, tuple) else ideas)]
-        for key, word, what, kind in plan:
-            at = date + " " + slot_times.at(date, "07:00" if what.startswith("7 AM") else "14:00")
+        for at, kind, game in slot_times.slots_on(day.date()):  # the week plan lives in weekly/slots.py (2026-12-24)
             left = (datetime.strptime(at, "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo) - now).total_seconds() / 3600
-            if -12 < left <= 5 and not any(r.get("at", "").startswith(date) and word in r.get("label", "").lower() for r in reels):
-                found.append((key, "today's reel is not made yet: %s %s (%s)%s" % (kind, slot_times.words(date, what), day.strftime("%a %b %-d"), _build_why())))
+            if -12 < left <= 5 and not slot_times.filled(reels, at, kind):
+                found.append(("slot-%s-%s" % (at.replace(" ", "-"), game), "today's reel is not made yet: %s, %s (%s)%s" % (
+                    slot_times.STARTS[kind].title(), {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}[game], at, _build_why())))
     return found
 
 
