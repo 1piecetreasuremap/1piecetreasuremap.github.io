@@ -1,24 +1,6 @@
 {
  "waiting": [
   {
-   "id": "20261222202400-2857",
-   "at": "2026-12-22T20:24:00Z",
-   "files": [
-    "20261222-201554-market-ygo-1.jpg",
-    "20261222-201554-market-ygo-2.jpg",
-    "20261222-201554-market-ygo-3.jpg",
-    "20261222-201554-market-ygo-4.jpg",
-    "20261222-201554-market-ygo-5.jpg",
-    "20261222-201554-market-ygo-6.jpg",
-    "20261222-201554-market-ygo-7.jpg",
-    "20261222-201554-market-ygo-8.jpg",
-    "20261222-201554-market-ygo-9.jpg"
-   ],
-   "videos": [],
-   "done": [],
-   "videos_done": []
-  },
-  {
    "id": "20261222212458-2138",
    "at": "2026-12-22T21:24:58Z",
    "files": [
@@ -168,5 +150,20 @@
    "videos_done": []
   }
  ],
- "mac": []
+ "mac": [
+  {
+   "at": "2026-12-22T20:24:00Z",
+   "names": [
+    "20261222-201554-market-ygo-1.jpg",
+    "20261222-201554-market-ygo-2.jpg",
+    "20261222-201554-market-ygo-3.jpg",
+    "20261222-201554-market-ygo-4.jpg",
+    "20261222-201554-market-ygo-5.jpg",
+    "20261222-201554-market-ygo-6.jpg",
+    "20261222-201554-market-ygo-7.jpg",
+    "20261222-201554-market-ygo-8.jpg",
+    "20261222-201554-market-ygo-9.jpg"
+   ]
+  }
+ ]
 }
