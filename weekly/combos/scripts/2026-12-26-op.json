@@ -16,10 +16,6 @@
    "id": "ST25-003",
    "name": "Crocodile & Mihawk"
   },
-  "PBG": {
-   "id": "P-084",
-   "name": "Buggy"
-  },
   "MIH": {
    "id": "OP09-048",
    "name": "Dracule Mihawk"
@@ -40,9 +36,17 @@
    "id": "OP09-057",
    "name": "Cross Guild"
   },
-  "SEV": {
-   "id": "OP18-053",
-   "name": "Mr.7 & Miss.Father'sDay"
+  "DAZ": {
+   "id": "OP18-047",
+   "name": "Mr.1(Daz.Bonez)"
+  },
+  "SBG": {
+   "id": "ST25-004",
+   "name": "Buggy"
+  },
+  "MOC": {
+   "id": "OP16-051",
+   "name": "Mohji & Cabaji"
   }
  },
  "names": [
@@ -112,6 +116,36 @@
     "chin",
     "shin"
    ]
+  },
+  {
+   "word": "Mohji",
+   "say": [
+    "[Mohji](/mˈOʤi/)",
+    "Moe-jee"
+   ],
+   "heard": [
+    "moji",
+    "mohj",
+    "moj",
+    "mogi",
+    "moe",
+    "mojee"
+   ]
+  },
+  {
+   "word": "Cabaji",
+   "say": [
+    "[Cabaji](/kəbˈɑʤi/)",
+    "Kuh-bah-jee"
+   ],
+   "heard": [
+    "cabaj",
+    "kabaj",
+    "cabag",
+    "kabag",
+    "cabbag",
+    "baji"
+   ]
   }
  ],
  "results": {
@@ -134,7 +168,7 @@
     "Peoria",
     "PEORIA REGIONAL",
     "3RD PLACE",
-    "700+ PLAYERS"
+    "THIS MONTH"
    ]
   ]
  },
@@ -178,7 +212,7 @@
    ],
    "d7": [
     "7 DON!!",
-    "TWO MORE"
+    "BIG CHARACTER NUMBER 3"
    ],
    "d9": [
     "9 DON!!",
@@ -201,8 +235,8 @@
    "BUG",
    "ALV",
    "CRM",
-   "PBG",
    "MIH",
+   "MOC",
    "LDR"
   ],
   "bg": {
@@ -243,17 +277,17 @@
    },
    {
     "s": "pay",
-    "text": "Their costs add up to forty DON!! cards.",
+    "text": "Their costs add up to thirty-nine DON!! cards.",
     "spot": "ALV",
-    "label": "9 + 8 + 7 + 6 + 10 = 40",
+    "label": "10 + 9 + 8 + 6 + 6 = 39",
     "view": "board",
     "moves": []
    },
    {
     "s": "pay",
-    "text": "You only paid fifteen for them.",
+    "text": "You only paid nineteen for them.",
     "spot": "CRM",
-    "label": "5 + 5 + 5 = 15",
+    "label": "5 + 5 + 9 = 19",
     "view": "board",
     "moves": []
    },
@@ -275,7 +309,7 @@
    },
    {
     "s": "why",
-    "text": "In mid December it won two ChinoizeCups in three days, and earlier this month it took third place at the Peoria Regional, with more than seven hundred players.",
+    "text": "In mid December it won two ChinoizeCups in three days, and earlier this month it took third place at the Peoria Regional.",
     "spot": "",
     "label": "",
     "view": "results",
@@ -286,7 +320,7 @@
     "text": "The deck is full of big Cross Guild characters that are far too expensive to play the normal way.",
     "spot": "",
     "label": "",
-    "view": "fan:ALV,CRM,PBG,MIH,BUG",
+    "view": "fan:ALV,CRM,MIH,MOC,BUG",
     "moves": []
    },
    {
@@ -379,7 +413,7 @@
       [
        "MRT",
        "CGE",
-       "SEV",
+       "DAZ",
        "B0",
        "B1"
       ]
@@ -495,14 +529,14 @@
    },
    {
     "s": "d3",
-    "text": "For the other two, play Mr. 7 and Miss Father's Day.",
-    "spot": "SEV",
+    "text": "For the other two, play Mr. 1.",
+    "spot": "DAZ",
     "label": "COST 2",
     "view": "duel",
     "moves": [
      [
       "play",
-      "SEV",
+      "DAZ",
       "c2",
       "summon"
      ],
@@ -517,15 +551,15 @@
    },
    {
     "s": "d3",
-    "text": "They look at your top three cards, and put them on the top or the bottom in the order you like. That sets up your next draw.",
-    "spot": "SEV",
-    "label": "SET UP YOUR NEXT DRAW",
+    "text": "He makes your leader unblockable this turn, so attack with it. A Blocker can't get in the way.",
+    "spot": "DAZ",
+    "label": "LEADER: UNBLOCKABLE",
     "view": "duel",
     "moves": [
      [
-      "look",
+      "leader",
       "glow",
-      "SEV"
+      "LDR"
      ]
     ]
    },
@@ -596,7 +630,7 @@
      ],
      [
       "two",
-      "PBG",
+      "SBG",
       "hand",
       "search"
      ],
@@ -746,7 +780,7 @@
      ],
      [
       "small",
-      "SEV",
+      "DAZ",
       "trash",
       null
      ]
@@ -793,15 +827,15 @@
    },
    {
     "s": "d7",
-    "text": "This time it's the seven-cost Buggy.",
-    "spot": "PBG",
-    "label": "COST 7",
+    "text": "This time, play Dracule Mihawk. He costs six.",
+    "spot": "MIH",
+    "label": "6-COST FOR 5 DON!!",
     "view": "duel",
     "moves": [
      [
-      "Buggy.",
-      "PBG",
-      "c1",
+      "Mihawk.",
+      "MIH",
+      "c2",
       "summon"
      ]
     ],
@@ -814,23 +848,16 @@
    },
    {
     "s": "d7",
-    "text": "He brings a friend too, up to cost six. Take Dracule Mihawk.",
+    "text": "That saves you just one DON!! card, but you need big bodies for next turn.",
     "spot": "MIH",
-    "label": "6-COST FOR FREE",
+    "label": "BIG CHARACTER NUMBER 3",
     "view": "duel",
     "moves": [
      [
-      "Mihawk.",
-      "MIH",
-      "c2",
-      "summon"
+      "big",
+      "glow",
+      "MIH"
      ]
-    ],
-    "proof": [
-     {
-      "card": "PBG",
-      "quote": "Play up to 1 {Cross Guild} type Character card with a cost of 6 or less from your hand"
-     }
     ]
    },
    {
@@ -863,20 +890,6 @@
       "card": "MIH",
       "quote": "Draw 2 cards and trash 1 card from your hand"
      }
-    ]
-   },
-   {
-    "s": "d7",
-    "text": "This Buggy can't attack. But while he's there, no character with a cost of three or four can attack either.",
-    "spot": "PBG",
-    "label": "COST 3 AND 4 CAN'T ATTACK",
-    "view": "duel",
-    "moves": [
-     [
-      "while",
-      "glow",
-      "PBG"
-     ]
     ]
    },
    {
@@ -915,9 +928,9 @@
    },
    {
     "s": "d9",
-    "text": "Turn five, with nine DON!! cards. If those four are still standing, it's time for the biggest Buggy.",
-    "spot": "BUG",
-    "label": "COST 10",
+    "text": "Turn five, with nine DON!! cards. If those three are still standing, you can build the full board now.",
+    "spot": "",
+    "label": "",
     "view": "duel",
     "moves": [
      [
@@ -928,19 +941,106 @@
      ],
      [
       "nine",
-      "draw",
-      1
+      "MOC",
+      "hand",
+      "search"
      ],
      [
-      "biggest",
+      "three",
       "glow",
-      "BUG"
+      "ALV"
+     ],
+     [
+      "three",
+      "glow",
+      "CRM"
+     ],
+     [
+      "three",
+      "glow",
+      "MIH"
      ]
+    ],
+    "rule": "Drawing the card of the turn in the Draw Phase"
+   },
+   {
+    "s": "d9",
+    "text": "Start with the small Buggy. He costs four.",
+    "spot": "SBG",
+    "label": "COST 4",
+    "view": "duel",
+    "moves": [
+     [
+      "small",
+      "SBG",
+      "c1",
+      "summon"
+     ],
+     [
+      "four.",
+      "don",
+      9,
+      4
+     ]
+    ],
+    "rule": "Playing a Character from the hand by paying its cost of 4"
+   },
+   {
+    "s": "d9",
+    "text": "Trash him and one card from your hand, and he brings out a Cross Guild character, up to cost six. Take Mohji and Cabaji.",
+    "spot": "MOC",
+    "label": "TRASH 2, PLAY A 6-COST",
+    "view": "duel",
+    "moves": [
+     [
+      "Trash",
+      "SBG",
+      "trash",
+      null
+     ],
+     [
+      "one",
+      "D2",
+      "trash",
+      null
+     ],
+     [
+      "Mohji",
+      "MOC",
+      "c1",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "SBG",
+      "quote": "You may trash 1 card from your hand and trash this Character: If your Leader is [Buggy], play up to 1 {Cross Guild} type Character card with a cost of 6 or less from your hand"
+     }
     ]
    },
    {
     "s": "d9",
-    "text": "Leader effect, rest five, trash one, and play him.",
+    "text": "With five cards or less in your hand, they draw you two.",
+    "spot": "MOC",
+    "label": "DRAW 2",
+    "view": "duel",
+    "moves": [
+     [
+      "draw",
+      "draw",
+      2
+     ]
+    ],
+    "proof": [
+     {
+      "card": "MOC",
+      "quote": "If you have 5 or less cards in your hand, draw 2 cards"
+     }
+    ]
+   },
+   {
+    "s": "d9",
+    "text": "Now rest your last five for the leader, trash one, and play the biggest Buggy.",
     "spot": "BUG",
     "label": "10-COST FOR 5 DON!!",
     "view": "duel",
@@ -949,16 +1049,16 @@
       "rest",
       "don",
       9,
-      5
+      9
      ],
      [
       "trash",
-      "D2",
+      "D3",
       "trash",
       null
      ],
      [
-      "him.",
+      "Buggy.",
       "BUG",
       "c5",
       "summon"
@@ -1002,7 +1102,7 @@
    },
    {
     "s": "d9",
-    "text": "Alvida, Crocodile and Mihawk, the other Buggy, Dracule Mihawk, and he counts himself. That's five, so he stays.",
+    "text": "Alvida, Crocodile and Mihawk, Dracule Mihawk, Mohji and Cabaji, and he counts himself. That's five, so he stays.",
     "spot": "BUG",
     "label": "5 OUT OF 5",
     "view": "duel",
@@ -1018,34 +1118,19 @@
       "CRM"
      ],
      [
-      "other",
-      "glow",
-      "PBG"
-     ],
-     [
       "Dracule",
       "glow",
       "MIH"
      ],
      [
+      "Mohji",
+      "glow",
+      "MOC"
+     ],
+     [
       "himself.",
       "glow",
       "BUG"
-     ]
-    ]
-   },
-   {
-    "s": "d9",
-    "text": "And you still have four DON!! cards for your attacks.",
-    "spot": "LDR",
-    "label": "4 DON!! LEFT",
-    "view": "duel",
-    "moves": [
-     [
-      "attacks.",
-      "don",
-      9,
-      9
      ]
     ]
    },
@@ -1092,9 +1177,9 @@
    },
    {
     "s": "opp",
-    "text": "The seven-cost Buggy keeps their three and four-cost characters from attacking.",
-    "spot": "PBG",
-    "label": "COST 3 AND 4 CAN'T ATTACK",
+    "text": "The big Buggy only counts when you play him. If you lose a character later, he stays.",
+    "spot": "BUG",
+    "label": "HE COUNTS ONLY ONCE",
     "view": "board",
     "moves": []
    },
@@ -1355,12 +1440,12 @@
  },
  "texts": {
   "long": {
-   "title": "Blue Buggy Game Plan: 40 Cost of Characters for 15 DON!!",
-   "ig": "Blue Buggy never pays full price. 🤡\n\nThe game plan going first: search on 1 and 3, Alvida into Crocodile & Mihawk on 5, the P-084 Buggy into Dracule Mihawk on 7, and the 12,000 power Buggy on 9.\n\nPlus the line on Alvida that stops a third character, and why you count to five before the big Buggy.\n\n#onepiecetcg #onepiececardgame #optcg #buggy #crossguild",
+   "title": "Blue Buggy Game Plan: 39 Cost of Characters for 19 DON!!",
+   "ig": "Blue Buggy never pays full price. 🤡\n\nThe game plan going first: search on 1 and 3, Alvida into Crocodile & Mihawk on 5, Dracule Mihawk on 7, then the 4-cost Buggy into Mohji & Cabaji and the 12,000 power Buggy on 9.\n\nPlus the line on Alvida that stops a third character, and why you count to five before the big Buggy.\n\n#onepiecetcg #onepiececardgame #optcg #buggy #crossguild",
    "th": "Blue Buggy going first, turn by turn. The leader has no once per turn, so at 10 DON!! you can use it twice, as long as Alvida goes last.\n\n#onepiecetcg",
-   "x": "Blue Buggy, turn by turn 🤡\n\n1 DON!! Mr.3\n3 Cross Guild\n5 Alvida + Crocodile & Mihawk\n7 Buggy + Dracule Mihawk\n9 Buggy, 12,000 power\n\n#OnePieceTCG #OPTCG",
+   "x": "Blue Buggy, turn by turn 🤡\n\n1 DON!! Mr.3\n3 Cross Guild\n5 Alvida + Crocodile & Mihawk\n7 Dracule Mihawk\n9 Mohji & Cabaji + 12,000 power Buggy\n\n#OnePieceTCG #OPTCG",
    "tt": "Blue Buggy game plan going first: five big characters on the board by the 9 DON!! turn, and what Alvida locks you out of 🤡 #onepiecetcg #optcg #onepiececardgame #buggy #crossguild",
-   "yt_title": "Blue Buggy Game Plan: 40 Cost of Characters for 15 DON!! #onepiecetcg",
+   "yt_title": "Blue Buggy Game Plan: 39 Cost of Characters for 19 DON!! #onepiecetcg",
    "yt_tags": [
     "blue buggy",
     "buggy deck",
@@ -1377,16 +1462,16 @@
     "buggy game plan",
     "one piece tcg deck guide"
    ],
-   "yt_desc": "The Buggy leader rests 5 DON!! cards and plays a Cross Guild character of any cost. This is the whole Blue Buggy game plan for the One Piece Card Game, going first, one turn at a time: how to find Alvida, the 5 DON!! turn with Crocodile & Mihawk, the two Buggys on 7 and 9 DON!!, using the leader twice at 10, and the mistakes that cost you a turn.\n\n{chapters}\n\nFull board: Buggy (OP09-051), Alvida, Crocodile & Mihawk, Buggy (P-084) and Dracule Mihawk.\n\n#onepiecetcg #onepiececardgame #optcg",
+   "yt_desc": "The Buggy leader rests 5 DON!! cards and plays a Cross Guild character of any cost. This is the whole Blue Buggy game plan for the One Piece Card Game, going first, one turn at a time: how to find Alvida, the 5 DON!! turn with Crocodile & Mihawk, Dracule Mihawk on 7, both Buggys on 9, using the leader twice at 10, and the mistakes that cost you a turn.\n\n{chapters}\n\nFull board: Buggy (OP09-051), Alvida, Crocodile & Mihawk, Dracule Mihawk and Mohji & Cabaji.\n\n#onepiecetcg #onepiececardgame #optcg",
    "chapters": {
     "pay": "The full board",
     "why": "Why Blue Buggy is winning",
     "ldr": "The leader: rest 5, trash 1",
     "d1": "1 DON!!: Mr.3",
-    "d3": "3 DON!!: Cross Guild and Mr.7",
+    "d3": "3 DON!!: Cross Guild and Mr.1",
     "d5": "5 DON!!: Alvida + Crocodile & Mihawk",
-    "d7": "7 DON!!: Buggy + Dracule Mihawk",
-    "d9": "9 DON!!: the 12,000 power Buggy",
+    "d7": "7 DON!!: Dracule Mihawk",
+    "d9": "9 DON!!: Mohji & Cabaji + the 12,000 power Buggy",
     "d10": "10 DON!!: the leader twice",
     "opp": "What you have on their turn",
     "tips": "What to watch out for"
@@ -1402,13 +1487,18 @@
  },
  "judge": {
   "ok": false,
-  "notes": ""
+  "notes": "The turns with 3, 7 and 9 DON!! were rewritten in the second check (two cards were in no list of facts.json), so the new steps still need a fresh pair of eyes."
  },
  "say": {
   "Mr.": "Mister",
   "nine-cost": "nine cost",
   "ten-cost": "ten cost",
-  "seven-cost": "seven cost",
-  "four-cost": "four cost"
- }
+  "thirty-nine": "thirty nine"
+ },
+ "sources": [
+  "facts.json (2026-12-25): the 5th place Buggy list of ChinoizeCup #153 has every card and copy of the plan",
+  "ChinoizeCup #148 (December 14) and #150 (December 16), both won by Buggy: facts.json",
+  "Peoria Regional, 3rd: OPTCG.gg and OPlayTCG",
+  "The plan with the 4-cost Buggy and five big characters for OP09-051: Bandai's own Blue Buggy deck feature"
+ ]
 }
