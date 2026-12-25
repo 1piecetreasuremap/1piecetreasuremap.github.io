@@ -89,7 +89,7 @@ def _picture_rules():
     verdict = {}
     for i in social._load():
         tt_flag = i.get("tt", False if i.get("made", "") >= social.TT_START else True)
-        ok = (i.get("ig") and i.get("th") and tt_flag is not False
+        ok = (i.get("ig") and i.get("th") and (tt_flag is not False or not social.TT_DRAFTS)  # drafts off: nothing to wait for
               and not (tt_flag is True and i.get("made", "") >= old))  # draft sent: keep 3 days (owner opens it later)
         for rel in (i.get("images") or [i.get("image", "")]) + i.get("images_other", []):
             name = os.path.basename(rel or "")

@@ -641,7 +641,7 @@ def _kit_id():
 TT_IN_KIT = True  # owner 2026-12-20: "turn it on but send me to discord as well": drafts AND the TikTok text in every kit
 # TikTok drafts paused (owner, 2026-12-18: "stop sending drafts so they do not backlog"; TikTok refused new ones:
 # spam_risk_too_many_pending_share). While False: no drafts are sent and every picture kit carries the TikTok text.
-TT_DRAFTS = True  # back on 2026-12-20 (owner: "turn it on but send me to discord as well")
+TT_DRAFTS = False  # off 2026-12-24 (owner: "stop sending TikTok drafts as well. I will be posting TikTok pictures by myself"); the kit has the text
 
 
 def send_kit(item):
