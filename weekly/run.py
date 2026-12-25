@@ -53,7 +53,7 @@ IDEAS = {  # kind -> (series name = label start, series script, asset stem)
     "after-launch": ("After Launch", "after_launch.py", "after-launch")}
 GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
 COMBO_VOICE = "am_michael"   # both games, as the owner approved it, 2026-12-24
-COMBO_WAIT = 10              # New York hour: until then a script waits for its second check, after it the video is made but held
+COMBO_WAIT = 12              # New York hour: until then a script waits for its second check, after it the video is made but held
 QUIZ_VOICE = {"ygo": "am_puck", "op": "af_heart"}  # as the owner approved it, 2026-12-24
 
 

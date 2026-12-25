@@ -150,8 +150,8 @@ def problems(now):
 
 
 def _combo_scripts(now, reels, folder=os.path.join(DATA, "..", "weekly", "combos", "scripts")):
-    """Meta Decks - Combos (2026-12-25): on Friday the cloud helper writes both scripts (5 AM) and checks them again (7 and 9 AM).
-    Missing or unchecked at 9:45 = said early, long before the 6 PM slot, so there is time to make them."""
+    """Meta Decks - Combos (2026-12-25): on Friday the cloud helper writes both scripts (5 AM) and checks them again (7, 9 and 11 AM).
+    Missing at 9:45 or unchecked at 11:45 = said early, long before the 6 PM slot, so there is time to make them."""
     found = []
     if now.hour * 60 + now.minute < 9 * 60 + 45:
         return found
@@ -166,7 +166,7 @@ def _combo_scripts(now, reels, folder=os.path.join(DATA, "..", "weekly", "combos
             found.append(("combo-script-%s-%s" % (at[:10], game), "today's %s Meta Decks video (%s) has no script: the Friday cloud helper did not write it. "
                           "Tell the Social Agent \"write today's combo\"" % (name, at)))
             continue
-        if not ok:
+        if not ok and now.hour * 60 + now.minute >= 11 * 60 + 45:
             found.append(("combo-check-%s-%s" % (at[:10], game), "today's %s Meta Decks video (%s) did not pass its second check, so it will wait for your OK" % (name, at)))
     return found
 
