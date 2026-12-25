@@ -281,6 +281,8 @@ def _more(now, today, hm, reels, tt_start):
             if overdue:
                 found.append(("youtube-" + item["key"], "the reel \"%s\" is on Instagram but not on YouTube yet" % item.get("label", item["key"])))
         for vid, name in (_read("youtube.json").get("lists") or {}).items():  # emptied within 1-2 runs
+            if any(l.get("video") == vid and l.get("privacy") == "unlisted" for l in _read("youtube.json").get("log", [])):
+                continue  # joins its playlist once the owner makes it public (2026-12-24)
             up = [l.get("at", "") for l in _read("youtube.json").get("log", []) if l.get("video") == vid]
             if up and _ago(datetime.strptime(up[-1], "%Y-%m-%d %H:%M").replace(tzinfo=NY).isoformat(), now) >= 180:
                 found.append(("youtube-list-" + vid, "a YouTube video is still not in its playlist (%s)" % name))

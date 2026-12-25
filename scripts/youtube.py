@@ -195,6 +195,9 @@ def describe(title, caption):
     return body.split("\n\n", 1)[1] if "\n\n" in body else body, tags[:15]
 
 
+PRIVACY = "unlisted"  # owner, 2026-12-24: "make it unlisted and I will make it public myself" ("public" = visible at once)
+
+
 def upload(token, item, state):
     topic = _topic(item)
     top, common = niche(token, topic)
@@ -213,7 +216,7 @@ def upload(token, item, state):
     with urllib.request.urlopen(item.get("ig_url") or item["url"], timeout=120) as r:
         video = r.read()
     meta = {"snippet": {"title": title, "description": description[:4900], "tags": tags, "categoryId": "20"},
-            "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+            "status": {"privacyStatus": PRIVACY, "selfDeclaredMadeForKids": False}}
     start = urllib.request.Request("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                                    data=json.dumps(meta).encode(), method="POST",
                                    headers={"Authorization": "Bearer " + token, "Content-Type": "application/json",
@@ -242,6 +245,17 @@ def fix_lists(state, token=None):
     token = token or (_token() if todo else None)
     if not todo or not token:
         return
+    # an unlisted video shows to everyone inside a public playlist, so it waits until the owner makes it public (2026-12-24)
+    hidden = [l for l in state.get("log", []) if l.get("video") in todo and l.get("privacy") == "unlisted"][-50:]
+    if hidden:
+        now = {v["id"]: v["status"]["privacyStatus"] for v in _api(token, "GET", "videos", part="status", id=",".join(l["video"] for l in hidden)).get("items", [])}
+        for l in hidden:
+            if now.get(l["video"]) == "public":
+                l["privacy"] = "public"
+            else:
+                todo.pop(l["video"], None)
+        if not todo:
+            return
     lists = {p["snippet"]["title"]: p["id"] for p in _api(token, "GET", "playlists", part="snippet", mine="true", maxResults=50).get("items", [])}
     for vid, name in list(todo.items())[:5]:
         if name not in lists:
@@ -338,7 +352,8 @@ def run():
     item = items[0]  # one per run keeps the bot inside its 10 minutes
     try:
         vid, title, name, privacy = upload(token, item, state)
-        note = "" if privacy == "public" else (" · ⚠️ YouTube made it **%s** (the app is waiting for YouTube's API review): "
+        note = "" if privacy == "public" else ("\n🔒 **Unlisted.** Ready? Open https://studio.youtube.com/video/%s/edit → Visibility → Public → Save" % vid
+                                               if privacy == PRIVACY else " · ⚠️ YouTube made it **%s** (the app is waiting for YouTube's API review): "
                                                "please switch it to Public in YouTube Studio" % privacy)
         bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
             "content": "▶️ **On YouTube** · %s%s\nhttps://youtu.be/%s%s" % (title, " · playlist: " + name if name else "", vid, note),
