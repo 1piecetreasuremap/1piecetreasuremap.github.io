@@ -35,7 +35,7 @@ Never judge a file you wrote in the same run.
 
 ## How it must sound
 - Payoff first: the first seconds show the finished board and what it does. No greeting. Then why this deck (results), then the steps, then what it does on their turn, then what can stop it, then one recap line.
-- Casual, clear, for a player who never saw the deck: say why each step happens, warn where people go wrong. Long 900-1200 words (ygo) or 500-900 (op), short 90-150 words and under 85 seconds. A step starts with "Step one." (ygo) or "Turn one, with one DON!! card." (op).
+- Casual, clear, for a player who never saw the deck: say why each step happens, warn where people go wrong. Long 900-1100 words (ygo; 1150 is the limit) or 500-900 (op), short 90-150 words and under 85 seconds. A step starts with "Step one." (ygo) or "Turn one, with one DON!! card." (op).
 - Numbers, levels and DON!! exact. No jargon without a hint what it means.
 - NEVER: a question, a question mark, asking for anything (comment, follow, subscribe, share, save), where the information came from, links, how the video was made, the words "Meta Decks" or "combos" as the name of a series, "in this video", investment talk.
 - Texts: a fresh hook for every platform, no two alike and none used before (the check compares). Hashtags: Instagram 5, TikTok 5, Threads 1, X 2, YouTube title 1. X 280 characters (emoji count 2), Threads 500. Written for the platform, no filler about what fans already know.

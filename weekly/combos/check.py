@@ -207,7 +207,7 @@ def check(d, friday=None, used=(), old=(), real=None):
             wrong.append("%s is forbidden" % c.get("name", k))
         if d["game"] == "ygo" and not real[k]["tcg"]:
             wrong.append("%s is not out in the TCG" % c.get("name", k))
-    for ver, lo, hi in (("long", 450, 1250), ("short", 70, 200)):
+    for ver, lo, hi in (("long", 450, 1150), ("short", 70, 200)):
         play(d, ver, real, wrong, doubt)
         n = sum(len(l["text"].split()) for l in d[ver]["lines"])
         if not lo <= n <= hi:

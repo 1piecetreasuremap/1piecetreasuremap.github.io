@@ -184,7 +184,7 @@ export const Duel: React.FC<any> = (p) => {
     </>;
   } else if (l.view.startsWith('fan:') || l.view.startsWith('recap:')) {
     const g = l.view.split(':')[1].split('|').map(names), rec = l.view.startsWith('recap'), n = g.flat().length;
-    const hh = n > 5 ? 400 : n === 5 ? 500 : rec ? 560 : 690, cw = hh * AR, gap = n > 3 ? 18 : 60, mid = g.length > 1 ? 70 : 0, tw = n * cw + (n - 1) * gap + mid; let k = -1;
+    const hh = n > 5 ? 400 : n === 5 ? 500 : rec ? 560 : n === 4 ? 600 : 690, cw = hh * AR, gap = n > 3 ? 18 : 60, mid = g.length > 1 ? 70 : 0, tw = n * cw + (n - 1) * gap + mid; let k = -1;
     const RC = p.recap || {}, T = rec ? g.flat().map((c: string) => RC[c][0]) : [];
     const keyw = rec ? g.flat().map((c: string) => RC[c][1]) : [];
     const hl = -1;
