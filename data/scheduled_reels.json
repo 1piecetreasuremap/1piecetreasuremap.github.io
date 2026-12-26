@@ -686,13 +686,24 @@
   "ig_url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/quiz-ygo-2026-12-26.mp4",
   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/quiz-ygo-2026-12-26.mp4",
   "title": "Name This Yu-Gi-Oh! Card From One Claw",
-  "caption": "One claw is all you get. Three rounds of classic Yu-Gi-Oh! with a price round in the middle.\n\nRound 1: the card from another set\nRound 2: the most expensive classic of four\nRound 3: the card behind the claw\n\n#yugioh #yugiohtcg #yugiohcards #tcg #cardquiz",
-  "done": {},
+  "caption": "One claw is all you get. Three rounds of classic Yu-Gi-Oh! with a price round in the middle.\n\nRound 1: the card from another set\nRound 2: the most expensive classic of four\nRound 3: the card behind the claw\n\n#yugioh #yugiohtcg #cardquiz #yugiohcommunity #yugiohcards",
+  "done": {
+   "ig": true
+  },
   "ig_by_hand": true,
   "th_text": "You know the card. The claw is just being difficult. Three rounds of classic Yu-Gi-Oh!, easiest one first. #yugioh",
   "x_text": "Raigeki, Time Wizard, Pot of Greed, Monster Reborn. Four classics, and only one of them wins the price round. #YuGiOh #TCG",
-  "tt_text": "Three rounds against the clock and one very familiar claw at the end.\n\n#yugioh #yugiohtcg #yugiohcards #tcg #cardquiz",
+  "tt_text": "Three rounds against the clock and one very familiar claw at the end.\n\n#yugioh #yugiohtcg #cardquiz #yugiohcommunity #yugiohcards",
   "yt_title": "Name This Yu-Gi-Oh! Card From One Claw #yugioh #shorts",
-  "checked": true
+  "checked": true,
+  "as_made": "One claw is all you get. Three rounds of classic Yu-Gi-Oh! with a price round in the middle.\n\nRound 1: the card from another set\nRound 2: the most expensive classic of four\nRound 3: the card behind the claw\n\n#yugioh #yugiohtcg #yugiohcards #tcg #cardquiz",
+  "trend_tags": [
+   "yugioh",
+   "yugiohtcg",
+   "cardquiz",
+   "yugiohcommunity",
+   "yugiohcards"
+  ],
+  "th_by_hand": true
  }
 ]
