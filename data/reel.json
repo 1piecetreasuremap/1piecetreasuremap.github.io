@@ -1,66 +1,84 @@
 {
- "made": "2026-12-25",
+ "made": "2026-12-26",
  "input": {
-  "then": "Dec 24",
-  "now": "Dec 25",
+  "then": "Dec 25",
+  "now": "Dec 26",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Monkey.D.Luffy (OP18 4th Anniversary)",
-    "number": "P-161",
-    "percent": 17.66109785202862,
-    "before": 4.19,
-    "now": 4.93,
-    "pid": 733375,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733375_in_1000x1000.jpg"
+    "name": "Brook (111)",
+    "number": "OP09-111",
+    "percent": 36.44859813084111,
+    "before": 2.14,
+    "now": 2.92,
+    "pid": 600754,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/600754_in_1000x1000.jpg"
    },
    {
-    "name": "Monkey.D.Luffy (118)",
-    "number": "OP18-118",
-    "percent": 12.599681020733653,
-    "before": 6.27,
-    "now": 7.06,
-    "pid": 733015,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/733015_in_1000x1000.jpg"
+    "name": "Sabo (Alternate Art)",
+    "number": "OP15-046",
+    "percent": 33.864207879295904,
+    "before": 11.93,
+    "now": 15.97,
+    "pid": 685391,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685391_in_1000x1000.jpg"
+   },
+   {
+    "name": "Who's.Who (Box Topper)",
+    "number": "OP01-109",
+    "percent": 33.333333333333336,
+    "before": 2.07,
+    "now": 2.76,
+    "pid": 453522,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/453522_in_1000x1000.jpg"
+   },
+   {
+    "name": "Lucy (Alternate Art)",
+    "number": "OP15-002",
+    "percent": 29.629629629629626,
+    "before": 22.68,
+    "now": 29.4,
+    "pid": 685339,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685339_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Black Vortex",
-    "number": "OP16-115",
-    "percent": -21.305841924398628,
-    "before": 5.82,
-    "now": 4.58,
-    "pid": 696801,
-    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP16/OP16-115_EN.webp"
+    "name": "Monkey.D.Luffy (Starter Deck 11: Uta Deck Battle) Winner",
+    "number": "P-061",
+    "percent": -18.89307447116778,
+    "before": 103.53,
+    "now": 83.97,
+    "pid": 532116,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/532116_in_1000x1000.jpg"
    },
    {
-    "name": "Monkey.D.Luffy (Gen Con 2023)",
-    "number": "P-037",
-    "percent": -18.419588202559822,
-    "before": 89.85,
-    "now": 73.3,
-    "pid": 510578,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/510578_in_1000x1000.jpg"
+    "name": "Charlotte Pudding (Championship 2024)",
+    "number": "OP03-112",
+    "percent": -18.503937007874015,
+    "before": 698.5,
+    "now": 569.25,
+    "pid": 561184,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/561184_in_1000x1000.jpg"
    },
    {
     "name": "Monkey.D.Dragon (Regionals Finalist Card Set 26-27 Vol.2)",
     "number": "OP07-015",
-    "percent": -18.218318695106642,
-    "before": 39.85,
-    "now": 32.59,
+    "percent": -17.980975759435417,
+    "before": 32.59,
+    "now": 26.73,
     "pid": 710733,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/710733_in_1000x1000.jpg"
    },
    {
-    "name": "Van Augur",
-    "number": "OP16-103",
-    "percent": -17.499999999999996,
-    "before": 6.0,
-    "now": 4.95,
-    "pid": 696798,
-    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP16/OP16-103_EN.webp"
+    "name": "Eustass\"Captain\"Kid (OP-07 Pre-Release Tournament) Winner",
+    "number": "P-067",
+    "percent": -16.94630872483221,
+    "before": 11.92,
+    "now": 9.9,
+    "pid": 552051,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/552051_in_1000x1000.jpg"
    }
   ]
  },
@@ -116,86 +134,86 @@
  ],
  "posted": "2026-12-25",
  "ygo": {
-  "made": "2026-12-25",
+  "made": "2026-12-26",
   "input": {
-   "then": "Dec 24",
-   "now": "Dec 25",
+   "then": "Dec 25",
+   "now": "Dec 26",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Convulsion of Nature",
-     "number": "DB2-EN193",
-     "percent": 170.58823529411765,
-     "before": 1.36,
-     "now": 3.68,
-     "pid": 24307,
-     "image": "https://images.ygoprodeck.com/images/cards/62966332.jpg"
+     "name": "Blackwing - Gram the Shining Star · Limited",
+     "number": "TDIL-ENSE1",
+     "percent": 210.13513513513513,
+     "before": 1.48,
+     "now": 4.59,
+     "pid": 123744,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/123744_in_1000x1000.jpg"
     },
     {
-     "name": "Divine Punishment",
-     "number": "OP07-EN010",
-     "percent": 80.16528925619836,
-     "before": 1.21,
-     "now": 2.18,
-     "pid": 164870,
-     "image": "https://images.ygoprodeck.com/images/cards/81066751.jpg"
+     "name": "Shaddoll Squamata",
+     "number": "SDSH-EN006",
+     "percent": 95.78431372549021,
+     "before": 10.2,
+     "now": 19.97,
+     "pid": 208956,
+     "image": "https://images.ygoprodeck.com/images/cards/30328508.jpg"
     },
     {
-     "name": "Armityle the Chaos Phantom · 1st Edition",
-     "number": "DUSA-EN099",
-     "percent": 57.75401069518716,
-     "before": 1.87,
-     "now": 2.95,
-     "pid": 129673,
-     "image": "https://images.ygoprodeck.com/images/cards/43378048.jpg"
+     "name": "Infernity Beetle",
+     "number": "TSHD-EN014",
+     "percent": 48.96265560165973,
+     "before": 2.41,
+     "now": 3.59,
+     "pid": 34961,
+     "image": "https://images.ygoprodeck.com/images/cards/49080532.jpg"
     },
     {
-     "name": "Yubel · 1st Edition",
-     "number": "RYMP-EN070",
-     "percent": 42.79835390946502,
-     "before": 2.43,
-     "now": 3.47,
-     "pid": 58011,
-     "image": "https://images.ygoprodeck.com/images/cards/78371393.jpg"
+     "name": "Unknown Warrior of Fiend · 1st Edition",
+     "number": "SDK-017",
+     "percent": 47.826086956521756,
+     "before": 2.07,
+     "now": 3.06,
+     "pid": 22673,
+     "image": "https://images.ygoprodeck.com/images/cards/97360116.jpg"
     }
    ],
    "down": [
     {
-     "name": "Quickdraw Synchron (Blue)",
-     "number": "DL17-EN008",
-     "percent": -34.70319634703197,
-     "before": 6.57,
-     "now": 4.29,
-     "pid": 80561,
-     "image": "https://images.ygoprodeck.com/images/cards/20932152.jpg"
+     "name": "Jinzo · 1st Edition",
+     "number": "PSV-000",
+     "percent": -63.055301037448636,
+     "before": 676.66,
+     "now": 249.99,
+     "pid": 22111,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/22111_in_1000x1000.jpg"
     },
     {
-     "name": "Junk Synchron (Green)",
-     "number": "DL12-EN010",
-     "percent": -32.88590604026846,
-     "before": 2.98,
-     "now": 2.0,
-     "pid": 80383,
-     "image": "https://images.ygoprodeck.com/images/cards/63977008.jpg"
+     "name": "Gearfried the Swordmaster (UTR) · 1st Edition",
+     "number": "FET-EN022",
+     "percent": -38.94913700931725,
+     "before": 65.47,
+     "now": 39.97,
+     "pid": 58770,
+     "image": "https://images.ygoprodeck.com/images/cards/57046845.jpg"
     },
     {
-     "name": "Painful Choice",
-     "number": "SRL-EN049",
-     "percent": -31.3542361574383,
-     "before": 14.99,
-     "now": 10.29,
-     "pid": 478869,
-     "image": "https://images.ygoprodeck.com/images/cards/74191942.jpg"
+     "name": "Dracotail Arthalion (CR) · 1st Edition",
+     "number": "JUSH-EN006",
+     "percent": -22.96072507552871,
+     "before": 6.62,
+     "now": 5.1,
+     "pid": 646709,
+     "image": "https://images.ygoprodeck.com/images/cards/33760966.jpg"
     },
     {
-     "name": "Dark Magician Girl",
-     "number": "STP1-EN002",
-     "percent": -30.43478260869565,
-     "before": 5.06,
-     "now": 3.52,
-     "pid": 188972,
-     "image": "https://images.ygoprodeck.com/images/cards/38033121.jpg"
+     "name": "Borrelsword Dragon · 1st Edition",
+     "number": "MP19-EN097",
+     "percent": -20.952380952380945,
+     "before": 3.15,
+     "now": 2.49,
+     "pid": 197204,
+     "image": "https://images.ygoprodeck.com/images/cards/85289965.jpg"
     }
    ]
   },
@@ -240,7 +258,7 @@
    }
   },
   "ig_by_hand": true,
-  "made_at": "2026-12-25T20:19:38+00:00"
+  "made_at": "2026-12-26T20:19:19+00:00"
  },
  "card3d": {
   "ok": true,
@@ -263,5 +281,5 @@
   "2026-12-25": "am_puck"
  },
  "ig_by_hand": true,
- "made_at": "2026-12-25T20:15:12+00:00"
+ "made_at": "2026-12-26T20:15:11+00:00"
 }
