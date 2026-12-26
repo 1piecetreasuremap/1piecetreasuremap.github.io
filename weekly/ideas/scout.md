@@ -1,51 +1,51 @@
 # Scout report
-Updated: 2026-12-25 (New York date)
+Updated: 2026-12-26 (New York date)
 
 Beats = views ÷ the creator's followers. 3+ means the video beat its own channel.
 
 ## What works now
 
 ### One Piece
-- **First pull from new product.** The ST37 "God deck" pull is still the top card video: 84K views, beats 79. https://youtube.com/shorts/j5SQnV00FhQ
-- **Meta jokes.** "Accurate Spandam gameplay" skits about the top deck: 62.5K views, beats 62. https://youtube.com/shorts/UQqxavD9SXI
-- **Old leaders that still win.** "A Leader from 8 sets ago went 6-0 against 70 players": 33.6K views, beats 34. https://youtube.com/shorts/4JaQgPa1Dug
-- **Printing errors (new).** "so many errors lately" on ST37 cards: 61.4K views in 3 days, beats 3.5. https://youtube.com/shorts/-50r_lq_XnM
-- **Pull gone wrong.** "The Worst Way to Pull a $1,000 One Piece Card": 39.2K views, beats 39. https://youtube.com/shorts/Nho0kUS7gW0
+- **Scalper stories.** "Bandai surprised scalpers with this promo card": 121K views in 2 days, beats 72. https://youtube.com/shorts/Qa1LDG53AGw
+- **First pull from new product.** The ST37 "God deck" pull keeps climbing: 87K views, beats 80. https://youtube.com/shorts/j5SQnV00FhQ
+- **Meta jokes.** "Accurate Spandam gameplay": 67K views, beats 67. https://youtube.com/shorts/UQqxavD9SXI
+- **Printing errors.** "so many errors lately" on ST37: 68K views, beats 3.9. https://youtube.com/shorts/-50r_lq_XnM
+- **One card makes a leader stronger.** "Red Law just got 100x stronger with this card": 18.6K views in 2 days, beats 5.3. https://youtube.com/shorts/KmwiFhgMH8A
 
 ### Yu-Gi-Oh!
-- **Childhood nostalgia.** "Yes I Am 30": 342K views, beats 342. https://youtube.com/shorts/ORjqO2g-yVI
-- **Kid you vs the two famous decks.** "6-Year-Old Me Staring at Yugi vs. Kaiba Decks": 205K views, beats 205. https://youtube.com/shorts/mh74xsu41Qc
-- **New support for old favorites.** "How Konami splits new OG support": 202K views, beats 202. https://youtube.com/shorts/qHcLtaTWD9E
-- **Famous anime duels remade.** Yugi vs Kaiba, Slifer vs Obelisk, got 19.2K likes (owner's saved link). https://www.instagram.com/reel/DhQUbpHgl0I/
-- **Numbered series.** "Part 445 | Duelist Homage Cards 5": 599K views, beats 53. https://youtube.com/shorts/psrtsIfw6ec
+- **Childhood nostalgia, still the king.** "Yes I Am 30": 386K views, beats 386. https://youtube.com/shorts/ORjqO2g-yVI
+- **Old support news.** "How Konami splits new OG support": 229K views, beats 229. https://youtube.com/shorts/qHcLtaTWD9E
+- **Joey's old ace (new).** A Japanese short on Joey's "strongest card", Flame Swordsman: 429K views, beats 36. https://youtube.com/shorts/lBLT4B0klF4
+- **Kuriboh merch (new).** "Kuriboh Keycap": 1.45M views, beats 44. https://youtube.com/shorts/e45ze_G_8ZI
+- **Dark Magician vs Kaiba jokes.** "Don't tell Kaiba", tagged #darkmagician: 211K views, beats 7.7. https://youtube.com/shorts/nv-gvix2sAU
 
 ## Hashtags and tags
 
 ### One Piece
-- Hashtags: #onepiecetcg #onepiece #onepiececardgame #optcg #luffy #st37
-- YouTube tags: optcg, one piece tcg, one piece, one piece card game, tcg, op18
-- Trend words: **ST37** (still rising), **errors** (new), **OP18**, **Luffy**
+- Hashtags: #onepiecetcg #onepiece #onepiececardgame #optcg #st37 #luffy
+- YouTube tags: one piece tcg, optcg
+- Trend words: **scalpers** and **promo** (new), **ST37**, **errors**, **Luffy**
 
 ### Yu-Gi-Oh!
 - Hashtags: #yugioh #yugiohtcg #yugiohcommunity #遊戯王 #yugiohcards
 - YouTube tags: yugioh, anime
-- Trend words: **nostalgia**, **Yugi vs Kaiba**, **OG support** (new), **homage**, **Slifer / Obelisk** (new)
+- Trend words: **nostalgia**, **OG support**, **Kaiba**, **Flame Swordsman** (new), **Kuriboh** (new)
 
 ## Titles
 
 ### One Piece
+- A company surprising someone: "Bandai surprised scalpers with..."
+- "[Leader] just got 100x stronger with this card"
 - ALL CAPS shock: "WE ACTUALLY PULLED THE ST37 GOD DECK?!"
-- A number that surprises: "from 8 sets ago went 6-0 against 70 players"
-- "The worst way to..." and "Accurate [leader] gameplay"
-- Winning words: onepiececardgame, luffy, st37
+- Winning words: onepiececardgame, luffy
 
 ### Yu-Gi-Oh!
-- Short and personal: "Yes I Am 30", "6-Year-Old Me..."
-- "How Konami..." for news about old archetypes
+- Short and personal: "Yes I Am 30", "Don't tell Kaiba"
+- "Remember this?" for old anime cards
 - "Part N |" numbered runs
-- Winning words: yugiohcommunity, homage, duelist, yugiohtcg
+- Winning words: yugiohcommunity, duelist, homage, part, yugiohtcg
 
 ## Top 3 ideas
-1. **The Blue-Eyes family tree (YGO):** open on the God-Surpassing Servant at 4500 ATK, then rewind card by card to the first Blue-Eyes White Dragon, with real card pictures. Fits: **new**. Proof: https://youtube.com/shorts/qHcLtaTWD9E
-2. **The old leader that still wins (OP):** open on its best recent result, then rewind to the set it came from (check real tournament results first). Fits: **Top 10 Decks**. Proof: https://youtube.com/shorts/4JaQgPa1Dug
-3. **Slifer vs Obelisk (YGO):** open on the two gods meeting with their real ATK, then rewind to how each one hit the field in Battle City. Fits: **Duel**. Proof: https://www.instagram.com/reel/DhQUbpHgl0I/
+1. **Joey's Flame Swordsman, then and now (YGO):** open on Joey's sword ace with its real ATK, then rewind to the duel where he first won it. Fits: **Joey Aces**. Proof: https://youtube.com/shorts/lBLT4B0klF4
+2. **Dark Magician with a sword (YGO):** open on today's Dark Paladin - Wave-Motion at 2900 ATK, then rewind through the Dark Magician family's real cards back to the first Dark Magician. Fits: **new**. Proof: https://youtube.com/shorts/nv-gvix2sAU
+3. **One card that powers up a leader (OP):** open on the board after the card lands, then rewind to the leader alone (check real card text first). Fits: **Top 10 Decks**. Proof: https://youtube.com/shorts/KmwiFhgMH8A
