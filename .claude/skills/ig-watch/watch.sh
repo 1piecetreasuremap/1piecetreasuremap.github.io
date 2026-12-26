@@ -7,7 +7,8 @@ set -euo pipefail
 
 SRC="${1:?usage: watch.sh <url-or-file> [out-dir]}"
 MODEL="${WHISPER_MODEL:-$HOME/.local/share/whisper.cpp/models/ggml-base.bin}"
-ROOT="${IG_WATCH_DIR:-$HOME/Desktop/Video Editor/References/reel-analyses}"
+ROOT="${IG_WATCH_DIR:-$HOME/.social-agent-work/reel-analyses}"   # hidden work folder (owner rule 2026-12-20)
+REFS="$HOME/Desktop/Video Editor/References"
 
 if [[ -f "$SRC" ]]; then
   ID="$(basename "${SRC%.*}")"
@@ -83,4 +84,10 @@ $TRANSCRIPT
 - hook.jpg: the first 3 seconds, every 0.5s
 EOF
 
+# Owner's References get only the useful part: the note + the video (no frames/json)
+if [[ -z "${IG_WATCH_DIR:-}" && -d "$REFS" ]]; then
+  mkdir -p "$REFS/Reels"; cp -n "$OUT/video.mp4" "$REFS/Reels/$ID.mp4" 2>/dev/null || true
+  NOTES="$REFS/Reel notes.md"; [[ -f "$NOTES" ]] || printf '# Reel notes\n' > "$NOTES"
+  grep -q "^# $ID\$" "$NOTES" || { printf '\n---\n\n' >> "$NOTES"; cat "$OUT/summary.md" >> "$NOTES"; }
+fi
 echo "$OUT"

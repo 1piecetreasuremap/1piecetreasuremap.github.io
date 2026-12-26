@@ -20,7 +20,7 @@ and look at.
 ~/.claude/skills/ig-watch/watch.sh "<reel url or file path>"
 ```
 
-It prints the output folder (`~/Desktop/Video Editor/References/reel-analyses/<id>/`, or `$IG_WATCH_DIR/<id>`), which holds:
+It prints the output folder (`~/.social-agent-work/reel-analyses/<id>/`, or `$IG_WATCH_DIR/<id>`; the note and video are also copied to `~/Desktop/Video Editor/References/` as `Reel notes.md` + `Reels/<id>.mp4`), which holds:
 
 - `summary.md`: caption, views/likes/comments, length, resolution, cut count
   and cut times, audio loudness, full transcript
@@ -41,7 +41,7 @@ wrong. `WHISPER_MODEL=/path/to/ggml-*.bin` swaps the model.
   account. Reading a few reels is fine; bulk downloading is scraping and breaks
   Instagram's terms.
 - **The user's own reels, or ones they point at.** Downloaded files stay in
-  `~/Desktop/Video Editor/References/reel-analyses/`. Do not re-upload anyone's video.
+  `~/.social-agent-work/reel-analyses/` (videos also in `Video Editor/References/Reels/`). Do not re-upload anyone's video.
 - **Whisper is a guess.** Music-only reels come back as noise or `[Music]`.
   Long clips can repeat one line at the end. Japanese anime audio transcribes
   in Japanese, with names often misheard. Say so instead of quoting it as fact.
