@@ -119,6 +119,7 @@
   "ygorg|26TP-JP402|cut",
   "ygorg|PASCO-SC064",
   "ygorg|PASO-JP020",
+  "ygorg|PASO-JP028",
   "ygorg|PASO-JP032",
   "ygorg|PASO-JP033",
   "ygorg|PASO-JP034",
@@ -130,6 +131,7 @@
   "ygorg|PASO-JP065",
   "ygorg|PASO-JP068",
   "ygorg|PASO-JP069",
+  "ygorg|PASO-JP077",
   "ygorg|PASO-SC041",
   "ygo|100200300",
   "ygo|100295131",
@@ -230,60 +232,24 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "game": "ygo",
-   "key": "set|PASO-JP028",
-   "number": "PASO-JP028",
-   "name": "Reindsurm Garolzakia",
-   "rarity": "",
-   "img": "https://img.yugipedia.com/e/ef/ReindsurmGarolzakia-PASO-JP-OP.png",
-   "region": "OCG",
-   "set": "Pride and Soul",
-   "date": "January 23, 2027",
-   "tracker": "Pride and Soul",
-   "sheet": {
-    "line": "Level 12 · EARTH · Insect / Ritual / Effect",
-    "stats": "ATK 4200  /  DEF 2200",
-    "text": "You can Ritual Summon this card with \"Reindsurm Conquest\". If this card is Ritual Summoned: You can shuffle up to 2 cards from your opponent's field and/or GY into the Deck, also if either of them was a Dragon monster, your opponent cannot activate Dragon monsters' effects for the rest of this turn. If this Ritual Summoned card is sent to the GY: You can shuffle this card into the Deck, and if you do, Special Summon 1 Level 8 or lower \"Reindsurm\" Ritual Monster from your hand or Deck (this is treated as a Ritual Summon). You can only use each effect of \"Reindsurm Garolzakia\" once per turn."
-   },
-   "since": "2026-12-26T12:50:57+00:00"
-  },
-  {
-   "game": "ygo",
-   "key": "set|PASO-JP077",
-   "number": "PASO-JP077",
-   "name": "Reindsurm Tribute",
-   "rarity": "",
-   "img": "https://img.yugipedia.com/c/c2/ReindsurmTribute-PASO-JP-OP.png",
-   "region": "OCG",
-   "set": "Pride and Soul",
-   "date": "January 23, 2027",
-   "tracker": "Pride and Soul",
-   "sheet": {
-    "line": "Continuous Trap Card",
-    "stats": "",
-    "text": "You can send to the GY, 1 \"Reindsurm\" monster from your hand or face-up field, or 1 Dragon monster from your hand, then activate 1 of these effects;\n● Target 1 card your opponent controls; return it to the hand.\n● Add 1 \"Reindsurm\" monster from your Deck to your hand.\nIf this card is sent from the hand or Deck to the GY: You can place this card face-up on your field. You can only use each effect of \"Reindsurm Tribute\" once per turn."
-   },
-   "since": "2026-12-26T12:50:57+00:00"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-23",
   "2026-12-24",
   "2026-12-24",
-  "2026-12-25"
+  "2026-12-25",
+  "2026-12-26"
  ],
  "live": false,
- "checked": "2026-12-26T12:52:25+00:00",
+ "checked": "2026-12-26T13:05:50+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-26T12:52:25+00:00",
-  "yugioh": "2026-12-26T12:52:25+00:00",
-  "spoilers": "2026-12-26T12:52:25+00:00",
-  "konami": "2026-12-26T12:52:24+00:00",
-  "sets": "2026-12-26T12:52:24+00:00",
-  "ygorg": "2026-12-26T12:52:24+00:00"
+  "products": "2026-12-26T13:05:50+00:00",
+  "yugioh": "2026-12-26T13:05:50+00:00",
+  "spoilers": "2026-12-26T13:05:50+00:00",
+  "konami": "2026-12-26T13:01:16+00:00",
+  "sets": "2026-12-26T13:01:16+00:00",
+  "ygorg": "2026-12-26T13:01:16+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -356,6 +322,8 @@
   "piña rapapan",
   "poplar of the winter raven's forest",
   "power of the duelist",
+  "reindsurm garolzakia",
+  "reindsurm tribute",
   "saggi the dark clown of sacrifice",
   "salamangreat raging phoenix",
   "satisfaction pride",
@@ -375,6 +343,7 @@
  "numbers": [
   "26TP-JP401",
   "26TP-JP402",
+  "PASO-JP028",
   "PASO-JP033",
   "PASO-JP034",
   "PASO-JP041",
@@ -382,6 +351,7 @@
   "PASO-JP062",
   "PASO-JP063",
   "PASO-JP064",
-  "PASO-JP065"
+  "PASO-JP065",
+  "PASO-JP077"
  ]
 }

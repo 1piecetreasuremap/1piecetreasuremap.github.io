@@ -1,40 +1,5 @@
 [
  {
-  "id": "20261217-fix2-market",
-  "images": [
-   "posts/20261217-fix2-market-1.jpg",
-   "posts/20261217-fix2-market-2.jpg",
-   "posts/20261217-fix2-market-3.jpg",
-   "posts/20261217-fix2-market-4.jpg",
-   "posts/20261217-fix2-market-5.jpg",
-   "posts/20261217-fix2-market-6.jpg",
-   "posts/20261217-fix2-market-7.jpg",
-   "posts/20261217-fix2-market-8.jpg"
-  ],
-  "caption": "Shanks JUMPED 95% today, now $12.36 \ud83d\udcc8\n\n\ud83d\udcc8 Market Watch \u00b7 Dec 17\nThe biggest One Piece TCG price moves since Dec 16:\n\n\ud83d\udfe2 Shanks (065) (Alternate Art) (OP13-065): $6.34 \u2192 $12.36 (+95%)\n\ud83d\udfe2 Gol.D.Roger (003) (Alternate Art) (OP13-003): $15.08 \u2192 $29.23 (+94%)\n\ud83d\udfe2 Buggy (Premium Card Collection\u2026) (OP13-072): $6.16 \u2192 $11.52 (+87%)\n\ud83d\udd34 Event Pack Vol. 8: $20.92 \u2192 $14.99 (-28%)\n\ud83d\udd34 Brook (111) (OP09-111): $2.82 \u2192 $2.04 (-28%)\n\ud83d\udd34 Pica (OP14-071): $5.05 \u2192 $3.66 (-28%)\n\ud83d\udd34 Vinsmoke Reiju (Gift Collection -ONE PIE\u2026) (OP12-063): $3.91 \u2192 $2.84 (-27%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
-  "made": "20261217-220000",
-  "ig": true,
-  "fb": true,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "tt": true
- },
- {
-  "id": "20261217-214540-spoiler",
-  "images": [
-   "posts/20261217-214540-spoiler.jpg"
-  ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nBlue-Eyes Chaos MAXIMUM Dragon (PASO-JP027) \u00b7 Overframe\n\n\ud83d\udce6 PRIDE AND SOUL\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
-  "made": "20261217-214540",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "tt": true
- },
- {
   "id": "20261217-fix3-market",
   "images": [
    "posts/20261217-fix2-market-1.jpg",
@@ -1544,5 +1509,38 @@
    "onepiececardgame"
   ],
   "ig_by_hand": true
+ },
+ {
+  "id": "20261226-130117-spoiler",
+  "images": [
+   "posts/20261226-130117-spoiler-1.jpg",
+   "posts/20261226-130117-spoiler-2.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG cards revealed!\n\u2022 Reindsurm Garolzakia (PASO-JP028)\n\u2022 Reindsurm Tribute (PASO-JP077)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261226-130117",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
+ },
+ {
+  "id": "20261226-130244-tracker",
+  "images": [
+   "posts/20261226-130244-tracker-1.jpg",
+   "posts/20261226-130244-tracker-2.jpg",
+   "posts/20261226-130244-tracker-3.jpg",
+   "posts/20261226-130244-tracker-4.jpg",
+   "posts/20261226-130244-tracker-5.jpg"
+  ],
+  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 56 of 80 cards revealed, 24 still hidden.\n\nNew cards:\n\u2022 Reindsurm Garolzakia (PASO-JP028)\n\u2022 Reindsurm Tribute (PASO-JP077)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261226-130244",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
  }
 ]

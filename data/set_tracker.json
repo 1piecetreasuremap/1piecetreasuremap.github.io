@@ -707,10 +707,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP028",
-  "set|PASO-JP077"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -751,6 +748,7 @@
     "PASO-JP022",
     "PASO-JP024",
     "PASO-JP027",
+    "PASO-JP028",
     "PASO-JP029",
     "PASO-JP031",
     "PASO-JP032",
@@ -786,9 +784,10 @@
     "PASO-JP071",
     "PASO-JP074",
     "PASO-JP075",
-    "PASO-JP076"
+    "PASO-JP076",
+    "PASO-JP077"
    ],
-   "posted": "2026-12-25T12:36:54+00:00"
+   "posted": "2026-12-26T13:05:46+00:00"
   }
  },
  "texts": {
@@ -902,10 +901,23 @@
     "img": "https://cdn.ygorganization.com/2026/12/PASO-JP062.png",
     "reprint": false
    }
+  ],
+  "https://ygorganization.com/reindsurm12": [
+   {
+    "number": "PASO-JP028",
+    "name": "Reindsurm Garolzakia",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO_JP028.png",
+    "reprint": false
+   },
+   {
+    "number": "PASO-JP077",
+    "name": "Reindsurm Tribute",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO_JP077.png",
+    "reprint": false
+   }
   ]
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {},
- "waiting_since": "2026-12-26T12:50:57+00:00"
+ "follow": {}
 }
