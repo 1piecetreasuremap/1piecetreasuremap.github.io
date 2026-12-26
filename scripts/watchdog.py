@@ -413,6 +413,16 @@ def _more(now, today, hm, reels, tt_start):
             found.append(("gear-captain", "Gear Captain's weekly Workshop report in #gear-captain is late (Cloudflare team-boss)"))
         elif boss.get("gear_error"):
             found.append(("gear-captain-error", "Gear Captain hit a problem: %s" % str(boss["gear_error"])[:120]))
+    # 3c5c. The cloud Watchman (Post Guardian, every 2 h on Claude's cloud, Mac off; owner, 2026-12-25: step 3) must keep checking
+    wm_last = str(_read("watchman.json").get("last_run", ""))
+    try:
+        wm_hours = (now - datetime.fromisoformat(wm_last).astimezone(NY)).total_seconds() / 3600 if wm_last else 99
+    except ValueError:
+        wm_hours = 99
+    if wm_hours > 5:
+        found.append(("cloud-watchman", "the cloud Watchman (Post Guardian) hasn't checked the posts for over 5 hours"))
+    if boss.get("name") == "team-boss" and boss.get("watchman_error"):
+        found.append(("cloud-watchman-notes", "the Battle Phase boss can't pass the Watchman's notes to Discord: %s" % str(boss["watchman_error"])[:120]))
     # 3c6. Same post live twice (2026-12-22: the Raise Moon card went out at 9:09 and 9:12 AM and nobody was told).
     # Reads the live accounts, not the bot's own notes, so a repeat shows even when the notes were lost. Reels too.
     for where, name, user, key in (("ig", "Instagram", "META_IG_ID", "META_PAGE_TOKEN"), ("th", "Threads", "THREADS_ID", "THREADS_TOKEN")):
