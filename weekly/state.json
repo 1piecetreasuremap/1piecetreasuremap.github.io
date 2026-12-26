@@ -444,6 +444,22 @@
    "label": "Top 10 Decks: One Piece 2026-12-21",
    "asset": "top10-op-2026-12-21.mp4",
    "voice": "text-only"
+  },
+  {
+   "at": "2026-12-26 19:30",
+   "label": "Quiz: One Piece (Dec 26)",
+   "asset": "quiz-op-2026-12-26.mp4",
+   "voice": "af_heart",
+   "made": {},
+   "first": "One eyebrow. That's the whole clue. Three rounds of One Piece cards, from the Warlords to a $644 alternate art."
+  },
+  {
+   "at": "2026-12-26 19:00",
+   "label": "Quiz: Yu-Gi-Oh! (Dec 26)",
+   "asset": "quiz-ygo-2026-12-26.mp4",
+   "voice": "am_puck",
+   "made": {},
+   "first": "One claw is all you get. Three rounds of classic Yu-Gi-Oh! with a price round in the middle."
   }
  ],
  "ideas": {
@@ -469,6 +485,46 @@
    ],
    "op": []
   },
-  "rulings_used": []
+  "rulings_used": [],
+  "quiz_used": {
+   "op": [
+    {
+     "at": "2026-12-26",
+     "r1": [
+      454608,
+      454588,
+      454664,
+      454602
+     ],
+     "r2": [
+      454623,
+      454669,
+      454552,
+      454513
+     ],
+     "r3": 454529,
+     "crew": null
+    }
+   ],
+   "ygo": [
+    {
+     "at": "2026-12-26",
+     "r1": [
+      486054,
+      486240,
+      486055,
+      486144
+     ],
+     "r2": [
+      486118,
+      486304,
+      486197,
+      486196
+     ],
+     "r3": 486310,
+     "crew": null
+    }
+   ]
+  }
  }
 }
