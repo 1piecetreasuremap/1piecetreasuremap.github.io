@@ -1,19 +1,4 @@
 {
  "waiting": [],
- "mac": [
-  {
-   "at": "2026-12-26T20:28:01Z",
-   "names": [
-    "20261226-201616-market-ygo-1.jpg",
-    "20261226-201616-market-ygo-2.jpg",
-    "20261226-201616-market-ygo-3.jpg",
-    "20261226-201616-market-ygo-4.jpg",
-    "20261226-201616-market-ygo-5.jpg",
-    "20261226-201616-market-ygo-6.jpg",
-    "20261226-201616-market-ygo-7.jpg",
-    "20261226-201616-market-ygo-8.jpg",
-    "20261226-201616-market-ygo-9.jpg"
-   ]
-  }
- ]
+ "mac": []
 }
