@@ -62,6 +62,7 @@
   "set|PASO-JP022",
   "set|PASO-JP024",
   "set|PASO-JP027",
+  "set|PASO-JP028",
   "set|PASO-JP029",
   "set|PASO-JP031",
   "set|PASO-JP032",
@@ -98,6 +99,7 @@
   "set|PASO-JP074",
   "set|PASO-JP075",
   "set|PASO-JP076",
+  "set|PASO-JP077",
   "set|RC05-JP001",
   "set|RC05-JP007",
   "set|RC05-JP008",
@@ -228,7 +230,44 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "game": "ygo",
+   "key": "set|PASO-JP028",
+   "number": "PASO-JP028",
+   "name": "Reindsurm Garolzakia",
+   "rarity": "",
+   "img": "https://img.yugipedia.com/e/ef/ReindsurmGarolzakia-PASO-JP-OP.png",
+   "region": "OCG",
+   "set": "Pride and Soul",
+   "date": "January 23, 2027",
+   "tracker": "Pride and Soul",
+   "sheet": {
+    "line": "Level 12 · EARTH · Insect / Ritual / Effect",
+    "stats": "ATK 4200  /  DEF 2200",
+    "text": "You can Ritual Summon this card with \"Reindsurm Conquest\". If this card is Ritual Summoned: You can shuffle up to 2 cards from your opponent's field and/or GY into the Deck, also if either of them was a Dragon monster, your opponent cannot activate Dragon monsters' effects for the rest of this turn. If this Ritual Summoned card is sent to the GY: You can shuffle this card into the Deck, and if you do, Special Summon 1 Level 8 or lower \"Reindsurm\" Ritual Monster from your hand or Deck (this is treated as a Ritual Summon). You can only use each effect of \"Reindsurm Garolzakia\" once per turn."
+   },
+   "since": "2026-12-26T12:50:57+00:00"
+  },
+  {
+   "game": "ygo",
+   "key": "set|PASO-JP077",
+   "number": "PASO-JP077",
+   "name": "Reindsurm Tribute",
+   "rarity": "",
+   "img": "https://img.yugipedia.com/c/c2/ReindsurmTribute-PASO-JP-OP.png",
+   "region": "OCG",
+   "set": "Pride and Soul",
+   "date": "January 23, 2027",
+   "tracker": "Pride and Soul",
+   "sheet": {
+    "line": "Continuous Trap Card",
+    "stats": "",
+    "text": "You can send to the GY, 1 \"Reindsurm\" monster from your hand or face-up field, or 1 Dragon monster from your hand, then activate 1 of these effects;\n● Target 1 card your opponent controls; return it to the hand.\n● Add 1 \"Reindsurm\" monster from your Deck to your hand.\nIf this card is sent from the hand or Deck to the GY: You can place this card face-up on your field. You can only use each effect of \"Reindsurm Tribute\" once per turn."
+   },
+   "since": "2026-12-26T12:50:57+00:00"
+  }
+ ],
  "posted": [
   "2026-12-23",
   "2026-12-24",
@@ -236,15 +275,15 @@
   "2026-12-25"
  ],
  "live": false,
- "checked": "2026-12-26T12:42:18+00:00",
+ "checked": "2026-12-26T12:50:57+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-26T12:42:18+00:00",
-  "yugioh": "2026-12-26T12:42:18+00:00",
-  "spoilers": "2026-12-26T12:42:18+00:00",
-  "konami": "2026-12-26T12:42:18+00:00",
-  "sets": "2026-12-26T12:42:18+00:00",
-  "ygorg": "2026-12-26T12:42:18+00:00"
+  "products": "2026-12-26T12:50:57+00:00",
+  "yugioh": "2026-12-26T12:50:57+00:00",
+  "spoilers": "2026-12-26T12:50:57+00:00",
+  "konami": "2026-12-26T12:50:57+00:00",
+  "sets": "2026-12-26T12:50:57+00:00",
+  "ygorg": "2026-12-26T12:50:57+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",

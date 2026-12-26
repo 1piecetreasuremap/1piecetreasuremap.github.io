@@ -521,6 +521,18 @@
    "stats": "",
    "text": "Special Summon 1 \"Winter Raven\" monster from your Deck or GY, also you cannot Special Summon from the Extra Deck for the rest of this turn after this card resolves, except Illusion monsters. You can banish this card from your GY, then target 1 \"Winter Raven\" monster you control; apply these effects until the end of your opponent's turn.\n● The first time it would be destroyed by battle each turn, it is not destroyed.\n● Your opponent cannot target it with card effects.\nYou can only use each effect of \"Poplar of the Winter Raven's Forest\" once per turn.",
    "img": "https://img.yugipedia.com/a/a3/PoplaroftheWinterRavensForest-PASO-JP-OP.png"
+  },
+  "PASO|Reindsurm Garolzakia": {
+   "line": "Level 12 · EARTH · Insect / Ritual / Effect",
+   "stats": "ATK 4200  /  DEF 2200",
+   "text": "You can Ritual Summon this card with \"Reindsurm Conquest\". If this card is Ritual Summoned: You can shuffle up to 2 cards from your opponent's field and/or GY into the Deck, also if either of them was a Dragon monster, your opponent cannot activate Dragon monsters' effects for the rest of this turn. If this Ritual Summoned card is sent to the GY: You can shuffle this card into the Deck, and if you do, Special Summon 1 Level 8 or lower \"Reindsurm\" Ritual Monster from your hand or Deck (this is treated as a Ritual Summon). You can only use each effect of \"Reindsurm Garolzakia\" once per turn.",
+   "img": "https://img.yugipedia.com/e/ef/ReindsurmGarolzakia-PASO-JP-OP.png"
+  },
+  "PASO|Reindsurm Tribute": {
+   "line": "Continuous Trap Card",
+   "stats": "",
+   "text": "You can send to the GY, 1 \"Reindsurm\" monster from your hand or face-up field, or 1 Dragon monster from your hand, then activate 1 of these effects;\n● Target 1 card your opponent controls; return it to the hand.\n● Add 1 \"Reindsurm\" monster from your Deck to your hand.\nIf this card is sent from the hand or Deck to the GY: You can place this card face-up on your field. You can only use each effect of \"Reindsurm Tribute\" once per turn.",
+   "img": "https://img.yugipedia.com/c/c2/ReindsurmTribute-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -639,7 +651,7 @@
     "PASO-JP025": "",
     "PASO-JP026": "",
     "PASO-JP027": "Blue-Eyes Chaos MAXIMUM Dragon",
-    "PASO-JP028": "",
+    "PASO-JP028": "Reindsurm Garolzakia",
     "PASO-JP029": "Neo Blue-Eyes Hyper Ultimate Dragon",
     "PASO-JP030": "",
     "PASO-JP031": "Happy Pinya! Papaparty!!",
@@ -688,14 +700,17 @@
     "PASO-JP074": "Max Satisfaction",
     "PASO-JP075": "Pinya Dive",
     "PASO-JP076": "Evil★Twin Legacy",
-    "PASO-JP077": "",
+    "PASO-JP077": "Reindsurm Tribute",
     "PASO-JP078": "",
     "PASO-JP079": "",
     "PASO-JP080": ""
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|PASO-JP028",
+  "set|PASO-JP077"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -891,5 +906,6 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {}
+ "follow": {},
+ "waiting_since": "2026-12-26T12:50:57+00:00"
 }
