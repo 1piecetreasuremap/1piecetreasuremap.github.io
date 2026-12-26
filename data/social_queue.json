@@ -1562,7 +1562,7 @@
   ],
   "caption": "Somewhere in 2004, a kid with a Dark Magician deck dreamed of exactly this \u2694\ufe0f\n\nDark Paladin - Wave-Motion, now in Secret Rare. Green armor, a blade in hand and fire-orange foil behind it. 2900 ATK of pure spellcaster swagger.\n\nYAC1-JP009, Japanese print.\n\n#yugioh #yugiohocg #yugiohcollection #darkpaladin #darkmagician",
   "made": "20261221-201121-photo",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1581,6 +1581,7 @@
    "yugiohcollection",
    "darkpaladin",
    "darkmagician"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
