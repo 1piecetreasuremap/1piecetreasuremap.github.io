@@ -12,7 +12,7 @@ type ChipT = {t: string; c?: string; fg?: string};
 type Money = {v: number; date: string};
 type Base = {id: string; bg: string; color: string; min?: number};
 export type Scene = Base & (
-  | {type: 'hook'; small: string; big: string[]; sub?: string; cards: Card[]; spread?: boolean}
+  | {type: 'hook'; small: string; big: string[]; sub?: string; cards: Card[]}
   | {type: 'card'; kicker?: string; card: Card; label: string; chips?: ChipT[];
      price?: Money & {tier: 'small' | 'mid' | 'big'; label?: string};
      thenNow?: {then: Money; now: Money; pct: number; tier: 'small' | 'mid' | 'big'}; note?: string}
@@ -77,18 +77,17 @@ const Hook: React.FC<{p: Props; s: Extract<Scene, {type: 'hook'}>; f: number}> =
   const big = C(p, s, 'big', 6);
   const {x, y, flash} = impactAt(f, [[big + 4, 1]]);
   const n = s.cards.length;
-  // spread (opt-in): every card of a full hand stays visible, each one over the one before
-  const h = s.spread ? 360 : n === 1 ? 620 : n <= 3 ? 520 : 440, span = n <= 3 ? 16 : 17, R = 900;
+  const h = n === 1 ? 620 : n <= 3 ? 520 : 440, span = n <= 3 ? 16 : 17, R = 900;
   return (
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
       {s.cards.map((c, i) => {
-        const a = n === 1 ? 0 : (-span + (2 * span * i) / (n - 1)) * (s.spread ? 0.5 : 1);
+        const a = n === 1 ? 0 : -span + (2 * span * i) / (n - 1);
         const q = pop(f, 10 + i * 3, 13);
-        const rad = (a * Math.PI) / 180, cx = s.spread ? SAFE.cx + (i - (n - 1) / 2) * 138 : SAFE.cx + R * Math.sin(rad), cy = 1215 + R * (1 - Math.cos(rad)) * 0.6;
+        const rad = (a * Math.PI) / 180, cx = SAFE.cx + R * Math.sin(rad), cy = 1215 + R * (1 - Math.cos(rad)) * 0.6;
         const w = h * (c.aspect || 0.7);
         return (
           <div key={i} style={{position: 'absolute', left: cx - w / 2, top: cy - h / 2 + (1 - q) * 600, opacity: q > 0.02 ? 1 : 0,
-            transform: `rotate(${a + Math.sin((f + i * 9) / 24) * 1.2}deg)`, zIndex: !s.spread && i === Math.floor(n / 2) ? 20 : i}}>
+            transform: `rotate(${a + Math.sin((f + i * 9) / 24) * 1.2}deg)`, zIndex: i === Math.floor(n / 2) ? 20 : i}}>
             <HoloCard img={c.img} name={c.name} h={h} color={s.color} ry={0} rz={0} glow={60} />
           </div>
         );
