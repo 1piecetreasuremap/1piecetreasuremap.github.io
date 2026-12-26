@@ -1578,7 +1578,7 @@
   ],
   "caption": "\u26a1 Yu-Gi-Oh! Market Watch \u00b7 Dec 26\n\nFresh mover alert: Blackwing - Gram the Shining Star jumped from $1.48 to $4.59.\n\nUp since yesterday:\n\ud83d\udfe2 Blackwing - Gram the Shining Star \u00b7 Limited (TDIL-ENSE1): $1.48 \u2192 $4.59 (+210%)\n\ud83d\udfe2 Shaddoll Squamata (SDSH-EN006): $10.20 \u2192 $19.97 (+96%)\n\ud83d\udfe2 Infernity Beetle (TSHD-EN014): $2.41 \u2192 $3.59 (+49%)\n\ud83d\udfe2 Unknown Warrior of Fiend \u00b7 1st Edition (SDK-017): $2.07 \u2192 $3.06 (+48%)\n\nDown since yesterday:\n\ud83d\udd34 Jinzo \u00b7 1st Edition (PSV-000): $676.66 \u2192 $249.99 (-63%)\n\ud83d\udd34 Gearfried the Swordmaster (UTR) \u00b7 1st Edition (FET-EN022): $65.47 \u2192 $39.97 (-39%)\n\ud83d\udd34 Dracotail Arthalion (CR) \u00b7 1st Edition (JUSH-EN006): $6.62 \u2192 $5.10 (-23%)\n\ud83d\udd34 Borrelsword Dragon \u00b7 1st Edition (MP19-EN097): $3.15 \u2192 $2.49 (-21%)\n\nBased on TCGplayer market prices. Not a tip to buy or sell.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcards #yugiohcommunity",
   "made": "20261226-201616",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1595,6 +1595,7 @@
    "yugiohmarketwatch",
    "yugiohcards",
    "yugiohcommunity"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
