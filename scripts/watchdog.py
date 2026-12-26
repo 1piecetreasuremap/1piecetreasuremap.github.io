@@ -379,8 +379,8 @@ def _more(now, today, hm, reels, tt_start):
     # 3c2. Done taps (owner, 2026-12-21: "be strict with it"): a tapped post's files wait until it is live everywhere;
     # alert when one waits a week (TikTok draft or YouTube stuck?) or the Mac step hasn't run for 3 days.
     taps = _read("kit_done.json") or {}
-    if any(_ago(t.get("at"), now) >= 7 * 24 * 60 for t in taps.get("waiting", [])):
-        found.append(("kit-done-stuck", "a Done tap's files have waited a week (post not live everywhere yet?)"))
+    if any(_ago(t.get("at"), now) >= 3 * 60 for t in taps.get("waiting", [])):  # since 2026-12-26 Done deletes at once
+        found.append(("kit-done-stuck", "a Done tap's files are still on GitHub after 3 hours (kit_done.py)"))
     if any(_ago(m.get("at"), now) >= 3 * 24 * 60 for m in taps.get("mac", [])):
         found.append(("kit-done-mac", "the Mac hasn't cleaned Done-tap copies for 3 days (Watchman: kit_done_mac.py)"))
     # 3c3. "Check it" taps on alerts (owner, 2026-12-21): the Watchman (Mac, every 2 h) must answer them; 4 h open = it isn't
