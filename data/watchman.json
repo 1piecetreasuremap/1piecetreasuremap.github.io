@@ -1,10 +1,20 @@
 {
-  "last_run": "2026-12-26T02:20:50-05:00",
+  "last_run": "2026-12-26T04:25:00-05:00",
   "notes": [
     {
       "id": "20261225-1905",
       "text": "The cloud watchman thought the Cloudflare helper (Done buttons) was down, but only its own network was blocking the check → it now skips that check when its network blocks it; the GitHub and Mac checks still watch the helper."
+    },
+    {
+      "id": "20261226-0425",
+      "text": "⚠️ needs you: the idea scout is behind on the links you saved in Mission Control (17 waiting, 3 older than 2 days) → nothing to do now; if they're still waiting tomorrow, tell the scout timer to study every saved link on each run."
     }
   ],
-  "needs_mac": []
+  "needs_mac": [
+    {
+      "id": "owner-links-behind",
+      "at": "2026-12-26T04:25:00-05:00",
+      "what": "The cloud niche scout last studied saved links on Dec 25 and covered 18 of 35; 17 are left (3 now over 2 days old). The bot already fetched all of them, so only the scout's study step is behind. It should catch up on its next daily run; if links are still unstudied after that, the scout timer's prompt needs to study every waiting saved link per run (owner/Mac edit of the Claude routine)."
+    }
+  ]
 }
