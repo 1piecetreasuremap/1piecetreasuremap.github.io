@@ -153,6 +153,16 @@
 "another {set} card steps out {name}",
 "another pride and soul card steps out reindsurm garolzakia",
 "on the calendar for {date} {name}",
-"on the calendar for january 23 2027 reindsurm garolzakia"
+"on the calendar for january 23 2027 reindsurm garolzakia",
+"reveal count for {set} {shown} known {total} total",
+"reveal count for pride and soul 56 known 80 total",
+"still in the dark in {set} {left} cards",
+"still in the dark in pride and soul 24 cards",
+"updated look at {set} now {shown} cards deep",
+"updated look at pride and soul now 56 cards deep",
+"tracking {set} closely {shown} out {left} hidden",
+"tracking pride and soul closely 56 out 24 hidden",
+"every {set} card shown so far {shown} of them",
+"every pride and soul card shown so far 56 of them"
 ]
 }
