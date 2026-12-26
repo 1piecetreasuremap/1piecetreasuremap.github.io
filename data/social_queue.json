@@ -1597,7 +1597,7 @@
   ],
   "caption": "\ud83c\udccf One Piece Market Watch \u00b7 Dec 26\n\nBounty raised overnight: Brook now goes for $2.92.\n\nLosing:\n\ud83d\udd34 Monkey.D.Luffy (Starter Deck 11: Uta Dec\u2026) Winner (P-061): $103.53 \u2192 $83.97 (-19%)\n\ud83d\udd34 Charlotte Pudding (Championship 2024) (OP03-112): $698.50 \u2192 $569.25 (-19%)\n\ud83d\udd34 Monkey.D.Dragon (Regionals Finalist Card\u2026) (OP07-015): $32.59 \u2192 $26.73 (-18%)\n\ud83d\udd34 Eustass\"Captain\"Kid (OP-07 Pre-Release Tourna\u2026) Winner (P-067): $11.92 \u2192 $9.90 (-17%)\n\nGaining:\n\ud83d\udfe2 Brook (111) (OP09-111): $2.14 \u2192 $2.92 (+36%)\n\ud83d\udfe2 Sabo (Alternate Art) (OP15-046): $11.93 \u2192 $15.97 (+34%)\n\ud83d\udfe2 Who's.Who (Box Topper) (OP01-109): $2.07 \u2192 $2.76 (+33%)\n\ud83d\udfe2 Lucy (Alternate Art) (OP15-002): $22.68 \u2192 $29.40 (+30%)\n\nTCGplayer market prices, and they change daily. Not buying advice.\n\n#onepiecetcg #optcg #tcgprices #luffy #onepiece",
   "made": "20261226-203255",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1614,6 +1614,7 @@
    "tcgprices",
    "luffy",
    "onepiece"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
