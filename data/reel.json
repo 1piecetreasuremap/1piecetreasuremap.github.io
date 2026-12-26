@@ -131,7 +131,8 @@
   "market-watch-2026-12-24.mp4",
   "market-watch-2026-12-25.mp4",
   "market-watch-ygo-2026-12-25.mp4",
-  "market-watch-2026-12-26.mp4"
+  "market-watch-2026-12-26.mp4",
+  "market-watch-ygo-2026-12-26.mp4"
  ],
  "posted": "2026-12-26",
  "ygo": {
@@ -219,30 +220,31 @@
    ]
   },
   "done": {
-   "ig": "2026-12-25",
+   "ig": "2026-12-26",
    "th": "2026-12-25",
    "kit": "2026-12-25"
   },
   "posted": "2026-12-25",
   "youtube": {
-   "day": "2026-12-25",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-25.mp4",
-   "title": "This Yu-Gi-Oh! Card Jumped $2.32 Overnight 📈 #yugioh #shorts",
-   "caption": "📊 Yu-Gi-Oh! Market Watch · Dec 25\n\nDown the slide goes Quickdraw Synchron, from $6.57 to $4.29.\n\nCold today:\n🔴 Quickdraw Synchron (DL17-EN008): $6.57 → $4.29 (-35%)\n🔴 Junk Synchron (DL12-EN010): $2.98 → $2.00 (-33%)\n🔴 Painful Choice (SRL-EN049): $14.99 → $10.29 (-31%)\n🔴 Dark Magician Girl (STP1-EN002): $5.06 → $3.52 (-30%)\n\nHot today:\n🟢 Convulsion of Nature (DB2-EN193): $1.36 → $3.68 (+171%)\n🟢 Divine Punishment (OP07-EN010): $1.21 → $2.18 (+80%)\n🟢 Armityle the Chaos Phantom · 1st Edition (DUSA-EN099): $1.87 → $2.95 (+58%)\n🟢 Yubel · 1st Edition (RYMP-EN070): $2.43 → $3.47 (+43%)\n\nPrices from TCGplayer. Just a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcards #yugiohcommunity",
+   "day": "2026-12-26",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-26.mp4",
+   "title": "While You Slept, a Yu-Gi-Oh! Card Gained $3.11 😴 #yugioh #shorts",
+   "caption": "💰 Yu-Gi-Oh! Market Watch · Dec 26\n\nRise of the day goes to Blackwing - Gram the Shining Star, now $4.59.\n\nGoing up:\n🟢 Blackwing - Gram the Shining Star · Limited (TDIL-ENSE1): $1.48 → $4.59 (+210%)\n🟢 Shaddoll Squamata (SDSH-EN006): $10.20 → $19.97 (+96%)\n🟢 Infernity Beetle (TSHD-EN014): $2.41 → $3.59 (+49%)\n🟢 Unknown Warrior of Fiend · 1st Edition (SDK-017): $2.07 → $3.06 (+48%)\n\nGoing down:\n🔴 Jinzo · 1st Edition (PSV-000): $676.66 → $249.99 (-63%)\n🔴 Gearfried the Swordmaster · 1st Edition (FET-EN022): $65.47 → $39.97 (-39%)\n🔴 Dracotail Arthalion · 1st Edition (JUSH-EN006): $6.62 → $5.10 (-23%)\n🔴 Borrelsword Dragon · 1st Edition (MP19-EN097): $3.15 → $2.49 (-21%)\n\nTCGplayer market prices. A guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
    "ok": true,
    "why": "",
    "look": "tomb",
-   "day": "2026-12-25",
+   "day": "2026-12-26",
    "check": "ok"
   },
   "voices": {
    "2026-12-22": "am_puck",
    "2026-12-23": "af_bella",
    "2026-12-24": "am_michael",
-   "2026-12-25": "am_michael"
+   "2026-12-25": "am_michael",
+   "2026-12-26": "am_michael"
   },
   "held": {
    "day": "2026-12-24",
