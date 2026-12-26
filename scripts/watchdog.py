@@ -413,6 +413,9 @@ def _more(now, today, hm, reels, tt_start):
             found.append(("gear-captain", "Gear Captain's weekly Workshop report in #gear-captain is late (Cloudflare team-boss)"))
         elif boss.get("gear_error"):
             found.append(("gear-captain-error", "Gear Captain hit a problem: %s" % str(boss["gear_error"])[:120]))
+    # 3c5d. The owner's answer to the 8:30 PM daily question, typed in #social-agent, must be saved (owner, 2026-12-25: "Yes, build it")
+    if boss.get("name") == "team-boss" and boss.get("daily_answer_missed"):
+        found.append(("daily-answer", "your answer to the daily question in #social-agent wasn't saved (Cloudflare team-boss)"))
     # 3c5c. The cloud Watchman (Post Guardian, every 2 h on Claude's cloud, Mac off; owner, 2026-12-25: step 3) must keep checking
     wm_last = str(_read("watchman.json").get("last_run", ""))
     try:
