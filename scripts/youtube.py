@@ -238,6 +238,8 @@ def upload(token, item, state):
 
 # days the owner uploads to YouTube by hand (owner, 2026-12-25: "upload all videos and reels myself today on YouTube ... send me captions also titles, hashtags, tags")
 BY_HAND = {"2026-12-25"}
+# every day from Dec 26: the owner uploads ALL YouTube videos by hand (owner, 2026-12-26: "Yes" to doing YouTube by hand from now on)
+BY_HAND_ALL = True
 
 
 def _send_texts(item, state, title, description, tags):
@@ -264,7 +266,7 @@ def _send_texts(item, state, title, description, tags):
 
 
 def _upload(token, item, state, title, description, tags, topic, common, own):
-    if (item.get("day") or item.get("at", ""))[:10] in BY_HAND:
+    if BY_HAND_ALL or (item.get("day") or item.get("at", ""))[:10] in BY_HAND:
         return _send_texts(item, state, title, description, tags)
     with urllib.request.urlopen(item.get("ig_url") or item["url"], timeout=120) as r:
         video = r.read()
