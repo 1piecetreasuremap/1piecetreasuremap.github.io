@@ -147,17 +147,15 @@ def is_ruling(item):
 
 def playlist_for(item):
     """The owner's own layout: Market Watch → '<game> Market Moves', rulings → 'Rulings',
-    Yu-Gi-Oh! quiz → 'Yu-Gi-Oh! Only',
-    other One Piece videos → 'One Piece', other Yu-Gi-Oh! videos → no playlist."""
+    other One Piece videos → 'One Piece', other Yu-Gi-Oh! videos → 'Yu-Gi-Oh! Only'."""
     cap, label = item["caption"].lower(), item.get("label", "")
     ygo = "yu-gi-oh" in cap or "yugioh" in cap
     if "Market Watch" in label:
         return "Yu-Gi-Oh! Market Moves" if ygo else "One Piece Market Moves"
     if is_ruling(item):
         return "Rulings"
-    if label.startswith("Quiz: Yu-Gi-Oh!"):  # owner, 2026-12-26: playlist "Yu-Gi-Oh! Only"
-        return "Yu-Gi-Oh! Only"
-    return None if ygo else "One Piece"
+    # owner, 2026-12-26: playlist "Yu-Gi-Oh! Only" for every other Yu-Gi-Oh! video (quiz included)
+    return "Yu-Gi-Oh! Only" if ygo or label.startswith("Quiz: Yu-Gi-Oh!") else "One Piece"
 
 
 def pending():
