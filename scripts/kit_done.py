@@ -4,13 +4,13 @@ With the build that it doesn't remove any important data").
 1. The owner taps ✅ Done on a #post-kit message. The Cloudflare helper (card-watch-worker) deletes the message at once and
    sends the exact picture file names and reel video names that message carried, sealed, through the Card Watch route
    (custom_id "kitdone"); card_watch.event() calls `record`, which adds them to data/kit_done.json.
-2. `process` (every bot run, from kit_cleanup.run) removes a PICTURE only when the same rules as "clean up" allow it:
-   exact file name of a queue post that is live on Instagram AND Threads, its TikTok draft sent and older than 3 days
-   (TikTok can still need it), and no unfinished post uses the same file. Anything else waits and is tried next run.
-3. VIDEOS and Mac copies: the Watchman on the Mac (~/Treasure Map/kit_done_mac.py) removes a video from the "reels"
-   release only when every reel using it is finished everywhere (Instagram, Threads, kit, YouTube unless it never goes
-   there) or it is a Market Watch reel YouTube already has; then trashes Video Editor files with exactly that name,
-   never a protected one. A name nothing knows about is never removed. After 30 days a tap is dropped (nothing deleted).
+2. `process` (every bot run, from kit_cleanup.run; owner, 2026-12-26: "when I click done, I want everything to disappear
+   from GitHub"): Done = the owner posted it, so the tap's pictures (site posts/) AND videos (the "reels" release) are
+   deleted from GitHub on the next run, no waiting for Instagram / Threads / TikTok / YouTube. The one thing kept: a file a
+   post NOT yet sent to the post kit still needs (a future post using the same file); it is never retried by this tap.
+3. Mac copies: the tap's names go to "mac"; the Mac (kit_done_mac.py, launchd job com.socialagent.kitdone, runs when the
+   Mac wakes and every 5 min) trashes the files with exactly those names. Since 2026-12-26 queue_reel.py / queue_photos.py
+   give the Mac copy the SAME name as the GitHub file, so exact names always match. A tap older than 30 days is dropped.
 """
 import json
 import os
@@ -82,20 +82,74 @@ def record(files, videos):
     print("Done tap saved: %d picture(s), %d video(s)." % (len(files), len(videos)))
 
 
-def _picture_rules():
-    """{file name: "remove" | "wait"} for every picture a queue post uses."""
-    import social
-    old = time.strftime("%Y%m%d-%H%M%S", time.gmtime(time.time() - KEEP_DAYS * 86400))
-    verdict = {}
-    for i in social._load():
-        tt_flag = i.get("tt", False if i.get("made", "") >= social.TT_START else True)
-        ok = (i.get("ig") and i.get("th") and (tt_flag is not False or not social.TT_DRAFTS)  # drafts off: nothing to wait for
-              and not (tt_flag is True and i.get("made", "") >= old))  # draft sent: keep 3 days (owner opens it later)
-        for rel in (i.get("images") or [i.get("image", "")]) + i.get("images_other", []):
-            name = os.path.basename(rel or "")
-            if name:
-                verdict[name] = "wait" if verdict.get(name) == "wait" or not ok else "remove"
-    return verdict
+def _base(u):
+    return os.path.basename((u or "").split("?")[0])
+
+
+def _still_needed():
+    """Every file name a post that has NOT gone to the post kit yet still uses (never deleted by a Done tap)."""
+    keep = set()
+
+    def load(rel):
+        try:
+            with open(os.path.join(SITE, rel), encoding="utf-8") as h:
+                return json.load(h)
+        except (OSError, ValueError):
+            return []
+    for i in load("data/social_queue.json"):
+        if not i.get("kit"):
+            keep |= {_base(r) for r in (i.get("images") or [i.get("image", "")]) + list(i.get("images_other") or []) if r}
+    for i in load("data/scheduled_posts.json"):
+        if not i.get("queued"):
+            keep |= {_base(r) for r in list(i.get("images") or []) + list(i.get("images_other") or []) if r}
+    for i in load("data/scheduled_reels.json"):
+        if not (i.get("done") or {}).get("kit"):
+            keep |= {_base(u) for u in [i.get("url"), i.get("ig_url")] + list(i.get("th_urls") or []) if u}
+    return keep
+
+
+def _token():
+    """The run's own GitHub key: GH_TOKEN if set, else the one actions/checkout left in git's settings."""
+    if os.environ.get("GH_TOKEN"):
+        return os.environ["GH_TOKEN"]
+    import base64
+    import subprocess
+    out = subprocess.run(["git", "-C", SITE, "config", "--get-regexp", r"http\..*\.extraheader"],
+                         capture_output=True, text=True).stdout
+    m = re.search(r"basic (\S+)", out, re.I)
+    return base64.b64decode(m.group(1)).decode().split(":", 1)[1] if m else ""
+
+
+def _delete_videos(names):
+    """Removes these files from the "reels" release. Returns the names that are gone (or were never there)."""
+    import urllib.error
+    import urllib.request
+    token, repo = _token(), os.environ.get("GITHUB_REPOSITORY", "1piecetreasuremap/1piecetreasuremap.github.io")
+    if not token or not names:
+        return set()
+
+    def gh(method, url):
+        req = urllib.request.Request("https://api.github.com" + url, method=method, headers={
+            "Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "User-Agent": "treasure-map"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            text = r.read()
+            return json.loads(text) if text else {}
+    try:
+        assets = {a["name"]: a["id"] for a in gh("GET", "/repos/%s/releases/tags/reels" % repo).get("assets", [])}
+    except urllib.error.HTTPError as error:
+        print("Done taps: reels release not read (%s), videos tried next run." % error.code)
+        return set()
+    gone = set()
+    for n in names:
+        if n not in assets:
+            gone.add(n)
+            continue
+        try:
+            gh("DELETE", "/repos/%s/releases/assets/%d" % (repo, assets[n]))
+            gone.add(n)
+        except urllib.error.HTTPError as error:
+            print("Done taps: video %s not deleted yet (%s)." % (n, error.code))
+    return gone
 
 
 def process():
@@ -106,31 +160,38 @@ def process():
         return
     if not local["waiting"]:
         return
-    pics = _picture_rules()
-    removed = set()
+    keep = _still_needed()
+    removed, finished, kept = set(), {}, set()
+    want_videos = {v for t in local["waiting"] for v in t.get("videos", []) if v not in keep}
+    gone_videos = _delete_videos(want_videos)
     for tap in local["waiting"]:
-        for f in tap.get("files", []):
+        files = [f for f in tap.get("files", []) if f not in keep]
+        videos = [v for v in tap.get("videos", []) if v not in keep]
+        kept |= set(tap.get("files", []) + tap.get("videos", [])) - set(files + videos)
+        if any(v not in gone_videos for v in videos):
+            continue  # GitHub said no for a video: the whole tap is tried again next run
+        for f in files:
             path = os.path.join(SITE, "posts", f)
-            if os.path.exists(path) and pics.get(f) == "remove":
+            if os.path.exists(path):
                 os.remove(path)  # the bot's Save step commits it
                 removed.add(f)
+        finished[tap["id"]] = tap.get("done", []) + files + tap.get("videos_done", []) + videos
     give_up = _stamp(GIVE_UP_DAYS)
 
     def change(d):
         still = []
         for tap in d["waiting"]:
-            files = [f for f in tap.get("files", []) if f not in removed and os.path.exists(os.path.join(SITE, "posts", f))]
-            if not files and not tap.get("videos"):
-                d["mac"].append({"at": tap["at"], "names": tap.get("done", []) + tap.get("files", []) + tap.get("videos_done", [])})
+            if tap["id"] in finished:
+                d["mac"].append({"at": tap["at"], "names": finished[tap["id"]]})
             elif tap["at"] < give_up:
-                print("Done tap from %s dropped after %d days (nothing deleted): %s" % (tap["at"], GIVE_UP_DAYS, files + tap.get("videos", [])))
+                print("Done tap from %s dropped after %d days (nothing deleted)." % (tap["at"], GIVE_UP_DAYS))
             else:
-                still.append(dict(tap, files=files, done=tap.get("done", []) + [f for f in tap.get("files", []) if f not in files]))
+                still.append(tap)
         d["waiting"] = still
         return d
-    _push(change, "Done taps: pictures cleaned")
-    if removed:
-        print("Done taps: %d picture(s) removed (posted everywhere)." % len(removed))
+    _push(change, "Done taps: GitHub files deleted")
+    print("Done taps: %d picture(s) and %d video(s) deleted from GitHub%s." % (
+        len(removed), len(gone_videos), ", %d kept for a post not sent yet" % len(kept) if kept else ""))
 
 
 CHECKS = "data/check_requests.json"
