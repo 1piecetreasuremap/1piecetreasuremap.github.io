@@ -539,6 +539,12 @@
    "stats": "ATK 1500  /  DEF 1200",
    "text": "If this card is in your hand: You can Special Summon this card to your Main Monster Zone whose adjacent ones are both occupied, but its ATK/DEF become 0. If this card is in your GY: You can Special Summon this card to your Main Monster Zone whose adjacent ones are both occupied, and if you do, its ATK/DEF become 3000. You can only use each effect of \"Triple-Twisted Behemoth\" once per Duel.",
    "img": "https://img.yugipedia.com/1/1c/TripleTwistedBehemoth-PASO-JP-OP.png"
+  },
+  "PASO|Hydra-Headed Behemoth": {
+   "line": "Level 5 · WIND · Dragon / Effect",
+   "stats": "ATK 1500  /  DEF 1200",
+   "text": "If this card is in your hand: You can Special Summon this card to your Main Monster Zone whose adjacent ones are both occupied, but its ATK/DEF become 0. If this card is in your GY: You can Special Summon this card to your Main Monster Zone whose adjacent ones are both occupied, and if you do, its ATK/DEF become 3000. You can only use each effect of \"Hydra-Headed Behemoth\" once per Duel.",
+   "img": "https://img.yugipedia.com/a/a3/HydraHeadedBehemoth-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -655,7 +661,7 @@
     "PASO-JP023": "",
     "PASO-JP024": "Lullabaal Agnudia",
     "PASO-JP025": "",
-    "PASO-JP026": "Triple-Twisted Behemoth",
+    "PASO-JP026": "Hydra-Headed Behemoth",
     "PASO-JP027": "Blue-Eyes Chaos MAXIMUM Dragon",
     "PASO-JP028": "Reindsurm Garolzakia",
     "PASO-JP029": "Neo Blue-Eyes Hyper Ultimate Dragon",

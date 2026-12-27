@@ -1,24 +1,5 @@
 [
  {
-  "id": "20261218-103150-product",
-  "images": [
-   "posts/20261218-103150-product.jpg"
-  ],
-  "caption": "\ud83d\udd14 New \ud83c\uddef\ud83c\uddf5 Yu-Gi-Oh! OCG (Japan) product:\nPRIDE AND SOUL\n\ud83d\udcc5 Release: 23 January 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
-  "made": "20261218-103150",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "run": "20261218-103118",
-  "head": "\ud83d\udd14 New \ud83c\uddef\ud83c\uddf5 Yu-Gi-Oh! OCG (Japan) product:",
-  "lines": [
-   "PRIDE AND SOUL\n\ud83d\udcc5 Release: 23 January 2027"
-  ],
-  "foot": "OCG is the Japanese release. It often comes out before the English TCG.\n\nProduct image \u00a9 Studio Dice/SHUEISHA, TV TOKYO, KONAMI. Fan-made, not affiliated.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg"
- },
- {
   "id": "20261218-145157-spoiler",
   "images": [
    "posts/20261218-145157-spoiler-1.jpg",
@@ -1688,5 +1669,21 @@
    "onepiece"
   ],
   "ig_by_hand": true
+ },
+ {
+  "id": "20261227-230220-spoiler",
+  "images": [
+   "posts/20261227-230220-spoiler-1.jpg",
+   "posts/20261227-230220-spoiler-2.jpg",
+   "posts/20261227-230220-spoiler-3.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG cards revealed!\n\u2022 Gate of the Unraveled Trirealm Rift\n\u2022 Zenet Swt Sth\n\u2022 Trirealm Rift Crusade\n\n\ud83d\udce6 Yu-Gi-Oh! OCG (Japan)\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261227-230220",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
  }
 ]

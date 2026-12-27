@@ -243,76 +243,25 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "sheet": {
-    "line": "Link-3 · Dark · Psychic/Link",
-    "stats": "ATK 0",
-    "text": "2+ monsters, including a \"Trirealm Rift\" monster\r\nCannot be used as Link Material the turn it is Link Summoned. While you control another \"Trirealm Rift\" card, your opponent's monsters cannot target this card for attacks. During your Main Phase: You can Special Summon 1 of your face-down banished \"Trirealm Rift\" monsters. You can only use this effect of \"Gate of the Unraveled Trirealm Rift\" once per turn. While there are 40 or more face-down banished cards, \"Trirealm Rift\" monsters you control gain 3000 ATK."
-   },
-   "game": "ygo",
-   "key": "ygo|101404047",
-   "name": "Gate of the Unraveled Trirealm Rift",
-   "img": "https://images.ygoprodeck.com/images/cards/101404047.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "OCG",
-   "set": "Yu-Gi-Oh! OCG (Japan)",
-   "date": "January 23, 2027",
-   "since": "2026-12-27T22:51:52+00:00"
-  },
-  {
-   "sheet": {
-    "line": "Normal Spell Card",
-    "stats": "",
-    "text": "Show 1 Normal Monster Card in your hand, Deck, face-up field, or GY, then return 1 \"Zenet\" card you control or 1 card your opponent controls to the hand/Extra Deck, then if you showed a card in your hand by this effect, you can return 1 card your opponent controls to the hand. You can banish this card from your GY; Special Summon 1 \"Zenet\" monster from your hand or GY. You can only use each effect of \"Zenet Swt Sth\" once per turn."
-   },
-   "game": "ygo",
-   "key": "ygo|101404063",
-   "name": "Zenet Swt Sth",
-   "img": "https://images.ygoprodeck.com/images/cards/101404063.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "OCG",
-   "set": "Yu-Gi-Oh! OCG (Japan)",
-   "date": "January 23, 2027",
-   "since": "2026-12-27T22:51:52+00:00"
-  },
-  {
-   "sheet": {
-    "line": "Continuous Spell Card",
-    "stats": "",
-    "text": "When this card is activated: Banish (face-down) 8 cards from the top of your Deck. During your Main Phase: You can activate this effect; your opponent declares 1 Attribute (LIGHT, DARK, EARTH, WATER, FIRE, or WIND), and if they do, you can shuffle any number of your face-down banished \"Trirealm Rift\" monsters with that Attribute into the Deck, then draw that many cards. If you do not shuffle any card, all monsters you currently control gain 500 ATK/DEF, except those with the declared Attribute. You can only use this effect of \"Trirealm Rift Crusade\" once per turn."
-   },
-   "game": "ygo",
-   "key": "ygo|101404065",
-   "name": "Trirealm Rift Crusade",
-   "img": "https://images.ygoprodeck.com/images/cards/101404065.jpg",
-   "number": "",
-   "rarity": "",
-   "region": "OCG",
-   "set": "Yu-Gi-Oh! OCG (Japan)",
-   "date": "January 23, 2027",
-   "since": "2026-12-27T22:51:52+00:00"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-24",
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
+  "2026-12-27",
   "2026-12-27"
  ],
  "live": false,
- "checked": "2026-12-27T22:51:53+00:00",
+ "checked": "2026-12-27T23:03:30+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-27T22:51:53+00:00",
-  "yugioh": "2026-12-27T22:42:35+00:00",
-  "spoilers": "2026-12-27T22:51:53+00:00",
-  "konami": "2026-12-27T22:42:35+00:00",
-  "sets": "2026-12-27T22:42:35+00:00",
-  "ygorg": "2026-12-27T22:51:52+00:00"
+  "products": "2026-12-27T23:03:30+00:00",
+  "yugioh": "2026-12-27T23:03:30+00:00",
+  "spoilers": "2026-12-27T23:03:30+00:00",
+  "konami": "2026-12-27T23:02:19+00:00",
+  "sets": "2026-12-27T23:02:19+00:00",
+  "ygorg": "2026-12-27T23:02:19+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -345,6 +294,7 @@
   "evil★twin's techy tikki",
   "evil★twins ki-sikil & lil-la lilitu",
   "fishborg blaster",
+  "gate of the unraveled trirealm rift",
   "ghost ogre & snow rabbit",
   "happiña! papaparade!!",
   "happiña! papaparty!!",
@@ -397,8 +347,10 @@
   "the twinkling lights of raise moon",
   "the winged dragon of ra, sun god of darkness",
   "triple-twisted behemoth",
+  "trirealm rift crusade",
   "white-horned buster dragon",
   "wicked canon",
+  "zenet swt sth",
   "zero satisfaction",
   "光帰なる王選 zenet swt sth",
   "異解△聖戦 ikai seisen (xenovader△holy war) [trirealm rift crusade]",
