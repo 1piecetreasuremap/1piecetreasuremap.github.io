@@ -1,13 +1,11 @@
 {
- "waiting": [
+ "waiting": [],
+ "mac": [
   {
-   "id": "20261227201001-2151",
    "at": "2026-12-27T20:10:01Z",
-   "files": [],
-   "videos": [
+   "names": [
     "deck-list-sd6-spellcaster-s-judgment-2026-12-25-clear.mp4"
    ]
   }
- ],
- "mac": []
+ ]
 }
