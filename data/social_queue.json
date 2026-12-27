@@ -1669,7 +1669,7 @@
   ],
   "caption": "\ud83c\udfb4 One Piece Market Watch \u00b7 Dec 27\n\nWanted poster update: Kuzan is now worth $6.32.\n\nHot today:\n\ud83d\udfe2 Kuzan (Alternate Art) (OP16-063): $3.22 \u2192 $6.32 (+96%)\n\ud83d\udfe2 Sengoku (060) (Alternate Art) (OP16-060): $8.94 \u2192 $15.14 (+69%)\n\ud83d\udfe2 Borsalino (Alternate Art) (OP16-073): $3.95 \u2192 $5.52 (+40%)\n\ud83d\udfe2 Jewelry Bonney (Gift Collection -ONE PIE\u2026) (OP12-118): $2.14 \u2192 $2.68 (+25%)\n\nCold today:\n\ud83d\udd34 When Two Men Are Fighting the Last Thing I Need Is Some Half-Hearted Assistance! (OP11-079): $3.80 \u2192 $2.87 (-24%)\n\ud83d\udd34 You'll Frighten Me... (OP14-118): $4.32 \u2192 $3.40 (-21%)\n\ud83d\udd34 Kuroobi (OP03-026): $4.18 \u2192 $3.46 (-17%)\n\ud83d\udd34 Monkey.D.Luffy (036) (OP18-036): $4.66 \u2192 $3.88 (-17%)\n\nBased on TCGplayer market prices. Not a tip to buy or sell.\n\n#onepiecetcg #optcg #tcgprices #tcgcommunity #onepiece",
   "made": "20261227-203312",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1686,6 +1686,7 @@
    "tcgprices",
    "tcgcommunity",
    "onepiece"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
