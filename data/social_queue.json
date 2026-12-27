@@ -1649,7 +1649,7 @@
   ],
   "caption": "\ud83d\udcf0 Yu-Gi-Oh! Market Watch \u00b7 Dec 27\n\nDuel disk down, price list up: Ultimate Baseball Kid now trades at $6.27.\n\nDropping:\n\ud83d\udd34 Naturia Bamboo Shoot (UTR) \u00b7 1st Edition (DREV-EN029): $26.64 \u2192 $9.13 (-66%)\n\ud83d\udd34 Violet Witch (UTR) \u00b7 1st Edition (CRMS-EN097): $34.99 \u2192 $13.99 (-60%)\n\ud83d\udd34 Ancient Sacred Wyvern (UTR) \u00b7 1st Edition (ANPR-EN043): $149.94 \u2192 $68.92 (-54%)\n\ud83d\udd34 Skreech \u00b7 1st Edition (GLAS-EN086): $14.98 \u2192 $9.44 (-37%)\n\nClimbing:\n\ud83d\udfe2 Ultimate Baseball Kid (Purple) (DL15-EN003): $2.54 \u2192 $6.27 (+147%)\n\ud83d\udfe2 Karma Cut (DR04-EN173): $32.52 \u2192 $60.99 (+88%)\n\ud83d\udfe2 Prophecy Destroyer (REDU-EN081): $1.86 \u2192 $2.98 (+60%)\n\ud83d\udfe2 Left Leg of the Forbidden One (Green) (DL11-EN003): $6.25 \u2192 $9.99 (+60%)\n\nMarket prices by TCGplayer, for reference only. Not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
   "made": "20261227-201721",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1666,6 +1666,7 @@
    "yugiohmarketwatch",
    "yugiohcommunity",
    "yugiohcards"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
