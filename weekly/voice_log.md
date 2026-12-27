@@ -24,3 +24,4 @@ Pick the next voice from the other gender than the last line here, at random. Ad
 | 2026-12-18 | PREVIEW (new look, not queued) - Deck List SD4 Fury from the Deep | af_bella (F) |
 | 2026-12-25 | Deck List - SD6 Spellcaster's Judgment (rebuilt, new look) | af_heart (F) |
 | 2026-12-26 | Deck List - ST-15 RED Edward.Newgate (rebuilt, new look) | am_michael (M) |
+| 2026-12-27 | Deck List - ST-06 Absolute Justice | af_heart (F) |

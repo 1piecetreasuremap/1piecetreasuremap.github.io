@@ -17,7 +17,8 @@
     "ST-02",
     "ST-03",
     "ST-04",
-    "ST-05"
+    "ST-05",
+    "ST-06"
    ]
   }
  },
@@ -225,16 +226,16 @@
    2
   ],
   "op-starter-engine": [
-   2,
    1,
    0,
-   2
+   2,
+   1
   ],
   "op-list": [
-   2,
    0,
    1,
-   2
+   2,
+   0
   ],
   "op-starter-cost0": [
    0,
@@ -245,16 +246,16 @@
    2
   ],
   "op-starter-title": [
-   1,
    0,
    2,
-   1
+   1,
+   0
   ],
   "op-starter-caption": [
-   1,
    0,
    2,
-   1
+   1,
+   0
   ],
   "op-meta-engine": [
    2,
@@ -306,34 +307,34 @@
    0
   ],
   "twist-head": [
-   0,
    1,
    2,
-   3
-  ],
-  "twist-boss": [
-   1,
-   0,
-   2,
+   3,
    1
   ],
-  "twist-beats": [
+  "twist-boss": [
    0,
    2,
    1,
    0
   ],
-  "twist-total": [
+  "twist-beats": [
    2,
    1,
    0,
    2
   ],
-  "twist-title": [
+  "twist-total": [
+   1,
    0,
    2,
+   1
+  ],
+  "twist-title": [
+   2,
    1,
-   0
+   0,
+   2
   ],
   "ygo-starter-fact": [
    "ban",
@@ -343,32 +344,38 @@
   "op-power-hook": [
    0,
    1,
+   0,
    0
   ],
   "op-power-hook2": [
    1,
    0,
-   0
+   0,
+   1
   ],
   "op-rare-hook": [
    1,
    0,
-   1
+   1,
+   0
   ],
   "op-leader-hook2": [
    1,
    0,
+   1,
    1
   ],
   "op-starter-end2": [
    1,
    2,
-   0
+   0,
+   1
   ],
   "op-starter-result2": [
    1,
    0,
-   2
+   2,
+   1
   ],
   "twist-share": [
    0,
@@ -379,7 +386,8 @@
   "op-starter-fact": [
    "power",
    "rare",
-   "leader"
+   "leader",
+   "power"
   ],
   "meta-lim-hook": [
    0
@@ -460,6 +468,20 @@
    "voice": "am_puck",
    "made": {},
    "first": "One claw is all you get. Three rounds of classic Yu-Gi-Oh! with a price round in the middle."
+  },
+  {
+   "at": "2026-12-27 14:30",
+   "label": "Deck List: ST-06 Absolute Justice (One Piece starter)",
+   "asset": "deck-list-op-st-06-absolute-justice-2026-12-27.mp4",
+   "voice": "af_heart",
+   "made": {
+    "op-power-hook": 0,
+    "op-power-hook2": 1,
+    "op-rare-hook": 0,
+    "op-leader-hook2": 1,
+    "op-starter-fact": "power"
+   },
+   "first": "ST-06 Absolute Justice deck list, the sixth One Piece Card Game starter deck: all 50 cards + 10 DON!!."
   }
  ],
  "ideas": {
