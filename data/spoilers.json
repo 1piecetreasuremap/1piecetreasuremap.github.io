@@ -199,17 +199,22 @@
   "ygo|101404022",
   "ygo|101404024",
   "ygo|101404027",
+  "ygo|101404028",
   "ygo|101404029",
   "ygo|101404031",
   "ygo|101404032",
+  "ygo|101404033",
+  "ygo|101404034",
   "ygo|101404036",
   "ygo|101404037",
   "ygo|101404038",
   "ygo|101404039",
   "ygo|101404040",
+  "ygo|101404041",
   "ygo|101404044",
   "ygo|101404045",
   "ygo|101404046",
+  "ygo|101404047",
   "ygo|101404049",
   "ygo|101404050",
   "ygo|101404051",
@@ -220,12 +225,17 @@
   "ygo|101404059",
   "ygo|101404060",
   "ygo|101404061",
+  "ygo|101404062",
+  "ygo|101404063",
+  "ygo|101404064",
+  "ygo|101404065",
   "ygo|101404066",
   "ygo|101404068",
   "ygo|101404071",
   "ygo|101404074",
   "ygo|101404075",
   "ygo|101404076",
+  "ygo|101404077",
   "ygo|18446859",
   "ygo|59128241",
   "ygo|63928793",
@@ -233,7 +243,59 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "sheet": {
+    "line": "Link-3 · Dark · Psychic/Link",
+    "stats": "ATK 0",
+    "text": "2+ monsters, including a \"Trirealm Rift\" monster\r\nCannot be used as Link Material the turn it is Link Summoned. While you control another \"Trirealm Rift\" card, your opponent's monsters cannot target this card for attacks. During your Main Phase: You can Special Summon 1 of your face-down banished \"Trirealm Rift\" monsters. You can only use this effect of \"Gate of the Unraveled Trirealm Rift\" once per turn. While there are 40 or more face-down banished cards, \"Trirealm Rift\" monsters you control gain 3000 ATK."
+   },
+   "game": "ygo",
+   "key": "ygo|101404047",
+   "name": "Gate of the Unraveled Trirealm Rift",
+   "img": "https://images.ygoprodeck.com/images/cards/101404047.jpg",
+   "number": "",
+   "rarity": "",
+   "region": "OCG",
+   "set": "Yu-Gi-Oh! OCG (Japan)",
+   "date": "January 23, 2027",
+   "since": "2026-12-27T22:51:52+00:00"
+  },
+  {
+   "sheet": {
+    "line": "Normal Spell Card",
+    "stats": "",
+    "text": "Show 1 Normal Monster Card in your hand, Deck, face-up field, or GY, then return 1 \"Zenet\" card you control or 1 card your opponent controls to the hand/Extra Deck, then if you showed a card in your hand by this effect, you can return 1 card your opponent controls to the hand. You can banish this card from your GY; Special Summon 1 \"Zenet\" monster from your hand or GY. You can only use each effect of \"Zenet Swt Sth\" once per turn."
+   },
+   "game": "ygo",
+   "key": "ygo|101404063",
+   "name": "Zenet Swt Sth",
+   "img": "https://images.ygoprodeck.com/images/cards/101404063.jpg",
+   "number": "",
+   "rarity": "",
+   "region": "OCG",
+   "set": "Yu-Gi-Oh! OCG (Japan)",
+   "date": "January 23, 2027",
+   "since": "2026-12-27T22:51:52+00:00"
+  },
+  {
+   "sheet": {
+    "line": "Continuous Spell Card",
+    "stats": "",
+    "text": "When this card is activated: Banish (face-down) 8 cards from the top of your Deck. During your Main Phase: You can activate this effect; your opponent declares 1 Attribute (LIGHT, DARK, EARTH, WATER, FIRE, or WIND), and if they do, you can shuffle any number of your face-down banished \"Trirealm Rift\" monsters with that Attribute into the Deck, then draw that many cards. If you do not shuffle any card, all monsters you currently control gain 500 ATK/DEF, except those with the declared Attribute. You can only use this effect of \"Trirealm Rift Crusade\" once per turn."
+   },
+   "game": "ygo",
+   "key": "ygo|101404065",
+   "name": "Trirealm Rift Crusade",
+   "img": "https://images.ygoprodeck.com/images/cards/101404065.jpg",
+   "number": "",
+   "rarity": "",
+   "region": "OCG",
+   "set": "Yu-Gi-Oh! OCG (Japan)",
+   "date": "January 23, 2027",
+   "since": "2026-12-27T22:51:52+00:00"
+  }
+ ],
  "posted": [
   "2026-12-24",
   "2026-12-24",
@@ -242,15 +304,15 @@
   "2026-12-27"
  ],
  "live": false,
- "checked": "2026-12-27T22:42:35+00:00",
+ "checked": "2026-12-27T22:51:53+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-27T22:42:35+00:00",
+  "products": "2026-12-27T22:51:53+00:00",
   "yugioh": "2026-12-27T22:42:35+00:00",
-  "spoilers": "2026-12-27T22:42:35+00:00",
+  "spoilers": "2026-12-27T22:51:53+00:00",
   "konami": "2026-12-27T22:42:35+00:00",
   "sets": "2026-12-27T22:42:35+00:00",
-  "ygorg": "2026-12-27T22:42:35+00:00"
+  "ygorg": "2026-12-27T22:51:52+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
