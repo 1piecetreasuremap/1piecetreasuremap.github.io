@@ -220,6 +220,16 @@
 "konami just showed {name} from {set}",
 "konami just showed triple twisted behemoth from pride and soul",
 "another face for {set} {name}",
-"another face for pride and soul triple twisted behemoth"
+"another face for pride and soul triple twisted behemoth",
+"progress bar for {set} {shown} of {total} revealed",
+"progress bar for pride and soul 57 of 80 revealed",
+"mystery slots in {set} down to {left}",
+"mystery slots in pride and soul down to 23",
+"halfway there or close to it {set} sits at {shown} {total}",
+"halfway there or close to it pride and soul sits at 57 80",
+"card count check {set} {shown} seen {left} hiding",
+"card count check pride and soul 57 seen 23 hiding",
+"peeking at {set} again {shown} cards out in the open",
+"peeking at pride and soul again 57 cards out in the open"
 ]
 }
