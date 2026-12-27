@@ -1,8 +1,7 @@
 name: Treasure Map bot
 on:
   schedule:
-    - cron: "11 * * * *"
-    - cron: "31,51 * * * *"
+    - cron: "11 * * * *"   # slow spare only: the ONE Cloudflare clock starts this every 10 min (2026-12-27); this hourly one keeps the bot + Investigator alive if that clock ever stops
   workflow_dispatch:
 permissions:
   contents: write
