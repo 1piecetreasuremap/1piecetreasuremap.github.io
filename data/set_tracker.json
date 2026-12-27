@@ -838,26 +838,6 @@
     "reprint": false
    }
   ],
-  "https://ygorganization.com/the-two-remaining-cards-26tp-jp4": [
-   {
-    "number": "26TP-JP401",
-    "name": "Nun of Eternal Decay",
-    "reprint": false,
-    "file": "26TP-JP401.jpg"
-   },
-   {
-    "number": "26TP-JP402",
-    "name": "Card of the Soul",
-    "reprint": true,
-    "text_from": "en",
-    "sheet": {
-     "line": "Normal Spell Card",
-     "stats": "",
-     "text": "Look at your Deck, and if you do, you can add 1 monster from your Deck to your hand, whose sum of ATK and DEF equals your LP. You can only activate 1 \"Card of the Soul\" per turn."
-    },
-    "file": "26TP-JP402.jpg"
-   }
-  ],
   "https://ygorganization.com/thatinternisnotgonnahaveagoodtime": [],
   "https://ygorganization.com/beyondtheultimategate": [
    {
