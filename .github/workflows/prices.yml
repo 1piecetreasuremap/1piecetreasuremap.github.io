@@ -1,7 +1,6 @@
 name: Update prices
 on:
-  schedule:
-    - cron: "17 21 * * *"
+  # started daily at 4:17 PM NY by the ONE Cloudflare clock (treasure-map-timer) since 2026-12-27
   workflow_dispatch:
 permissions:
   contents: write
