@@ -1,84 +1,84 @@
 {
- "made": "2026-12-26",
+ "made": "2026-12-27",
  "input": {
-  "then": "Dec 25",
-  "now": "Dec 26",
+  "then": "Dec 26",
+  "now": "Dec 27",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Brook (111)",
-    "number": "OP09-111",
-    "percent": 36.44859813084111,
+    "name": "Kuzan (Alternate Art)",
+    "number": "OP16-063",
+    "percent": 96.27329192546583,
+    "before": 3.22,
+    "now": 6.32,
+    "pid": 696051,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/696051_in_1000x1000.jpg"
+   },
+   {
+    "name": "Sengoku (060) (Alternate Art)",
+    "number": "OP16-060",
+    "percent": 69.35123042505595,
+    "before": 8.94,
+    "now": 15.14,
+    "pid": 694655,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694655_in_1000x1000.jpg"
+   },
+   {
+    "name": "Borsalino (Alternate Art)",
+    "number": "OP16-073",
+    "percent": 39.74683544303796,
+    "before": 3.95,
+    "now": 5.52,
+    "pid": 694979,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694979_in_1000x1000.jpg"
+   },
+   {
+    "name": "Jewelry Bonney (Gift Collection -ONE PIECE Heroines- Set)",
+    "number": "OP12-118",
+    "percent": 25.233644859813083,
     "before": 2.14,
-    "now": 2.92,
-    "pid": 600754,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/600754_in_1000x1000.jpg"
-   },
-   {
-    "name": "Sabo (Alternate Art)",
-    "number": "OP15-046",
-    "percent": 33.864207879295904,
-    "before": 11.93,
-    "now": 15.97,
-    "pid": 685391,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685391_in_1000x1000.jpg"
-   },
-   {
-    "name": "Who's.Who (Box Topper)",
-    "number": "OP01-109",
-    "percent": 33.333333333333336,
-    "before": 2.07,
-    "now": 2.76,
-    "pid": 453522,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/453522_in_1000x1000.jpg"
-   },
-   {
-    "name": "Lucy (Alternate Art)",
-    "number": "OP15-002",
-    "percent": 29.629629629629626,
-    "before": 22.68,
-    "now": 29.4,
-    "pid": 685339,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685339_in_1000x1000.jpg"
+    "now": 2.68,
+    "pid": 735320,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735320_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Monkey.D.Luffy (Starter Deck 11: Uta Deck Battle) Winner",
-    "number": "P-061",
-    "percent": -18.89307447116778,
-    "before": 103.53,
-    "now": 83.97,
-    "pid": 532116,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/532116_in_1000x1000.jpg"
+    "name": "When Two Men Are Fighting the Last Thing I Need Is Some Half-Hearted Assistance!",
+    "number": "OP11-079",
+    "percent": -24.473684210526308,
+    "before": 3.8,
+    "now": 2.87,
+    "pid": 634495,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/634495_in_1000x1000.jpg"
    },
    {
-    "name": "Charlotte Pudding (Championship 2024)",
-    "number": "OP03-112",
-    "percent": -18.503937007874015,
-    "before": 698.5,
-    "now": 569.25,
-    "pid": 561184,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/561184_in_1000x1000.jpg"
+    "name": "You'll Frighten Me...",
+    "number": "OP14-118",
+    "percent": -21.296296296296305,
+    "before": 4.32,
+    "now": 3.4,
+    "pid": 671447,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/671447_in_1000x1000.jpg"
    },
    {
-    "name": "Monkey.D.Dragon (Regionals Finalist Card Set 26-27 Vol.2)",
-    "number": "OP07-015",
-    "percent": -17.980975759435417,
-    "before": 32.59,
-    "now": 26.73,
-    "pid": 710733,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/710733_in_1000x1000.jpg"
+    "name": "Kuroobi",
+    "number": "OP03-026",
+    "percent": -17.224880382775115,
+    "before": 4.18,
+    "now": 3.46,
+    "pid": 501702,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/501702_in_1000x1000.jpg"
    },
    {
-    "name": "Eustass\"Captain\"Kid (OP-07 Pre-Release Tournament) Winner",
-    "number": "P-067",
-    "percent": -16.94630872483221,
-    "before": 11.92,
-    "now": 9.9,
-    "pid": 552051,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/552051_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (036)",
+    "number": "OP18-036",
+    "percent": -16.73819742489271,
+    "before": 4.66,
+    "now": 3.88,
+    "pid": 733350,
+    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-036_EN.webp"
    }
   ]
  },
@@ -136,86 +136,86 @@
  ],
  "posted": "2026-12-26",
  "ygo": {
-  "made": "2026-12-26",
+  "made": "2026-12-27",
   "input": {
-   "then": "Dec 25",
-   "now": "Dec 26",
+   "then": "Dec 26",
+   "now": "Dec 27",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Blackwing - Gram the Shining Star · Limited",
-     "number": "TDIL-ENSE1",
-     "percent": 210.13513513513513,
-     "before": 1.48,
-     "now": 4.59,
-     "pid": 123744,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/123744_in_1000x1000.jpg"
+     "name": "Ultimate Baseball Kid (Purple)",
+     "number": "DL15-EN003",
+     "percent": 146.85039370078738,
+     "before": 2.54,
+     "now": 6.27,
+     "pid": 80088,
+     "image": "https://images.ygoprodeck.com/images/cards/67934141.jpg"
     },
     {
-     "name": "Shaddoll Squamata",
-     "number": "SDSH-EN006",
-     "percent": 95.78431372549021,
-     "before": 10.2,
-     "now": 19.97,
-     "pid": 208956,
-     "image": "https://images.ygoprodeck.com/images/cards/30328508.jpg"
+     "name": "Karma Cut",
+     "number": "DR04-EN173",
+     "percent": 87.5461254612546,
+     "before": 32.52,
+     "now": 60.99,
+     "pid": 80780,
+     "image": "https://images.ygoprodeck.com/images/cards/71587526.jpg"
     },
     {
-     "name": "Infernity Beetle",
-     "number": "TSHD-EN014",
-     "percent": 48.96265560165973,
-     "before": 2.41,
-     "now": 3.59,
-     "pid": 34961,
-     "image": "https://images.ygoprodeck.com/images/cards/49080532.jpg"
+     "name": "Prophecy Destroyer",
+     "number": "REDU-EN081",
+     "percent": 60.21505376344085,
+     "before": 1.86,
+     "now": 2.98,
+     "pid": 60231,
+     "image": "https://images.ygoprodeck.com/images/cards/56174248.jpg"
     },
     {
-     "name": "Unknown Warrior of Fiend · 1st Edition",
-     "number": "SDK-017",
-     "percent": 47.826086956521756,
-     "before": 2.07,
-     "now": 3.06,
-     "pid": 22673,
-     "image": "https://images.ygoprodeck.com/images/cards/97360116.jpg"
+     "name": "Left Leg of the Forbidden One (Green)",
+     "number": "DL11-EN003",
+     "percent": 59.84,
+     "before": 6.25,
+     "now": 9.99,
+     "pid": 80304,
+     "image": "https://images.ygoprodeck.com/images/cards/44519536.jpg"
     }
    ],
    "down": [
     {
-     "name": "Jinzo · 1st Edition",
-     "number": "PSV-000",
-     "percent": -63.055301037448636,
-     "before": 676.66,
-     "now": 249.99,
-     "pid": 22111,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/22111_in_1000x1000.jpg"
+     "name": "Naturia Bamboo Shoot (UTR) · 1st Edition",
+     "number": "DREV-EN029",
+     "percent": -65.72822822822822,
+     "before": 26.64,
+     "now": 9.13,
+     "pid": 58435,
+     "image": "https://images.ygoprodeck.com/images/cards/20174189.jpg"
     },
     {
-     "name": "Gearfried the Swordmaster (UTR) · 1st Edition",
-     "number": "FET-EN022",
-     "percent": -38.94913700931725,
-     "before": 65.47,
-     "now": 39.97,
-     "pid": 58770,
-     "image": "https://images.ygoprodeck.com/images/cards/57046845.jpg"
+     "name": "Violet Witch (UTR) · 1st Edition",
+     "number": "CRMS-EN097",
+     "percent": -60.017147756501856,
+     "before": 34.99,
+     "now": 13.99,
+     "pid": 58503,
+     "image": "https://images.ygoprodeck.com/images/cards/62379337.jpg"
     },
     {
-     "name": "Dracotail Arthalion (CR) · 1st Edition",
-     "number": "JUSH-EN006",
-     "percent": -22.96072507552871,
-     "before": 6.62,
-     "now": 5.1,
-     "pid": 646709,
-     "image": "https://images.ygoprodeck.com/images/cards/33760966.jpg"
+     "name": "Ancient Sacred Wyvern (UTR) · 1st Edition",
+     "number": "ANPR-EN043",
+     "percent": -54.03494731225824,
+     "before": 149.94,
+     "now": 68.92,
+     "pid": 58478,
+     "image": "https://images.ygoprodeck.com/images/cards/25958491.jpg"
     },
     {
-     "name": "Borrelsword Dragon · 1st Edition",
-     "number": "MP19-EN097",
-     "percent": -20.952380952380945,
-     "before": 3.15,
-     "now": 2.49,
-     "pid": 197204,
-     "image": "https://images.ygoprodeck.com/images/cards/85289965.jpg"
+     "name": "Skreech · 1st Edition",
+     "number": "GLAS-EN086",
+     "percent": -36.982643524699604,
+     "before": 14.98,
+     "now": 9.44,
+     "pid": 26333,
+     "image": "https://images.ygoprodeck.com/images/cards/27655513.jpg"
     }
    ]
   },
@@ -261,7 +261,7 @@
    }
   },
   "ig_by_hand": true,
-  "made_at": "2026-12-26T20:19:19+00:00"
+  "made_at": "2026-12-27T20:20:36+00:00"
  },
  "card3d": {
   "ok": true,
@@ -285,5 +285,5 @@
   "2026-12-26": "am_puck"
  },
  "ig_by_hand": true,
- "made_at": "2026-12-26T20:15:11+00:00"
+ "made_at": "2026-12-27T20:15:07+00:00"
 }
