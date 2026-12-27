@@ -1589,14 +1589,26 @@
   "images": [
    "posts/20261227-125218-spoiler.jpg"
   ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nTriple-Twisted Behemoth (PASO-JP026)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "Fresh off the press in Pride and Soul: Triple-Twisted Behemoth.\n\nTriple-Twisted Behemoth (PASO-JP026)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #yugiohcards #yugiohcommunity",
   "made": "20261227-125218",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
-  "checked": true
+  "checked": true,
+  "as_made": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nTriple-Twisted Behemoth (PASO-JP026)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "trend_tags": [
+   "yugioh",
+   "yugiohtcg",
+   "yugiohocg",
+   "yugiohcards",
+   "yugiohcommunity"
+  ],
+  "th_text": "Say hello to Triple-Twisted Behemoth, coming in Pride and Soul \ud83d\udc40\n\nTriple-Twisted Behemoth (PASO-JP026)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh",
+  "x_text": "Mark your deck box: Triple-Twisted Behemoth joins Pride and Soul.\n\nTriple-Twisted Behemoth (PASO-JP026)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohocg",
+  "tt_text": "Konami just showed Triple-Twisted Behemoth from Pride and Soul.\n\nTriple-Twisted Behemoth (PASO-JP026)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #yugiohcards #yugiohcommunity",
+  "yp_text": "Another face for Pride and Soul: Triple-Twisted Behemoth.\n\nTriple-Twisted Behemoth (PASO-JP026)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg"
  },
  {
   "id": "20261227-125302-tracker",
