@@ -4,7 +4,8 @@
    "id": "20261227171814",
    "at": "2026-12-27T17:18:14Z",
    "text": "⚠️ **Watchdog** · 1 link(s) you saved in Mission Control haven't been studied for 2 days. Tell the Social Agent in Claude to fix it.",
-   "message": "1586612677629968505"
+   "message": "1586612677629968505",
+   "answer": "Real, but small: the daily scout fetched all 35 saved links but forgot to write up the last one (a YouTube Shorts tips reel) this morning → I wrote its study note, so all your links are studied now and the alert will stop."
   }
  ]
 }
