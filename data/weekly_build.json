@@ -1,33 +1,27 @@
 {
- "last_run": "2026-12-26T15:34-05:00",
+ "last_run": "2026-12-27T06:45-05:00",
  "week": "2026-12-21",
  "missing": [],
  "results": [
   {
-   "id": "2026-12-26-quiz-op",
+   "id": "2026-12-27-op-starter",
    "ok": true,
-   "label": "Quiz: One Piece (Dec 26)",
+   "label": "Deck List: ST-06 Absolute Justice (One Piece starter)",
    "why": null,
    "voice": "af_heart",
    "card3d": {
     "ok": true,
-    "why": "flat cards, sharpened"
-   }
-  },
-  {
-   "id": "2026-12-26-quiz-ygo",
-   "ok": true,
-   "label": "Quiz: Yu-Gi-Oh! (Dec 26)",
-   "why": null,
-   "voice": "am_puck",
-   "card3d": {
-    "ok": true,
-    "why": "flat cards, sharpened"
+    "why": "",
+    "upscaled": 18,
+    "clips": 6,
+    "setup": 23,
+    "quick2x": 3,
+    "seconds": 1673
    }
   }
  ],
  "last_start": "2026-12-27T06:02-05:00",
- "last_ok": "2026-12-26T15:34-05:00",
+ "last_ok": "2026-12-27T06:45-05:00",
  "rulings_bank": {
   "weeks_left": 8,
   "detail": "op: 8, ygo: 8"
