@@ -1,16 +1,10 @@
 name: Weekly reel build
 # Builds next week's Deck List reels + Top 10 Decks on GitHub, so the Mac can be off (owner, 2026-12-14:
 # "i want it to happen without my mac being awake"). Code: weekly/run.py. Only what is missing is built.
-# Never relies on the schedule alone (GitHub drops scheduled runs): it also checks after every bot run
+# Starts after every bot run
 # (Fri-Sun; at most one start every 3 h) and can be started by hand (Run workflow) with dry_run.
 on:
-  schedule:
-    - cron: "17 13 * * 5"   # Fri ~9 AM NY
-    - cron: "17 21 * * 5"
-    - cron: "17 14 * * 6"   # Sat
-    - cron: "17 22 * * 6"
-    - cron: "17 15 * * 0"   # Sun
-    - cron: "17 23 * * 0"
+  # (Dec 27, 2026, one-clock plan: the 6 old schedule lines were removed; every bot run already starts this check)
   workflow_run:
     workflows: ["Treasure Map bot"]
     types: [completed]
