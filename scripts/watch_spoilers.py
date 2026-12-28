@@ -64,7 +64,7 @@ MAX_POSTS_PER_RUN = 2
 # New cards of one set go out together, then the set tracker right behind them (owner, 2026-12-22: Raise Moon went card,
 # tracker, card, and the right tracker 4 hours later). The bot looks every 10 min: a look with nothing new = post.
 MORE_MINUTES = 8         # a set whose newest card is younger than this waits for the next look
-TEXT_MINUTES = 90        # a ready card waits this long for a card of its set whose English text is being made (owner, 2026-12-24)
+TEXT_MINUTES = 20        # a ready card waits this long for a card of its set whose English text is being made (owner, 2026-12-24; 90 -> 20 on 2026-12-27: "do 20 minutes")
 MOST_MINUTES = 30        # never longer than this after the set's first waiting card
 LIST_MINUTES = 60        # the tracker waits this long for the set list to show every card just posted
 MAX_POSTS_PER_DAY = 6    # leaves room under Instagram's daily limit for Market Watch, reels and pulls
