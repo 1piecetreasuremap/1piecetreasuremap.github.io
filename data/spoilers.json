@@ -246,43 +246,24 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "game": "ygo",
-   "key": "set|PASO-JP023",
-   "number": "PASO-JP023",
-   "name": "Feichang the Spiridao",
-   "rarity": "",
-   "img": "https://img.yugipedia.com/5/50/FeichangtheSpiridao-PASO-JP-OP.png",
-   "region": "OCG",
-   "set": "Pride and Soul",
-   "date": "January 23, 2027",
-   "tracker": "Pride and Soul",
-   "sheet": {
-    "line": "Level 6 · DARK · Zombie / Effect",
-    "stats": "ATK 2000  /  DEF 0",
-    "text": "You cannot Special Summon, except Zombie monsters. You can only use each of the following effects of \"Feichang the Spiridao\" once per turn. During your Main Phase: You can banish 1 Zombie monster from your hand or Deck. If this card is banished, except from the Deck: You can target 1 Zombie monster in your GY, except \"Feichang the Spiridao\"; Special Summon both it and this card."
-   },
-   "code": "PASO-JP023",
-   "since": "2026-12-28T12:51:18+00:00"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
-  "2026-12-27"
+  "2026-12-27",
+  "2026-12-28"
  ],
  "live": false,
- "checked": "2026-12-28T12:52:24+00:00",
+ "checked": "2026-12-28T13:05:03+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-28T12:52:24+00:00",
-  "yugioh": "2026-12-28T12:51:18+00:00",
-  "spoilers": "2026-12-28T12:52:24+00:00",
-  "konami": "2026-12-28T12:51:18+00:00",
-  "sets": "2026-12-28T12:51:18+00:00",
-  "ygorg": "2026-12-28T12:52:23+00:00"
+  "products": "2026-12-28T13:05:03+00:00",
+  "yugioh": "2026-12-28T13:05:03+00:00",
+  "spoilers": "2026-12-28T13:05:03+00:00",
+  "konami": "2026-12-28T13:00:52+00:00",
+  "sets": "2026-12-28T13:00:52+00:00",
+  "ygorg": "2026-12-28T13:00:52+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -314,6 +295,7 @@
   "evil★twin lil-la jail",
   "evil★twin's techy tikki",
   "evil★twins ki-sikil & lil-la lilitu",
+  "feichang the spiridao",
   "fishborg blaster",
   "gate of the unraveled trirealm rift",
   "ghost ogre & snow rabbit",
@@ -380,6 +362,7 @@
  "numbers": [
   "26TP-JP401",
   "26TP-JP402",
+  "PASO-JP023",
   "PASO-JP026",
   "PASO-JP028",
   "PASO-JP033",
