@@ -1,84 +1,84 @@
 {
- "made": "2026-12-27",
+ "made": "2026-12-28",
  "input": {
-  "then": "Dec 26",
-  "now": "Dec 27",
+  "then": "Dec 27",
+  "now": "Dec 28",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Kuzan (Alternate Art)",
-    "number": "OP16-063",
-    "percent": 96.27329192546583,
-    "before": 3.22,
-    "now": 6.32,
-    "pid": 696051,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/696051_in_1000x1000.jpg"
+    "name": "Perona (Alternate Art)",
+    "number": "EB05-043",
+    "percent": 123.65145228215765,
+    "before": 4.82,
+    "now": 10.78,
+    "pid": 723252,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/723252_in_1000x1000.jpg"
    },
    {
-    "name": "Sengoku (060) (Alternate Art)",
-    "number": "OP16-060",
-    "percent": 69.35123042505595,
-    "before": 8.94,
-    "now": 15.14,
-    "pid": 694655,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694655_in_1000x1000.jpg"
+    "name": "Gecko Moria - OP14-080 (Alternate Art)",
+    "number": "OP14-080",
+    "percent": 84.42776735459663,
+    "before": 10.66,
+    "now": 19.66,
+    "pid": 666573,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/666573_in_1000x1000.jpg"
    },
    {
-    "name": "Borsalino (Alternate Art)",
-    "number": "OP16-073",
-    "percent": 39.74683544303796,
-    "before": 3.95,
-    "now": 5.52,
-    "pid": 694979,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694979_in_1000x1000.jpg"
+    "name": "Gecko Moria",
+    "number": "PRB02-013",
+    "percent": 37.88546255506607,
+    "before": 2.27,
+    "now": 3.13,
+    "pid": 653842,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/653842_in_1000x1000.jpg"
    },
    {
-    "name": "Jewelry Bonney (Gift Collection -ONE PIECE Heroines- Set)",
-    "number": "OP12-118",
-    "percent": 25.233644859813083,
-    "before": 2.14,
-    "now": 2.68,
-    "pid": 735320,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735320_in_1000x1000.jpg"
+    "name": "Perona - OP14-111 (Alternate Art)",
+    "number": "OP14-111",
+    "percent": 32.95652173913042,
+    "before": 11.5,
+    "now": 15.29,
+    "pid": 670596,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/670596_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "When Two Men Are Fighting the Last Thing I Need Is Some Half-Hearted Assistance!",
-    "number": "OP11-079",
-    "percent": -24.473684210526308,
-    "before": 3.8,
-    "now": 2.87,
-    "pid": 634495,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/634495_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (006) (CS 2023 Celebration Pack)",
+    "number": "P-006",
+    "percent": -30.3453628249903,
+    "before": 206.16,
+    "now": 143.6,
+    "pid": 525310,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/525310_in_1000x1000.jpg"
    },
    {
-    "name": "You'll Frighten Me...",
-    "number": "OP14-118",
-    "percent": -21.296296296296305,
-    "before": 4.32,
-    "now": 3.4,
-    "pid": 671447,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/671447_in_1000x1000.jpg"
+    "name": "Rocks.D.Xebec (118) (Super Alternate Art)",
+    "number": "OP17-118",
+    "percent": -29.508196721311474,
+    "before": 6100.0,
+    "now": 4300.0,
+    "pid": 712117,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/712117_in_1000x1000.jpg"
    },
    {
-    "name": "Kuroobi",
-    "number": "OP03-026",
-    "percent": -17.224880382775115,
-    "before": 4.18,
-    "now": 3.46,
-    "pid": 501702,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/501702_in_1000x1000.jpg"
+    "name": "Koza (Full Art)",
+    "number": "ST37-010",
+    "percent": -24.528301886792452,
+    "before": 2.12,
+    "now": 1.6,
+    "pid": 739365,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/739365_in_1000x1000.jpg"
    },
    {
-    "name": "Monkey.D.Luffy (036)",
-    "number": "OP18-036",
-    "percent": -16.73819742489271,
-    "before": 4.66,
-    "now": 3.88,
-    "pid": 733350,
-    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-036_EN.webp"
+    "name": "One Piece Japanese Version 3rd Anniversary Set (Sealed Promotional Bundle)",
+    "number": "",
+    "percent": -24.355598502234564,
+    "before": 1241.85,
+    "now": 939.39,
+    "pid": 680488,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/680488_in_1000x1000.jpg"
    }
   ]
  },
@@ -138,86 +138,86 @@
  ],
  "posted": "2026-12-27",
  "ygo": {
-  "made": "2026-12-27",
+  "made": "2026-12-28",
   "input": {
-   "then": "Dec 26",
-   "now": "Dec 27",
+   "then": "Dec 27",
+   "now": "Dec 28",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Ultimate Baseball Kid (Purple)",
-     "number": "DL15-EN003",
-     "percent": 146.85039370078738,
-     "before": 2.54,
-     "now": 6.27,
-     "pid": 80088,
-     "image": "https://images.ygoprodeck.com/images/cards/67934141.jpg"
+     "name": "Monster Reborn · 1st Edition",
+     "number": "SDK-036",
+     "percent": 229.13907284768212,
+     "before": 1.51,
+     "now": 4.97,
+     "pid": 22692,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/22692_in_1000x1000.jpg"
     },
     {
-     "name": "Karma Cut",
-     "number": "DR04-EN173",
-     "percent": 87.5461254612546,
-     "before": 32.52,
-     "now": 60.99,
-     "pid": 80780,
-     "image": "https://images.ygoprodeck.com/images/cards/71587526.jpg"
+     "name": "Two-Pronged Attack · 1st Edition",
+     "number": "SDK-034",
+     "percent": 132.11678832116786,
+     "before": 1.37,
+     "now": 3.18,
+     "pid": 22690,
+     "image": "https://images.ygoprodeck.com/images/cards/83887306.jpg"
     },
     {
-     "name": "Prophecy Destroyer",
-     "number": "REDU-EN081",
-     "percent": 60.21505376344085,
-     "before": 1.86,
-     "now": 2.98,
-     "pid": 60231,
-     "image": "https://images.ygoprodeck.com/images/cards/56174248.jpg"
+     "name": "Fortune's Future · 1st Edition",
+     "number": "SOVR-EN051",
+     "percent": 96.73913043478264,
+     "before": 4.6,
+     "now": 9.05,
+     "pid": 33688,
+     "image": "https://images.ygoprodeck.com/images/cards/68663748.jpg"
     },
     {
-     "name": "Left Leg of the Forbidden One (Green)",
-     "number": "DL11-EN003",
-     "percent": 59.84,
-     "before": 6.25,
-     "now": 9.99,
-     "pid": 80304,
-     "image": "https://images.ygoprodeck.com/images/cards/44519536.jpg"
+     "name": "Curse of Dragon · 1st Edition",
+     "number": "SDY-008",
+     "percent": 81.84245660881173,
+     "before": 7.49,
+     "now": 13.62,
+     "pid": 22614,
+     "image": "https://images.ygoprodeck.com/images/cards/28279543.jpg"
     }
    ],
    "down": [
     {
-     "name": "Naturia Bamboo Shoot (UTR) · 1st Edition",
-     "number": "DREV-EN029",
-     "percent": -65.72822822822822,
-     "before": 26.64,
-     "now": 9.13,
-     "pid": 58435,
-     "image": "https://images.ygoprodeck.com/images/cards/20174189.jpg"
+     "name": "Goyo Guardian · 1st Edition",
+     "number": "TDGS-EN042",
+     "percent": -31.582895723930985,
+     "before": 39.99,
+     "now": 27.36,
+     "pid": 27540,
+     "image": "https://images.ygoprodeck.com/images/cards/7391448.jpg"
     },
     {
-     "name": "Violet Witch (UTR) · 1st Edition",
-     "number": "CRMS-EN097",
-     "percent": -60.017147756501856,
-     "before": 34.99,
-     "now": 13.99,
-     "pid": 58503,
-     "image": "https://images.ygoprodeck.com/images/cards/62379337.jpg"
+     "name": "Big Shield Gardna",
+     "number": "CP01-EN006",
+     "percent": -25.982905982905976,
+     "before": 5.85,
+     "now": 4.33,
+     "pid": 26061,
+     "image": "https://images.ygoprodeck.com/images/cards/65240384.jpg"
     },
     {
-     "name": "Ancient Sacred Wyvern (UTR) · 1st Edition",
-     "number": "ANPR-EN043",
-     "percent": -54.03494731225824,
-     "before": 149.94,
-     "now": 68.92,
-     "pid": 58478,
-     "image": "https://images.ygoprodeck.com/images/cards/25958491.jpg"
+     "name": "Exodia the Forbidden One · 1st Edition",
+     "number": "LCYW-EN306",
+     "percent": -23.523184416684312,
+     "before": 47.23,
+     "now": 36.12,
+     "pid": 67106,
+     "image": "https://images.ygoprodeck.com/images/cards/33396948.jpg"
     },
     {
-     "name": "Skreech · 1st Edition",
-     "number": "GLAS-EN086",
-     "percent": -36.982643524699604,
-     "before": 14.98,
-     "now": 9.44,
-     "pid": 26333,
-     "image": "https://images.ygoprodeck.com/images/cards/27655513.jpg"
+     "name": "Amazoness Chain Master",
+     "number": "RP01-EN097",
+     "percent": -22.77782068113368,
+     "before": 258.98,
+     "now": 199.99,
+     "pid": 78167,
+     "image": "https://images.ygoprodeck.com/images/cards/29654737.jpg"
     }
    ]
   },
@@ -264,7 +264,7 @@
    }
   },
   "ig_by_hand": true,
-  "made_at": "2026-12-27T20:20:36+00:00"
+  "made_at": "2026-12-28T20:19:25+00:00"
  },
  "card3d": {
   "ok": true,
@@ -289,5 +289,5 @@
   "2026-12-27": "am_puck"
  },
  "ig_by_hand": true,
- "made_at": "2026-12-27T20:15:07+00:00"
+ "made_at": "2026-12-28T20:15:15+00:00"
 }
