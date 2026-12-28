@@ -1,13 +1,11 @@
 {
- "waiting": [
+ "waiting": [],
+ "mac": [
   {
-   "id": "20261228005815-2137",
    "at": "2026-12-28T00:58:15Z",
-   "files": [],
-   "videos": [
+   "names": [
     "combo-ars-magna-short-2026-12-25.mp4"
    ]
   }
- ],
- "mac": []
+ ]
 }
