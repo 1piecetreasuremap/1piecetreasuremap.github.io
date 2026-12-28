@@ -719,7 +719,9 @@
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|RC05-JP002"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -913,5 +915,35 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {}
+ "follow": {},
+ "codes": {
+  "Arcana Force VIII - The Strength": {
+   "asked": "2026-12-27"
+  },
+  "Conviction of the Unchained": {
+   "code": "YO13-JP001",
+   "set": "Yu-Gi-Oh! OCG Structures Volume 13 promotional card"
+  },
+  "Counterattack Hand": {
+   "code": "VP26-JP005",
+   "set": "The God of Osiris Pack"
+  },
+  "Diabellstar, the Seeker of Sinful Spoils": {
+   "code": "CF02-JP000",
+   "set": "Complete File: Seeker of Sinful Spoils"
+  },
+  "Hope for the Future": {
+   "code": "TFGX-JP003",
+   "set": "Yu-Gi-Oh! Tag Force GX promotional cards"
+  },
+  "Lightning Blast": {
+   "code": "VP26-JP006",
+   "set": "The God of Osiris Pack"
+  },
+  "Wicked Canon": {
+   "code": "TFGX-JP002",
+   "set": "Yu-Gi-Oh! Tag Force GX promotional cards"
+  }
+ },
+ "waiting_since": "2026-12-28T02:02:18+00:00"
 }

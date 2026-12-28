@@ -19,6 +19,7 @@
   "konami|PASO-JP027pse-of",
   "konami|PASO-JP069pse-of",
   "konami|RC05-JP001pse-of",
+  "konami|RC05-JP002gmr-of",
   "konami|RC05-JP007",
   "konami|RC05-JP008",
   "konami|RC05-JP023-alt",
@@ -243,7 +244,23 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "game": "ygo",
+   "key": "konami|RC05-JP002gmr-of",
+   "number": "RC05-JP002",
+   "name": "RC05-JP002",
+   "rarity": "",
+   "art": "Overframe",
+   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05002gmr-of.jpg",
+   "region": "OCG",
+   "set": "RARITY COLLECTION -CLIMAX SCENE EDITION-",
+   "date": "February 27, 2027",
+   "no_name": true,
+   "code": "RC05-JP002",
+   "since": "2026-12-28T02:02:18+00:00"
+  }
+ ],
  "posted": [
   "2026-12-24",
   "2026-12-24",
@@ -253,15 +270,15 @@
   "2026-12-27"
  ],
  "live": false,
- "checked": "2026-12-28T01:52:17+00:00",
+ "checked": "2026-12-28T02:02:18+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-28T01:52:17+00:00",
-  "yugioh": "2026-12-28T01:52:17+00:00",
-  "spoilers": "2026-12-28T01:52:17+00:00",
-  "konami": "2026-12-28T01:52:17+00:00",
-  "sets": "2026-12-28T01:52:17+00:00",
-  "ygorg": "2026-12-28T01:52:17+00:00"
+  "products": "2026-12-28T02:02:18+00:00",
+  "yugioh": "2026-12-28T02:02:18+00:00",
+  "spoilers": "2026-12-28T02:02:18+00:00",
+  "konami": "2026-12-28T02:02:18+00:00",
+  "sets": "2026-12-28T02:02:18+00:00",
+  "ygorg": "2026-12-28T02:02:18+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
