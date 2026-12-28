@@ -1,11 +1,3 @@
 {
- "open": [
-  {
-   "id": "20261228081259",
-   "at": "2026-12-28T08:12:59Z",
-   "text": "⚠️ **Watchdog** · the set tracker post for new reveals has waited 6+ hours. Tell the Social Agent in Claude to fix it.",
-   "message": "1587020368642842747",
-   "answer": "The set tracker was waiting for a second printing of Ka Diabound (the serialized one), which the set list never names, so it could never be shown and the wait never ended → the bot now skips extra printings of cards already on the tracker, and the stuck wait is cleared. The bot retries on its next run."
-  }
- ]
+ "open": []
 }
