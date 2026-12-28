@@ -90,5 +90,106 @@
     "fits": true
    }
   ]
+ },
+ {
+  "week": "2026-12-28",
+  "at": "2026-12-28 09:02",
+  "updater": {
+   "checked": 14,
+   "newer": [
+    {
+     "n": "piper-tts",
+     "used": "1.9.0",
+     "latest": "1.9.2",
+     "what": "backup voice"
+    },
+    {
+     "n": "kokoro-onnx",
+     "used": "0.6.1",
+     "latest": "0.7.0",
+     "what": "reel voice"
+    },
+    {
+     "n": "torch",
+     "used": "2.15.0",
+     "latest": "2.16.0",
+     "what": "voice engine"
+    },
+    {
+     "n": "@remotion/cli",
+     "used": "4.0.548 / 4.0.544",
+     "latest": "4.0.552",
+     "what": "video maker"
+    },
+    {
+     "n": "remotion",
+     "used": "4.0.548 / 4.0.544",
+     "latest": "4.0.552",
+     "what": "video maker"
+    },
+    {
+     "n": "@remotion/google-fonts",
+     "used": "4.0.544",
+     "latest": "4.0.552",
+     "what": "video fonts"
+    },
+    {
+     "n": "@remotion/three",
+     "used": "4.0.544",
+     "latest": "4.0.552",
+     "what": "3D in videos"
+    },
+    {
+     "n": "react",
+     "used": "19.1.0",
+     "latest": "19.3.1",
+     "what": "video building blocks"
+    },
+    {
+     "n": "react-dom",
+     "used": "19.1.0",
+     "latest": "19.3.1",
+     "what": "video building blocks"
+    },
+    {
+     "n": "three",
+     "used": "0.187.0",
+     "latest": "0.188.0",
+     "what": "3D cards"
+    }
+   ]
+  },
+  "seeker": [
+   {
+    "name": "Leonxlnx/cinetic",
+    "url": "https://github.com/Leonxlnx/cinetic",
+    "about": "Cinematic launch films and motion design from code, directed by your coding agent.",
+    "stars": 14959,
+    "gain": 2083,
+    "licence": "MIT",
+    "fits": true,
+    "plain": "Cinematic launch films and motion design from code, directed by your coding agent."
+   },
+   {
+    "name": "doorlessai/stickman-video-director",
+    "url": "https://github.com/doorlessai/stickman-video-director",
+    "about": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles ",
+    "stars": 15095,
+    "gain": 1069,
+    "licence": "MIT",
+    "fits": true,
+    "plain": "The Stickman Video Director skill turns a short script you give it into a finished stick‑figure video with voice, captions and sound, ready to post. You can choose from many cartoon‑like styles, so you can quickly make fun, faceless videos about your trading cards without any editing."
+   },
+   {
+    "name": "mvanhorn/last30days-skill",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "about": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ source",
+    "stars": 88320,
+    "gain": 724,
+    "licence": "MIT",
+    "fits": true,
+    "plain": "The /last30days skill checks what people have been posting about in the last month on sites like Reddit, X, YouTube, TikTok and others, and shows you the most talked‑about stuff. It gives you a quick snapshot of the hottest topics or cards that fans are currently excited about."
+   }
+  ]
  }
 ]
