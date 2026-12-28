@@ -135,7 +135,8 @@
   "market-watch-ygo-2026-12-26.mp4",
   "market-watch-2026-12-27.mp4",
   "market-watch-ygo-2026-12-27.mp4",
-  "market-watch-2026-12-28.mp4"
+  "market-watch-2026-12-28.mp4",
+  "market-watch-ygo-2026-12-28.mp4"
  ],
  "posted": "2026-12-28",
  "ygo": {
@@ -223,23 +224,23 @@
    ]
   },
   "done": {
-   "ig": "2026-12-27",
+   "ig": "2026-12-28",
    "th": "2026-12-27",
    "kit": "2026-12-27"
   },
   "posted": "2026-12-27",
   "youtube": {
-   "day": "2026-12-27",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-27.mp4",
-   "title": "Overnight Leap: $2.54 to $6.27 | Yu-Gi-Oh! Prices 📈 #yugioh #shorts",
-   "caption": "👀 Yu-Gi-Oh! Market Watch · Dec 27\n\nRich duelists only: Ultimate Baseball Kid hit $6.27.\n\nRough day for:\n🔴 Naturia Bamboo Shoot · 1st Edition (DREV-EN029): $26.64 → $9.13 (-66%)\n🔴 Violet Witch · 1st Edition (CRMS-EN097): $34.99 → $13.99 (-60%)\n🔴 Ancient Sacred Wyvern · 1st Edition (ANPR-EN043): $149.94 → $68.92 (-54%)\n🔴 Skreech · 1st Edition (GLAS-EN086): $14.98 → $9.44 (-37%)\n\nGood day for:\n🟢 Ultimate Baseball Kid (DL15-EN003): $2.54 → $6.27 (+147%)\n🟢 Karma Cut (DR04-EN173): $32.52 → $60.99 (+88%)\n🟢 Prophecy Destroyer (REDU-EN081): $1.86 → $2.98 (+60%)\n🟢 Left Leg of the Forbidden One (DL11-EN003): $6.25 → $9.99 (+60%)\n\nTCGplayer market prices, and they change daily. Not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcards #yugiohcommunity",
+   "day": "2026-12-28",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-28.mp4",
+   "title": "Overnight Yu-Gi-Oh! Jump: $3.46 While You Slept 💤 #yugioh #shorts",
+   "caption": "⚡ Yu-Gi-Oh! Market Watch · Dec 28\n\nFusion of luck and timing put $3.46 on Monster Reborn overnight.\n\nOn the rise:\n🟢 Monster Reborn · 1st Edition (SDK-036): $1.51 → $4.97 (+229%)\n🟢 Two-Pronged Attack · 1st Edition (SDK-034): $1.37 → $3.18 (+132%)\n🟢 Fortune's Future · 1st Edition (SOVR-EN051): $4.60 → $9.05 (+97%)\n🟢 Curse of Dragon · 1st Edition (SDY-008): $7.49 → $13.62 (+82%)\n\nOn the slide:\n🔴 Goyo Guardian · 1st Edition (TDGS-EN042): $39.99 → $27.36 (-32%)\n🔴 Big Shield Gardna (CP01-EN006): $5.85 → $4.33 (-26%)\n🔴 Exodia the Forbidden One · 1st Edition (LCYW-EN306): $47.23 → $36.12 (-24%)\n🔴 Amazoness Chain Master (RP01-EN097): $258.98 → $199.99 (-23%)\n\nBased on TCGplayer market prices. Not a tip to buy or sell.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
    "ok": true,
    "why": "",
    "look": "tomb",
-   "day": "2026-12-27",
+   "day": "2026-12-28",
    "check": "ok"
   },
   "voices": {
@@ -248,7 +249,8 @@
    "2026-12-24": "am_michael",
    "2026-12-25": "am_michael",
    "2026-12-26": "am_michael",
-   "2026-12-27": "am_michael"
+   "2026-12-27": "am_michael",
+   "2026-12-28": "am_michael"
   },
   "held": {
    "day": "2026-12-24",
