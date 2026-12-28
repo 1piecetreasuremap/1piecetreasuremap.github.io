@@ -25,3 +25,5 @@ Pick the next voice from the other gender than the last line here, at random. Ad
 | 2026-12-25 | Deck List - SD6 Spellcaster's Judgment (rebuilt, new look) | af_heart (F) |
 | 2026-12-26 | Deck List - ST-15 RED Edward.Newgate (rebuilt, new look) | am_michael (M) |
 | 2026-12-27 | Deck List - ST-06 Absolute Justice | af_heart (F) |
+| 2026-12-28 | Top 10 Decks - Yu-Gi-Oh! | am_puck (M) |
+| 2026-12-28 | Top 10 Decks - One Piece | af_heart (F) |

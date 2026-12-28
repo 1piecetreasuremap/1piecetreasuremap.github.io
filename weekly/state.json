@@ -482,6 +482,26 @@
     "op-starter-fact": "power"
    },
    "first": "ST-06 Absolute Justice deck list, the sixth One Piece Card Game starter deck: all 50 cards + 10 DON!!."
+  },
+  {
+   "at": "2026-12-28 18:30",
+   "label": "Top 10 Decks: One Piece 2026-12-28",
+   "asset": "top10-op-2026-12-28.mp4",
+   "voice": "af_heart",
+   "made": {
+    "top10-hook": "sleeve"
+   },
+   "first": "Before you sleeve up for locals: this week's 5 best One Piece decks, ranked by top 8s."
+  },
+  {
+   "at": "2026-12-28 18:00",
+   "label": "Top 10 Decks: Yu-Gi-Oh! 2026-12-28",
+   "asset": "top10-ygo-2026-12-28.mp4",
+   "voice": "am_puck",
+   "made": {
+    "top10-hook": "riser"
+   },
+   "first": "Trirealm Rift went from 2 top 8s to 5 in two weeks."
   }
  ],
  "ideas": {
@@ -550,6 +570,8 @@
   },
   "hooks_used": {
    "top10": [
+    "sleeve",
+    "riser",
     "sleeve",
     "riser"
    ]
