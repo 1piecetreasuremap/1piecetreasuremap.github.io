@@ -69,7 +69,7 @@ else:
     out = transcribe_windows(video)   # whole-mix whisper drops lines after sound effects; overlapping 8 s windows don't
     heard = " ".join(out.split())
     print("\nHEARD:", heard)
-    norm = lambda s: re.sub(r"[^a-z0-9 ]", " ", re.sub(r"(?<=\d)(?=[a-z])|(?<=[a-z])(?=\d)", " ", s.lower().replace("-", " ")))
+    norm = lambda s: " ".join(re.sub(r"[^a-z0-9 ]", " ", re.sub(r"(?<=\d)(?=[a-z])|(?<=[a-z])(?=\d)", " ", s.lower().replace("-", " ").replace("&", " and "))).split())  # "Luffy & Ace" is said "Luffy and Ace" (2026-12-28)
     H = norm(heard)
     # where each voice line sits in the final video (same timing rules as src/Root.tsx tl())
     import math
