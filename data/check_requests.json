@@ -1,11 +1,3 @@
 {
- "open": [
-  {
-   "id": "20261228065257",
-   "at": "2026-12-28T06:52:57Z",
-   "text": "⚠️ **Watchdog** · a 🔍 Check it request has waited 4+ hours (is the Mac on? Watchman: check_requests.py). Tell the Social Agent in Claude to fix it.",
-   "message": "1587000247438147668",
-   "answer": "Already OK now: an older Check it request had waited over 4 hours because it needed the Mac, and the Mac helper has been paused since Dec 27. That request was closed two minutes after this alert, so nothing is waiting anymore."
-  }
- ]
+ "open": []
 }
