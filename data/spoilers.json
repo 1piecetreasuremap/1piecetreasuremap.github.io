@@ -244,23 +244,7 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "game": "ygo",
-   "key": "konami|RC05-JP002gmr-of",
-   "number": "RC05-JP002",
-   "name": "RC05-JP002",
-   "rarity": "",
-   "art": "Overframe",
-   "img": "https://www.yugioh-card.com/japan/products/rc05/images/rc05002gmr-of.jpg",
-   "region": "OCG",
-   "set": "RARITY COLLECTION -CLIMAX SCENE EDITION-",
-   "date": "February 27, 2027",
-   "no_name": true,
-   "code": "RC05-JP002",
-   "since": "2026-12-28T02:02:18+00:00"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-24",
   "2026-12-24",
@@ -386,6 +370,7 @@
   "PASO-JP063",
   "PASO-JP064",
   "PASO-JP065",
-  "PASO-JP077"
+  "PASO-JP077",
+  "RC05-JP002"
  ]
 }

@@ -28,5 +28,12 @@
   "line": "Normal Spell Card",
   "stats": "",
   "text": "You can only use each of the following effects of \"Poplar of the Winter Raven's Forest\" once per turn.\n(1) Special Summon 1 \"Winter Raven\" monster from your Deck or GY. For the rest of this turn after this card resolves, you cannot Special Summon from the Extra Deck, except Illusion monsters.\n(2) You can banish this card from your GY, then target 1 \"Winter Raven\" monster you control; apply the following effects until the end of your opponent's turn.\n● Once per turn, that monster cannot be destroyed by battle.\n● Your opponent cannot target that monster with card effects."
+ },
+ "ygo:RC05-JP002": {
+  "name": "Ka Diabound",
+  "line": "",
+  "stats": "",
+  "text": "",
+  "note": "owner 2026-12-27: serialized version of Ka Diabound, already posted"
  }
 }

@@ -1405,6 +1405,19 @@ def check(yes):
             break  # that set's tracker comes next; other sets have their turn next run
         if made >= MAX_POSTS_PER_RUN or posted_today(state) >= MAX_POSTS_PER_DAY:
             break
+        names_now = set(load().get("names", []))  # last look before posting: a card whose English name came later (translator) may be a card already posted
+        dupes = [c for c in cards if c["game"] == "ygo" and in_english(c)["name"].lower() in names_now]
+        if dupes:
+            state = load()
+            gone = {c["key"] for c in dupes}
+            state["pending"] = [c for c in state["pending"] if c["key"] not in gone]
+            state["numbers"] = sorted(set(state.get("numbers", [])) | {c["number"] for c in dupes if c.get("number")})
+            save(state)
+            for c in dupes:
+                print("Spoilers: %s %s already posted, not posted again." % (c.get("number", ""), in_english(c)["name"]))
+            cards = [c for c in cards if c["key"] not in gone]
+            if not cards:
+                continue
         try:
             queue([in_english(c) for c in cards])
         except Exception as error:  # a broken picture: the cards wait, nothing half-posted
