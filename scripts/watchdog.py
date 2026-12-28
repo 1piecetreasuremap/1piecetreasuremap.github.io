@@ -339,6 +339,11 @@ def _more(now, today, hm, reels, tt_start):
         if stuck:
             found.append(("card-sheet", "%d new card(s) waited 12+ hours for English text (card sheet), e.g. %s"
                           % (len(stuck), stuck[0].get("name") or stuck[0].get("number", "?"))))
+        # 3a1. Set name (owner, 2026-12-27): a reveal whose set isn't found never posts; 3+ hours = alert
+        lost = [c for c in spoil.get("pending", []) if c.get("game") == "ygo" and c.get("sheet") and _ago(c.get("since"), now) >= 180
+                and ((c.get("set") or "") in ("", "Yu-Gi-Oh! OCG (Japan)", "Yu-Gi-Oh! TCG") or c.get("set") == (c.get("number") or c.get("code") or "").split("-")[0])]
+        if lost:
+            found.append(("no-set", "%d new card(s) waited 3+ hours because their set wasn't found, e.g. %s" % (len(lost), lost[0].get("name", "?"))))
     # 3a2. One Piece (2026-12-21): Bandai list tracker waiting 6+ h; Japanese text waiting 3+ h for the cloud Claude translation
     op = _read("op_lists.json")
     if op and op.get("waiting_since") and _ago(op["waiting_since"], now) >= 360:

@@ -249,6 +249,59 @@ def yugipedia_names(numbers):
     return names
 
 
+_KONAMI_SETS = {}  # "RC05" -> (product title, release date), filled by konami_cards()
+PLACEHOLDER_SETS = {"", "Yu-Gi-Oh! OCG (Japan)", "Yu-Gi-Oh! TCG"}
+CODE = re.compile(r"\b([A-Z0-9]{2,6}-JP\d{3});\s*([^;\n]+)")
+
+
+def no_set(card):
+    """The card has no real set name (a stand-in or a bare printing code)."""
+    s = card.get("set") or ""
+    return card.get("game") == "ygo" and (s in PLACEHOLDER_SETS or s == (card.get("number") or card.get("code") or "").split("-")[0])
+
+
+def find_sets(cards):
+    """Owner, 2026-12-27: "if there is a card or there is a release that it doesn't mention the set, I want the card's code
+    ... checked, and then you will search for the card code and you will figure out which set it belongs to". The printing
+    code comes from the card itself, the set lists (by name), or the card's Yugipedia page (asked once a day); the set's
+    name and date come from our set lists, Konami's product pages, or that page. The code also stops repeats (2026-12-27:
+    3 Pride and Soul cards posted Dec 23-24 came again from YGOPRODeck, which gives no printing number)."""
+    data = load_sets()
+    by_prefix, by_name = {}, {}
+    for page, s in data.get("sets", {}).items():
+        for n, nm in s.get("numbers", {}).items():
+            by_prefix.setdefault(n.split("-")[0], (page, s.get("date", "")))
+            if nm:
+                by_name.setdefault(_squash(nm), n)
+    for k, v in _KONAMI_SETS.items():
+        by_prefix.setdefault(k, v)
+    cache = data.setdefault("codes", {})  # card name -> {"code", "set"} from its Yugipedia page, or {"asked": day}
+    today = ny_today().isoformat()
+    for c in cards:
+        if c.get("game") == "ygo" and not c.get("code"):
+            code = (c.get("number") if "-JP" in (c.get("number") or "") else "") or by_name.get(_squash(c["name"])) or cache.get(c["name"], {}).get("code")
+            if code:
+                c["code"] = code
+    ask = sorted({c["name"] for c in cards if no_set(c) and not c.get("code") and not c.get("no_name") and cache.get(c["name"], {}).get("asked") != today})
+    if ask:
+        got = wiki_pages(ask)
+        for name in ask:
+            rows = CODE.findall(wiki_block(got.get(name, ""), "jp_sets")) if got.get(name) else []
+            rows = [r for r in rows if r[0].split("-")[0] in by_prefix] or rows[-1:]  # an upcoming set first, else the newest printing
+            cache[name] = {"code": rows[0][0], "set": clean(rows[0][1], 60)} if rows else {"asked": today}
+        save_sets(data)
+    for c in cards:
+        if not no_set(c):
+            continue
+        code = c.get("code") or cache.get(c["name"], {}).get("code")
+        if not code:
+            continue
+        c["code"] = code
+        page, date = by_prefix.get(code.split("-")[0], (cache.get(c["name"], {}).get("set", ""), ""))
+        if page:
+            c["set"], c["date"] = page, c.get("date") or date
+
+
 def konami_cards():
     """Cards shown on Konami's official Japanese product pages of products not out yet (first, clean pictures)."""
     today, cards = ny_today(), []
@@ -264,6 +317,7 @@ def konami_cards():
         if not day and not date:
             continue
         products.append((d["url"], clean(d.get("title", ""), 60), date))
+        _KONAMI_SETS[d["url"].upper()] = (clean(d.get("title", ""), 60), date)
     if not products and "p[0]=" not in page:
         raise bot.BotError("Konami's product list looks different")
     for code, title, date in products:
@@ -286,10 +340,12 @@ def konami_cards():
         names = yugipedia_names({c["number"] for c in cards})
         for c in cards:
             c["name"] = names.get(c["number"], "")
-        waiting = sum(1 for c in cards if not c["name"])
+            if not c["name"]:  # owner, 2026-12-27: no waiting for a fan site's English name, Claude translates the card picture
+                c["name"], c["no_name"] = c["number"], True
+        waiting = sum(1 for c in cards if c.get("no_name"))
         if waiting:
-            print("Spoilers: %d Konami card(s) have no English name yet, waiting." % waiting)
-    return [c for c in cards if c["name"]]
+            print("Spoilers: %d Konami card(s) have no English name yet, sent to the translator." % waiting)
+    return cards
 
 
 def ygo_cards():
@@ -576,7 +632,7 @@ def in_english(card):
     import op_lists
     import reel_check
     name = card["name"]
-    if reel_check.FOREIGN.search(name):
+    if reel_check.FOREIGN.search(name) or card.get("no_name"):
         key = ("ygo:" if card.get("game") == "ygo" else "") + card.get("number", "")
         name = reel_check.english(op_lists._read(op_lists.DONE, {}).get(key, {}).get("name") or name)
         if reel_check.FOREIGN.search(name):
@@ -939,7 +995,7 @@ def add_texts(cards):
             known[key.split("|", 1)[1].lower()] = info
     texts = data.setdefault("texts", {})
     today = ny_today().isoformat()
-    ask = sorted({c["name"] for c in cards if c["name"].lower() not in known
+    ask = sorted({c["name"] for c in cards if not c.get("no_name") and c["name"].lower() not in known
                   and not texts.get(c["name"], {}).get("text") and texts.get(c["name"], {}).get("asked") != today})
     for i in range(0, len(ask), 40):
         got = wiki_pages(ask[i:i + 40])
@@ -954,7 +1010,7 @@ def add_texts(cards):
     have = {t.get("number") for t in todo}
     stamp = _now().isoformat(timespec="seconds")
     for c in cards:
-        info = known.get(c["name"].lower()) or texts.get(c["name"], {})
+        info = {} if c.get("no_name") else (known.get(c["name"].lower()) or texts.get(c["name"], {}))
         if not info.get("text"):
             info = done.get("ygo:" + c.get("number", ""), {})  # Claude's own translation from the card picture
             if info.get("text"):
@@ -1031,6 +1087,10 @@ def scan():
         add_texts([c for c in found if c["game"] == "ygo" and not c.get("sheet")])
     except Exception as error:
         problems.append("Texts: %s" % error)
+    try:  # owner, 2026-12-27: no stand-in set name; the printing code also stops repeats
+        find_sets([c for c in found if c["game"] == "ygo"])
+    except Exception as error:
+        problems.append("Set codes: %s" % error)
     try:  # every run, even with no new cards: waiting Yu-Gi-Oh! todo items get their repo picture copy
         import op_lists
         todo = op_lists._read(op_lists.TODO, [])
@@ -1273,13 +1333,13 @@ def check(yes):
     names = set(state["names"])
     waiting = {c["name"].lower() for c in state.get("pending", []) if c["game"] == "ygo"}  # found already, waiting for its text
     # the same printing under another English name (a fan name first, the official one later) is the same card too
-    numbers = set(state.get("numbers", [])) | {c["number"] for c in state.get("pending", []) if c["game"] == "ygo" and c.get("number")}
+    numbers = set(state.get("numbers", [])) | {c.get("number") or c.get("code") for c in state.get("pending", []) if c["game"] == "ygo" and (c.get("number") or c.get("code"))}
     new, again = [], []
     for c in sorted((c for c in found if c["key"] not in seen), key=lambda c: (bool(c.get("art")), c["key"])):
         if c.get("quiet"):  # the rest of a whole new set: in its tracker, never posted one by one (owner: "Tracker + top cards")
             again.append(c)
             continue
-        if c["game"] == "ygo" and (c["name"].lower() in names | waiting or c.get("number") in numbers or any(c["name"].lower() == n["name"].lower() or (c.get("number") and c["number"] == n.get("number")) for n in new if n["game"] == "ygo")):
+        if c["game"] == "ygo" and (c["name"].lower() in names | waiting or (c.get("number") or c.get("code")) in numbers or any(c["name"].lower() == n["name"].lower() or ((c.get("number") or c.get("code")) and (c.get("number") or c.get("code")) == (n.get("number") or n.get("code"))) for n in new if n["game"] == "ygo")):
             again.append(c)
         else:
             new.append(c)
@@ -1329,6 +1389,9 @@ def check(yes):
     made = 0
     # Yu-Gi-Oh! cards wait for their English text (card sheet only); card backs / unreadable pictures wait
     ready = [c for c in state["pending"] if c.get("sheet") and not looks_like_back(c)]  # both games: card sheet only
+    for c in [c for c in ready if no_set(c)]:  # owner, 2026-12-27: never a stand-in set name
+        print("Spoilers: %s waits, its set isn't found yet." % c["name"])
+    ready = [c for c in ready if not no_set(c)]
     short = {c["set"] for c in state["pending"] if c.get("file") and c not in ready}  # cards cut from one picture post together
     ready = [c for c in ready if not (c.get("file") and c["set"] in short)]
     wait = holding(ready) | (text_coming(state["pending"], ready) & {_set_of(c) for c in ready})
@@ -1351,7 +1414,7 @@ def check(yes):
         state = load()
         state["pending"] = [c for c in state["pending"] if c["key"] not in done]
         state["names"] = sorted(set(state.get("names", [])) | {n.lower() for c in cards if c["game"] == "ygo" for n in (c["name"], in_english(c)["name"])})
-        state["numbers"] = sorted(set(state.get("numbers", [])) | {c["number"] for c in cards if c["game"] == "ygo" and c.get("number")})
+        state["numbers"] = sorted(set(state.get("numbers", [])) | {c.get("number") or c.get("code") for c in cards if c["game"] == "ygo" and (c.get("number") or c.get("code"))})
         state.setdefault("posted", []).append(today.isoformat())
         save(state)  # saved after each post so a failure never repeats one
         made += 1
