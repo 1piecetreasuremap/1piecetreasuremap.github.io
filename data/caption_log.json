@@ -307,6 +307,16 @@
 "duelists here s {name}",
 "duelists here s feichang the spiridao",
 "card art worth pausing on {name}",
-"card art worth pausing on feichang the spiridao"
+"card art worth pausing on feichang the spiridao",
+"status report on {set} {shown} cards known {left} to go",
+"status report on pride and soul 58 cards known 22 to go",
+"scoreboard for {set} {shown} out of {total}",
+"scoreboard for pride and soul 58 out of 80",
+"secrets left in {set} just {left}",
+"secrets left in pride and soul just 22",
+"checklist time {shown} of {total} {set} cards are out",
+"checklist time 58 of 80 pride and soul cards are out",
+"growing list alert {set} is up to {shown}",
+"growing list alert pride and soul is up to 58"
 ]
 }
