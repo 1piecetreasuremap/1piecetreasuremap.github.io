@@ -1720,7 +1720,7 @@
   ],
   "caption": "Collecting five pieces is over. Exodia got a one-card upgrade, dipped in gold \ud83d\udc51\n\nThe Unstoppable Exodia Incarnate in Secret Rare, and the card is so strong it doesn't even print his ATK. Gold from edge to edge.\n\nYAC1-JP046, Japanese print.\n\n#yugioh #yugiohocg #yugiohcollection #exodia #secretrare",
   "made": "20261221-201318-photo",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1739,6 +1739,7 @@
    "yugiohcollection",
    "exodia",
    "secretrare"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
