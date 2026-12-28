@@ -719,9 +719,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|RC05-JP002"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -930,6 +928,5 @@
    "code": "TFGX-JP002",
    "set": "Yu-Gi-Oh! Tag Force GX promotional cards"
   }
- },
- "waiting_since": "2026-12-28T02:02:18+00:00"
+ }
 }

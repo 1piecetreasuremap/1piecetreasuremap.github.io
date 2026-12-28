@@ -717,6 +717,26 @@ def post_trackers(new_keys, room=1, hold=(), posted=()):
             follow.pop(k)
     data["follow"] = follow  # new reveals wait here until their set's first tracker is out (a run may have no room)
     data["waiting_new"] = sorted(set(data.get("waiting_new", [])) | {k for k in new_keys if k.startswith("set|")})
+    # 2026-12-28: a second printing (e.g. serialized RC05-JP002 Ka Diabound) has no name on the set list, so the tracker could
+    # never show it and the wait never ended. Drop such a key when its translated name is already a card on that set's list.
+    try:
+        import op_lists
+        names = op_lists._read(op_lists.DONE, {})
+    except Exception:
+        names = {}
+    by_prefix = {next(iter(s["numbers"])).split("-")[0]: s["numbers"] for s in data.get("sets", {}).values() if s.get("numbers")}
+    keep = []
+    for k in data["waiting_new"]:
+        n = k[4:]
+        listed = by_prefix.get(n.split("-")[0], {})
+        alias = (names.get("ygo:" + n, {}).get("name") or "").strip().lower()
+        if n in listed and not listed[n] and alias and alias in {v.lower() for m, v in listed.items() if v and m != n}:
+            print("Tracker: %s is another printing of %s, already on the tracker." % (n, alias))
+            continue
+        keep.append(k)
+    data["waiting_new"] = keep
+    if not keep:
+        data.pop("waiting_since", None)
     if data["waiting_new"] and not data.get("waiting_since"):  # the watchdog alerts if a tracker waits 6+ hours
         data["waiting_since"] = _now().isoformat(timespec="seconds")
     save_sets(data)
