@@ -1,3 +1,10 @@
 {
- "open": []
+ "open": [
+  {
+   "id": "20261228023310",
+   "at": "2026-12-28T02:33:10Z",
+   "text": "⚠️ **Watchdog** · 1 new card(s) waited 20+ minutes for English text (card sheet), e.g. RC05-JP002; 1 card(s) waited 20+ minutes for Claude's translation (cloud timer 'Treasure Map: card translations'). Tell the Social Agent in Claude to fix it.",
+   "message": "1586934831864877149"
+  }
+ ]
 }
