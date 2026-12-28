@@ -1674,14 +1674,26 @@
   "images": [
    "posts/20261228-130052-spoiler.jpg"
   ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nFeichang the Spiridao (PASO-JP023)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "Officially revealed today: Feichang the Spiridao.\n\nFeichang the Spiridao (PASO-JP023)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #yugiohcommunity #yugiohcards",
   "made": "20261228-130052",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
-  "checked": true
+  "checked": true,
+  "as_made": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nFeichang the Spiridao (PASO-JP023)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "trend_tags": [
+   "yugioh",
+   "yugiohtcg",
+   "yugiohocg",
+   "yugiohcommunity",
+   "yugiohcards"
+  ],
+  "th_text": "Pencil this in for January 23, 2027: Feichang the Spiridao.\n\nFeichang the Spiridao (PASO-JP023)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh",
+  "x_text": "From the Pride and Soul vault: Feichang the Spiridao.\n\nFeichang the Spiridao (PASO-JP023)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohocg",
+  "tt_text": "Duelists, here's Feichang the Spiridao.\n\nFeichang the Spiridao (PASO-JP023)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #yugiohcommunity #yugiohcards",
+  "yp_text": "Card art worth pausing on: Feichang the Spiridao \ud83c\udfa8\n\nFeichang the Spiridao (PASO-JP023)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg"
  },
  {
   "id": "20261228-130204-tracker",
