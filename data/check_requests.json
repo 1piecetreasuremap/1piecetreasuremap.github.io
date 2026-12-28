@@ -1,11 +1,3 @@
 {
- "open": [
-  {
-   "id": "20261228023310",
-   "at": "2026-12-28T02:33:10Z",
-   "text": "⚠️ **Watchdog** · 1 new card(s) waited 20+ minutes for English text (card sheet), e.g. RC05-JP002; 1 card(s) waited 20+ minutes for Claude's translation (cloud timer 'Treasure Map: card translations'). Tell the Social Agent in Claude to fix it.",
-   "message": "1586934831864877149",
-   "cloud_note": "Cause: one card, RC05-JP002 (Konami picture, no name), has waited since 02:02 UTC. The bot did its part: it queued the card and its picture for translation at 02:03 UTC. The cloud routine 'Treasure Map: card translations' has not written a translation since then. Both lines of the alert are this same card: the card sheet waits for the translation. Fix needs the routine settings outside this repo: check that the translations routine runs and that it runs at least every 20 minutes, or trigger it on pushes that change the translation queue. Otherwise every new nameless card will set off the new 20-minute alarm. Then run it once to clear RC05-JP002."
-  }
- ]
+ "open": []
 }
