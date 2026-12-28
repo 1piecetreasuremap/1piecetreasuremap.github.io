@@ -1,3 +1,10 @@
 {
- "open": []
+ "open": [
+  {
+   "id": "20261228065257",
+   "at": "2026-12-28T06:52:57Z",
+   "text": "⚠️ **Watchdog** · a 🔍 Check it request has waited 4+ hours (is the Mac on? Watchman: check_requests.py). Tell the Social Agent in Claude to fix it.",
+   "message": "1587000247438147668"
+  }
+ ]
 }
