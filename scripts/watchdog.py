@@ -11,7 +11,8 @@ import slot_times
 NY = ZoneInfo("America/New_York")
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 STATE = os.path.join(DATA, "watchdog.json")
-CONFIRM = 8  # minutes between the first and the second look at a problem
+CONFIRM = 8  # alerts are instant otherwise (owner, 2026-12-27: "no need to wait"); this one second look only stops false alarms.
+# minutes between the first and the second look at a problem
 PIC_CHECK_FROM = "20261223-185845"  # picture posts made after this must have been checked (UTC)
 
 def _read(name):
@@ -87,7 +88,7 @@ def problems(now):
         runs = json.load(urllib.request.urlopen(urllib.request.Request(
             "https://api.github.com/repos/1piecetreasuremap/1piecetreasuremap.github.io/actions/workflows/bot.yml/runs"
             "?event=workflow_dispatch&per_page=20", headers=head), timeout=20))["workflow_runs"]
-        since = (datetime.utcnow() - timedelta(minutes=60)).strftime("%Y-%m-%dT%H:%M")
+        since = (datetime.utcnow() - timedelta(minutes=25)).strftime("%Y-%m-%dT%H:%M")
         # Which runs are the timer's: Cloudflare's :x0 tick fires at about :x0:59, so its run shows as :x0:5x or :x1:00-:x1:02.
         # An older outside trigger starts the bot at :x1:04-:x1:05 (11/31/51) and must not count (it would hide a dead timer).
         # Before 2026-12-22 the check went by minute only and missed the :11/:31/:51 timer runs = false alarms (owner: "frequently").
@@ -95,7 +96,7 @@ def problems(now):
             m, s = int(r["created_at"][14:16]), int(r["created_at"][17:19])
             return m % 10 == 0 or (m % 10 == 1 and s <= 2)
         if not any(r["created_at"][:16] >= since and _timer_run(r) for r in runs):
-            found.append(("cloudflare-timer", "the Cloudflare on-time timer hasn't started the bot in 60 minutes (GitHub's backup clock still runs)"))
+            found.append(("cloudflare-timer", "the Cloudflare on-time timer hasn't started the bot in 25 minutes (GitHub's backup clock still runs)"))
     except Exception:
         pass  # GitHub didn't answer: check again next run
     cw = _read("card_watch.json")  # Card Watch alerts: should follow the prices within ~1 hour
@@ -107,8 +108,8 @@ def problems(now):
         TT_START = "99999999"
         TT_DRAFTS = False
     for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
-        if item.get("tries", 0) >= 5 and not item.get("ig"):
-            found.append(("queue-" + item["id"], "a post (%s) failed 5 times on Instagram" % item["id"]))
+        if item.get("tries", 0) >= 2 and not item.get("ig"):
+            found.append(("queue-" + item["id"], "a post (%s) failed twice on Instagram" % item["id"]))
         # TikTok photo draft (owner, 2026-12-14: "make sure everything is working for the future"): every picture post
         # that is live on Instagram must have its TikTok draft sent within an hour, or the watchdog says so.
         made = str(item.get("joined") or item.get("made", ""))  # joined = when a timed photo post entered the queue
@@ -122,9 +123,9 @@ def problems(now):
         # the checker looks at every picture post first (owner, 2026-12-23)
         if made >= PIC_CHECK_FROM and item.get("ig") and not item.get("checked"):
             found.append(("pic-check-" + item["id"], "the picture post %s went out without its check" % item["id"]))
-        if made >= "20261225" and item.get("kit") is False and not item.get("hold") and 60 <= age < 4320:
+        if made >= "20261225" and item.get("kit") is False and not item.get("hold") and 20 <= age < 4320:
             found.append(("kit-picture-" + item["id"], "a picture post (%s) hasn't reached the post kit" % item["id"]))  # the owner posts from there
-        if item.get("hold") and not item.get("hold_msg") and not item.get("ig") and age >= 60:
+        if item.get("hold") and not item.get("hold_msg") and not item.get("ig") and age >= 20:
             found.append(("pic-hold-" + item["id"], "a picture post is on hold but the message to you didn't go out (%s)" % item["id"]))
         if item.get("hold_msg") and not item.get("hold_ok") and not item.get("hold_no") and not item.get("ig"):
             import hold
@@ -133,8 +134,8 @@ def problems(now):
         if item.get("ig") and item.get("stories") and not item.get("st") and age >= 90:  # Instagram stories (2026-12-21)
             found.append(("story-" + item["id"], "the Instagram stories for %s haven't all gone up" % item["id"]))
     for item in _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []:
-        if item.get("tries", 0) >= 3:
-            found.append(("timed-" + item["at"], "the timed reel \"%s\" failed 3 times" % item["label"]))
+        if item.get("tries", 0) >= 2:
+            found.append(("timed-" + item["at"], "the timed reel \"%s\" failed twice" % item["label"]))
     reels = _read("scheduled_reels.json") if isinstance(_read("scheduled_reels.json"), list) else []
     # Owner, 2026-12-14: "from now on, anything we do will be under watchdog watch" -> Threads, YouTube, scanners,
     # late timed reels.
@@ -325,40 +326,40 @@ def _more(now, today, hm, reels, tt_start):
     if not spoil:
         found.append(("scan-file", "the spoiler scanner's saved list is missing or damaged"))
     else:
-        if _ago(spoil.get("checked"), now) >= 180:
-            found.append(("scan-all", "the news and spoiler scanners haven't run for 3+ hours"))
+        if _ago(spoil.get("checked"), now) >= 60:
+            found.append(("scan-all", "the news and spoiler scanners haven't run for an hour"))
         ok = spoil.get("ok", {})
         for key, what in (("products", "official One Piece site scanner"), ("yugioh", "Yu-Gi-Oh! site scanner"),
                           ("spoilers", "new card reveal scanner"), ("konami", "Konami official reveal scanner"),
                           ("sets", "set list reveal scanner (Yugipedia)"),
                           ("ygorg", "YGOrganization reveal scanner (the fastest source)")):
-            if ok and key in ok and _ago(ok.get(key), now) >= 180:
-                found.append(("scan-" + key, "the %s hasn't worked for 3+ hours" % what))
+            if ok and key in ok and _ago(ok.get(key), now) >= 60:
+                found.append(("scan-" + key, "the %s hasn't worked for an hour" % what))
         # 3a. Card sheets (2026-12-21): a Yu-Gi-Oh! reveal waits for its English text; 12+ hours = alert
-        stuck = [c for c in spoil.get("pending", []) if not c.get("sheet") and _ago(c.get("since"), now) >= 720]
+        stuck = [c for c in spoil.get("pending", []) if not c.get("sheet") and _ago(c.get("since"), now) >= 90]
         if stuck:
-            found.append(("card-sheet", "%d new card(s) waited 12+ hours for English text (card sheet), e.g. %s"
+            found.append(("card-sheet", "%d new card(s) waited 90+ minutes for English text (card sheet), e.g. %s"
                           % (len(stuck), stuck[0].get("name") or stuck[0].get("number", "?"))))
-        # 3a1. Set name (owner, 2026-12-27): a reveal whose set isn't found never posts; 3+ hours = alert
-        lost = [c for c in spoil.get("pending", []) if c.get("game") == "ygo" and c.get("sheet") and _ago(c.get("since"), now) >= 180
+        # 3a1. Set name (owner, 2026-12-27): a reveal whose set isn't found never posts; alert at once
+        lost = [c for c in spoil.get("pending", []) if c.get("game") == "ygo" and c.get("sheet")
                 and ((c.get("set") or "") in ("", "Yu-Gi-Oh! OCG (Japan)", "Yu-Gi-Oh! TCG") or c.get("set") == (c.get("number") or c.get("code") or "").split("-")[0])]
         if lost:
-            found.append(("no-set", "%d new card(s) waited 3+ hours because their set wasn't found, e.g. %s" % (len(lost), lost[0].get("name", "?"))))
+            found.append(("no-set", "%d new card(s) are waiting because their set wasn't found, e.g. %s" % (len(lost), lost[0].get("name", "?"))))
     # 3a2. One Piece (2026-12-21): Bandai list tracker waiting 6+ h; Japanese text waiting 3+ h for the cloud Claude translation
     op = _read("op_lists.json")
     if op and op.get("waiting_since") and _ago(op["waiting_since"], now) >= 360:
         found.append(("op-tracker", "the One Piece set tracker for a new set has waited 6+ hours"))
     todo = _read("translate_todo.json")
-    if isinstance(todo, list) and todo and min(_ago(t.get("since"), now) for t in todo) >= 180:
-        found.append(("translate", "%d card(s) waited 3+ hours for Claude's translation (cloud timer 'Treasure Map: card translations')" % len(todo)))
+    if isinstance(todo, list) and todo and min(_ago(t.get("since"), now) for t in todo) >= 70:
+        found.append(("translate", "%d card(s) waited 70+ minutes for Claude's translation (cloud timer 'Treasure Map: card translations')" % len(todo)))
     # 3b. Set tracker (2026-12-20): new reveals must get their updated tracker post within 6 hours
     try:
         with open(os.path.join(DATA, "set_tracker.json"), encoding="utf-8") as h:
             sets = json.load(h)
         since = sets.get("waiting_since")
         for name, f in sets.get("follow", {}).items():  # owner, 2026-12-22: the tracker comes right behind its cards
-            if _ago(f.get("at"), now) >= 120:
-                found.append(("tracker-follow-%s-%s" % (name, f["at"][:10]), "the %s set tracker didn't follow its new cards within 2 hours" % name))
+            if _ago(f.get("at"), now) >= 75:
+                found.append(("tracker-follow-%s-%s" % (name, f["at"][:10]), "the %s set tracker didn't follow its new cards within 75 minutes" % name))
         if since and _ago(since, now) >= 360:
             found.append(("set-tracker", "the set tracker post for new reveals has waited 6+ hours"))
     except (FileNotFoundError, ValueError):
@@ -384,8 +385,8 @@ def _more(now, today, hm, reels, tt_start):
     # 3c2. Done taps (owner, 2026-12-21: "be strict with it"): a tapped post's files wait until it is live everywhere;
     # alert when one waits a week (TikTok draft or YouTube stuck?) or the Mac step hasn't run for 3 days.
     taps = _read("kit_done.json") or {}
-    if any(_ago(t.get("at"), now) >= 3 * 60 for t in taps.get("waiting", [])):  # since 2026-12-26 Done deletes at once
-        found.append(("kit-done-stuck", "a Done tap's files are still on GitHub after 3 hours (kit_done.py)"))
+    if any(_ago(t.get("at"), now) >= 30 for t in taps.get("waiting", [])):  # since 2026-12-26 Done deletes at once
+        found.append(("kit-done-stuck", "a Done tap's files are still on GitHub after 30 minutes (kit_done.py)"))
     if any(_ago(m.get("at"), now) >= 3 * 24 * 60 for m in taps.get("mac", [])):
         found.append(("kit-done-mac", "the Mac hasn't cleaned Done-tap copies for 3 days (Watchman: kit_done_mac.py)"))
     # 3c3. "Check it" taps on alerts (owner, 2026-12-21): the Watchman (Mac, every 2 h) must answer them; 4 h open = it isn't
