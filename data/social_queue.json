@@ -1741,14 +1741,26 @@
   "images": [
    "posts/20261229-125216-spoiler.jpg"
   ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nCoccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "Cardboard alert for Yu-Gi-Oh! fans: Coccinellouis Bugatelle.\n\nCoccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #yugiohcards #yugiohcommunity",
   "made": "20261229-125216",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
-  "checked": true
+  "checked": true,
+  "as_made": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nCoccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "trend_tags": [
+   "yugioh",
+   "yugiohtcg",
+   "yugiohocg",
+   "yugiohcards",
+   "yugiohcommunity"
+  ],
+  "th_text": "Spotted in Pride and Soul: Coccinellouis Bugatelle.\n\nCoccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh",
+  "x_text": "Newly unveiled for Yu-Gi-Oh!: Coccinellouis Bugatelle.\n\nCoccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohocg",
+  "tt_text": "Right out of Pride and Soul: Coccinellouis Bugatelle \u2728\n\nCoccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #yugiohcards #yugiohcommunity",
+  "yp_text": "Eyes on this one, from Pride and Soul: Coccinellouis Bugatelle.\n\nCoccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg"
  },
  {
   "id": "20261229-125307-tracker",
