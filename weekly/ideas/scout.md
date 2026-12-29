@@ -1,50 +1,51 @@
 # Scout report
-Updated: 2026-12-28 (New York date)
+Updated: 2026-12-29 (New York date)
 
 Beats = views ÷ the creator's followers. 3+ means the video beat its own channel.
 
 ## What works now
 
 ### One Piece
-- **Scalper stories still win.** "Bandai surprised scalpers with this promo card": 156K views, beats 91. https://youtube.com/shorts/Qa1LDG53AGw
-- **First pull from new product.** "WE ACTUALLY PULLED THE ST37 GOD DECK?!": 89K views, beats 81. https://youtube.com/shorts/j5SQnV00FhQ
-- **Meta jokes.** "Accurate Spandam gameplay": 70K views, beats 70. https://youtube.com/shorts/UQqxavD9SXI
-- **Error and misprint complaints (new).** "so many errors lately :( wth #st37": 72K views, beats 4.2. https://youtube.com/shorts/-50r_lq_XnM
-- **Personal "which character you collect" takes.** 69K views, beats 3.8. https://youtube.com/shorts/esxlT41MI4A
+- **Merch and things around the cards.** A One Piece mug short: 568K views, beats 115. https://youtube.com/shorts/gYH8cKiHMy8
+- **Scalper stories still win.** "Bandai surprised scalpers with this promo card": 174K views, beats 100. https://youtube.com/shorts/Qa1LDG53AGw
+- **Shiny card ASMR (new).** "One Piece Gold ASMR", no talking, just gold cards: 234K views, beats 9. https://youtube.com/shorts/1SeCRZ1RR2M
+- **First pull from new product.** "WE ACTUALLY PULLED THE ST37 GOD DECK?!": 91K views, beats 82. https://youtube.com/shorts/j5SQnV00FhQ
+- **Bad-luck pulls.** "The Worst Way to Pull a $1,000 One Piece Card": 56K views, beats 56. https://youtube.com/shorts/Nho0kUS7gW0
 
 ### Yu-Gi-Oh!
-- **Exodia is trending (new).** A cute cartoon character summoning Exodia: 331K views in 3 days, beats 82. https://youtube.com/shorts/vWshoUwXRfM
+- **Kuriboh on a desk (new).** A Kuriboh keyboard key: 1.45M views, beats 44. https://youtube.com/shorts/e45ze_G_8ZI
+- **Exodia is still hot.** A cartoon character summoning Exodia: 331K views, beats 82. https://youtube.com/shorts/vWshoUwXRfM
+- **Joey's cards, nostalgia.** "Remember? Joey's strongest card, Flame Swordsman": 442K views, beats 37. https://youtube.com/shorts/lBLT4B0klF4
 - **Deck-judging memes.** "I let bro look through my deck": 256K views, beats 256. https://youtube.com/shorts/cwX8_DkqIa8
-- **Nostalgia.** "Yes I Am 30": 420K views, beats 420. https://youtube.com/shorts/ORjqO2g-yVI
-- **Old support news.** "How Konami splits new OG support": 248K views, beats 248. https://youtube.com/shorts/qHcLtaTWD9E
-- **Numbered homage runs.** "Part 445 | Duelist Homage Cards 5": 599K views, beats 53. https://youtube.com/shorts/psrtsIfw6ec
+- **"I'm old" nostalgia.** "Yes I Am 30": 420K views, beats 420. https://youtube.com/shorts/ORjqO2g-yVI
 
 ## Hashtags and tags
 
 ### One Piece
 - Hashtags: #onepiecetcg #onepiece #onepiececardgame #optcg #st37
 - YouTube tags: one piece tcg, optcg
-- Trend words: **ST37**, **errors**, **scalpers**, **luffy**
+- Trend words: **ST37**, **gold**, **ASMR** (new), **scalpers**, **luffy**
 
 ### Yu-Gi-Oh!
 - Hashtags: #yugioh #yugiohtcg #yugiohcommunity #yugiohcards #遊戯王
 - YouTube tags: yugioh, anime
-- Trend words: **Exodia** (new), **anime**, **duelist**, **homage**, **part**
+- Trend words: **Kuriboh** (new), **Exodia**, **Joey**, **anime**, **homage**, **part**
 
 ## Titles
 
 ### One Piece
-- ALL CAPS shock: "WE ACTUALLY PULLED...", "A WHOLE CASE AND ZERO..."
+- Very short and plain: "One Piece Gold ASMR", "One Piece Mug"
 - A company surprising someone: "Bandai surprised scalpers with..."
-- Short, lowercase complaints: "so many errors lately"
+- Bad luck as a story: "The Worst Way to Pull a $1,000..."
 - Winning words: onepiececardgame, luffy
 
 ### Yu-Gi-Oh!
-- Short and personal: "Yes I Am 30", "I let bro look through my deck"
+- Memory hooks: "Remember...?", "Yes I Am 30"
+- Short and personal: "I let bro look through my deck"
 - "Part N |" numbered runs
 - Winning words: part, anime, duelist, homage, yugiohcommunity
 
 ## Top 3 ideas
-1. **Every Exodia, newest first (YGO):** open on our gold Unstoppable Exodia Incarnate, then rewind through the Exodia cards back to the five original pieces. Fits: **new**. Proof: https://youtube.com/shorts/vWshoUwXRfM
-2. **Homage cards for Yugi's duels (YGO):** open on a modern card that copies a famous anime moment, then rewind to the duel it honors. Fits: **Joey Aces** style, a Yugi twin. Proof: https://youtube.com/shorts/psrtsIfw6ec
-3. **What your leader says about you (OP):** one funny line per leader from this week's top 5 (Buggy, Rocks, Luffy & Ace, Luffy, Mr.0), funniest first. Fits: **Top 10 Decks** spin-off. Proof: https://youtube.com/shorts/esxlT41MI4A
+1. **Kuriboh through the years (YGO):** open on the shiniest modern Kuriboh card, then rewind card by card to the very first one. Fits: **new**. Proof: https://youtube.com/shorts/e45ze_G_8ZI
+2. **Gold tilt, no talking (OP):** 20 seconds of our shiniest One Piece foils tilting under one light, the brightest flash first, only card sounds. Fits: **Holos** series. Proof: https://youtube.com/shorts/1SeCRZ1RR2M
+3. **Joey's strongest card, then and now (YGO):** open on today's best Flame Swordsman support, then rewind to the 1,800 ATK original Joey trusted. Fits: **Joey Aces**. Proof: https://youtube.com/shorts/lBLT4B0klF4
