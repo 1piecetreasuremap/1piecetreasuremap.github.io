@@ -137,7 +137,8 @@
   "market-watch-ygo-2026-12-27.mp4",
   "market-watch-2026-12-28.mp4",
   "market-watch-ygo-2026-12-28.mp4",
-  "market-watch-2026-12-29.mp4"
+  "market-watch-2026-12-29.mp4",
+  "market-watch-ygo-2026-12-29.mp4"
  ],
  "posted": "2026-12-29",
  "ygo": {
@@ -225,23 +226,23 @@
    ]
   },
   "done": {
-   "ig": "2026-12-28",
+   "ig": "2026-12-29",
    "th": "2026-12-28",
    "kit": "2026-12-28"
   },
   "posted": "2026-12-28",
   "youtube": {
-   "day": "2026-12-28",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-28.mp4",
-   "title": "Overnight Yu-Gi-Oh! Jump: $3.46 While You Slept 💤 #yugioh #shorts",
-   "caption": "⚡ Yu-Gi-Oh! Market Watch · Dec 28\n\nFusion of luck and timing put $3.46 on Monster Reborn overnight.\n\nOn the rise:\n🟢 Monster Reborn · 1st Edition (SDK-036): $1.51 → $4.97 (+229%)\n🟢 Two-Pronged Attack · 1st Edition (SDK-034): $1.37 → $3.18 (+132%)\n🟢 Fortune's Future · 1st Edition (SOVR-EN051): $4.60 → $9.05 (+97%)\n🟢 Curse of Dragon · 1st Edition (SDY-008): $7.49 → $13.62 (+82%)\n\nOn the slide:\n🔴 Goyo Guardian · 1st Edition (TDGS-EN042): $39.99 → $27.36 (-32%)\n🔴 Big Shield Gardna (CP01-EN006): $5.85 → $4.33 (-26%)\n🔴 Exodia the Forbidden One · 1st Edition (LCYW-EN306): $47.23 → $36.12 (-24%)\n🔴 Amazoness Chain Master (RP01-EN097): $258.98 → $199.99 (-23%)\n\nBased on TCGplayer market prices. Not a tip to buy or sell.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
+   "day": "2026-12-29",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-29.mp4",
+   "title": "Up $13.20 Overnight in Yu-Gi-Oh! 📈 #yugioh #shorts",
+   "caption": "📰 Yu-Gi-Oh! Market Watch · Dec 29\n\nClean sweep for Card Destruction, which reads $25.39 now.\n\nCheaper:\n🔴 Kuraz the Light Monarch (DL16-EN004): $3.99 → $1.98 (-50%)\n🔴 Shif, Fairy of the Ghoti (POTE-EN087): $2.01 → $1.27 (-37%)\n🔴 Luminous Soldier (TP5-EN001): $73.43 → $56.34 (-23%)\n🔴 Dragon Capture Jar · 1st Edition (SDY-044): $3.44 → $2.71 (-21%)\n\nMore expensive:\n🟢 Card Destruction (DLG1-EN085): $12.19 → $25.39 (+108%)\n🟢 Pot of Duality (BP01-EN046): $1.87 → $3.49 (+87%)\n🟢 Fusion Sword Murasame Blade · 1st Edition (BP03-EN143): $1.63 → $3.01 (+85%)\n🟢 Summoned Skull (MRD-EN003): $23.98 → $37.66 (+57%)\n\nMarket prices by TCGplayer, for reference only. Not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcards #yugiohcommunity",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
    "ok": true,
    "why": "",
    "look": "tomb",
-   "day": "2026-12-28",
+   "day": "2026-12-29",
    "check": "ok"
   },
   "voices": {
@@ -251,7 +252,8 @@
    "2026-12-25": "am_michael",
    "2026-12-26": "am_michael",
    "2026-12-27": "am_michael",
-   "2026-12-28": "am_michael"
+   "2026-12-28": "am_michael",
+   "2026-12-29": "am_michael"
   },
   "held": {
    "day": "2026-12-24",
