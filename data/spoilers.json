@@ -81,6 +81,7 @@
   "set|PASO-JP045",
   "set|PASO-JP046",
   "set|PASO-JP047",
+  "set|PASO-JP048",
   "set|PASO-JP049",
   "set|PASO-JP050",
   "set|PASO-JP051",
@@ -248,7 +249,27 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "game": "ygo",
+   "key": "set|PASO-JP048",
+   "number": "PASO-JP048",
+   "name": "Coccinellouis Bugatelle",
+   "rarity": "",
+   "img": "https://img.yugipedia.com/7/72/CoccinellouisBugatelle-PASO-JP-OP.png",
+   "region": "OCG",
+   "set": "Pride and Soul",
+   "date": "January 23, 2027",
+   "tracker": "Pride and Soul",
+   "sheet": {
+    "line": "Link-2 · DARK · Insect / Link / Effect",
+    "stats": "ATK 1600",
+    "text": "2 monsters, including an Insect monster\nIf this card is Link Summoned: You can send the top 3 cards of your Deck to the GY, then if any monsters were sent to the GY by this effect, you can Special Summon 1 Insect Link Monster from your Extra Deck with Link Rating less than or equal to the number of different original Attributes among the sent monsters, also you cannot Special Summon for the rest of this turn, except Insect monsters. You can only use this effect of \"Coccinellouis Bugatelle\" once per turn. This Link Summoned card gains 300 ATK for each different Attribute among the Insect monsters in your GY."
+   },
+   "code": "PASO-JP048",
+   "since": "2026-12-29T12:42:25+00:00"
+  }
+ ],
  "posted": [
   "2026-12-26",
   "2026-12-27",
@@ -256,15 +277,15 @@
   "2026-12-28"
  ],
  "live": false,
- "checked": "2026-12-29T12:32:27+00:00",
+ "checked": "2026-12-29T12:42:25+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-29T12:32:27+00:00",
-  "yugioh": "2026-12-29T12:32:27+00:00",
-  "spoilers": "2026-12-29T12:32:27+00:00",
-  "konami": "2026-12-29T12:32:27+00:00",
-  "sets": "2026-12-29T12:32:27+00:00",
-  "ygorg": "2026-12-29T12:32:27+00:00"
+  "products": "2026-12-29T12:42:25+00:00",
+  "yugioh": "2026-12-29T12:42:25+00:00",
+  "spoilers": "2026-12-29T12:42:25+00:00",
+  "konami": "2026-12-29T12:42:25+00:00",
+  "sets": "2026-12-29T12:42:25+00:00",
+  "ygorg": "2026-12-29T12:42:25+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
