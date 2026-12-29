@@ -1808,7 +1808,7 @@
   ],
   "caption": "\ud83e\uddfe Yu-Gi-Oh! Market Watch \u00b7 Dec 29\n\nGraveyard to the top deck: Card Destruction jumped from $12.19 to $25.39.\n\nCold today:\n\ud83d\udd34 Kuraz the Light Monarch (Red) (DL16-EN004): $3.99 \u2192 $1.98 (-50%)\n\ud83d\udd34 Shif, Fairy of the Ghoti (POTE-EN087): $2.01 \u2192 $1.27 (-37%)\n\ud83d\udd34 Luminous Soldier (TP5-EN001): $73.43 \u2192 $56.34 (-23%)\n\ud83d\udd34 Dragon Capture Jar \u00b7 1st Edition (SDY-044): $3.44 \u2192 $2.71 (-21%)\n\nHot today:\n\ud83d\udfe2 Card Destruction (DLG1-EN085): $12.19 \u2192 $25.39 (+108%)\n\ud83d\udfe2 Pot of Duality (BP01-EN046): $1.87 \u2192 $3.49 (+87%)\n\ud83d\udfe2 Fusion Sword Murasame Blade (Shatterfoil) \u00b7 1st Edition (BP03-EN143): $1.63 \u2192 $3.01 (+85%)\n\ud83d\udfe2 Summoned Skull (MRD-EN003): $23.98 \u2192 $37.66 (+57%)\n\nPrices from TCGplayer. Just a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
   "made": "20261229-201622",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1825,6 +1825,7 @@
    "yugiohmarketwatch",
    "yugiohcommunity",
    "yugiohcards"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
