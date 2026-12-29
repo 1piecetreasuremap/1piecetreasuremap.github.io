@@ -249,43 +249,24 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "game": "ygo",
-   "key": "set|PASO-JP048",
-   "number": "PASO-JP048",
-   "name": "Coccinellouis Bugatelle",
-   "rarity": "",
-   "img": "https://img.yugipedia.com/7/72/CoccinellouisBugatelle-PASO-JP-OP.png",
-   "region": "OCG",
-   "set": "Pride and Soul",
-   "date": "January 23, 2027",
-   "tracker": "Pride and Soul",
-   "sheet": {
-    "line": "Link-2 · DARK · Insect / Link / Effect",
-    "stats": "ATK 1600",
-    "text": "2 monsters, including an Insect monster\nIf this card is Link Summoned: You can send the top 3 cards of your Deck to the GY, then if any monsters were sent to the GY by this effect, you can Special Summon 1 Insect Link Monster from your Extra Deck with Link Rating less than or equal to the number of different original Attributes among the sent monsters, also you cannot Special Summon for the rest of this turn, except Insect monsters. You can only use this effect of \"Coccinellouis Bugatelle\" once per turn. This Link Summoned card gains 300 ATK for each different Attribute among the Insect monsters in your GY."
-   },
-   "code": "PASO-JP048",
-   "since": "2026-12-29T12:42:25+00:00"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-26",
   "2026-12-27",
   "2026-12-27",
-  "2026-12-28"
+  "2026-12-28",
+  "2026-12-29"
  ],
  "live": false,
- "checked": "2026-12-29T12:42:25+00:00",
+ "checked": "2026-12-29T12:56:09+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-29T12:42:25+00:00",
-  "yugioh": "2026-12-29T12:42:25+00:00",
-  "spoilers": "2026-12-29T12:42:25+00:00",
-  "konami": "2026-12-29T12:42:25+00:00",
-  "sets": "2026-12-29T12:42:25+00:00",
-  "ygorg": "2026-12-29T12:42:25+00:00"
+  "products": "2026-12-29T12:56:09+00:00",
+  "yugioh": "2026-12-29T12:56:09+00:00",
+  "spoilers": "2026-12-29T12:56:09+00:00",
+  "konami": "2026-12-29T12:52:16+00:00",
+  "sets": "2026-12-29T12:52:16+00:00",
+  "ygorg": "2026-12-29T12:52:16+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -300,6 +281,7 @@
   "chaos ruler, the chaotic magical dragon",
   "chaos ultima",
   "cielo, the night sky of raise moon - showdown!",
+  "coccinellouis bugatelle",
   "conviction of the unchained",
   "counterattack hand",
   "cyber dragon infinity",
@@ -391,6 +373,7 @@
   "PASO-JP034",
   "PASO-JP041",
   "PASO-JP047",
+  "PASO-JP048",
   "PASO-JP062",
   "PASO-JP063",
   "PASO-JP064",

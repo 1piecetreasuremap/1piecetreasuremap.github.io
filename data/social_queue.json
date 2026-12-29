@@ -1,47 +1,5 @@
 [
  {
-  "id": "20261219-201535-market-ygo",
-  "images": [
-   "posts/20261219-201535-market-ygo-1.jpg",
-   "posts/20261219-201535-market-ygo-2.jpg",
-   "posts/20261219-201535-market-ygo-3.jpg",
-   "posts/20261219-201535-market-ygo-4.jpg",
-   "posts/20261219-201535-market-ygo-5.jpg",
-   "posts/20261219-201535-market-ygo-6.jpg",
-   "posts/20261219-201535-market-ygo-7.jpg",
-   "posts/20261219-201535-market-ygo-8.jpg",
-   "posts/20261219-201535-market-ygo-9.jpg"
-  ],
-  "caption": "Solemn Warning went from $1.00 to $2.50 in one day \ud83d\udcc8\n\n\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 19\nThe biggest Yu-Gi-Oh! TCG price moves since Dec 18:\n\n\ud83d\udfe2 Solemn Warning (Red) (DL18-EN019): $1.00 \u2192 $2.50 (+150%)\n\ud83d\udfe2 Raigeki Bottle \u00b7 1st Edition (GENF-EN079): $1.65 \u2192 $2.90 (+76%)\n\ud83d\udfe2 Elemental Hero Neos (Purple) (DL12-EN001): $3.35 \u2192 $5.20 (+55%)\n\ud83d\udfe2 Drop Off (LOD-097): $5.63 \u2192 $8.53 (+52%)\n\ud83d\udd34 Magicians' Defense (MVP1-ENG28): $2.39 \u2192 $1.00 (-58%)\n\ud83d\udd34 Valkyrion the Magna Warrior (LCYW-EN021): $2.34 \u2192 $1.27 (-46%)\n\ud83d\udd34 Black Luster Soldier - Sacred Soldier \u00b7 1st Edition (BOSH-EN097): $5.21 \u2192 $3.33 (-36%)\n\ud83d\udd34 Flying Kamakiri 1 (Purple) (DL13-EN003): $2.49 \u2192 $1.63 (-35%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg #cardprices",
-  "made": "20261219-201535",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0
- },
- {
-  "id": "20261219-205244-market",
-  "images": [
-   "posts/20261219-205244-market-1.jpg",
-   "posts/20261219-205244-market-2.jpg",
-   "posts/20261219-205244-market-3.jpg",
-   "posts/20261219-205244-market-4.jpg",
-   "posts/20261219-205244-market-5.jpg",
-   "posts/20261219-205244-market-6.jpg",
-   "posts/20261219-205244-market-7.jpg",
-   "posts/20261219-205244-market-8.jpg",
-   "posts/20261219-205244-market-9.jpg"
-  ],
-  "caption": "Mr.2.Bon.Kurei fell from $25.00 to $8.93 in one day \ud83d\udcc9\n\n\ud83d\udcc8 Market Watch \u00b7 Dec 19\nThe biggest One Piece TCG price moves since Dec 18:\n\n\ud83d\udfe2 Stick-Stickem Meteora (OP05-039): $24.53 \u2192 $32.31 (+32%)\n\ud83d\udfe2 Nefeltari Vivi (EB04-025): $3.32 \u2192 $4.24 (+28%)\n\ud83d\udfe2 Mr. 1 (Daz.Bonez) (EB01-027): $16.99 \u2192 $21.61 (+27%)\n\ud83d\udfe2 Riku Doldo III (OP05-090): $10.32 \u2192 $12.69 (+23%)\n\ud83d\udd34 Mr.2.Bon.Kurei(Bentham) (Full Art) (ST38-010): $25.00 \u2192 $8.93 (-64%)\n\ud83d\udd34 Mr.0(Crocodile) (001) (ST38-001): $5.65 \u2192 $2.17 (-62%)\n\ud83d\udd34 Nefeltari Vivi & Karoo (ST37-013): $3.15 \u2192 $1.39 (-56%)\n\ud83d\udd34 Monkey.D.Luffy (001) (ST37-001): $5.00 \u2192 $2.47 (-51%)\n\nPrices are TCGplayer market prices via TCGCSV. They change daily, so this is a guide, not buying advice.\n\n#onepiecetcg #onepiececardgame #optcg #tcg #cardprices",
-  "made": "20261219-205244",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0
- },
- {
   "id": "20261220-063215-spoiler",
   "images": [
    "posts/20261220-063215-spoiler-1.jpg",
@@ -1777,5 +1735,37 @@
    "onepiececardgame"
   ],
   "ig_by_hand": true
+ },
+ {
+  "id": "20261229-125216-spoiler",
+  "images": [
+   "posts/20261229-125216-spoiler.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nCoccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261229-125216",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
+ },
+ {
+  "id": "20261229-125307-tracker",
+  "images": [
+   "posts/20261229-125307-tracker-1.jpg",
+   "posts/20261229-125307-tracker-2.jpg",
+   "posts/20261229-125307-tracker-3.jpg",
+   "posts/20261229-125307-tracker-4.jpg",
+   "posts/20261229-125307-tracker-5.jpg"
+  ],
+  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 59 of 80 cards revealed, 21 still hidden.\n\nNew cards:\n\u2022 Coccinellouis Bugatelle (PASO-JP048)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261229-125307",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
  }
 ]
