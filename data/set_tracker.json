@@ -916,6 +916,14 @@
     "img": "https://cdn.ygorganization.com/2026/12/PAOS_JP023.png",
     "reprint": false
    }
+  ],
+  "https://ygorganization.com/illneverforgivetheinsectfrench": [
+   {
+    "number": "PASO-JP048",
+    "name": "Coccinellouis Bugatelle",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO_JP048.png",
+    "reprint": false
+   }
   ]
  },
  "ygorg_base": true,
