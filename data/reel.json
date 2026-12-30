@@ -83,7 +83,7 @@
   ]
  },
  "done": {
-  "ig": "2026-12-29",
+  "ig": "2026-12-30",
   "th": "2026-12-29",
   "kit": "2026-12-29"
  },
@@ -138,7 +138,8 @@
   "market-watch-2026-12-28.mp4",
   "market-watch-ygo-2026-12-28.mp4",
   "market-watch-2026-12-29.mp4",
-  "market-watch-ygo-2026-12-29.mp4"
+  "market-watch-ygo-2026-12-29.mp4",
+  "market-watch-2026-12-30.mp4"
  ],
  "posted": "2026-12-29",
  "ygo": {
@@ -276,14 +277,14 @@
   "ok": true,
   "why": "",
   "look": "seamap",
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "check": "ok"
  },
  "youtube": {
-  "day": "2026-12-29",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-29.mp4",
-  "title": "Fresh Moves in One Piece Card Prices ⚓ #onepiecetcg #shorts",
-  "caption": "🎴 One Piece Market Watch · Dec 29\n\nGum gum stretch for Portgas.D.Ace: $3.86 to $5.11.\n\nUp since yesterday:\n🟢 Portgas.D.Ace (OP08-052): $3.86 → $5.11 (+32%)\n🟢 Gecko Moria (PRB02-013): $3.13 → $3.88 (+24%)\n🟢 Borsalino (OP16-073): $6.84 → $8.29 (+21%)\n🟢 Gecko Moria (OP14-080): $19.66 → $23.00 (+17%)\n\nDown since yesterday:\n🔴 Monkey.D.Luffy (P-075): $12.49 → $5.73 (-54%)\n🔴 Monkey.D.Luffy (ST16-005): $257.97 → $178.30 (-31%)\n🔴 Nefeltari Cobra (OP13-011): $2.28 → $1.66 (-27%)\n🔴 Miss Doublefinger (OP05-073): $12.92 → $9.75 (-25%)\n\nBased on TCGplayer market prices. Not a tip to buy or sell.\n\n#onepiecetcg #optcg #tcgprices #onepiece #onepiececardgame",
+  "day": "2026-12-30",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-30.mp4",
+  "title": "One Piece Bounty Board Moved Overnight 🏴‍☠️ #onepiecetcg #shorts",
+  "caption": "🔥 One Piece Market Watch · Dec 30\n\nFull sail for Monkey.D.Luffy, which climbed $12.77 to $19.08.\n\nDropping:\n🔴 DON!! Card: $3.54 → $2.69 (-24%)\n🔴 Jack Finalist (ST04-008): $65.85 → $51.71 (-21%)\n🔴 Nico Robin (OP09-071): $19.97 → $16.89 (-15%)\n🔴 Zoro-Juurou (ST18-004): $3.64 → $3.09 (-15%)\n\nClimbing:\n🟢 Monkey.D.Luffy (P-154): $12.77 → $19.08 (+49%)\n🟢 Gecko Moria (PRB02-013): $3.88 → $4.94 (+27%)\n🟢 Borsalino (ST33-004): $6.00 → $6.86 (+14%)\n🟢 Portgas.D.Ace (OP16-001): $14.87 → $16.44 (+11%)\n\nMarket prices by TCGplayer, for reference only. Not buying advice.\n\n#onepiecetcg #optcg #tcgprices #onepiececardgame #st37",
   "label": "Market Watch reel"
  },
  "voices": {
@@ -294,7 +295,8 @@
   "2026-12-26": "am_puck",
   "2026-12-27": "am_puck",
   "2026-12-28": "am_puck",
-  "2026-12-29": "am_puck"
+  "2026-12-29": "am_puck",
+  "2026-12-30": "am_puck"
  },
  "ig_by_hand": true,
  "made_at": "2026-12-30T20:14:48+00:00"
