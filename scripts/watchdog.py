@@ -372,16 +372,16 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("scout-late", "the niche scout hasn't run for 10+ hours"))
     elif _ago(scout.get("ok", {}).get("youtube"), now) >= 24 * 60:
         found.append(("scout-youtube", "the niche scout couldn't read YouTube for a day"))
-    # 3c1. Score Keeper (owner, 2026-12-22): every night from 9 PM; new reels are made with what it finds
+    # 3c1. Results Analyst (owner, 2026-12-22): every night from 9 PM; new reels are made with what it finds
     keeper = _read("score_keeper.json") or {}
     if _ago(keeper.get("checked"), now) >= 27 * 60:
-        found.append(("score-late", "the Score Keeper hasn't collected our results for a day"))
+        found.append(("score-late", "the Results Analyst hasn't collected our results for a day"))
     else:
         old = [n for n in ("Instagram", "Threads", "YouTube", "Facebook") if _ago(keeper.get("ok", {}).get(n), now) >= 51 * 60]
         if old:
-            found.append(("score-part", "the Score Keeper couldn't read %s two nights in a row" % ", ".join(old)))
+            found.append(("score-part", "the Results Analyst couldn't read %s two nights in a row" % ", ".join(old)))
         if not keeper.get("trial") and keeper.get("bosses", "9") < (now.astimezone(NY) - timedelta(hours=72)).strftime("%Y-%m-%d"):
-            found.append(("score-bosses", "the Score Keeper's findings haven't reached the bosses for 2 nights"))
+            found.append(("score-bosses", "the Results Analyst's findings haven't reached the bosses for 2 nights"))
     # 3c2. Done taps (owner, 2026-12-21: "be strict with it"): a tapped post's files wait until it is live everywhere;
     # alert when one waits a week (TikTok draft or YouTube stuck?) or the Mac step hasn't run for 3 days.
     taps = _read("kit_done.json") or {}
@@ -410,9 +410,9 @@ def _more(now, today, hm, reels, tt_start):
     except Exception:
         boss = {}
     if boss.get("name") != "team-boss" or not 0 <= boss.get("minutes_since_ok", -1) <= 45:
-        found.append(("team-boss", "the Draw Phase boss on Discord isn't working (Cloudflare team-boss)"))
+        found.append(("team-boss", "the Research boss on Discord isn't working (Cloudflare team-boss)"))
     elif boss.get("stuck"):
-        found.append(("team-boss-stuck", "a job you started with the Draw Phase boss hasn't been finished for hours"))
+        found.append(("team-boss-stuck", "a job you started with the Research boss hasn't been finished for hours"))
     # 3c5b. Gear Captain, the Workshop's weekly tools report in #gear-captain (owner, 2026-12-25: step 2 "Go ahead")
     if boss.get("name") == "team-boss":
         if not 0 <= boss.get("gear_days", -1) <= 8:
@@ -433,7 +433,7 @@ def _more(now, today, hm, reels, tt_start):
     if woke and (now - woke).total_seconds() >= 60 * 60 and (checked is None or checked < woke):
         found.append(("cloud-watchman", "the Investigator woke the Watchman for a problem over an hour ago and it hasn't checked yet"))
     if boss.get("name") == "team-boss" and boss.get("watchman_error"):
-        found.append(("cloud-watchman-notes", "the Battle Phase boss can't pass the Watchman's notes to Discord: %s" % str(boss["watchman_error"])[:120]))
+        found.append(("cloud-watchman-notes", "the Publish boss can't pass the Watchman's notes to Discord: %s" % str(boss["watchman_error"])[:120]))
     # 3c6. Same post live twice (2026-12-22: the Raise Moon card went out at 9:09 and 9:12 AM and nobody was told).
     # Reads the live accounts, not the bot's own notes, so a repeat shows even when the notes were lost. Reels too.
     for where, name, user, key in (("ig", "Instagram", "META_IG_ID", "META_PAGE_TOKEN"), ("th", "Threads", "THREADS_ID", "THREADS_TOKEN")):

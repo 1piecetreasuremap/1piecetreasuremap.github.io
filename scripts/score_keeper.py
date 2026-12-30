@@ -1,4 +1,4 @@
-"""Score Keeper, every night (owner, 2026-12-22: "keep collecting ... and use it to build the new stuff"). No Claude, no Mac.
+"""Results Analyst, every night (owner, 2026-12-22: "keep collecting ... and use it to build the new stuff"). No Claude, no Mac.
 
 Once a night from 9 PM New York the bot reads how OUR OWN posts did (Instagram, Threads, YouTube, Facebook videos), then
 1. one short report goes to #social-agent, 2. the findings go to the 5 team bosses (private helper), 3. data/score_keeper.json
@@ -168,7 +168,7 @@ def collect(now):
             posts += answer.result()
             ok[name] = now.isoformat(timespec="minutes")
         except Exception as error:  # one platform down never stops the others
-            print("Score Keeper: %s not read tonight (%s)" % (name, type(error).__name__))
+            print("Results Analyst: %s not read tonight (%s)" % (name, type(error).__name__))
     built = _read(os.path.join(SITE, "weekly", "state.json"), {}).get("built", [])
     for p in posts:
         line = p["text"].strip().split("\n")[0]
@@ -245,7 +245,7 @@ def report(s, now, ok):
         out.append("People stay longest on: %s. They skip fastest: %s." % (s["kinds"][0][1], s["kinds"][-1][1]))
     if len(ok) < 4:
         out.append("Could not read tonight: %s." % ", ".join(n for n in ("Instagram", "Threads", "YouTube", "Facebook") if n not in ok))
-    return "📊 **Score Keeper**\n" + "\n".join(out or ["Nothing with a full day of views yet."])
+    return "📊 **Results Analyst**\n" + "\n".join(out or ["Nothing with a full day of views yet."])
 
 
 def boss_note(s, now):
@@ -281,7 +281,7 @@ def run():
         return
     import bot
     if time.time() - bot.T0 > 300:  # the run has 10 minutes: posts come first, the next run does this
-        print("Score Keeper: waits for the next run.")
+        print("Results Analyst: waits for the next run.")
         return
     posts, ok = collect(now)
     if not posts:
@@ -299,16 +299,16 @@ def run():
         new["bosses"] = tonight
     except Exception as error:
         new["bosses"] = state.get("bosses", "")
-        print("Score Keeper: the bosses were not told (%s)" % type(error).__name__)
+        print("Results Analyst: the bosses were not told (%s)" % type(error).__name__)
     _save(new)  # saved before the message: a lost save can never send the report twice
     bot.call("POST", "/channels/%s/messages" % bot.TALK, {"content": report(s, now, ok)[:1900], "allowed_mentions": {"parse": []}})
-    print("Score Keeper: report sent.")
+    print("Results Analyst: report sent.")
 
 
 def _save(new):
     import saveflag
     dump = lambda d: json.dumps(d, indent=1, ensure_ascii=False)
-    saveflag.push_json("data/score_keeper.json", lambda old: new, "Score Keeper: night saved", dump)
+    saveflag.push_json("data/score_keeper.json", lambda old: new, "Results Analyst: night saved", dump)
     with open(FILE, "w", encoding="utf-8") as h:
         h.write(dump(new))
 
