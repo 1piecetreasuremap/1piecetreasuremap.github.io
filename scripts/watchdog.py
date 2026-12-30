@@ -310,9 +310,20 @@ def _more(now, today, hm, reels, tt_start):
             up = [l.get("at", "") for l in _read("youtube.json").get("log", []) if l.get("video") == vid]
             if up and _ago(datetime.strptime(up[-1], "%Y-%m-%d %H:%M").replace(tzinfo=NY).isoformat(), now) >= 180:
                 found.append(("youtube-list-" + vid, "a YouTube video is still not in its playlist (%s)" % name))
-    # the cloud's daily caption rewrite (10 AM NY since 2026-12-25); without it the texts written before are used
-    if today >= "2026-12-25" and hm >= 1215 and _read("captions.json").get("day") != today:
-        found.append(("captions-day-" + today, "today's fresh captions weren't written, posts use the older texts"))
+    # the Caption Writer's daily captions (one clock: 10:30 AM until Dec 30, 7 AM from Dec 31, stage 6); without it the older texts are used
+    if today >= "2026-12-25" and hm >= (745 if today >= "2026-12-31" else 1215) and _read("captions.json").get("day") != today:
+        found.append(("captions-day-" + today, "today's fresh captions weren't written (Caption Writer, 7 AM), posts use the older texts"))
+    # night research (stage 6, from Dec 31): Trend Researcher 2 AM, Daily Planner 4 AM; each rings the moment it is past its finish time
+    if today >= "2026-12-31":
+        try:
+            with open(os.path.join(DATA, "..", "weekly", "ideas", "scout.md"), encoding="utf-8") as h:
+                fresh = ("Updated: " + today) in h.read()
+        except OSError:
+            fresh = False
+        if hm >= 245 and not fresh:
+            found.append(("trend-day-" + today, "the Trend Researcher (one clock, 2 AM) hasn't written today's report"))
+        if hm >= 445 and _read("daily_plan.json").get("day") != today:
+            found.append(("planner-day-" + today, "the Daily Planner (one clock, 4 AM) hasn't written today's plan"))
     # 2b. Old-video renames (owner, 2026-12-17): flag it if renames are left but none went through for 2 days
     plan, yt = _read("youtube_renames.json"), _read("youtube.json")
     done = yt.get("renamed", {})
@@ -450,7 +461,7 @@ def _more(now, today, hm, reels, tt_start):
         with open(os.path.join(DATA, "..", "weekly", "ideas", "scout.md"), encoding="utf-8") as h:
             m = _re.search(r"Updated: (\d{4}-\d\d-\d\d)", h.read())
         if not m or (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(m.group(1), "%Y-%m-%d")).days >= 2:
-            found.append(("scout-cloud", "the Trend Researcher (one clock, 10 AM) hasn't written new ideas for 2+ days"))
+            found.append(("scout-cloud", "the Trend Researcher (one clock, 2 AM) hasn't written new ideas for 2+ days"))
     except FileNotFoundError:
         if today >= "2026-12-23":
             found.append(("scout-cloud", "the cloud scout's ideas file (weekly/ideas/scout.md) is missing"))
