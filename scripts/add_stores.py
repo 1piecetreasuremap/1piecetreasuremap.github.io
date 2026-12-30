@@ -249,10 +249,12 @@ def main():
         market_watch.maybe_post()
     except Exception as error:  # never stop the map
         print("Market watch will be tried again: %s" % type(error).__name__)
-    try:
-        import watchdog
-        watchdog.run()
-        watchdog.reminders()
+    try:  # the Investigator has its own job since 2026-12-30 (stage 5); this copy is only a fallback until that job has worked a day
+        import investigator
+        if investigator.ran_lately():
+            print("Investigator: its own job ran lately, nothing to do here.")
+        else:
+            investigator.main()
     except Exception as error:  # never stop the map
         print("Watchdog will be tried again: %s" % type(error).__name__)
     try:

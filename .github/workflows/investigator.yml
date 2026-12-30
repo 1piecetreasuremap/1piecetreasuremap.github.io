@@ -1,0 +1,44 @@
+name: Investigator
+# Its own job since 2026-12-30 (stage 5, owner's go). The ONE Cloudflare clock starts it every 10 minutes (:x5);
+# this slow hourly spare only keeps it awake if that clock ever stops, so the alarm is never silent.
+on:
+  schedule:
+    - cron: "45 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: investigator
+jobs:
+  investigator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Look for problems
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_ID: ${{ secrets.META_IG_ID }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          THREADS_ID: ${{ secrets.THREADS_ID }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/investigator.py
+      - name: Save
+        if: always()
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git config user.name "Treasure Map"
+          git config user.email "1piecetreasuremap@users.noreply.github.com"
+          git commit -m "Investigator check"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
