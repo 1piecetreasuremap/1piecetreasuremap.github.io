@@ -2,6 +2,9 @@
 Test (owner, 2026-12-23: "you can move it to 7 p.m."): two weeks at 7 PM instead of 7 AM, then back to 7 AM by itself
 unless the owner keeps it (then change LAST)."""
 import datetime as dt
+import json
+import os
+import re
 
 # SWITCHES. The owner is testing what works and may change these back any time (2026-12-24: "in the future I might change my mind
 # ... switch it back on"; "maybe in the future we're going to go back and make it built for a week"). Change the word, publish, done.
@@ -37,9 +40,52 @@ STARTS = {"top10": "top 10 decks", "rulings": "rulings", "holos": "holos under $
           "joey-aces": "anime aces"}  # how the label of the queued reel starts
 
 
+# IDEA REELS SWITCHED ON BY THE FREE BOT (stage 6, 2026-12-30): the owner's Use it tap under a sample adds the idea's ready slot to
+# data/idea_slots.json (scripts/approved_ideas.py), no Claude run. One item: {"id", "name", "game", "time": "HH:MM", "date": "YYYY-MM-DD"
+# (once) or "weekday": 0-6 + "from": "YYYY-MM-DD" + "every": 1 or 2 (weeks), optional "until", "day_prices", "voice"}. Kind = "idea-<id>",
+# its builder = weekly/ideas/series/idea_<id>.py (written by the Idea Builder together with the sample).
+IDEA_SLOTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "idea_slots.json")
+
+
+def idea_slots():
+    try:
+        with open(IDEA_SLOTS, encoding="utf-8") as h:
+            items = json.load(h).get("slots", [])
+    except (OSError, ValueError, AttributeError):
+        return []
+    ok = []
+    for x in items:
+        if (isinstance(x, dict) and re.fullmatch(r"\d{1,6}", str(x.get("id", ""))) and x.get("game") in ("op", "ygo")
+                and re.fullmatch(r"\d\d:\d\d", str(x.get("time", ""))) and (x.get("date") or x.get("weekday") in range(7))):
+            ok.append(x)
+    return ok
+
+
+for _x in idea_slots():
+    STARTS["idea-" + _x["id"]] = str(_x.get("name") or "idea").lower()
+    if _x.get("day_prices"):
+        DAY_PRICES = DAY_PRICES + ("idea-" + _x["id"],)
+
+
+def _idea_on(day):
+    out = []
+    for x in idea_slots():
+        d = day.isoformat()
+        if x.get("date"):
+            hit = x["date"] == d
+        else:
+            start = x.get("from") or "2000-01-01"
+            weeks = (day - dt.date.fromisoformat(start)).days // 7 if d >= start else -1
+            hit = (day.weekday() == x["weekday"] and weeks >= 0 and weeks % max(1, int(x.get("every") or 1)) == 0
+                   and d <= (x.get("until") or "9999-12-31"))
+        if hit:
+            out.append(("%s %s" % (d, x["time"]), "idea-" + x["id"], x["game"]))
+    return out
+
+
 def slots_on(day):
     """The reels of one date: [("YYYY-MM-DD HH:MM", kind, game)]."""
-    once = [("%s %s" % (day.isoformat(), hm), kind, game) for hm, kind, game in ONE_OFF.get(day.isoformat(), [])]
+    once = [("%s %s" % (day.isoformat(), hm), kind, game) for hm, kind, game in ONE_OFF.get(day.isoformat(), [])] + _idea_on(day)
     if day.isoformat() < min(WEEK_FROM, QUIZ_FROM):
         return once
     week_a = ((day - dt.timedelta(days=day.weekday())) - WEEK_A).days % 14 == 0

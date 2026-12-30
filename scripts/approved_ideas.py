@@ -4,7 +4,11 @@ data/approved_ideas.json {"open": [...], "closed": [...]}. One idea: id, title, 
   new    -> the owner pressed Approve in Mission Control; the cloud task "Treasure Map: approved ideas" builds it
   sample -> a sample is ready ("sample" = file in data/idea_samples/, "plan" = one line with day + time); post() shows it in
             #post-kit with "Use it" / "Not this one"
-  yes    -> the owner tapped Use it; the cloud task puts it on the schedule
+  yes    -> the owner tapped Use it. With "ready" (left by the cloud task with the sample) the FREE bot puts it on the schedule at once
+            (reel -> data/idea_slots.json, picture -> data/scheduled_posts.json) and answers; without it, or if anything is off,
+            the cloud task does it as before (stage 6, 2026-12-30)
+"ready": {"type": "reel", "name", "game", "time", "date" | "weekday"+"every", "day_prices", "voice"} + weekly/ideas/series/idea_<id>.py,
+         or {"type": "post", "at": "YYYY-MM-DD HH:MM", "images": ["posts/..."], "caption"}.
 "answer" (any stage) = finished: post() tells the owner and closes it. "cloud_note" = needs the Mac (Watchman, every 2 h).
 Before making any sample or series: read "findings" in data/score_keeper.json (what works on our own posts, renewed every night) and use it for the opening.
 "build": wanted -> started (Cloudflare timer) -> the sample from weekly/idea_sample.py, or "failed: why" (back to the cloud task)."""
@@ -64,9 +68,113 @@ def _close(d, x, result):
                                    "ts": datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M")}])[-40:]
 
 
+def _ready_problem(iid, r):
+    """Why the free bot can't switch this idea on by itself ("" = it can). Anything odd = the Idea Builder does it, as before."""
+    import datetime as dt
+    sys_path = os.path.join(SITE, "weekly")
+    if sys_path not in __import__("sys").path:
+        __import__("sys").path.append(sys_path)
+    import slots
+    if not isinstance(r, dict):
+        return "nothing ready"
+    if r.get("type") == "reel":
+        if r.get("game") not in ("op", "ygo") or not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", str(r.get("time", ""))):
+            return "bad game or time"
+        if not os.path.exists(os.path.join(SITE, "weekly", "ideas", "series", "idea_%s.py" % iid)):
+            return "no builder"
+        if r.get("voice"):
+            from_common = open(os.path.join(SITE, "weekly", "common.py"), encoding="utf-8").read()
+            if '"%s"' % r["voice"] not in from_common:
+                return "unknown voice"
+        today = datetime.now(ZoneInfo("America/New_York")).date()
+        if r.get("date"):
+            try:
+                days = [dt.date.fromisoformat(r["date"])]
+            except ValueError:
+                return "bad date"
+        elif r.get("weekday") in range(7) and int(r.get("every") or 1) in (1, 2):
+            days = [today + dt.timedelta(days=n) for n in range(1, 57) if (today + dt.timedelta(days=n)).weekday() == r["weekday"]]
+        else:
+            return "bad day"
+        if min(days) <= today:
+            return "day already passed"
+        for day in days:  # never on top of a reel that already has that time
+            if any(at == "%s %s" % (day.isoformat(), r["time"]) for at, _, _ in slots.slots_on(day)):
+                return "time taken"
+        return ""
+    if r.get("type") == "post":
+        imgs = r.get("images") or []
+        if not imgs or not all(re.fullmatch(r"posts/[\w.-]+\.(jpg|png)", str(i)) and os.path.exists(os.path.join(SITE, i)) for i in imgs):
+            return "pictures missing"
+        if not re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d", str(r.get("at", ""))) or not str(r.get("caption", "")).strip():
+            return "bad time or caption"
+        if r["at"] <= datetime.now(ZoneInfo("America/New_York")).strftime("%Y-%m-%d %H:%M"):
+            return "time already passed"
+        try:
+            with open(os.path.join(SITE, "data", "scheduled_posts.json"), encoding="utf-8") as h:
+                if any(p.get("at") == r["at"] for p in json.load(h)):
+                    return "time taken"
+        except (OSError, ValueError):
+            return "schedule not readable"
+        return ""
+    return "unknown type"
+
+
+def _switch_on(iid, x):
+    """Use it, done by the free bot (stage 6, 2026-12-30: "Use it" by the free bot, no Claude run). The Idea Builder left everything
+    ready with the sample ("ready"); this puts it on the schedule exactly as the plan line said. True = done."""
+    import saveflag
+    r = x.get("ready")
+    why = _ready_problem(iid, r)
+    if why:
+        print("Idea %s: the Idea Builder schedules it (%s)." % (iid, why))
+        return False
+    if r["type"] == "reel":
+        item = {k: r[k] for k in ("game", "time", "date", "weekday", "from", "every", "until", "day_prices", "voice") if k in r}
+        item.update(id=iid, name=str(r.get("name") or x["title"])[:40])
+        if "weekday" in item and "from" not in item:
+            item["from"] = datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+
+        def add(d):
+            d = d if isinstance(d, dict) else {"slots": []}
+            d.setdefault("slots", [])
+            if any(s.get("id") == iid for s in d["slots"]):
+                return None
+            d["slots"].append(item)
+            return d
+        rel, dump = "data/idea_slots.json", lambda d: json.dumps(d, indent=1, ensure_ascii=False) + "\n"
+    else:
+        item = {"at": r["at"], "id": "idea-%s-photo" % iid, "images": r["images"], "caption": r["caption"], "queued": False}
+        if r.get("images_other"):
+            item["images_other"] = r["images_other"]
+
+        def add(d):
+            d = d if isinstance(d, list) else []
+            if any(p.get("id") == item["id"] for p in d):
+                return None
+            return d + [item]
+        rel, dump = "data/scheduled_posts.json", lambda d: json.dumps(d, indent=1, ensure_ascii=False)
+    if os.environ.get("GITHUB_ACTIONS"):
+        if not saveflag.push_json(rel, add, "Idea %s on the schedule (Use it)" % iid, dump):
+            return False
+    else:
+        path = os.path.join(SITE, rel)
+        try:
+            cur = json.load(open(path, encoding="utf-8"))
+        except (OSError, ValueError):
+            cur = None
+        new = add(cur)
+        if new is not None:
+            with open(path, "w", encoding="utf-8") as h:
+                h.write(dump(new))
+    return True
+
+
 def tap(custom_id):
     """The owner tapped Use it / Not this one under a sample."""
     yes, iid = custom_id.startswith("ideaok"), custom_id.split(":")[1]
+    x = next((o for o in _load().get("open", []) if o["id"] == iid and o.get("stage") == "sample"), None)
+    done = bool(yes and x and _switch_on(iid, x))
 
     def change(d):
         x = next((o for o in d["open"] if o["id"] == iid and o.get("stage") == "sample"), None)
@@ -74,11 +182,13 @@ def tap(custom_id):
             return False
         if yes:
             x["stage"], x["at"] = "yes", _stamp()
+            if done:  # the bot tells the owner and closes it (post()); the Idea Builder skips items with an answer
+                x["answer"] = "On the schedule: " + (x.get("plan") or "as planned.")
         else:
             _close(d, x, "dropped")
         return True
     _save(change, "Idea sample: owner answered")
-    print("Idea answer saved.")
+    print("Idea answer saved%s." % (", on the schedule" if done else ""))
 
 
 LINE = re.compile(r"^(\d)\. \*\*(.+?):?\*\*:?\s*(.+)$", re.M)  # one idea in the Scout's message: 1. **Title:** what it is

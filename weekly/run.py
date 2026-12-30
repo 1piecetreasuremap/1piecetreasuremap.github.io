@@ -52,6 +52,11 @@ IDEAS = {  # kind -> (series name = label start, series script, asset stem)
     "weekend": ("Weekend Events", "weekend.py", "weekend"), "holos": ("Holos Under $5", "holos.py", "holos-under-5"),
     "after-launch": ("After Launch", "after_launch.py", "after-launch"),
     "joey-aces": ("Anime Aces", "joey_aces.py", "joey-aces")}  # runs once (slots.ONE_OFF, 2027-01-05)
+IDEA_VOICE = {}  # idea reels the free bot switched on with the owner's Use it (data/idea_slots.json, stage 6, 2026-12-30)
+for _x in slot_times.idea_slots():
+    IDEAS["idea-" + _x["id"]] = (str(_x.get("name") or "Idea"), "idea_%s.py" % _x["id"], "idea-" + _x["id"])
+    if _x.get("voice"):
+        IDEA_VOICE["idea-" + _x["id"]] = _x["voice"]
 GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
 COMBO_VOICE = "am_michael"   # both games, as the owner approved it, 2026-12-24
 COMBO_WAIT = 12              # New York hour: until then a script waits for its second check, after it the video is made but held
@@ -209,6 +214,9 @@ def plan(week=None):
             continue
         if job["kind"] == "joey-aces":
             job["voice"] = JOEY_VOICE
+            continue
+        if job["kind"] in IDEA_VOICE:  # the voice of the sample the owner approved
+            job["voice"] = IDEA_VOICE[job["kind"]]
             continue
         if job["kind"].startswith("combo"):
             job["voice"] = COMBO_VOICE
