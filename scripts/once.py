@@ -46,10 +46,20 @@ def doubles(where, user, token, now=None):
     base = {} if where == "ig" else {"base": social.THREADS}
     posts = social._graph("GET", "/%s/%s" % (user, "media" if where == "ig" else "threads"),
                           fields="id,%s,timestamp,media_type" % field, limit=40, access_token=token, **base)["data"]
+    def slides(pid):  # 2026-12-30 false alarm: the owner put the same words on a 1-picture reveal and a 5-picture tracker
+        try:
+            return len(social._graph("GET", "/%s/children" % pid, fields="id", access_token=token, **base)["data"])
+        except (RuntimeError, OSError, KeyError, ValueError):
+            return None  # can't see the pictures: go by the words, as before
     out = []
     for n, p in enumerate(posts):  # newest first
         when = datetime.strptime(p["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-        if (now - when).total_seconds() < 86400 and find(posts[n + 1:], field, p.get(field), p.get("media_type") == "VIDEO", when):
+        twin = (now - when).total_seconds() < 86400 and find(posts[n + 1:], field, p.get(field), p.get("media_type") == "VIDEO", when)
+        if twin and p.get("media_type") == "CAROUSEL_ALBUM":
+            a, b = slides(p["id"]), slides(twin)
+            if a is not None and b is not None and a != b:
+                continue  # same words, different pictures = not the same post
+        if twin:
             out.append((p["id"], (p.get(field) or "").strip().split("\n")[0][:60]))
     return out
 
