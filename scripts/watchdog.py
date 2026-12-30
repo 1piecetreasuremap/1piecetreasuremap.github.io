@@ -422,14 +422,16 @@ def _more(now, today, hm, reels, tt_start):
     # 3c5d. The owner's answer to the 8:30 PM daily question, typed in #social-agent, must be saved (owner, 2026-12-25: "Yes, build it")
     if boss.get("name") == "team-boss" and boss.get("daily_answer_missed"):
         found.append(("daily-answer", "your answer to the daily question in #social-agent wasn't saved (Cloudflare team-boss)"))
-    # 3c5c. The cloud Watchman (Post Guardian, every 2 h on Claude's cloud, Mac off; owner, 2026-12-25: step 3) must keep checking
-    wm_last = str(_read("watchman.json").get("last_run", ""))
+    # 3c5c. The cloud Watchman (Mac off). Since 2026-12-30 (stage 5) it has no timer: the Investigator wakes it only when it
+    # finds a problem (data/wake_watchman.json, a push wakes the cloud task). Woken but no check within an hour = say so.
+    wm_last, wake = str(_read("watchman.json").get("last_run", "")), str(_read("wake_watchman.json").get("wake", ""))
     try:
-        wm_hours = (now - datetime.fromisoformat(wm_last).astimezone(NY)).total_seconds() / 3600 if wm_last else 99
+        woke = datetime.fromisoformat(wake).astimezone(NY) if wake else None
+        checked = datetime.fromisoformat(wm_last).astimezone(NY) if wm_last else None
     except ValueError:
-        wm_hours = 99
-    if wm_hours > 5:
-        found.append(("cloud-watchman", "the cloud Watchman (Post Guardian) hasn't checked the posts for over 5 hours"))
+        woke, checked = None, None
+    if woke and (now - woke).total_seconds() >= 60 * 60 and (checked is None or checked < woke):
+        found.append(("cloud-watchman", "the Investigator woke the Watchman for a problem over an hour ago and it hasn't checked yet"))
     if boss.get("name") == "team-boss" and boss.get("watchman_error"):
         found.append(("cloud-watchman-notes", "the Battle Phase boss can't pass the Watchman's notes to Discord: %s" % str(boss["watchman_error"])[:120]))
     # 3c6. Same post live twice (2026-12-22: the Raise Moon card went out at 9:09 and 9:12 AM and nobody was told).
@@ -489,7 +491,7 @@ def run():
             with open(STATE, "w", encoding="utf-8") as h:
                 json.dump({**({today: sorted(said)} if said else {}), "wait": wait}, h)
             print("Watchdog: %d problem(s) waiting for a second look." % len(wait))
-        return
+        return []
     import bot
     import social
     try:  # "we had this before" + the old fix (bug tracker, works Mac off)
@@ -505,6 +507,7 @@ def run():
     with open(STATE, "w", encoding="utf-8") as h:
         json.dump(state, h)
     print("Watchdog: reported %d problem(s)." % len(new))
+    return new
 
 
 def reminders():
