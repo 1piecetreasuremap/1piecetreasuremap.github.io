@@ -821,7 +821,9 @@ def reddit_text(caption, title="", video=False):
     day = re.search(r"·\s*([A-Z][a-z]{2} \d{1,2})", caption.split("\n")[0])
     if rows:
         top = max(rows, key=lambda r: abs(int(r[4])))
-        name = _short_name(top[0]) + (" (%s)" % top[1] if top[1] else "")
+        full = top[0] + (" (%s)" % top[1] if top[1] else "")
+        code = re.findall(r"\(([^()]*)\)", full)
+        name = _short_name(full) + (" (%s)" % code[-1] if code and re.search(r"\d", code[-1]) and "…" not in code[-1] else "")
         head = "%s %s %s%% overnight, $%s to $%s. Today's biggest %s price moves" % (
             name, "went up" if int(top[4]) > 0 else "dropped", top[4].lstrip("+-"), top[2], top[3], game)
         line = lambda r: "- %s%s: $%s → $%s (%s%%)" % (plain(r[0]), " (%s)" % r[1] if r[1] else "", r[2], r[3], r[4])
