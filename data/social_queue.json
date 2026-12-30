@@ -1,38 +1,5 @@
 [
  {
-  "id": "20261220-065359-tracker",
-  "images": [
-   "posts/20261220-065359-tracker-1.jpg",
-   "posts/20261220-065359-tracker-2.jpg"
-  ],
-  "caption": "\ud83d\uddfa\ufe0f Rarity Collection: Climax Scene Edition set tracker: 3 of 80 cards revealed, 77 still hidden.\n\nNew since the last update:\n\u2022 Ka Diabound (RC05-JP001)\n\u2022 Spiral Wave (RC05-JP007)\n\u2022 Shadow Camouflage (RC05-JP008)\n\n\ud83d\udcc5 Japan release: February 27, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
-  "made": "20261220-065359",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "tt": true
- },
- {
-  "id": "20261220-071208-tracker",
-  "images": [
-   "posts/20261220-071208-tracker-1.jpg",
-   "posts/20261220-071208-tracker-2.jpg",
-   "posts/20261220-071208-tracker-3.jpg",
-   "posts/20261220-071208-tracker-4.jpg",
-   "posts/20261220-071208-tracker-5.jpg"
-  ],
-  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 46 of 80 cards revealed, 34 still hidden.\n\nNew since the last update:\n\u2022 Live\u2606Twin feat. Magicaluna (PASO-JP018)\n\u2022 Live\u2606Twins Ki-sikil & Lil-la (PASO-JP019)\n\u2022 Drillago, Drill Machine of the Sun God (PASO-JP020)\n\u2022 Loyal Servant Harpie's Pet Dragon (PASO-JP032)\n\u2022 Evil\u2605Twin Lil-la Jail (PASO-JP044)\n\u2022 Evil\u2605Twin's Techy Tikki (PASO-JP045)\n\u2022 Evil\u2605Twins Ki-sikil & Lil-la Lilitu (PASO-JP046)\n\u2022 Live\u2606Twin Premium (PASO-JP059)\n+ 6 more\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
-  "made": "20261220-071208",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "tt": true
- },
- {
   "id": "20261214-235453-photo",
   "images": [
    "posts/20261214-235453-photo.jpg"
@@ -1845,5 +1812,37 @@
    "onepiece"
   ],
   "ig_by_hand": true
+ },
+ {
+  "id": "20261230-130214-spoiler",
+  "images": [
+   "posts/20261230-130214-spoiler.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nEvil-Vanquishing Spiritualism (PASO-JP080)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261230-130214",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
+ },
+ {
+  "id": "20261230-130313-tracker",
+  "images": [
+   "posts/20261230-130313-tracker-1.jpg",
+   "posts/20261230-130313-tracker-2.jpg",
+   "posts/20261230-130313-tracker-3.jpg",
+   "posts/20261230-130313-tracker-4.jpg",
+   "posts/20261230-130313-tracker-5.jpg"
+  ],
+  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 60 of 80 cards revealed, 20 still hidden.\n\nNew cards:\n\u2022 Evil-Vanquishing Spiritualism (PASO-JP080)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261230-130313",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
  }
 ]
