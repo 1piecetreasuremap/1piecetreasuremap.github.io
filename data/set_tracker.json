@@ -858,20 +858,6 @@
   }
  },
  "ygorg": {
-  "https://ygorganization.com/beyondtheultimategate": [
-   {
-    "number": "PASO-JP047",
-    "name": "解カレシ異解△ノ門 Hirakareshi Ikai no Mon (Gate of the Unraveled Xenovader△) [Gate of the Unravele",
-    "img": "https://cdn.ygorganization.com/2026/12/PASO-JP047.png",
-    "reprint": false
-   },
-   {
-    "number": "PASO-JP065",
-    "name": "異解△聖戦 Ikai Seisen (Xenovader△Holy War) [Trirealm Rift Crusade]",
-    "img": "https://cdn.ygorganization.com/2026/12/PASO-JP065.png",
-    "reprint": false
-   }
-  ],
   "https://ygorganization.com/sowhysungodsynthesis": [],
   "https://ygorganization.com/forbiddenmemories": [
    {
@@ -929,6 +915,14 @@
     "number": "PASO-JP048",
     "name": "Coccinellouis Bugatelle",
     "img": "https://cdn.ygorganization.com/2026/12/PASO_JP048.png",
+    "reprint": false
+   }
+  ],
+  "https://ygorganization.com/pointsatspecialsummononlyvillainsdothat": [
+   {
+    "number": "PASO-JP080",
+    "name": "Evil-Vanquishing Spiritualism",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO_JP080.png",
     "reprint": false
    }
   ]
