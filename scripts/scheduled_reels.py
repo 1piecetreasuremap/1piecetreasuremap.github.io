@@ -162,7 +162,7 @@ def send_texts(say, what, url, texts, ig_hand, th_hand):
         print("Post kit: no Reddit text (%s)" % type(error).__name__)
     live = [n for n, on in (("Instagram", not ig_hand), ("Threads", not th_hand)) if on]
     import youtube
-    yt = "YouTube texts come in their own messages" if datetime.now(youtube.NY).strftime("%Y-%m-%d") in youtube.BY_HAND else "YouTube uploads itself, unlisted"
+    yt = "YouTube texts follow last, in their own messages" if youtube.BY_HAND_ALL or datetime.now(youtube.NY).strftime("%Y-%m-%d") in youtube.BY_HAND else "YouTube uploads itself, unlisted"
     say("%s%s · download the video: %s\nThen copy each text below: %s (%s)" % (
         what, " · live on " + " and ".join(live) if live else " · ready for you to post", url,
         "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(todo)), yt))
