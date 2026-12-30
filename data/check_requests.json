@@ -1,3 +1,10 @@
 {
- "open": []
+ "open": [
+  {
+   "id": "20261230155105",
+   "at": "2026-12-30T15:51:05Z",
+   "text": "⚠️ **Watchdog** · the cloud Watchman (Post Guardian) hasn't checked the posts for over 5 hours. Tell the Social Agent in Claude to fix it.",
+   "message": "1587750224535748609"
+  }
+ ]
 }
