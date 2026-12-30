@@ -183,7 +183,7 @@ def _weekly_build(now, reels):
     bank = _read("weekly_build.json").get("rulings_bank") or {}
     if bank and bank.get("weeks_left", 99) < 4:
         found.append(("rulings-bank-" + now.strftime("%Y-%m-%d"), "the rulings bank has only %s week(s) left (%s): "
-                      "the daily Claude cloud timer 'Treasure Map: refill rulings bank' (3 AM) did not refill it: tell the Social Agent \"fill the rulings bank\"" % (bank.get("weeks_left"), bank.get("detail", ""))))
+                      "the Rulings Researcher (one clock, 3 AM) did not refill it: tell the Social Agent \"fill the rulings bank\"" % (bank.get("weeks_left"), bank.get("detail", ""))))
     bank = _read("weekly_build.json").get("quiz_bank") or {}  # Saturday Quiz cards (2026-12-25)
     if bank and bank.get("weeks_left", 99) < 4:
         found.append(("quiz-bank-" + now.strftime("%Y-%m-%d"), "the Saturday quiz has cards for only %s more week(s) (%s): tell the Social Agent \"fill the quiz bank\""
@@ -351,7 +351,7 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("op-tracker", "the One Piece set tracker for a new set has waited 6+ hours"))
     todo = _read("translate_todo.json")
     if isinstance(todo, list) and todo and min(_ago(t.get("since"), now) for t in todo) >= 20:
-        found.append(("translate", "%d card(s) waited 20+ minutes for Claude's translation (cloud timer 'Treasure Map: card translations')" % len(todo)))
+        found.append(("translate", "%d card(s) waited 20+ minutes for Claude's translation (the Card Translator)" % len(todo)))
     # 3b. Set tracker (2026-12-20): new reveals must get their updated tracker post within 6 hours
     try:
         with open(os.path.join(DATA, "set_tracker.json"), encoding="utf-8") as h:
@@ -450,7 +450,7 @@ def _more(now, today, hm, reels, tt_start):
         with open(os.path.join(DATA, "..", "weekly", "ideas", "scout.md"), encoding="utf-8") as h:
             m = _re.search(r"Updated: (\d{4}-\d\d-\d\d)", h.read())
         if not m or (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(m.group(1), "%Y-%m-%d")).days >= 2:
-            found.append(("scout-cloud", "the cloud scout (Claude timer 'Treasure Map: niche scout') hasn't written new ideas for 2+ days"))
+            found.append(("scout-cloud", "the Trend Researcher (one clock, 10 AM) hasn't written new ideas for 2+ days"))
     except FileNotFoundError:
         if today >= "2026-12-23":
             found.append(("scout-cloud", "the cloud scout's ideas file (weekly/ideas/scout.md) is missing"))
