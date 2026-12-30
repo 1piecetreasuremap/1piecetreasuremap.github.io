@@ -557,6 +557,12 @@
    "stats": "ATK 1600",
    "text": "2 monsters, including an Insect monster\nIf this card is Link Summoned: You can send the top 3 cards of your Deck to the GY, then if any monsters were sent to the GY by this effect, you can Special Summon 1 Insect Link Monster from your Extra Deck with Link Rating less than or equal to the number of different original Attributes among the sent monsters, also you cannot Special Summon for the rest of this turn, except Insect monsters. You can only use this effect of \"Coccinellouis Bugatelle\" once per turn. This Link Summoned card gains 300 ATK for each different Attribute among the Insect monsters in your GY.",
    "img": "https://img.yugipedia.com/7/72/CoccinellouisBugatelle-PASO-JP-OP.png"
+  },
+  "PASO|Evil-Vanquishing Spiritualism": {
+   "line": "Counter Trap Card",
+   "stats": "",
+   "text": "During your opponent's Main or Battle Phase, when your opponent activates a Spell/Trap Card, or monster effect, that includes an effect that Special Summons a monster(s): Negate the activation, then if you control a Normal Summoned/Set monster or your opponent did not Normal Summon/Set a monster this turn, you can apply this effect.\n● Banish all Special Summoned monsters your opponent controls, also your opponent can conduct 2 Normal Summons/Sets this turn, not just 1.\nYou can only activate 1 \"Evil-Vanquishing Spiritualism\" per turn.",
+   "img": "https://img.yugipedia.com/5/5f/EvilVanquishingSpiritualism-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -727,11 +733,13 @@
     "PASO-JP077": "Reindsurm Tribute",
     "PASO-JP078": "",
     "PASO-JP079": "",
-    "PASO-JP080": ""
+    "PASO-JP080": "Evil-Vanquishing Spiritualism"
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|PASO-JP080"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -957,5 +965,6 @@
    "code": "TFGX-JP002",
    "set": "Yu-Gi-Oh! Tag Force GX promotional cards"
   }
- }
+ },
+ "waiting_since": "2026-12-30T12:52:18+00:00"
 }
