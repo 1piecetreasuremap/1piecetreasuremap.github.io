@@ -433,6 +433,16 @@
 "circle {date} for {name}",
 "circle january 23 2027 for evil vanquishing spiritualism",
 "new face in the {game} lineup {name}",
-"new face in the yu gi oh lineup evil vanquishing spiritualism"
+"new face in the yu gi oh lineup evil vanquishing spiritualism",
+"tally for {set} reads {shown} out of {total}",
+"tally for pride and soul reads 60 out of 80",
+"just {left} left to reveal in {set}",
+"just 20 left to reveal in pride and soul",
+"filling in {set} slot by slot {shown} of {total}",
+"filling in pride and soul slot by slot 60 of 80",
+"ticking upward {set} shows {shown} revealed and counting",
+"ticking upward pride and soul shows 60 revealed and counting",
+"under wraps in {set} {left} cards",
+"under wraps in pride and soul 20 cards"
 ]
 }
