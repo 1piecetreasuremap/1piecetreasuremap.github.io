@@ -1898,7 +1898,7 @@
   ],
   "caption": "\ud83d\udcca One Piece Market Watch \u00b7 Dec 30\n\nFull sail for Monkey.D.Luffy, which climbed $12.77 to $19.08.\n\nOn the slide:\n\ud83d\udd34 DON!! Card (Alternate Art) (Gold): $3.54 \u2192 $2.69 (-24%)\n\ud83d\udd34 Jack (Offline Regional 2023) Finalist (ST04-008): $65.85 \u2192 $51.71 (-21%)\n\ud83d\udd34 Nico Robin (071) (OP09-071): $19.97 \u2192 $16.89 (-15%)\n\ud83d\udd34 Zoro-Juurou (ST18-004) (ST18-004): $3.64 \u2192 $3.09 (-15%)\n\nOn the rise:\n\ud83d\udfe2 Monkey.D.Luffy (Premium Card Collection\u2026) (P-154): $12.77 \u2192 $19.08 (+49%)\n\ud83d\udfe2 Gecko Moria (PRB02-013): $3.88 \u2192 $4.94 (+27%)\n\ud83d\udfe2 Borsalino (ST33-004): $6.00 \u2192 $6.86 (+14%)\n\ud83d\udfe2 Portgas.D.Ace (001) (Alternate Art) (OP16-001): $14.87 \u2192 $16.44 (+11%)\n\nPrices from TCGplayer. Just a guide, not buying advice.\n\n#onepiecetcg #optcg #tcgprices #st37 #onepiece",
   "made": "20261230-203300",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1915,6 +1915,7 @@
    "tcgprices",
    "st37",
    "onepiece"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
