@@ -1,84 +1,84 @@
 {
- "made": "2026-12-29",
+ "made": "2026-12-30",
  "input": {
-  "then": "Dec 28",
-  "now": "Dec 29",
+  "then": "Dec 29",
+  "now": "Dec 30",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Portgas.D.Ace (Parallel)",
-    "number": "OP08-052",
-    "percent": 32.38341968911919,
-    "before": 3.86,
-    "now": 5.11,
-    "pid": 558081,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/558081_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy (Premium Card Collection -Flame-Flame Fruit Coliseum Edition-)",
+    "number": "P-154",
+    "percent": 49.41268598277212,
+    "before": 12.77,
+    "now": 19.08,
+    "pid": 717034,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/717034_in_1000x1000.jpg"
    },
    {
     "name": "Gecko Moria",
     "number": "PRB02-013",
-    "percent": 23.961661341853034,
-    "before": 3.13,
-    "now": 3.88,
+    "percent": 27.319587628865996,
+    "before": 3.88,
+    "now": 4.94,
     "pid": 653842,
     "image": "https://tcgplayer-cdn.tcgplayer.com/product/653842_in_1000x1000.jpg"
    },
    {
-    "name": "Borsalino (Alternate Art)",
-    "number": "OP16-073",
-    "percent": 21.198830409356717,
-    "before": 6.84,
-    "now": 8.29,
-    "pid": 694979,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/694979_in_1000x1000.jpg"
+    "name": "Borsalino",
+    "number": "ST33-004",
+    "percent": 14.333333333333337,
+    "before": 6.0,
+    "now": 6.86,
+    "pid": 706335,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/706335_in_1000x1000.jpg"
    },
    {
-    "name": "Gecko Moria - OP14-080 (Alternate Art)",
-    "number": "OP14-080",
-    "percent": 16.98880976602238,
-    "before": 19.66,
-    "now": 23.0,
-    "pid": 666573,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/666573_in_1000x1000.jpg"
+    "name": "Portgas.D.Ace (001) (Alternate Art)",
+    "number": "OP16-001",
+    "percent": 10.558170813718911,
+    "before": 14.87,
+    "now": 16.44,
+    "pid": 693418,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/693418_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Monkey.D.Luffy (Tin Pack Set Vol. 2)",
-    "number": "P-075",
-    "percent": -54.12329863891113,
-    "before": 12.49,
-    "now": 5.73,
-    "pid": 669279,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/669279_in_1000x1000.jpg"
+    "name": "DON!! Card (Alternate Art) (Gold)",
+    "number": "",
+    "percent": -24.011299435028253,
+    "before": 3.54,
+    "now": 2.69,
+    "pid": 710859,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/710859_in_1000x1000.jpg"
    },
    {
-    "name": "Monkey.D.Luffy (Beginners Deck Party ST-23 - ST-28 Winner Pack)",
-    "number": "ST16-005",
-    "percent": -30.883436058456414,
-    "before": 257.97,
-    "now": 178.3,
-    "pid": 636546,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/636546_in_1000x1000.jpg"
+    "name": "Jack (Offline Regional 2023) Finalist",
+    "number": "ST04-008",
+    "percent": -21.47304479878511,
+    "before": 65.85,
+    "now": 51.71,
+    "pid": 483192,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/483192_in_1000x1000.jpg"
    },
    {
-    "name": "Nefeltari Cobra",
-    "number": "OP13-011",
-    "percent": -27.192982456140346,
-    "before": 2.28,
-    "now": 1.66,
-    "pid": 661418,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/661418_in_1000x1000.jpg"
+    "name": "Nico Robin (071)",
+    "number": "OP09-071",
+    "percent": -15.423134702053073,
+    "before": 19.97,
+    "now": 16.89,
+    "pid": 600738,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/600738_in_1000x1000.jpg"
    },
    {
-    "name": "Miss Doublefinger(Zala) (Full Art)",
-    "number": "OP05-073",
-    "percent": -24.53560371517028,
-    "before": 12.92,
-    "now": 9.75,
-    "pid": 593465,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/593465_in_1000x1000.jpg"
+    "name": "Zoro-Juurou (ST18-004)",
+    "number": "ST18-004",
+    "percent": -15.109890109890117,
+    "before": 3.64,
+    "now": 3.09,
+    "pid": 581034,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/581034_in_1000x1000.jpg"
    }
   ]
  },
@@ -142,86 +142,86 @@
  ],
  "posted": "2026-12-29",
  "ygo": {
-  "made": "2026-12-29",
+  "made": "2026-12-30",
   "input": {
-   "then": "Dec 28",
-   "now": "Dec 29",
+   "then": "Dec 29",
+   "now": "Dec 30",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Card Destruction",
-     "number": "DLG1-EN085",
-     "percent": 108.28547990155866,
-     "before": 12.19,
-     "now": 25.39,
-     "pid": 33571,
-     "image": "https://images.ygoprodeck.com/images/cards/72892473.jpg"
+     "name": "Number 83: Galaxy Queen · 1st Edition",
+     "number": "SP13-EN028",
+     "percent": 100.0,
+     "before": 1.67,
+     "now": 3.34,
+     "pid": 77504,
+     "image": "https://images.ygoprodeck.com/images/cards/48928529.jpg"
     },
     {
-     "name": "Pot of Duality",
-     "number": "BP01-EN046",
-     "percent": 86.63101604278074,
-     "before": 1.87,
-     "now": 3.49,
-     "pid": 59170,
-     "image": "https://images.ygoprodeck.com/images/cards/98645731.jpg"
+     "name": "Gate Guardian",
+     "number": "DLG1-EN024",
+     "percent": 94.48818897637797,
+     "before": 1.27,
+     "now": 2.47,
+     "pid": 33510,
+     "image": "https://images.ygoprodeck.com/images/cards/25833572.jpg"
     },
     {
-     "name": "Fusion Sword Murasame Blade (Shatterfoil) · 1st Edition",
-     "number": "BP03-EN143",
-     "percent": 84.66257668711657,
-     "before": 1.63,
-     "now": 3.01,
-     "pid": 92075,
-     "image": "https://images.ygoprodeck.com/images/cards/37684215.jpg"
+     "name": "Dark Nephthys (UTR) · 1st Edition",
+     "number": "PTDN-EN018",
+     "percent": 49.37717987045341,
+     "before": 20.07,
+     "now": 29.98,
+     "pid": 27473,
+     "image": "https://images.ygoprodeck.com/images/cards/38107923.jpg"
     },
     {
-     "name": "Summoned Skull",
-     "number": "MRD-EN003",
-     "percent": 57.04753961634694,
-     "before": 23.98,
-     "now": 37.66,
-     "pid": 476241,
-     "image": "https://tcgplayer-cdn.tcgplayer.com/product/476241_in_1000x1000.jpg"
+     "name": "Suijin",
+     "number": "MRD-EN027",
+     "percent": 42.11886304909561,
+     "before": 7.74,
+     "now": 11.0,
+     "pid": 476373,
+     "image": "https://images.ygoprodeck.com/images/cards/98434877.jpg"
     }
    ],
    "down": [
     {
-     "name": "Kuraz the Light Monarch (Red)",
-     "number": "DL16-EN004",
-     "percent": -50.37593984962407,
-     "before": 3.99,
-     "now": 1.98,
-     "pid": 77612,
-     "image": "https://images.ygoprodeck.com/images/cards/57666212.jpg"
+     "name": "Change of Heart · 1st Edition",
+     "number": "MRD-060",
+     "percent": -50.1574758059898,
+     "before": 174.63,
+     "now": 87.04,
+     "pid": 21827,
+     "image": "https://images.ygoprodeck.com/images/cards/4031928.jpg"
     },
     {
-     "name": "Shif, Fairy of the Ghoti",
-     "number": "POTE-EN087",
-     "percent": -36.81592039800994,
-     "before": 2.01,
-     "now": 1.27,
-     "pid": 280052,
-     "image": "https://images.ygoprodeck.com/images/cards/73421698.jpg"
+     "name": "Fusion Sword Murasame Blade (Shatterfoil) · 1st Edition",
+     "number": "BP03-EN143",
+     "percent": -41.860465116279066,
+     "before": 3.01,
+     "now": 1.75,
+     "pid": 92075,
+     "image": "https://images.ygoprodeck.com/images/cards/37684215.jpg"
     },
     {
-     "name": "Luminous Soldier",
-     "number": "TP5-EN001",
-     "percent": -23.27386626719325,
-     "before": 73.43,
-     "now": 56.34,
-     "pid": 24178,
-     "image": "https://images.ygoprodeck.com/images/cards/57482479.jpg"
+     "name": "Nitro Warrior (UTR) · 1st Edition",
+     "number": "TDGS-EN039",
+     "percent": -39.48588843248972,
+     "before": 75.47,
+     "now": 45.67,
+     "pid": 58517,
+     "image": "https://images.ygoprodeck.com/images/cards/18013090.jpg"
     },
     {
-     "name": "Dragon Capture Jar · 1st Edition",
-     "number": "SDY-044",
-     "percent": -21.22093023255814,
-     "before": 3.44,
-     "now": 2.71,
-     "pid": 22650,
-     "image": "https://images.ygoprodeck.com/images/cards/50045299.jpg"
+     "name": "Bystial Magnamhut · 1st Edition",
+     "number": "MP23-EN157",
+     "percent": -34.52914798206278,
+     "before": 2.23,
+     "now": 1.46,
+     "pid": 514771,
+     "image": "https://images.ygoprodeck.com/images/cards/33854624.jpg"
     }
    ]
   },
@@ -270,7 +270,7 @@
    }
   },
   "ig_by_hand": true,
-  "made_at": "2026-12-29T20:19:27+00:00"
+  "made_at": "2026-12-30T20:19:54+00:00"
  },
  "card3d": {
   "ok": true,
@@ -297,5 +297,5 @@
   "2026-12-29": "am_puck"
  },
  "ig_by_hand": true,
- "made_at": "2026-12-29T20:15:10+00:00"
+ "made_at": "2026-12-30T20:14:48+00:00"
 }
