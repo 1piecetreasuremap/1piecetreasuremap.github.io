@@ -155,6 +155,8 @@ def reel_post_kit(item):
 def send_texts(say, what, url, texts, ig_hand, th_hand):
     """One message per platform, in the order the first message says, so a long press copies just that text."""
     todo = [(n, texts[k]) for n, k, on in (("Instagram", "ig", ig_hand), ("Threads", "th", th_hand), ("X", "x", True), ("TikTok", "tt", True)) if on]
+    group, r_title, r_text = social.reddit_text(texts["ig"], video=True)  # owner, 2026-12-30: Reddit in every kit
+    todo += [("Reddit title (%s)" % group, r_title), ("Reddit text", r_text)]
     live = [n for n, on in (("Instagram", not ig_hand), ("Threads", not th_hand)) if on]
     import youtube
     yt = "YouTube texts come in their own messages" if datetime.now(youtube.NY).strftime("%Y-%m-%d") in youtube.BY_HAND else "YouTube uploads itself, unlisted"
