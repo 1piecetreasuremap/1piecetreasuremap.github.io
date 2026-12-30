@@ -24,7 +24,7 @@ YT = {"ygo": ["yugioh", "shorts"], "op": ["onepiecetcg", "shorts"]}
 LIMIT = {"ig": 1900, "th": 500, "x": 280, "tt": 1900, "yp": 1900, "yt": 100}  # under 2,000 so each text fits one Discord message
 # Hashtag limits, checked 2026-12-24: Instagram 5 and TikTok 5 (both since 2025), Threads 1 topic (Meta's own page), YouTube ignores ALL of
 # them above 60 and shows 3; X has no hard limit, 2 reads best.
-TAGS = {"ig": 5, "th": 1, "x": 2, "tt": 5, "yp": 3}
+TAGS = {"ig": 5, "th": 1, "x": 2, "tt": 5, "yp": 3, "rd": 0}
 # never in a public text: chat lines, handles, links, calls to action, how we work
 BAD = re.compile(r"https?://|www\.|@\w|link in bio|follow (me|us|for)|comment below|let (me|us) know|\bsubscribe\b|OCG is the Japanese|before the English|"
                  r"nothing skipped|as (you )?asked|\bcaption\b|tcgcsv|treasure map|cheap finds", re.I)
