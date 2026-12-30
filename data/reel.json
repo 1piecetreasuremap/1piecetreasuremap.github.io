@@ -139,7 +139,8 @@
   "market-watch-ygo-2026-12-28.mp4",
   "market-watch-2026-12-29.mp4",
   "market-watch-ygo-2026-12-29.mp4",
-  "market-watch-2026-12-30.mp4"
+  "market-watch-2026-12-30.mp4",
+  "market-watch-ygo-2026-12-30.mp4"
  ],
  "posted": "2026-12-30",
  "ygo": {
@@ -227,23 +228,23 @@
    ]
   },
   "done": {
-   "ig": "2026-12-29",
+   "ig": "2026-12-30",
    "th": "2026-12-29",
    "kit": "2026-12-29"
   },
   "posted": "2026-12-29",
   "youtube": {
-   "day": "2026-12-29",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-29.mp4",
-   "title": "Up $13.20 Overnight in Yu-Gi-Oh! 📈 #yugioh #shorts",
-   "caption": "📰 Yu-Gi-Oh! Market Watch · Dec 29\n\nClean sweep for Card Destruction, which reads $25.39 now.\n\nCheaper:\n🔴 Kuraz the Light Monarch (DL16-EN004): $3.99 → $1.98 (-50%)\n🔴 Shif, Fairy of the Ghoti (POTE-EN087): $2.01 → $1.27 (-37%)\n🔴 Luminous Soldier (TP5-EN001): $73.43 → $56.34 (-23%)\n🔴 Dragon Capture Jar · 1st Edition (SDY-044): $3.44 → $2.71 (-21%)\n\nMore expensive:\n🟢 Card Destruction (DLG1-EN085): $12.19 → $25.39 (+108%)\n🟢 Pot of Duality (BP01-EN046): $1.87 → $3.49 (+87%)\n🟢 Fusion Sword Murasame Blade · 1st Edition (BP03-EN143): $1.63 → $3.01 (+85%)\n🟢 Summoned Skull (MRD-EN003): $23.98 → $37.66 (+57%)\n\nMarket prices by TCGplayer, for reference only. Not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcards #yugiohcommunity",
+   "day": "2026-12-30",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-30.mp4",
+   "title": "Yu-Gi-Oh! Price Jump of $1.67 Overnight 🚀 #yugioh #shorts",
+   "caption": "💹 Yu-Gi-Oh! Market Watch · Dec 30\n\nWallets with Number 83: Galaxy Queen inside grew $1.67 heavier.\n\nWinners:\n🟢 Number 83: Galaxy Queen · 1st Edition (SP13-EN028): $1.67 → $3.34 (+100%)\n🟢 Gate Guardian (DLG1-EN024): $1.27 → $2.47 (+94%)\n🟢 Dark Nephthys · 1st Edition (PTDN-EN018): $20.07 → $29.98 (+49%)\n🟢 Suijin (MRD-EN027): $7.74 → $11.00 (+42%)\n\nLosers:\n🔴 Change of Heart · 1st Edition (MRD-060): $174.63 → $87.04 (-50%)\n🔴 Fusion Sword Murasame Blade · 1st Edition (BP03-EN143): $3.01 → $1.75 (-42%)\n🔴 Nitro Warrior · 1st Edition (TDGS-EN039): $75.47 → $45.67 (-39%)\n🔴 Bystial Magnamhut · 1st Edition (MP23-EN157): $2.23 → $1.46 (-35%)\n\nNumbers: TCGplayer market price. Not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
    "ok": true,
    "why": "",
    "look": "tomb",
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "check": "ok"
   },
   "voices": {
@@ -254,7 +255,8 @@
    "2026-12-26": "am_michael",
    "2026-12-27": "am_michael",
    "2026-12-28": "am_michael",
-   "2026-12-29": "am_michael"
+   "2026-12-29": "am_michael",
+   "2026-12-30": "am_michael"
   },
   "held": {
    "day": "2026-12-24",
