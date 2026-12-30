@@ -1885,7 +1885,7 @@
   ],
   "caption": "\ud83d\udcc8 Yu-Gi-Oh! Market Watch \u00b7 Dec 30\n\nRitual success for Number 83: Galaxy Queen, now $3.34 after $1.67.\n\nGoing up:\n\ud83d\udfe2 Number 83: Galaxy Queen \u00b7 1st Edition (SP13-EN028): $1.67 \u2192 $3.34 (+100%)\n\ud83d\udfe2 Gate Guardian (DLG1-EN024): $1.27 \u2192 $2.47 (+94%)\n\ud83d\udfe2 Dark Nephthys (UTR) \u00b7 1st Edition (PTDN-EN018): $20.07 \u2192 $29.98 (+49%)\n\ud83d\udfe2 Suijin (MRD-EN027): $7.74 \u2192 $11.00 (+42%)\n\nGoing down:\n\ud83d\udd34 Change of Heart \u00b7 1st Edition (MRD-060): $174.63 \u2192 $87.04 (-50%)\n\ud83d\udd34 Fusion Sword Murasame Blade (Shatterfoil) \u00b7 1st Edition (BP03-EN143): $3.01 \u2192 $1.75 (-42%)\n\ud83d\udd34 Nitro Warrior (UTR) \u00b7 1st Edition (TDGS-EN039): $75.47 \u2192 $45.67 (-39%)\n\ud83d\udd34 Bystial Magnamhut \u00b7 1st Edition (MP23-EN157): $2.23 \u2192 $1.46 (-35%)\n\nTCGplayer market prices. A guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
   "made": "20261230-201647",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -1902,6 +1902,7 @@
    "yugiohmarketwatch",
    "yugiohcommunity",
    "yugiohcards"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
