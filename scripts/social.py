@@ -657,6 +657,8 @@ def send_kit(item):
     texts = [("Instagram", cap, "ig"), ("Threads", item.get("th_text") or _threads_text(cap), "th")] if hand else []
     texts += [("X", item.get("x_text") or x_text(cap), "x"), ("YouTube", item.get("yp_text") or youtube_post_text(cap), "yp"),
               ("TikTok", item.get("tt_text") or tiktok_text(cap), "tt")]
+    group, r_title, r_text = reddit_text(cap)
+    texts += [("Reddit title (%s)" % group, r_title, "rd"), ("Reddit text", r_text, "rd")]
     note = "📦 **Post kit** · ready for you to post · save the pictures · then copy each text below: %s%s" % (
         "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(texts)),
         " (also in your TikTok drafts)" if TT_DRAFTS and item.get("made", "") >= TT_START else "")
@@ -798,6 +800,41 @@ def x_text(caption, title="", video=False):
         if _x_size(text) <= 280:
             return text
     return _fit_text(caption, 280, 2, _x_size)
+
+
+REDDIT_GROUP = {"ygo": "r/yugioh", "op": "r/OnePieceTCG"}
+_EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200d]")
+
+
+def reddit_text(caption, title="", video=False):
+    """Reddit (owner, 2026-12-30: "add Reddit to the gang"): a plain title written for the group, then a plain text.
+    No hashtags, no emoji, no questions or calls to action. Returns (group, title, text)."""
+    low = caption.lower()
+    ygo = "yu-gi-oh" in low or "yugioh" in low
+    game, group = ("Yu-Gi-Oh!", REDDIT_GROUP["ygo"]) if ygo else ("One Piece TCG", REDDIT_GROUP["op"])
+    plain = lambda t: re.sub(r"[ \t]{2,}", " ", _EMOJI.sub("", t)).strip()
+    rows = re.findall(MOVE, caption, re.M)
+    day = re.search(r"·\s*([A-Z][a-z]{2} \d{1,2})", caption.split("\n")[0])
+    if rows:
+        top = max(rows, key=lambda r: abs(int(r[4])))
+        name = _short_name(top[0]) + (" (%s)" % top[1] if top[1] else "")
+        head = "%s %s %s%% overnight, $%s to $%s. Today's biggest %s price moves" % (
+            name, "went up" if int(top[4]) > 0 else "dropped", top[4].lstrip("+-"), top[2], top[3], game)
+        line = lambda r: "- %s%s: $%s → $%s (%s%%)" % (plain(r[0]), " (%s)" % r[1] if r[1] else "", r[2], r[3], r[4])
+        ups = [line(r) for r in rows if int(r[4]) > 0]
+        downs = [line(r) for r in rows if int(r[4]) < 0]
+        body = ["Daily TCGplayer market price check%s." % (", " + day.group(1) if day else "")]
+        body += ["Up:\n" + "\n".join(ups)] if ups else []
+        body += ["Down:\n" + "\n".join(downs)] if downs else []
+        body += ["Prices are TCGplayer market prices and change daily."]
+        if video:
+            body.insert(1, "Full list in the video.")
+        return group, head[:300], "\n\n".join(body)
+    clean = [plain(l) for l in caption.split("\n") if l.strip() and not l.lstrip().startswith("#")]
+    clean = [l for l in clean if l and not l.endswith("?")]
+    head = plain(re.sub(r"\s*\|.*$", "", title)) if title else (clean[0] if clean else game)
+    rest = [l for l in clean if l != head]
+    return group, head[:300], "\n".join(rest).strip() or head
 
 
 def youtube_post_text(caption):
