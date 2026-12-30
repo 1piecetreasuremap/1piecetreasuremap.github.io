@@ -502,6 +502,22 @@
     "top10-hook": "riser"
    },
    "first": "Trirealm Rift went from 2 top 8s to 5 in two weeks."
+  },
+  {
+   "at": "2026-12-30 18:30",
+   "label": "Rulings: One Piece Kaido DON Minus 6 Explained",
+   "asset": "rulings-op-2026-12-30.mp4",
+   "voice": "af_heart",
+   "made": {},
+   "first": "Kaido's DON!! −6 can be paid with the DON!! sitting on your Leader and Characters."
+  },
+  {
+   "at": "2026-12-30 18:00",
+   "label": "Rulings: Yu-Gi-Oh! Stealing From the Extra Monster Zone",
+   "asset": "rulings-ygo-2026-12-30.mp4",
+   "voice": "am_michael",
+   "made": {},
+   "first": "Take Decode Talker with Change of Heart, and it leaves the Extra Monster Zone for good."
   }
  ],
  "ideas": {
@@ -527,7 +543,10 @@
    ],
    "op": []
   },
-  "rulings_used": [],
+  "rulings_used": [
+   "op-ruling-01",
+   "ygo-ruling-01"
+  ],
   "quiz_used": {
    "op": [
     {
