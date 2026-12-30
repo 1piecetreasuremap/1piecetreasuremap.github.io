@@ -657,8 +657,11 @@ def send_kit(item):
     texts = [("Instagram", cap, "ig"), ("Threads", item.get("th_text") or _threads_text(cap), "th")] if hand else []
     texts += [("X", item.get("x_text") or x_text(cap), "x"), ("YouTube", item.get("yp_text") or youtube_post_text(cap), "yp"),
               ("TikTok", item.get("tt_text") or tiktok_text(cap), "tt")]
-    group, r_title, r_text = reddit_text(cap)
-    texts += [("Reddit title (%s)" % group, r_title, "rd"), ("Reddit text", r_text, "rd")]
+    try:  # a Reddit glitch never blocks the rest of the kit
+        group, r_title, r_text = reddit_text(cap)
+        texts += [("Reddit title (%s)" % group, r_title, "rd"), ("Reddit text", r_text, "rd")]
+    except Exception as error:
+        print("Post kit: no Reddit text (%s)" % type(error).__name__)
     note = "📦 **Post kit** · ready for you to post · save the pictures · then copy each text below: %s%s" % (
         "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(texts)),
         " (also in your TikTok drafts)" if TT_DRAFTS and item.get("made", "") >= TT_START else "")
