@@ -64,7 +64,7 @@ def spans():
                 out.append(((at + s0) / 30, (at + s0 + n) / 30)); t = s0 + n + 9
             at += max(MINV[k], t - 9 + (45 if k == "recap" else 20))
     else:
-        MINB = {"hook": 80, "card": 80, "rule": 130, "event": 140, "recap": 120, "duel": 110}
+        MINB = {"hook": 80, "card": 80, "rule": 130, "event": 140, "recap": 120}
         at = 0
         for i, s in enumerate(ep["scenes"]):
             t = 4 if i == 0 else 10

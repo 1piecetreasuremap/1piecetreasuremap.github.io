@@ -247,15 +247,6 @@ def sh(cmd, cwd, env=None, check=False):
     return subprocess.run(cmd, cwd=cwd, env=dict(os.environ, **(env or {})), check=check).returncode
 
 
-def load_silent(folder, episode):
-    """True when the episode says "silent": it has no voice on purpose."""
-    try:
-        with open(os.path.join(folder, episode), encoding="utf-8") as h:
-            return json.load(h).get("silent") is True
-    except (OSError, ValueError, AttributeError):
-        return False
-
-
 def render_and_check(folder, episode, mp4, voice, check_cmd):
     """Voiced first; names not heard -> other speeds; still not -> text-only (owner: voice is optional, never skip).
     Returns (ok, voiced, card_check_failed)."""
@@ -263,8 +254,6 @@ def render_and_check(folder, episode, mp4, voice, check_cmd):
     tries = [({}, True), ({"SPEEDS": "0.95,1.0,0.9"}, True), ({"TEXT_ONLY": "1"}, False)]
     # a second OK'd voice before going silent (owner, 2026-12-22: "moving forward the reels are gonna have a voice")
     tries.insert(-1, ({"VOICE": next(v for v in VOICES[gender(voice)] if v != voice)}, True))
-    if load_silent(folder, episode):   # a reel made to be quiet (idea 912311, 2026-12-31): no voice tries
-        tries = [({"TEXT_ONLY": "1"}, False)]
     t0 = time.time()
     for extra, voiced in tries:
         if voiced and "VOICE" in extra and time.time() - t0 > 48 * 60:   # the job stops at 70 min: a silent reel (held) beats no reel
@@ -519,7 +508,7 @@ def build(job):
     used_voice = None
     if voiced:  # the voice really used (a new voice can fall back, see render_and_check)
         used_voice = json.load(open(os.path.join(folder, "public", "run", "voice.json"), encoding="utf-8"))[0]["voice"]
-    result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": used_voice or ("none, on purpose" if info.get("silent") else None), "title": title, "made": made,
+    result = {"ok": True, "label": label, "at": job["at"], "asset": asset, "voice": used_voice, "title": title, "made": made,
               "kind": kind, "game": job["game"], "code": job.get("code"), "deck": info.get("deck"), "variants": info.get("variants") or {},
               "log_row": (f"| {job['date']} | {series} | {used_voice} ({gender(used_voice)}) |" if used_voice else None),
               "hook_log": [e for e in extra_state.get("hook_log", []) if e.get("week") == job["date"]],
@@ -536,7 +525,7 @@ def build(job):
     url = upload(mp4, asset)
     result["item"] = {"at": job["at"], "label": label, "game": job["game"], "ig_url": url, "url": url, "title": title,
                       "caption": caption, "done": {}}
-    wrong = ([] if result["card3d"].get("ok") else ["3D cards missing (%s)" % (result["card3d"].get("why") or "no reason given")]) + ([] if used_voice or info.get("silent") else ["no voice"])
+    wrong = ([] if result["card3d"].get("ok") else ["3D cards missing (%s)" % (result["card3d"].get("why") or "no reason given")]) + ([] if used_voice else ["no voice"])
     if wrong:   # owner, 2026-12-22: "If something wrong, it shouldn't be posted": waits for their 👍 (scripts/hold.py)
         result["item"]["hold"] = "; ".join(wrong)[:300]
     print(f"BUILT + UPLOADED: {label} for {job['at']} (New York) | {asset} | {'voice ' + voice if voiced else 'text-only'}")

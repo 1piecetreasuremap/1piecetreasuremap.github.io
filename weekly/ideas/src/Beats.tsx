@@ -18,8 +18,6 @@ export type Scene = Base & (
      thenNow?: {then: Money; now: Money; pct: number; tier: 'small' | 'mid' | 'big'}; note?: string}
   | {type: 'rule'; n: string; title: string; cards: Card[]; wrong: string; right: string; source: string}
   | {type: 'event'; kicker: string; title: string; chips: ChipT[]; cards: Card[]; big?: string[]; prizeTitle: string; prizes: ChipT[]; note?: string}
-  | {type: 'duel'; turn: string; title: string; players: [string, string]; lp: [number, number]; lpTo: [number, number]; side: 0 | 1;
-     cards: Card[]; chips: ChipT[]; stat?: string; note?: string}
   | {type: 'recap'; title: string; rows: {img?: string; big: string; small?: string; color?: string}[]; note?: string}
 );
 type VoiceLine = {file: string; scene: string; dur: number; cue?: string | null; at?: 'start' | 'end'};
@@ -31,7 +29,7 @@ export type Props = {
 };
 
 const WHIP = 6, VO_IN = 10, GAP = 9; // VO_IN: the whoosh (at START-10, 0.45 s) is over before the first word
-const MIN: Record<string, number> = {hook: 80, card: 80, rule: 130, event: 140, recap: 120, duel: 110};
+const MIN: Record<string, number> = {hook: 80, card: 80, rule: 130, event: 140, recap: 120};
 const COUNT = 28; // frames a price counts up (matches the cash-counter sound)
 
 const tl = (p: Props) => {
@@ -273,54 +271,6 @@ const EventScene: React.FC<{p: Props; s: Extract<Scene, {type: 'event'}>; f: num
   );
 };
 
-// ---------- one turn of a duel: both life points on top, the cards of the turn, the damage (idea 912312, 2026-12-31) ----------
-const DuelScene: React.FC<{p: Props; s: Extract<Scene, {type: 'duel'}>; f: number}> = ({p, s, f}) => {
-  const hitAt = C(p, s, 'hit', 55);
-  const hurt = s.lpTo[0] < s.lp[0] || s.lpTo[1] < s.lp[1];
-  const {x, y, flash} = impactAt(f, [[3, 0.5], ...(hurt ? [[hitAt, 1] as [number, number]] : [])]);
-  const n = s.cards.length, H = n === 1 ? 600 : n === 2 ? 510 : 370, gap = 24;
-  const asp = s.cards.map((c) => c.aspect || 0.686);
-  const totalW = asp.reduce((a, b) => a + b * H, 0) + gap * (n - 1);
-  let left = SAFE.cx - totalW / 2;
-  const top = 640 + (600 - H) / 2;
-  return (
-    <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
-      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 402, display: 'flex', gap: 16}}>
-        {[0, 1].map((i) => {
-          const v = Math.round(ease(f, hitAt, hitAt + 22, s.lp[i], s.lpTo[i])), low = v < 3000, c = v === 0 ? DOWN : low ? DOWN : i === s.side ? HYPE : '#fff';
-          return (
-            <div key={i} style={{flex: 1, background: '#0b0f17', border: `5px solid ${i === s.side ? HYPE : 'rgba(255,255,255,.5)'}`, borderRadius: 16, padding: '8px 16px 12px', boxShadow: '6px 6px 0 #000'}}>
-              <div style={{fontFamily: FONT, fontSize: fitSize(s.players[i], 350, 30, 0.47), color: '#fff', textTransform: 'uppercase', whiteSpace: 'nowrap'}}>{s.players[i]}</div>
-              <div style={{fontFamily: FONT, fontSize: 76, lineHeight: 1, color: c}}>{v}<span style={{fontSize: 34, marginLeft: 8, color: '#fff'}}>LP</span></div>
-              <div style={{height: 12, borderRadius: 6, background: 'rgba(255,255,255,.18)', marginTop: 4}}>
-                <div style={{height: 12, borderRadius: 6, width: `${Math.min(100, v / 80)}%`, background: low ? DOWN : UP}} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div style={{position: 'absolute', left: SAFE.x, top: 574, zIndex: 30}}><Chip text={s.turn} size={36} s={pop(f, 1)} /></div>
-      {s.cards.map((c, i) => {
-        const w = asp[i] * H, l = left; left += w + gap;
-        const q = n === 1 ? 1 : pop(f, 4 + i * 8, 13);   // a single card is there from the first frame
-        return (
-          <div key={i} style={{position: 'absolute', left: l, top, opacity: q > 0.02 ? 1 : 0, transform: `translateY(${(1 - q) * 500}px) rotate(${(i - (n - 1) / 2) * 4}deg)`}}>
-            <HoloCard img={c.img} name={c.name} h={H} color={s.color} ry={0} rz={0} glow={80} />
-          </div>
-        );
-      })}
-      {s.stat && <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1090, textAlign: 'center', zIndex: 40, fontSize: 130, lineHeight: 1, ...megaText(DOWN), ...slam(f, 0, 1.4), opacity: 1}}>{s.stat}</div>}
-      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: s.stat ? 1246 : 1238, textAlign: 'center', fontSize: fitSize(s.title, SAFE.w, 70, 0.47), lineHeight: 1, ...megaText(s.color), ...slam(f, 4)}}>{s.title}</div>
-      <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1326, display: 'flex', justifyContent: 'center', gap: 14}}>
-        {s.chips.map((c, i) => <Chip key={i} text={c.t} color={c.c || '#fff'} fg={c.fg || '#000'} size={30} s={pop(f, 14 + i * 8)} tilt={i % 2 ? 2 : -2} />)}
-      </div>
-      {s.note && <div style={{position: 'absolute', left: SAFE.x, width: SAFE.w, top: 1406, textAlign: 'center', fontFamily: BODY, fontWeight: 700, fontSize: 25,
-        color: 'rgba(255,255,255,.92)', textShadow: '0 2px 8px #000, 0 0 3px #000'}}>{s.note}</div>}
-      <Flash opacity={flash * 0.5} color={hurt && f >= hitAt ? DOWN : s.color} />
-    </AbsoluteFill>
-  );
-};
-
 // ---------- recap rows ----------
 const Recap: React.FC<{p: Props; s: Extract<Scene, {type: 'recap'}>; f: number}> = ({s, f}) => {
   const n = s.rows.length, rowH = Math.min(200, Math.floor(900 / n)), th = rowH - 26;
@@ -359,7 +309,6 @@ const SceneView: React.FC<{p: Props; s: Scene; len: number; first: boolean; last
       {s.type === 'card' && <CardScene p={p} s={s} f={f} />}
       {s.type === 'rule' && <RuleScene p={p} s={s} f={f} />}
       {s.type === 'event' && <EventScene p={p} s={s} f={f} />}
-      {s.type === 'duel' && <DuelScene p={p} s={s} f={f} />}
       {s.type === 'recap' && <Recap p={p} s={s} f={f} />}
       <Legal text={p.credit} />
     </AbsoluteFill>
@@ -382,7 +331,6 @@ const sfxCues = (p: Props): [string, number, number][] => {
     // sounds sit in the gaps between lines so they never cover a word: the WRONG stamp lands after the mistake is said
     if (s.type === 'rule') { out.push([x.pop, o + 2, 0.5]); out.push([x.buzz, o + C(p, s, 'wrong', 20), 0.4]); out.push([x.ding, o + C(p, s, 'right', 70) - 7, 0.4]); }
     if (s.type === 'event') { out.push([x.hit, o + 4, 0.5]); out.push([x.pop, o + C(p, s, 'prizes', 60), 0.5]); }
-    if (s.type === 'duel') { out.push([x.pop, o + 4, 0.35]); if (s.lpTo[0] < s.lp[0] || s.lpTo[1] < s.lp[1]) out.push([x.stamp, o + C(p, s, 'hit', 55), 0.6]); }
     if (s.type === 'recap') out.push([x.ding, o + 3, 0.4]);
   });
   return out;
