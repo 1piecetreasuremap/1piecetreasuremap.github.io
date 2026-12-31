@@ -511,7 +511,7 @@ def run():
     except Exception:
         before = ""
     bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
-        "content": "⚠️ **Watchdog** · " + "; ".join(t for _, t in new) + ". Tell the Social Agent in Claude to fix it." + (before if sum(len(t) for _, t in new) + len(before) < 1700 else ""),
+        "content": "⚠️ **Investigator** · " + "; ".join(t for _, t in new) + ". Tell the Social Agent in Claude to fix it." + (before if sum(len(t) for _, t in new) + len(before) < 1700 else ""),
         "allowed_mentions": {"parse": []}})
     sent = {k for k, _ in new}
     state = {today: sorted(said | sent), "wait": {k: t for k, t in wait.items() if k not in sent}}  # keeps only today

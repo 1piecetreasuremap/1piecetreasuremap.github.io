@@ -20,7 +20,7 @@ and look at.
 ~/.claude/skills/ig-watch/watch.sh "<reel url or file path>"
 ```
 
-It prints the output folder (`~/.social-agent-work/reel-analyses/<id>/`, or `$IG_WATCH_DIR/<id>`; the note and video are also copied to `~/Desktop/Video Editor/References/` as `Reel notes.md` + `Reels/<id>.mp4`), which holds:
+It prints the output folder (`~/.social-agent-work/reel-analyses/<id>/`, or `$IG_WATCH_DIR/<id>`; the note and video are also copied to `~/Desktop/Projects/Social Media/Accounts/Manjome Sanda/References/` as `Reel notes.md` + `Reels/<id>.mp4`), which holds:
 
 - `summary.md`: caption, views/likes/comments, length, resolution, cut count
   and cut times, audio loudness, full transcript

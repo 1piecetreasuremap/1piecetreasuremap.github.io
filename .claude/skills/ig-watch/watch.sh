@@ -8,7 +8,7 @@ set -euo pipefail
 SRC="${1:?usage: watch.sh <url-or-file> [out-dir]}"
 MODEL="${WHISPER_MODEL:-$HOME/.local/share/whisper.cpp/models/ggml-base.bin}"
 ROOT="${IG_WATCH_DIR:-$HOME/.social-agent-work/reel-analyses}"   # hidden work folder (owner rule 2026-12-20)
-REFS="$HOME/Desktop/Video Editor/References"
+REFS="$HOME/Desktop/Projects/Social Media/Accounts/Manjome Sanda/References"
 
 if [[ -f "$SRC" ]]; then
   ID="$(basename "${SRC%.*}")"
