@@ -255,6 +255,30 @@ def _ago(stamp, now):
         return 10 ** 6
 
 
+def missing_jobs(folder=os.path.dirname(os.path.abspath(__file__))):
+    """Every module.job() the Poster and the Poster Helper call, where that file no longer has that job."""
+    import ast
+    gone = set()
+    for caller in ("add_stores.py", "poster_helper.py"):
+        with open(os.path.join(folder, caller), encoding="utf-8") as h:
+            tree = ast.parse(h.read())
+        mods = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names if not a.asname}
+        for n in ast.walk(tree):
+            f = getattr(n, "func", None)
+            if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.value.id in mods:
+                path = os.path.join(folder, f.value.id + ".py")
+                if not os.path.exists(path):
+                    continue  # Python's own modules
+                with open(path, encoding="utf-8") as h:
+                    top = ast.parse(h.read()).body
+                names = {getattr(x, "name", "") for x in top}
+                names |= {t.id for x in top if isinstance(x, ast.Assign) for t in x.targets if isinstance(t, ast.Name)}
+                names |= {(a.asname or a.name) for x in top if isinstance(x, (ast.Import, ast.ImportFrom)) for a in x.names}
+                if f.attr not in names:
+                    gone.add(f.value.id + "-" + f.attr)
+    return sorted(gone)
+
+
 def _more(now, today, hm, reels, tt_start):
     found = []
     threads_on = bool(os.environ.get("THREADS_ID", "").strip())
@@ -390,6 +414,8 @@ def _more(now, today, hm, reels, tt_start):
     for name, times in (helper.get("failed") or {}).items():
         if times >= 2:
             found.append(("helper-job-" + name, "a Poster Helper job (%s) failed twice in a row (posts are not affected)" % name))
+    # 3c00. A job the bots call must still exist (2026-12-31: a new picture look took bounty.py's name and the welcome posters stopped for a week)
+    found += [("job-missing-" + j, "a bot job is gone from its file (%s), so it silently stopped" % j) for j in missing_jobs()]
     # 3c1. Results Analyst (owner, 2026-12-22): every night from 9 PM; new reels are made with what it finds
     keeper = _read("score_keeper.json") or {}
     if _ago(keeper.get("checked"), now) >= 27 * 60:

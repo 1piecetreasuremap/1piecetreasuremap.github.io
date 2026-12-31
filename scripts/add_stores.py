@@ -278,8 +278,8 @@ def main():
     except Exception as error:  # never stop the map
         print("Yu-Gi-Oh market watch will be tried again: %s" % type(error).__name__)
     try:
-        import bounty
-        bounty.run()
+        import crew_bounty
+        crew_bounty.run()
     except Exception as error:  # never stop the map
         print("Bounty will be tried again: %s" % error)
     try:
