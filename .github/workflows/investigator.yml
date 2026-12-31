@@ -1,12 +1,17 @@
 name: Investigator
 # Its own job since 2026-12-30 (stage 5, owner's go). The ONE Cloudflare clock starts it every 10 minutes (:x5);
-# this slow hourly spare only keeps it awake if that clock ever stops, so the alarm is never silent.
+# this slow hourly timer is the ONE spare for that clock (2026-12-31): the Investigator then starts the missed jobs itself.
 on:
   schedule:
     - cron: "45 * * * *"
   workflow_dispatch:
+    inputs:
+      late_after:
+        description: "Test only: minutes before a job counts as missed (normal: 25)"
+        default: ""
 permissions:
   contents: write
+  actions: write   # to start a missed job
 concurrency: investigator
 jobs:
   investigator:
@@ -32,6 +37,7 @@ jobs:
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           GH_TOKEN: ${{ github.token }}
+          LATE_AFTER: ${{ inputs.late_after }}
         run: python3 scripts/investigator.py
       - name: Save
         if: always()

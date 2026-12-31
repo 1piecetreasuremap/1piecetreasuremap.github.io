@@ -84,7 +84,7 @@ def problems(now):
             daily_sent = today if "agent proxy" in str(e) else None
         if daily_sent != today:
             found.append(("daily-message", "the daily message (8:30 PM) wasn't sent"))
-    try:  # the Cloudflare on-time timer (bot-timer/) starts the bot at :00/:10/:20...; GitHub's clock is only the backup now
+    try:  # the Cloudflare on-time timer (bot-timer/) starts the bot at :00/:10/:20...; the Investigator (own hourly timer) is its only spare since 2026-12-31
         import urllib.request
         head = {"User-Agent": "watchdog", "Accept": "application/vnd.github+json"}
         if os.environ.get("GH_TOKEN"):
@@ -100,7 +100,7 @@ def problems(now):
             m, s = int(r["created_at"][14:16]), int(r["created_at"][17:19])
             return m % 10 == 0 or (m % 10 == 1 and s <= 2)
         if not any(r["created_at"][:16] >= since and _timer_run(r) for r in runs):
-            found.append(("cloudflare-timer", "the Cloudflare on-time timer hasn't started the bot in 25 minutes (GitHub's backup clock still runs)"))
+            found.append(("cloudflare-timer", "the Cloudflare on-time timer hasn't started the bot in 25 minutes (the Investigator starts the missed jobs itself about once an hour until it's back)"))
     except Exception:
         pass  # GitHub didn't answer: check again next run
     cw = _read("card_watch.json")  # Card Watch alerts: should follow the prices within ~1 hour
@@ -418,6 +418,9 @@ def _more(now, today, hm, reels, tt_start):
     for name, times in (helper.get("failed") or {}).items():
         if times >= 2:
             found.append(("helper-job-" + name, "a Poster Helper job (%s) failed twice in a row (posts are not affected)" % name))
+    for wf, times in ((_read("investigator.json") or {}).get("start_failed") or {}).items():  # the one spare for the clock must work
+        if times >= 2:
+            found.append(("starter-" + wf.split(".")[0], "the Investigator can't check or start a missed job (%s)" % wf))
     # 3c00. A job the bots call must still exist (2026-12-31: a new picture look took bounty.py's name and the welcome posters stopped for a week)
     found += [("job-missing-" + j, "a bot job is gone from its file (%s), so it silently stopped" % j) for j in missing_jobs()]
     # 3c1. Results Analyst (owner, 2026-12-22): every night from 9 PM; new reels are made with what it finds
@@ -533,6 +536,11 @@ def _more(now, today, hm, reels, tt_start):
     return found
 
 
+def _woken_by_spare(now):
+    """The Investigator's own hourly timer started it after 25+ quiet minutes: the clock really stopped, no second look (it would be an hour away)."""
+    return os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _ago((_read("investigator.json") or {}).get("last_run"), now) >= 25
+
+
 def run():
     now = datetime.now(NY)
     today = now.strftime("%Y-%m-%d")
@@ -542,7 +550,7 @@ def run():
     # look, CONFIRM minutes or more later, still finds it. Gone by then (a site hiccup, a slow run) = never sent.
     seen, was = [(k, text) for k, text in problems(now) if k not in said], state.get("wait", {})
     wait = {k: was.get(k) or now.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ") for k, _ in seen}
-    new = [(k, text) for k, text in seen if k in was and _ago(was[k], now) >= CONFIRM]
+    new = [(k, text) for k, text in seen if (k in was and _ago(was[k], now) >= CONFIRM) or (k == "cloudflare-timer" and _woken_by_spare(now))]
     if not new:
         if wait != was:
             with open(STATE, "w", encoding="utf-8") as h:
