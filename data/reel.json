@@ -83,7 +83,7 @@
   ]
  },
  "done": {
-  "ig": "2026-12-30",
+  "ig": "2026-12-31",
   "th": "2026-12-30",
   "kit": "2026-12-30"
  },
@@ -140,7 +140,8 @@
   "market-watch-2026-12-29.mp4",
   "market-watch-ygo-2026-12-29.mp4",
   "market-watch-2026-12-30.mp4",
-  "market-watch-ygo-2026-12-30.mp4"
+  "market-watch-ygo-2026-12-30.mp4",
+  "market-watch-2026-12-31.mp4"
  ],
  "posted": "2026-12-30",
  "ygo": {
@@ -279,14 +280,14 @@
   "ok": true,
   "why": "",
   "look": "seamap",
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "check": "ok"
  },
  "youtube": {
-  "day": "2026-12-30",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-30.mp4",
-  "title": "One Piece Bounty Board Moved Overnight 🏴‍☠️ #onepiecetcg #shorts",
-  "caption": "🔥 One Piece Market Watch · Dec 30\n\nFull sail for Monkey.D.Luffy, which climbed $12.77 to $19.08.\n\nDropping:\n🔴 DON!! Card: $3.54 → $2.69 (-24%)\n🔴 Jack Finalist (ST04-008): $65.85 → $51.71 (-21%)\n🔴 Nico Robin (OP09-071): $19.97 → $16.89 (-15%)\n🔴 Zoro-Juurou (ST18-004): $3.64 → $3.09 (-15%)\n\nClimbing:\n🟢 Monkey.D.Luffy (P-154): $12.77 → $19.08 (+49%)\n🟢 Gecko Moria (PRB02-013): $3.88 → $4.94 (+27%)\n🟢 Borsalino (ST33-004): $6.00 → $6.86 (+14%)\n🟢 Portgas.D.Ace (OP16-001): $14.87 → $16.44 (+11%)\n\nMarket prices by TCGplayer, for reference only. Not buying advice.\n\n#onepiecetcg #optcg #tcgprices #onepiececardgame #st37",
+  "day": "2026-12-31",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-31.mp4",
+  "title": "Overnight, a One Piece Card Went $4.91 to $5.81 #onepiecetcg #shorts",
+  "caption": "🛎️ One Piece Market Watch · Dec 31\n\nPoster reprinted for Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game: $4.91 became $5.81.\n\nGaining:\n🟢 Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game (OP12-037): $4.91 → $5.81 (+18%)\n🟢 Get Out of Here! (OP09-018): $4.49 → $5.23 (+16%)\n🟢 Monkey.D.Luffy (OP11-058): $20.81 → $24.15 (+16%)\n🟢 Lilith (P-118): $5.66 → $6.39 (+13%)\n\nLosing:\n🔴 Gol.D.Roger (P-107): $7.95 → $5.64 (-29%)\n🔴 Trafalgar Law (OP01-047): $38.37 → $31.53 (-18%)\n🔴 Nico Robin (P-111): $5.91 → $5.01 (-15%)\n🔴 Nami (OP18-030): $6.72 → $5.88 (-12%)\n\nNumbers: TCGplayer market price. Not buying advice.\n\n#onepiecetcg #optcg #tcgprices #st37 #onepiece",
   "label": "Market Watch reel"
  },
  "voices": {
@@ -298,7 +299,8 @@
   "2026-12-27": "am_puck",
   "2026-12-28": "am_puck",
   "2026-12-29": "am_puck",
-  "2026-12-30": "am_puck"
+  "2026-12-30": "am_puck",
+  "2026-12-31": "am_puck"
  },
  "ig_by_hand": true,
  "made_at": "2026-12-31T20:15:07+00:00"
