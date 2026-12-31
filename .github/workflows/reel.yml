@@ -2,7 +2,7 @@ name: Market Watch reels
 # Yu-Gi-Oh! reel at 1 PM and One Piece reel at 6 PM, New York time (the script checks the hour,
 # so these runs cover both winter and summer time; GitHub can start a run late).
 on:
-  # started at :07/:37 posting hours by the ONE Cloudflare clock since 2026-12-27; reel-backup.yml still follows every bot run
+  # started at :07/:37 posting hours by the ONE Cloudflare clock since 2026-12-27; any other time a reel is due, the Investigator starts it
   workflow_dispatch:
     inputs:
       test:

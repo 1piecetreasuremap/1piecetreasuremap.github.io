@@ -1,9 +1,7 @@
 name: Poster Helper
 # Stage 8 (2026-12-31, owner's go): side jobs leave the Poster (bot.yml) one at a time and run here, so they never hold up a post.
-# The ONE Cloudflare clock starts it every 10 minutes (:x8); this slow hourly spare only keeps it awake if that clock ever stops.
+# The ONE Cloudflare clock starts it every 10 minutes (:x8); if it misses, the Investigator starts it (2026-12-31, no spare timer here).
 on:
-  schedule:
-    - cron: "28 * * * *"
   workflow_dispatch:
 permissions:
   contents: write

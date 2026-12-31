@@ -1,7 +1,7 @@
 """Poster Helper (stage 8, owner 2026-12-31: "Start building").
 The Poster (bot.yml) only gets posts out; the side jobs move here one at a time, so a stuck side job never holds up a post.
-Its own GitHub workflow (poster_helper.yml): the ONE Cloudflare clock starts it every 10 minutes (:x8), a slow hourly
-spare keeps it awake if that clock ever stops. The Poster runs these jobs itself only when this one hasn't run for
+Its own GitHub workflow (poster_helper.yml): the ONE Cloudflare clock starts it every 10 minutes (:x8), the Investigator
+starts it if that clock misses it. The Poster runs these jobs itself only when this one hasn't run for
 45 minutes. The Investigator rings when it is late or when a job here fails twice in a row.
 Moving a job here: add it to JOBS and take it out of add_stores.py, in the same save."""
 import json
