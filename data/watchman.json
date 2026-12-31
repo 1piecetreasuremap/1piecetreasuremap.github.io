@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-30T15:17:37-05:00",
+  "last_run": "2026-12-31T04:58:00-05:00",
   "notes": [
     {
       "id": "20261225-1905",
@@ -24,7 +24,17 @@
     {
       "id": "20261228-1515",
       "text": "✅ Fixed by the Social Agent: both Top 10 reels now have a voice and post tonight at 6 and 6:30 pm; all 35 saved links are studied; the Mac spoiler script matches GitHub again."
+    },
+    {
+      "id": "20261231-0458",
+      "text": "⚠️ needs you: the Daily Planner was woken at 4 AM but hasn't written today's plan (yesterday's came very late too) → open the Daily Planner routine, check its last run, and run it once by hand for today."
     }
   ],
-  "needs_mac": []
+  "needs_mac": [
+    {
+      "id": "planner-20261231",
+      "at": "2026-12-31T04:58:00-05:00",
+      "what": "Daily Planner was woken at 4:00 AM (wake commit pushed) but wrote no plan for Dec 31 by 4:58; yesterday's plan also came late (8:24 pm). The bot runs fine, so the planner routine itself did not run or failed: check its trigger/run log and start it once for today."
+    }
+  ]
 }
