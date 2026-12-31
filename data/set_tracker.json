@@ -863,6 +863,9 @@
   },
   "Poplar of the Winter Raven's Forest": {
    "asked": "2026-12-25"
+  },
+  "Nerikiri-kun The Taste of Winter \"Camellia\"": {
+   "asked": "2026-12-31"
   }
  },
  "ygorg": {
@@ -930,6 +933,14 @@
     "number": "PASO-JP080",
     "name": "Evil-Vanquishing Spiritualism",
     "img": "https://cdn.ygorganization.com/2026/12/PASO_JP080.png",
+    "reprint": false
+   }
+  ],
+  "https://ygorganization.com/thelorerunsdeep": [
+   {
+    "number": "PASO-JP025",
+    "name": "Nerikiri-kun The Taste of Winter \"Camellia\"",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO_JP025.png",
     "reprint": false
    }
   ]
