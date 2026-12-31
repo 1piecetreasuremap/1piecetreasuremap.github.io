@@ -29,3 +29,5 @@ Pick the next voice from the other gender than the last line here, at random. Ad
 | 2026-12-28 | Top 10 Decks - One Piece | af_heart (F) |
 | 2026-12-30 | Rulings - Yu-Gi-Oh! Stealing From the Extra Monster Zone | am_michael (M) |
 | 2026-12-30 | Rulings - One Piece Kaido DON Minus 6 Explained | af_heart (F) |
+| 2026-12-31 | Holos Under $5 - Yu-Gi-Oh! Terraforming, Super Polymerization, Infinite Impermanence | am_puck (M) |
+| 2026-12-31 | After Launch - One Piece Egghead | af_bella (F) |

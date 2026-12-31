@@ -518,6 +518,26 @@
    "voice": "am_michael",
    "made": {},
    "first": "Take Decode Talker with Change of Heart, and it leaves the Extra Monster Zone for good."
+  },
+  {
+   "at": "2026-12-31 18:30",
+   "label": "After Launch: One Piece Egghead",
+   "asset": "after-launch-op-2026-12-31.mp4",
+   "voice": "af_bella",
+   "made": {
+    "after-launch-hook": 1
+   },
+   "first": "Launch week vs today for ST-29 Egghead's new cards."
+  },
+  {
+   "at": "2026-12-31 18:00",
+   "label": "Holos Under $5: Yu-Gi-Oh! Terraforming, Super Polymerization, Infinite Impermanence",
+   "asset": "holos-under-5-ygo-2026-12-31.mp4",
+   "voice": "am_puck",
+   "made": {
+    "holos-hook": 1
+   },
+   "first": "Full foil, great art, and every one of these Yu-Gi-Oh! cards is under $5 right now."
   }
  ],
  "ideas": {
@@ -534,14 +554,21 @@
     "Red-Eyes Black Dragon",
     "Time Wizard",
     "Jinzo",
-    "Gearfried the Iron Knight"
+    "Gearfried the Iron Knight",
+    "Terraforming",
+    "Super Polymerization",
+    "Infinite Impermanence",
+    "Forbidden Droplet",
+    "S:P Little Knight"
    ]
   },
   "after_launch_done": {
    "ygo": [
     23768
    ],
-   "op": []
+   "op": [
+    24575
+   ]
   },
   "rulings_used": [
    "op-ruling-01",
@@ -593,6 +620,12 @@
     "riser",
     "sleeve",
     "riser"
+   ],
+   "after-launch": [
+    1
+   ],
+   "holos": [
+    1
    ]
   }
  }
