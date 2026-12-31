@@ -1,27 +1,5 @@
 {
- "open": [
-  {
-   "id": "912312",
-   "title": "Starter vs starter duel (YGO)",
-   "why": "open on the last attack with both life points on screen, then rewind to how the duel got there, using two starter decks we already listed. Fits: new (pairs with our starter deck lists). (From the Scout. The proof video is inspiration only: take the idea, never copy it.)",
-   "at": "2026-12-31T16:53:08Z",
-   "stage": "new"
-  },
-  {
-   "id": "912313",
-   "title": "Price jump first (YGO Market Watch)",
-   "why": "open on the big new price next to the old one, then rewind to why the card jumped. Fits: Market Watch (Yu-Gi-Oh! Market Watch is our stronger one). (From the Scout. The proof video is inspiration only: take the idea, never copy it.)",
-   "at": "2026-12-31T16:53:13Z",
-   "stage": "new"
-  },
-  {
-   "id": "912311",
-   "title": "Gold card ASMR (OP)",
-   "why": "15 quiet seconds that open on the shiniest card catching the light, no voice, then rewind to the pack it came out of. Fits: Pack Opening (new angle). (From the Scout. The proof video is inspiration only: take the idea, never copy it.)",
-   "at": "2026-12-31T16:53:17Z",
-   "stage": "new"
-  }
- ],
+ "open": [],
  "closed": [
   {
    "id": "912241",
@@ -36,6 +14,27 @@
    "result": "dropped",
    "at": "2026-12-25T23:08:43Z",
    "ts": "2026-12-25 18:08"
+  },
+  {
+   "id": "912312",
+   "title": "Starter vs starter duel (YGO)",
+   "result": "dropped",
+   "at": "2026-12-31T16:56:59Z",
+   "ts": "2026-12-31 11:56"
+  },
+  {
+   "id": "912313",
+   "title": "Price jump first (YGO Market Watch)",
+   "result": "dropped",
+   "at": "2026-12-31T16:56:59Z",
+   "ts": "2026-12-31 11:56"
+  },
+  {
+   "id": "912311",
+   "title": "Gold card ASMR (OP)",
+   "result": "dropped",
+   "at": "2026-12-31T16:56:59Z",
+   "ts": "2026-12-31 11:56"
   }
  ]
 }
