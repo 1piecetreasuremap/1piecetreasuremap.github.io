@@ -63,6 +63,7 @@
   "set|PASO-JP022",
   "set|PASO-JP023",
   "set|PASO-JP024",
+  "set|PASO-JP025",
   "set|PASO-JP026",
   "set|PASO-JP027",
   "set|PASO-JP028",
@@ -252,22 +253,42 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "game": "ygo",
+   "key": "set|PASO-JP025",
+   "number": "PASO-JP025",
+   "name": "Nerikiri-kun ~The Taste of Winter \"Camellia\"~",
+   "rarity": "",
+   "img": "https://img.yugipedia.com/a/a8/NerikirikunTheTasteofWinterCamellia-PASO-JP-OP.png",
+   "region": "OCG",
+   "set": "Pride and Soul",
+   "date": "January 23, 2027",
+   "tracker": "Pride and Soul",
+   "sheet": {
+    "line": "Level 7 · WIND · Plant / Flip / Effect",
+    "stats": "ATK 2800  /  DEF 0",
+    "text": "FLIP: You can destroy all Defense Position monsters your opponent controls.\nAll monsters your opponent controls must attack, if able. The first time each Flip monster you control would be destroyed by battle each turn, it is not destroyed. If this card is sent to the GY: You can Tribute 1 Flip monster from your hand or field, and if you do, Special Summon this card in face-up Attack Position or face-down Defense Position. You can only use this effect of \"Nerikiri-kun ~The Taste of Winter \"Camellia\"~\" once per turn."
+   },
+   "code": "PASO-JP025",
+   "since": "2026-12-31T08:42:16+00:00"
+  }
+ ],
  "posted": [
   "2026-12-28",
   "2026-12-29",
   "2026-12-30"
  ],
  "live": false,
- "checked": "2026-12-31T08:32:08+00:00",
+ "checked": "2026-12-31T08:42:16+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-31T08:32:08+00:00",
-  "yugioh": "2026-12-31T08:32:08+00:00",
-  "spoilers": "2026-12-31T08:32:08+00:00",
-  "konami": "2026-12-31T08:32:08+00:00",
-  "sets": "2026-12-31T08:32:08+00:00",
-  "ygorg": "2026-12-31T08:32:08+00:00"
+  "products": "2026-12-31T08:42:16+00:00",
+  "yugioh": "2026-12-31T08:42:16+00:00",
+  "spoilers": "2026-12-31T08:42:16+00:00",
+  "konami": "2026-12-31T08:42:16+00:00",
+  "sets": "2026-12-31T08:42:16+00:00",
+  "ygorg": "2026-12-31T08:42:16+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",

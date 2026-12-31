@@ -563,6 +563,12 @@
    "stats": "",
    "text": "During your opponent's Main or Battle Phase, when your opponent activates a Spell/Trap Card, or monster effect, that includes an effect that Special Summons a monster(s): Negate the activation, then if you control a Normal Summoned/Set monster or your opponent did not Normal Summon/Set a monster this turn, you can apply this effect.\n● Banish all Special Summoned monsters your opponent controls, also your opponent can conduct 2 Normal Summons/Sets this turn, not just 1.\nYou can only activate 1 \"Evil-Vanquishing Spiritualism\" per turn.",
    "img": "https://img.yugipedia.com/5/5f/EvilVanquishingSpiritualism-PASO-JP-OP.png"
+  },
+  "PASO|Nerikiri-kun ~The Taste of Winter \"Camellia\"~": {
+   "line": "Level 7 · WIND · Plant / Flip / Effect",
+   "stats": "ATK 2800  /  DEF 0",
+   "text": "FLIP: You can destroy all Defense Position monsters your opponent controls.\nAll monsters your opponent controls must attack, if able. The first time each Flip monster you control would be destroyed by battle each turn, it is not destroyed. If this card is sent to the GY: You can Tribute 1 Flip monster from your hand or field, and if you do, Special Summon this card in face-up Attack Position or face-down Defense Position. You can only use this effect of \"Nerikiri-kun ~The Taste of Winter \"Camellia\"~\" once per turn.",
+   "img": "https://img.yugipedia.com/a/a8/NerikirikunTheTasteofWinterCamellia-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -678,7 +684,7 @@
     "PASO-JP022": "White-Horned Buster Dragon",
     "PASO-JP023": "Feichang the Spiridao",
     "PASO-JP024": "Lullabaal Agnudia",
-    "PASO-JP025": "",
+    "PASO-JP025": "Nerikiri-kun ~The Taste of Winter \"Camellia\"~",
     "PASO-JP026": "Hydra-Headed Behemoth",
     "PASO-JP027": "Blue-Eyes Chaos MAXIMUM Dragon",
     "PASO-JP028": "Reindsurm Garolzakia",
@@ -737,7 +743,9 @@
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|PASO-JP025"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -957,5 +965,6 @@
    "code": "TFGX-JP002",
    "set": "Yu-Gi-Oh! Tag Force GX promotional cards"
   }
- }
+ },
+ "waiting_since": "2026-12-31T08:42:16+00:00"
 }
