@@ -383,6 +383,13 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("scout-late", "the niche scout hasn't run for 10+ hours"))
     elif _ago(scout.get("ok", {}).get("youtube"), now) >= 24 * 60:
         found.append(("scout-youtube", "the niche scout couldn't read YouTube for a day"))
+    # 3c0. Poster Helper (stage 8, 2026-12-31): the side jobs' own GitHub job, every 10 min; late = the Poster does them as a spare
+    helper = _read("poster_helper.json") or {}
+    if _ago(helper.get("last_run"), now) >= 30:
+        found.append(("helper-late", "the Poster Helper hasn't finished a run in 30+ minutes (posts are not affected)"))
+    for name, times in (helper.get("failed") or {}).items():
+        if times >= 2:
+            found.append(("helper-job-" + name, "a Poster Helper job (%s) failed twice in a row (posts are not affected)" % name))
     # 3c1. Results Analyst (owner, 2026-12-22): every night from 9 PM; new reels are made with what it finds
     keeper = _read("score_keeper.json") or {}
     if _ago(keeper.get("checked"), now) >= 27 * 60:

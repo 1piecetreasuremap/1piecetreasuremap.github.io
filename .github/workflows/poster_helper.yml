@@ -1,0 +1,37 @@
+name: Poster Helper
+# Stage 8 (2026-12-31, owner's go): side jobs leave the Poster (bot.yml) one at a time and run here, so they never hold up a post.
+# The ONE Cloudflare clock starts it every 10 minutes (:x8); this slow hourly spare only keeps it awake if that clock ever stops.
+on:
+  schedule:
+    - cron: "28 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: poster-helper
+jobs:
+  helper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Side jobs
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python3 scripts/poster_helper.py
+      - name: Save
+        if: always()
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          git config user.name "Treasure Map"
+          git config user.email "1piecetreasuremap@users.noreply.github.com"
+          git commit -m "Poster Helper"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

@@ -299,19 +299,16 @@ def main():
             watch_products.main(["check", "--yes"])
     except (Exception, SystemExit) as error:  # never stop the map
         print("Product/spoiler scan will be tried again: %s" % type(error).__name__)
-    try:  # niche scout (owner, 2026-12-21): what works in the niche, every 4 h, last so it never delays a post
-        import scout
-        scout.run()
-        from datetime import datetime as _dt
-        from zoneinfo import ZoneInfo as _Z
-        scout.weekly_note(_dt.now(_Z("America/New_York")))
-    except Exception as error:  # never stop the map
-        print("Scout will be tried again: %s" % type(error).__name__)
     try:  # Results Analyst (owner, 2026-12-22): how our own posts did, once a night from 9 PM New York
         import score_keeper
         score_keeper.run()
     except Exception as error:  # never stop the map
         print("Results Analyst will be tried again: %s" % type(error).__name__)
+    try:  # side jobs that moved to the Poster Helper (stage 8, 2026-12-31): only a spare here, if that job stops
+        import poster_helper
+        poster_helper.fallback()
+    except Exception as error:  # never stop the map
+        print("Poster Helper spare will be tried again: %s" % type(error).__name__)
 
 
 if __name__ == "__main__":
