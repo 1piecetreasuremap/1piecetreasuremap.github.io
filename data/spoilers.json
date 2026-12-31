@@ -254,42 +254,23 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "game": "ygo",
-   "key": "set|PASO-JP025",
-   "number": "PASO-JP025",
-   "name": "Nerikiri-kun ~The Taste of Winter \"Camellia\"~",
-   "rarity": "",
-   "img": "https://img.yugipedia.com/a/a8/NerikirikunTheTasteofWinterCamellia-PASO-JP-OP.png",
-   "region": "OCG",
-   "set": "Pride and Soul",
-   "date": "January 23, 2027",
-   "tracker": "Pride and Soul",
-   "sheet": {
-    "line": "Level 7 · WIND · Plant / Flip / Effect",
-    "stats": "ATK 2800  /  DEF 0",
-    "text": "FLIP: You can destroy all Defense Position monsters your opponent controls.\nAll monsters your opponent controls must attack, if able. The first time each Flip monster you control would be destroyed by battle each turn, it is not destroyed. If this card is sent to the GY: You can Tribute 1 Flip monster from your hand or field, and if you do, Special Summon this card in face-up Attack Position or face-down Defense Position. You can only use this effect of \"Nerikiri-kun ~The Taste of Winter \"Camellia\"~\" once per turn."
-   },
-   "code": "PASO-JP025",
-   "since": "2026-12-31T08:42:16+00:00"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-28",
   "2026-12-29",
-  "2026-12-30"
+  "2026-12-30",
+  "2026-12-31"
  ],
  "live": false,
- "checked": "2026-12-31T08:50:12+00:00",
+ "checked": "2026-12-31T08:56:18+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2026-12-31T08:50:12+00:00",
-  "yugioh": "2026-12-31T08:50:12+00:00",
-  "spoilers": "2026-12-31T08:50:12+00:00",
-  "konami": "2026-12-31T08:50:12+00:00",
-  "sets": "2026-12-31T08:50:12+00:00",
-  "ygorg": "2026-12-31T08:50:12+00:00"
+  "products": "2026-12-31T08:56:18+00:00",
+  "yugioh": "2026-12-31T08:56:18+00:00",
+  "spoilers": "2026-12-31T08:56:18+00:00",
+  "konami": "2026-12-31T08:52:12+00:00",
+  "sets": "2026-12-31T08:52:12+00:00",
+  "ygorg": "2026-12-31T08:52:12+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -354,6 +335,7 @@
   "nahar-dex, driver of the seven swords",
   "neo blue-eyes hyper ultimate dragon",
   "neo chaos form",
+  "nerikiri-kun ~the taste of winter \"camellia\"~",
   "noh-p.u.n.k. ze amin",
   "nun of eternal decay",
   "pandemic infection",
@@ -391,6 +373,7 @@
   "26TP-JP401",
   "26TP-JP402",
   "PASO-JP023",
+  "PASO-JP025",
   "PASO-JP026",
   "PASO-JP028",
   "PASO-JP033",

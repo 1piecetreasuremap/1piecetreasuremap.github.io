@@ -743,9 +743,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP025"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -786,6 +784,7 @@
     "PASO-JP022",
     "PASO-JP023",
     "PASO-JP024",
+    "PASO-JP025",
     "PASO-JP026",
     "PASO-JP027",
     "PASO-JP028",
@@ -829,7 +828,7 @@
     "PASO-JP077",
     "PASO-JP080"
    ],
-   "posted": "2026-12-30T13:06:14+00:00"
+   "posted": "2026-12-31T08:56:13+00:00"
   }
  },
  "texts": {
@@ -976,6 +975,5 @@
    "code": "TFGX-JP002",
    "set": "Yu-Gi-Oh! Tag Force GX promotional cards"
   }
- },
- "waiting_since": "2026-12-31T08:42:16+00:00"
+ }
 }

@@ -1,45 +1,5 @@
 [
  {
-  "id": "20261221-085211-spoiler",
-  "images": [
-   "posts/20261221-085211-spoiler-1.jpg",
-   "posts/20261221-085211-spoiler-2.jpg"
-  ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG cards revealed!\n\u2022 Agnus Dia the Sheep Sorcery (PASO-JP024) \u00b7 Overframe\n\u2022 Burn Stream of Destruction (PASO-JP069) \u00b7 Overframe\n\n\ud83d\udce6 PRIDE AND SOUL\n\ud83d\udcc5 Release: January 23, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
-  "made": "20261221-085211",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "trend_tags": [],
-  "tt": true
- },
- {
-  "id": "20261221-090544-spoiler",
-  "images": [
-   "posts/20261221-090544-spoiler-1.jpg",
-   "posts/20261221-090544-spoiler-2.jpg",
-   "posts/20261221-090544-spoiler-3.jpg",
-   "posts/20261221-090544-spoiler-4.jpg",
-   "posts/20261221-090544-spoiler-5.jpg",
-   "posts/20261221-090544-spoiler-6.jpg",
-   "posts/20261221-090544-spoiler-7.jpg",
-   "posts/20261221-090544-spoiler-8.jpg",
-   "posts/20261221-090544-spoiler-9.jpg",
-   "posts/20261221-090544-spoiler-10.jpg"
-  ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG cards revealed!\n\u2022 Ka Diabound (RC05-JP001) \u00b7 Overframe\n\u2022 Bystial Magnamhut (RC05-JP023)\n\u2022 Salamangreat Raging Phoenix (RC05-JP027)\n\u2022 Mulcharmy Purulia (RC05-JP029) \u00b7 Overframe\n\u2022 Cyber Dragon Infinity (RC05-JP035) \u00b7 Overframe\n\u2022 Ghost Ogre & Snow Rabbit (RC05-JP040)\n\u2022 Noh-P.U.N.K. Ze Amin (RC05-JP042)\n\u2022 Cyber-Stein (RC05-JP050)\n\u2022 Dandylion (RC05-JP051)\n\u2022 Fishborg Blaster (RC05-JP052)\n\n\ud83d\udce6 RARITY COLLECTION -CLIMAX SCENE EDITION-\n\ud83d\udcc5 Release: February 27, 2027\n\nOCG is the Japanese release. It often comes out before the English TCG.\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
-  "made": "20261221-090544",
-  "ig": true,
-  "fb": false,
-  "th": true,
-  "kit": true,
-  "tries": 0,
-  "trend_tags": [],
-  "tt": true
- },
- {
   "id": "20261221-091213-spoiler",
   "images": [
    "posts/20261221-091213-spoiler-1.jpg",
@@ -1917,5 +1877,37 @@
    "onepiece"
   ],
   "ig_by_hand": true
+ },
+ {
+  "id": "20261231-085213-spoiler",
+  "images": [
+   "posts/20261231-085213-spoiler.jpg"
+  ],
+  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nNerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261231-085213",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
+ },
+ {
+  "id": "20261231-085308-tracker",
+  "images": [
+   "posts/20261231-085308-tracker-1.jpg",
+   "posts/20261231-085308-tracker-2.jpg",
+   "posts/20261231-085308-tracker-3.jpg",
+   "posts/20261231-085308-tracker-4.jpg",
+   "posts/20261231-085308-tracker-5.jpg"
+  ],
+  "caption": "\ud83d\uddfa\ufe0f Pride and Soul set tracker: 61 of 80 cards revealed, 19 still hidden.\n\nNew cards:\n\u2022 Nerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udcc5 Japan release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "made": "20261231-085308",
+  "ig": false,
+  "fb": false,
+  "th": false,
+  "kit": false,
+  "tries": 0,
+  "checked": true
  }
 ]
