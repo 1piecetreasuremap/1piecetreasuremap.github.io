@@ -498,6 +498,16 @@
 "spotted for {set} {name}",
 "spotted for pride and soul nerikiri kun the taste of winter camellia",
 "mark the calendar {date} brings {name}",
-"mark the calendar january 23 2027 brings nerikiri kun the taste of winter camellia"
+"mark the calendar january 23 2027 brings nerikiri kun the taste of winter camellia",
+"score so far in {set} {shown} of {total}",
+"score so far in pride and soul 61 of 80",
+"countdown for {set} {left} cards to go",
+"countdown for pride and soul 19 cards to go",
+"meter for {set} sits at {shown} out of {total}",
+"meter for pride and soul sits at 61 out of 80",
+"still hidden in {set} {left} cards",
+"still hidden in pride and soul 19 cards",
+"climbing again {set} at {shown} of {total}",
+"climbing again pride and soul at 61 of 80"
 ]
 }
