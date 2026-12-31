@@ -6,15 +6,16 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {C,CINZEL,D,E,Snd,VO,canvas,fr,glowTex,money,pct,rnd,sub,tex,useImgs} from './lib';
-const V=VO.tomb,GAP=29,cards=D.cards,NU=cards.filter(c=>c.dir==='up').length,LAST=cards.length-1;   // any day: 1 to 4 risers, then 1 to 4 drops
-const starts:number[]=[];{let t=6;V.forEach(l=>{starts.push(t);t+=fr(l.dur)+GAP})}
+const V=VO.tomb,GAP=29,cards=D.cards as (C&{enter?:string;reveal?:number})[],NU=cards.filter(c=>c.dir==='up').length,LAST=cards.length-1;   // any day: 1 to 4 risers, then 1 to 4 drops
+const TAIL=(k:number)=>k===0||k===NU?0:k>NU?6:3;     // the new price stays readable before the card goes
+const starts:number[]=[];{let t=6;V.forEach((l,k)=>{starts.push(t);t+=fr(l.dur)+GAP+TAIL(k)})}
 export const TOMB_LEN=starts[V.length-1]+fr(V[V.length-1].dur)+42;
 const li=(i:number)=>i<NU?i:i+1;                       // card -> voice line
 const Z=cards.map((_,i)=>-(i*15+(i>=NU?14:0)));         // a longer hall before the drops
 const hold=6.55;
 const arrive=(i:number)=>i===0?-99:starts[li(i)]+7;
 const voEnd=(i:number)=>starts[li(i)]+fr(V[li(i)].dur);
-const leave=(i:number)=>i===LAST?1e9:voEnd(i)+3;               // camera starts; the card is already tipping
+const leave=(i:number)=>i===LAST?1e9:voEnd(i)+3+TAIL(li(i));               // camera starts; the card is already tipping
 const HIT=5,WT=.3,WD=1.3,RW=4.1,RH=5.6;                   // hit frame after leave, wall thickness, wall distance behind the card, room size
 const camZ=(f:number)=>{
   for(let i=0;i<=LAST;i++){
@@ -42,12 +43,13 @@ const stone=(w:number,h:number,bw:number,bh:number,seed:number,gl:boolean)=>canv
 });
 // one plane, two faces: the engraved stone and the real card. p 0 = stone, 1 = card (exact picture, untouched); glow = fire inside the lines; crack = the stone breaks
 const VS='varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
-const FS=`uniform sampler2D card,stone,lines,crk;uniform float p,glow,crack,lit;uniform vec3 hot,tint;varying vec2 vUv;
+const FS=`uniform sampler2D card,stone,lines,crk;uniform float p,glow,crack,lit,mode;uniform vec3 hot,tint;varying vec2 vUv;
 float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 void main(){vec4 c=texture2D(card,vUv);vec3 col=c.rgb;
  if(p<.999){float L=texture2D(lines,vUv).r;vec3 st=texture2D(stone,vUv).rgb*tint;st*=1.-.92*crack*texture2D(crk,vUv).r;st+=hot*L*glow*1.5+hot*.04*glow;
-  float d=length((vUv-vec2(.5,.56))*vec2(.69,1.))*1.15+n(vUv*vec2(9.,13.))*.22+n(vUv*vec2(30.,43.))*.08;float e=p*1.35-d;
+  float z=n(vUv*vec2(9.,13.))*.22+n(vUv*vec2(30.,43.))*.08,r=length((vUv-vec2(.5,.56))*vec2(.69,1.));
+  float d=mode<.5?r*1.15+z:mode<1.5?vUv.y*.95+z:mode<2.5?(vUv.x+1.-vUv.y)*.47+z:mode<3.5?max(0.,.78-r*1.15)+z:h(floor(vUv*vec2(5.,7.)))*.85+.05+z*.5;float e=p*1.35-d;
   float k=p<=.001?0.:smoothstep(-.012,.012,e);col=mix(st,c.rgb,k);if(p>.001)col+=hot*2.2*exp(-abs(e)*34.);}
  gl_FragColor=vec4(col*lit,1.);
  #include <colorspace_fragment>
@@ -56,7 +58,15 @@ const crackTex=()=>tex(canvas(512,744,c=>{c.fillStyle='#000';c.fillRect(0,0,512,
   for(let i=0;i<13;i++){let x=250+rnd(i)*30,y=360+rnd(i+3)*40,a=i/13*6.28+rnd(i+20)*.4;for(let k=0;k<16;k++){c.lineWidth=Math.max(1.5,8-k*.5);c.beginPath();c.moveTo(x,y);a+=(rnd(i*31+k)-.5)*1.1;x+=Math.cos(a)*32;y+=Math.sin(a)*38;c.lineTo(x,y);c.stroke();if(rnd(i*17+k)>.72){c.lineWidth=2.5;c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a+1)*60,y+Math.sin(a+1)*60);c.stroke()}}}}));
 const flameTex=()=>tex(canvas(128,256,c=>{const g=c.createRadialGradient(64,190,4,64,170,150);g.addColorStop(0,'#fffbe0');g.addColorStop(.25,'#ffe071');g.addColorStop(.55,'#ff9420');g.addColorStop(1,'#e0380a');c.filter='blur(3px)';c.fillStyle=g;c.beginPath();c.moveTo(64,8);c.bezierCurveTo(78,80,118,120,110,185);c.bezierCurveTo(104,240,24,240,18,185);c.bezierCurveTo(12,130,54,90,64,8);c.fill()}));
 // when a card is stone and when it is alive (frames)
-const wakeAt=(i:number)=>i===0?12:arrive(i)+4,WAKE=17;
+type L={wake?:number;price?:number};
+const wakeAt=(i:number)=>Math.max(Math.max(arrive(i),0)+4,starts[li(i)]+fr((V[li(i)] as L).wake??0)-6),WAKE=17;     // the card comes alive as its name is said
+const priceAt=(i:number)=>starts[li(i)]+fr((V[li(i)] as L).price??V[li(i)].dur*.45)-4;                             // the new price lights up as it is said
+// how each card gets to its spot (weekly/reel_plan.py moves: new every day): stand, rise from the floor, slide out of a side wall, drop from above, spin
+const enter=(i:number,f:number)=>{const k=cards[i].enter;if(i===0||!k||k==='stand')return{x:0,y:0,r:0};const a=leave(i-1)+9,b=arrive(i)-1;
+  if(k==='rise')return{x:0,y:E(f,a,b,-4.5,0,Easing.out(Easing.cubic)),r:0};
+  if(k==='spin')return{x:0,y:0,r:E(f,a,b+5,Math.PI*1.5,0,Easing.out(Easing.cubic))};
+  if(k==='drop')return{x:0,y:E(f,a,b-3,6,0,Easing.bounce),r:0};
+  return{x:E(f,a,b,k==='left'?-3.4:3.4,0,Easing.out(Easing.cubic)),y:0,r:0}};
 const ST=(c:C)=>c.img.replace('cards/','stone/'),LN=(c:C)=>ST(c).replace('.jpg','-l.png');
 const HOT=(up:boolean)=>up?'#ffd45a':'#ff5a3c';
 const txt=(c:CanvasRenderingContext2D,s:string,x:number,y:number,size:number,max:number)=>{c.font=`900 ${size}px ${CINZEL.fontFamily}`;const w=c.measureText(s).width;if(w>max)c.font=`900 ${size*max/w}px ${CINZEL.fontFamily}`;c.fillText(s,x,y)};
@@ -109,7 +119,7 @@ const Flame:React.FC<{x:number;y:number;z:number;f:number;k:number;red:boolean;g
 const Scene:React.FC<{f:number;m:Record<string,HTMLImageElement>}>=({f,m})=>{
   const t=useMemo(()=>{const wall=stone(1024,1024,256,128,3,true),fl=stone(1024,1024,256,256,99,false),mw=tex(m['stone/wall.jpg']),pit=new THREE.MeshStandardMaterial({color:'#7a5227',roughness:1}),face=new THREE.MeshStandardMaterial({map:mw,roughness:.88,emissiveMap:mw,emissive:new THREE.Color('#ffb070'),emissiveIntensity:.3});
     const mats=[face,pit,face],pcs=Z.map((_,i)=>i<LAST?pieces(i*13+5):[]);
-    const cr=crackTex(),cd=cards.map(c=>tex(m[c.img]));return{u:cards.map((c,i)=>({card:{value:cd[i]},stone:{value:tex(m[ST(c)])},lines:{value:tex(m[LN(c)])},crk:{value:cr},p:{value:0},glow:{value:0},crack:{value:0},lit:{value:1},hot:{value:new THREE.Color(i>=NU?'#ff3a10':'#2fc4ff')},tint:{value:new THREE.Color(i>=NU?'#e88468':'#ffd9ae')}})),fl:flameTex(),wall:tex(wall,[30,1.6]),floor:tex(fl,[1,36]),mats,pcs,g:glowTex(),aura:tex(canvas(700,880,c=>{const x=170,y=180,w=360,h=520;for(let b=0;b<4;b++){c.shadowColor='#fff';c.shadowBlur=[150,90,45,16][b];c.fillStyle='#fff';c.beginPath();c.roundRect(x,y,w,h,20);c.fill()}
+    const cr=crackTex(),cd=cards.map(c=>tex(m[c.img]));return{u:cards.map((c,i)=>({card:{value:cd[i]},stone:{value:tex(m[ST(c)])},lines:{value:tex(m[LN(c)])},crk:{value:cr},p:{value:0},glow:{value:0},crack:{value:0},mode:{value:c.reveal??0},lit:{value:1},hot:{value:new THREE.Color(i>=NU?'#ff3a10':'#2fc4ff')},tint:{value:new THREE.Color(i>=NU?'#e88468':'#ffd9ae')}})),fl:flameTex(),wall:tex(wall,[30,1.6]),floor:tex(fl,[1,36]),mats,pcs,g:glowTex(),aura:tex(canvas(700,880,c=>{const x=170,y=180,w=360,h=520;for(let b=0;b<4;b++){c.shadowColor='#fff';c.shadowBlur=[150,90,45,16][b];c.fillStyle='#fff';c.beginPath();c.roundRect(x,y,w,h,20);c.fill()}
       for(let k=0;k<70;k++){const e=rnd(k),q=rnd(k+99),px=q<.25?x:q<.5?x+w:x+e*w,py=q<.5?y+e*h:y,l=60+rnd(k+7)*90,g=c.createLinearGradient(0,py,0,py-l);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');c.shadowBlur=10;c.fillStyle=g;c.beginPath();c.moveTo(px-14,py);c.quadraticCurveTo(px-6,py-l*.5,px+(rnd(k+3)-.5)*30,py-l);c.quadraticCurveTo(px+8,py-l*.5,px+14,py);c.fill()}})),base:cards.map(c=>tex(slab(c,'base'))),now:cards.map(c=>tex(slab(c,'now')))}},[]);
   const cz=camZ(f),L=170;
   const near=Z.map((z,i)=>({z,i})).filter(o=>o.z<cz+1&&o.z>cz-34);
@@ -124,11 +134,11 @@ const Scene:React.FC<{f:number;m:Record<string,HTMLImageElement>}>=({f,m})=>{
     <mesh rotation={[Math.PI/2,0,0]} position={[0,RH,10-L/2]}><planeGeometry args={[RW,L]}/><meshStandardMaterial map={t.floor} color="#8a6a48" roughness={1}/></mesh>
     {near.map(({z,i})=>{const c=cards[i],up=c.dir==='up',lv=leave(i),q=f-lv;
       const hit=lv+HIT,A=Math.asin(WD/4.25),tip=i===LAST||q<-9?0:f<hit?A*Math.pow((q+9)/(HIT+9),2.4):Math.min(Math.PI/2-.03,A+(Math.PI/2-A)*Math.pow((f-hit)/10,1.5));
-      const at=Math.max(arrive(i),0)+(i===0?0:Math.min(34,fr(V[li(i)].dur)*.45)),on=i===0?1:E(f,at,at+7,0,1),fl=i===0?0:E(f,at,at+16,1,0);
+      const at=priceAt(i),on=E(f,at,at+7,0,1),fl=E(f,at,at+16,1,0),en=enter(i,f);
       const w=wakeAt(i),pet=i>=NU&&i<LAST?E(f,lv-20,lv-9,0,1,n=>n):0,p=E(f,w,w+WAKE,0,1,Easing.inOut(Easing.quad))*(1-pet),gl=Math.max(i===0?E(f,w+6,w+WAKE,1,0):E(f,w-20,w,0,1)*E(f,w+6,w+WAKE,1,0),pet>0?.8*(1-pet):0),crack=i>=NU?E(f,lv-11,lv-3,0,1):0;
       const sway=i===LAST?1:E(f,lv-22,lv-9,1,0),lit=i>=NU?E(f,starts[NU+1]-14,starts[NU+1]-2,0,1):1;if(lit<=0)return null;
       const au=gl*(1+.15*Math.sin(f*.8)),hot=up?'#39c8ff':'#ff3a18';
-      return <React.Fragment key={i}><Wall z={z-WD} f={f} hit={i===LAST?1e9:hit} pc={t.pcs[i]} mt={t.mats}/><group position={[0,0,z]} rotation={[-tip,0,0]}>
+      return <React.Fragment key={i}><Wall z={z-WD} f={f} hit={i===LAST?1e9:hit} pc={t.pcs[i]} mt={t.mats}/><group position={[en.x,en.y,z]} rotation={[-tip,en.r,0]}>
         <mesh position={[0,2.12,-.12]}><boxGeometry args={[2.06,4.24,.2]}/><meshStandardMaterial map={t.wall} color="#b98a55" roughness={.9}/></mesh>
         <mesh position={[0,.24,-.05]}><boxGeometry args={[2.5,.48,.34]}/><meshStandardMaterial color="#c39058" emissive="#3a2008" emissiveIntensity={.8} roughness={.85}/></mesh>
         {au>.02&&<mesh position={[0,2.79,-.24]}><planeGeometry args={[3.5,4.4]}/><meshBasicMaterial map={t.aura} color={hot} transparent opacity={Math.min(1,au*.95)} blending={THREE.AdditiveBlending} depthWrite={false} fog={false} toneMapped={false}/></mesh>}
@@ -156,6 +166,6 @@ export const Tomb:React.FC=()=>{const f=useCurrentFrame();const m=useImgs(['ston
     <Audio src={staticFile('sfx/wind.wav')} volume={.35}/>
     {cards.map((c,i)=><React.Fragment key={i}>
       {i<LAST&&<>{i>=NU&&<Snd at={leave(i)-19} s="petrify" v={.25}/>}<Snd at={leave(i)-7} s="stone" v={.16}/><Snd at={leave(i)+HIT} s="smash" v={.6}/></>}
-      <Snd at={wakeAt(i)-6} s="awaken" v={.2}/><Snd at={i===0?0:arrive(i)+Math.min(34,fr(V[li(i)].dur)*.45)} s={i<NU?'ignite':'fire'} v={i<NU?.22:.4}/></React.Fragment>)}
+      <Snd at={wakeAt(i)-6} s="awaken" v={.2}/><Snd at={priceAt(i)} s={i<NU?'ignite':'fire'} v={i<NU?.22:.4}/></React.Fragment>)}
     <Snd at={starts[NU]-6} s="boom" v={.6}/>
   </AbsoluteFill>};

@@ -23,7 +23,7 @@ WHO = {"GIT_AUTHOR_NAME": "Treasure Map", "GIT_AUTHOR_EMAIL": "1piecetreasuremap
 VOICES = {"F": ["af_heart", "af_bella"], "M": ["am_puck", "am_michael"]}  # OK'd by the owner; made in voices.py
 UA = {"User-Agent": "TreasureMapWeekly/1.0 (fan project)"}
 # Owner rules: no engagement questions, no calls to action (videos, captions, kit texts).
-BANNED = r"\?|\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b|\bclick\b"
+BANNED = r"\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b|\bclick\b"
 
 
 def get(url, raw=False, tries=3, headers=None):
@@ -163,14 +163,14 @@ def master_problems(video, max_len=45.05):
 
 
 def text_problems(title, caption, voice_lines=()):
-    """Owner text rules: lengths (YouTube title 100, Instagram 2200) and no questions or calls to action."""
+    """Owner text rules: lengths (YouTube title 100, Instagram 2200) and no calls to action (questions are fine since 2026-12-31)."""
     bad = []
     if not title or len(title) > 100:
         bad.append("YouTube title missing or over 100")
     if len(caption) > 2200:
         bad.append("caption over 2200")
     if re.search(BANNED, title + "\n" + caption + "\n" + " ".join(voice_lines), re.I):
-        bad.append("question or call to action in the texts or voice")
+        bad.append("call to action in the texts or voice")
     return bad
 
 

@@ -5,16 +5,21 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {C,D,E,FELL,PASSION,PIRATA,Snd,VO,canvas,fr,glowTex,money,pct,rnd,sub,tex,useImgs} from './lib';
-const V=VO.map,GAP=33,cards=D.cards,N=cards.length,U=cards.filter(c=>c.dir==='up').length;
+const V=VO.map,GAP=33,cards=D.cards as (C&{enter?:string})[],N=cards.length,U=cards.filter(c=>c.dir==='up').length;
 // which place a card stands at: risers 0 palms, 1 volcano, 2 lighthouse, 3 fort; drops 4 rocks, 5 broken ship, 6 wreck; the last drop always 7, the whirlpool
 const K=cards.map((_,i)=>i<U?i:i===N-1?7:4+i-U),LAST=N-1;
-const starts:number[]=[];{let t=5;V.forEach(l=>{starts.push(t);t+=fr(l.dur)+GAP})}
+const TAIL=(k:number)=>k===0||k===U?0:10;              // the new price stays readable before we sail on
+const starts:number[]=[];{let t=5;V.forEach((l,k)=>{starts.push(t);t+=fr(l.dur)+GAP+TAIL(k)})}
 export const MAP_LEN=starts[N]+fr(V[N].dur)+45;
 const li=(i:number)=>i<U?i:i+1;
 const voEnd=(i:number)=>starts[li(i)]+fr(V[li(i)].dur);
-const leave=(i:number)=>i===LAST?1e9:voEnd(i)-1;
+const leave=(i:number)=>i===LAST?1e9:voEnd(i)-1+TAIL(li(i));
 const arrive=(i:number)=>i===0?-60:starts[li(i)]+6;
-const nowAt=(i:number)=>i===0?-9:arrive(i)+Math.min(38,fr(V[li(i)].dur)*.42);
+const nowAt=(i:number)=>starts[li(i)]+fr((V[li(i)] as {price?:number}).price??V[li(i)].dur*.42)-4;         // the new price lights up as it is said
+// how the hanging card comes in (weekly/reel_plan.py moves: new every day): stand, spin on its ropes, swing, drop from the beam, unroll like a sail
+const enter=(i:number,f:number)=>{const k=cards[i].enter,a=i===0?0:arrive(i)-8,q=(n:number,x:number,e:(t:number)=>number=Easing.out(Easing.cubic))=>E(f,a,a+n,x,0,e),r={y:0,ry:0,rz:0,sy:1};
+  if(k==='spin')r.ry=q(30,Math.PI*2);else if(k==='swing'){const d=Math.max(0,f-a);r.rz=.42*Math.exp(-d/13)*Math.cos(d*.24)}
+  else if(k==='drop'&&i>0)r.y=q(20,5.5,Easing.bounce);else if(k==='unroll')r.sy=1-q(18,i===0?.55:.96);return r};
 const STORM=(f:number)=>E(f,leave(U-1)+6,starts[U]+26,0,1);
 type V3=[number,number,number];
 const X=[0,5,-4,4,-2,5,-4,1],P=cards.map((_,i)=>new THREE.Vector3(X[i<U?i:4+i-U],0,-i*15-(i>=U?9:0)));
@@ -182,7 +187,7 @@ const Stop:React.FC<{i:number;f:number;t:any}>=({i,f,t})=>{const c=cards[i],up=c
   const lv=leave(i),sink=i>=U&&i<LAST?E(f,lv-6,lv+20,0,1,Easing.in(Easing.quad)):0;
   const w=wave(P[i].x,P[i].z,f/30,amp(f));
   const y=-(1-rise)*7-sink*5.5,sw=Math.sin(f*.055+i)*(.018+.02*st);
-  const on=i===0?1:E(f,nowAt(i),nowAt(i)+5,0,1),pop=i===0?1:1+.16*E(f,nowAt(i)+2,nowAt(i)+12,1,0)*on,fl=E(f,nowAt(i),nowAt(i)+16,1,0);
+  const en=enter(i,f),on=E(f,nowAt(i),nowAt(i)+5,0,1),pop=1+.16*E(f,nowAt(i)+2,nowAt(i)+12,1,0)*on,fl=E(f,nowAt(i),nowAt(i)+16,1,0);
   const bob=i===LAST?w*.8+Math.sin(f*.07)*.04:0,swirl=i===LAST?Math.sin(f*.06)*.05:0;
   return <group position={[P[i].x,0,P[i].z]} rotation={[0,YAW[i],0]}>
     {K[i]<7&&<group position={[0,y,0]} rotation={[sink*-.25,0,sink*.3*(i%2?1:-1)]}><mesh geometry={t.land[i]}><primitive object={t.mLand[i]} attach="material"/></mesh><Props i={K[i]} n={i} f={f} t={t}/></group>}
@@ -190,7 +195,7 @@ const Stop:React.FC<{i:number;f:number;t:any}>=({i,f,t})=>{const c=cards[i],up=c
       {[-1.17,1.17].map(x=><mesh key={x} position={[x,1.85,-.12]}><cylinderGeometry args={[.06,.075,5.6,8]}/>{mat('#6d4422')}</mesh>)}
       <mesh position={[0,4.55,-.12]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.065,.065,2.75,8]}/>{mat('#7d5028')}</mesh>
       {[-1.17,1.17].map(x=><mesh key={'l'+x} position={[x*1.0,4.72,-.12]}><sphereGeometry args={[.11,10,8]}/>{mat('#d9a441',{metalness:.5,roughness:.4})}</mesh>)}
-      <group position={[0,4.5,0]} rotation={[0,sw*2.2,sw]}>
+      <group position={[0,4.5+en.y,0]} rotation={[0,sw*2.2+en.ry,sw+en.rz]} scale={[1,en.sy,1]}>
         {[-.7,.7].map(x=><mesh key={x} position={[x,-.03,-.05]}><cylinderGeometry args={[.018,.018,.2,5]}/>{mat('#c9a870')}</mesh>)}
         <mesh position={[0,-1.55,-.05]}><boxGeometry args={[2.1,2.9,.07]}/>{mat('#d9a441',{metalness:.55,roughness:.4,emissive:'#4a2c05'})}</mesh>
         <mesh position={[0,-1.55,0]}><planeGeometry args={[2,2.793]}/><meshBasicMaterial map={t.cards[i]} toneMapped={false} fog={false}/></mesh></group>
@@ -198,7 +203,7 @@ const Stop:React.FC<{i:number;f:number;t:any}>=({i,f,t})=>{const c=cards[i],up=c
         <mesh position={[0,0,0]}><planeGeometry args={[2.5,1]}/><meshBasicMaterial map={t.base[i]} transparent toneMapped={false}/></mesh>
         <mesh position={[0,0,.015]} scale={[pop,pop,1]}><planeGeometry args={[2.5,1]}/><meshBasicMaterial map={t.now[i]} transparent opacity={on} toneMapped={false} depthWrite={false}/></mesh>
         {[-.5,.5].map(q=><mesh key={q} position={[0,q,.0]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.05,.05,2.62,8]}/>{mat('#7d5028')}</mesh>)}
-        {i>0&&f>=nowAt(i)&&fl>0&&<sprite position={[.5,0,.25]} scale={[3.4*fl+.6,1.7*fl+.4,1]}><spriteMaterial map={t.g} color={up?'#ffe08a':'#ff4a30'} transparent opacity={fl*.75} blending={THREE.AdditiveBlending} depthWrite={false}/></sprite>}
+        {f>=nowAt(i)&&fl>0&&<sprite position={[.5,0,.25]} scale={[3.4*fl+.6,1.7*fl+.4,1]}><spriteMaterial map={t.g} color={up?'#ffe08a':'#ff4a30'} transparent opacity={fl*.75} blending={THREE.AdditiveBlending} depthWrite={false}/></sprite>}
       </group></group></group>};
 const splashes=cards.map((_,i)=>i).filter(i=>i>0&&i<U).map(i=>({f:arrive(i)-16,i,n:80,r:3.4,s:1.2,z:-1.4})).concat(cards.map((_,i)=>i).filter(i=>i>=U&&i<LAST).map(i=>({f:leave(i)+3,i,n:80,r:2.4,s:1.25,z:-.6})));
 const SP_V=`uniform float t;varying vec2 u;varying vec3 n;void main(){u=uv;vec3 p=position;p.x+=sin(p.y*.55+t*2.2)*.45;n=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
@@ -251,7 +256,7 @@ export const SeaMap:React.FC=()=>{const f=useCurrentFrame();const m=useImgs(card
     {cards.map((_,i)=><React.Fragment key={i}>
       {i<LAST&&<><Snd at={leave(i)} s="whoosh" v={i===U-1?.12:.3}/><Snd at={leave(i)+6} s="creak" v={i===U-1?.05:.14}/></>}
       {i>0&&i<U&&<Snd at={arrive(i)-17} s="splash" v={.42}/>}{i>=U&&i<LAST&&<Snd at={leave(i)+2} s="splash" v={.42}/>}
-      {i>0&&<Snd at={nowAt(i)} s={i<U?'shine':'boom'} v={i<U?.2:.3}/>}</React.Fragment>)}
+      {<Snd at={nowAt(i)} s={i<U?'shine':'boom'} v={i<U?.2:.3}/>}</React.Fragment>)}
     {BOLTS.map((x,i)=><Snd key={'t'+i} at={x+3} s="thunder" v={i===0?.45:i%2?.14:.3}/>)}
     <Snd at={arrive(LAST)-22} s="swirl" v={.35}/>
   </AbsoluteFill>};

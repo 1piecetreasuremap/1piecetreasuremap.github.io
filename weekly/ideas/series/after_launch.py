@@ -201,6 +201,12 @@ scenes, voice = [], []
 big_drop = all(r["now"] < r["then"] / 2 for r in drops)
 hooks = json.load(open(os.path.join(ROOT, "data", "after_launch_hooks.json"), encoding="utf-8"))
 hk = hooks[a.hook % len(hooks)]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import reel_plan  # the Daily Planner's opening for today (2026-12-31); none = the hook above
+_p = reel_plan.reel("after-launch-" + G, a.slot)
+if _p:
+    hk = dict(hk, say=_p["say"], big=_p["big"], outro=_p["outro"], big_half=_p["big"], say_half=_p["say"])
+WAYS = reel_plan.ways(a.slot, G, 5)  # how each card comes in, new every time
 deck_show = deck if G == "ygo" else f"{code} {deck}"
 ctx = {"deck": deck, "min_then": w(int(min(r["then"] for r in drops) // 10 * 10)) if min(r["then"] for r in drops) >= 10 else "ten"}
 if big_drop and min(r["then"] for r in drops) < 10:
@@ -213,7 +219,7 @@ for i, r in enumerate(pick):
     sid = f"c{i + 1}"
     up = r["pct"] >= 0
     tier = "big" if r["then"] >= 50 else "mid" if r["then"] >= 5 else "small"
-    scenes.append({"id": sid, "type": "card", "bg": art(r), "color": "#19d36b" if up else "#ff3b3b", "card": pics[r["number"]],
+    scenes.append({"id": sid, "type": "card", "enter": WAYS[i % 5], "bg": art(r), "color": "#19d36b" if up else "#ff3b3b", "card": pics[r["number"]],
                    "label": f"{short(r['name'])} · {r['number']}",
                    "chips": [{"t": CHIP.get(r["rarity"], r["rarity"].upper()), "c": "#ffd23f"}, {"t": "1ST EDITION" if G == "ygo" else code, "c": "#fff"}],
                    "thenNow": {"then": {"v": r["then"], "date": d_then}, "now": {"v": r["now"], "date": d_now}, "pct": r["pct"], "tier": tier}})

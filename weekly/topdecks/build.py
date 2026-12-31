@@ -203,6 +203,10 @@ import lean  # what our own study says (2026-12-22); no opinion = least recently
 _pick = lean.best("top10-hook", [h["id"] for h in valid], sorted(last_used, key=last_used.get)[-2:])
 valid = [h for h in valid if h["id"] == _pick] or valid
 hook = sorted(valid, key=lambda h: (last_used.get(h["id"], ""), bank["hooks"].index(h)))[0]
+import reel_plan  # the Daily Planner's opening for today (2026-12-31); none = the hook above
+_p = reel_plan.reel("top10-op", END.isoformat())
+if _p:
+    hook = dict(hook, id="plan", say=_p["say"], screen=_p["screen"].upper())
 rng = random.Random(f"{END}-op")
 
 # ---------- 5. voice lines (varied wording every week) ----------
@@ -305,8 +309,8 @@ tiktok = (f"{cap_hook}\n\nTop {N} One Piece TCG decks this week ({span}), by top
           + f"\n\nData: {E} Limitless TCG online tournaments. {credit}\n#onepiecetcg #optcg #onepiececardgame #tcg #onepiecemeta")
 # Only title + caption: queue_reel.py posts everything after the title line as the caption (X/TikTok are made by the bot).
 txt = f"YouTube title: {title}\n\n{ig}\n"
-# owner rules: no questions, no calls to action; lengths
-BANNED = r"\?|\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b"
+# owner rules: no calls to action; lengths (questions are fine since 2026-12-31)
+BANNED = r"\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b"
 xlen = xsize(x)
 problems = [p for p, bad in [("X over 280", xlen > 280), ("IG over 2200", len(ig) > 2200), ("TikTok over 2200", len(tiktok) > 2200),
                              ("YouTube title over 100", len(title) > 100),

@@ -1,5 +1,5 @@
 # lines.py: the spoken lines for any day's One Piece cards (src/data.json) -> lines.json. Wording turns with the date, so no two days in a row sound the same.
-# Real facts only: names, prices, percent. No questions, no calls to action. Hard names: say_extra.json, then ../../weekly/names.json.
+# Real facts only: names, prices, percent. No calls to action. Hard names: say_extra.json, then ../../weekly/names.json.
 import json,os,re
 from datetime import datetime
 HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE)
@@ -51,5 +51,20 @@ DN=[lambda c:pick(0,f"{cap(say(c))} goes under. {cap(b(c))}, down to {u(c)}.",f"
     lambda c:pick(0,f"Down with the ship goes {say(c)}, at {u(c)}.",f"{cap(say(c))} sinks with the ship, down to {u(c)}.",f"This wreck took {say(c)} with it. Now {u(c)}.")]
 LASTL=lambda c:pick(0,f"And {say(c)} meets the whirlpool. {cap(b(c))}, down to {u(c)}.",f"And the whirlpool takes {say(c)}. {cap(b(c))}, now {u(c)}.",f"Last one, {say(c)}, right in the whirlpool. {cap(b(c))}, down to {u(c)}.")
 rows=[UP[i](c) for i,c in enumerate(up)]+[MID]+[DN[i](c) for i,c in enumerate(dn[:-1])]+[LASTL(dn[-1])]
-json.dump({'map':[dict(v='am_puck',s=1.07,say=r,show=r) for r in rows]},open('lines.json','w'),indent=1,ensure_ascii=False)
+# the Daily Planner's lines for today, blanks filled with the real cards and prices (weekly/reel_plan.py, 2026-12-31); none = the rows above
+import sys;sys.path.insert(0,os.path.join(HERE,'..','..','weekly'));import reel_plan
+nums=lambda c:(usd(c['now']),usd(c['before']),usd(abs(c['now']-c['before'])),reel_plan.move(c['pct'],w))
+PLAN=reel_plan.reel('market-op')
+if PLAN:
+    a,turn,z=reel_plan.market_lines(PLAN,len(up),len(dn));f=lambda t,c:reel_plan.fill(t,say(c),*nums(c))
+    rows=[f(t,c) for t,c in zip(a,up)]+[turn]+[f(t,c) for t,c in zip(z,dn)]
+else:                                                   # mark where the name and the new price are said, so the card turns over right there
+    def mark(r,c):
+        for m,t in(('{p}',usd(c['now'])),('{p}',full(c['now'])),('{w}',say(c))):
+            k=r.lower().rfind(t.lower())
+            if k>=0 and m not in r:r=r[:k]+m+r[k:]
+        return r
+    rows=[mark(r,c) for r,c in zip(rows,up)]+[rows[len(up)]]+[mark(r,c) for r,c in zip(rows[len(up)+1:],dn)]
+open('lines_from.txt','w').write('plan' if PLAN else 'own')
+json.dump({'map':[dict(v='am_puck',s=1.07,say=r,show=re.sub(r'\{[wp]\}','',reel_plan.bare(r))) for r in rows]},open('lines.json','w'),indent=1,ensure_ascii=False)
 print('\n'.join(rows))

@@ -10,7 +10,7 @@ import {BODY, DOWN, FONT, FPS, Flash, HYPE, HoloCard, HypeBg, Legal, SAFE, SafeB
 type Card = {img: string; name: string; aspect?: number};
 type ChipT = {t: string; c?: string; fg?: string};
 type Money = {v: number; date: string};
-type Base = {id: string; bg: string; color: string; min?: number};
+type Base = {id: string; bg: string; color: string; min?: number; enter?: string};
 export type Scene = Base & (
   | {type: 'hook'; small: string; big: string[]; sub?: string; cards: Card[]}
   | {type: 'card'; kicker?: string; card: Card; label: string; chips?: ChipT[];
@@ -131,11 +131,12 @@ const CardScene: React.FC<{p: Props; s: Extract<Scene, {type: 'card'}>; f: numbe
   const {x, y, flash} = impactAt(f, [[3, 0.7], ...(s.price ? [[priceAt + COUNT, 0.5] as [number, number]] : []), ...(tn ? [[pctAt, 0.9] as [number, number]] : [])]);
   const h = tn ? 540 : 800, cardTop = tn ? 430 : 430;
   const cardIn = pop(f, 0, 14);
+  const [ex, ey] = ({left: [-700, 0], rise: [0, 1100], drop: [0, -1100], corner: [620, 800]} as Record<string, [number, number]>)[s.enter ?? ''] ?? [700, 0]; // the way in, new every time (reel_plan.ways)
   const labelSize = fitSize(s.label, SAFE.w, 62, 0.47);
   return (
     <AbsoluteFill style={{transform: `translate(${x}px, ${y}px)`}}>
       <div style={{position: 'absolute', left: 0, width: 980, top: cardTop, display: 'flex', justifyContent: 'center',
-        transform: `translateX(${(1 - cardIn) * 700}px) translateY(${Math.sin(f / 20) * 6}px)`}}>
+        transform: `translateX(${(1 - cardIn) * ex}px) translateY(${(1 - cardIn) * ey + Math.sin(f / 20) * 6}px)`}}>
         <HoloCard img={s.card.img} name={s.card.name} h={h} color={tone} ry={-8 + Math.sin(f / 22) * 3} rz={s.id.length % 2 ? 3 : -3} glow={150} move="flip" />
       </div>
       {s.kicker && <div style={{position: 'absolute', left: SAFE.x - 6, top: 400, zIndex: 10, transform: 'rotate(-7deg)', transformOrigin: '0 50%'}}>

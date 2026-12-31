@@ -112,7 +112,7 @@ if (game === 'Yu-Gi-Oh!' && process.env.TOMB !== '0') {
     const loud = finalize(raw, out);
     console.log(`Tomb look: loudness ${loud.lufs} LUFS, true peak ${loud.truePeak} dBTP`);
     fs.mkdirSync(path.dirname(card3dFile), {recursive: true});
-    fs.writeFileSync(card3dFile, JSON.stringify({ok: true, why: '', look: 'tomb'}));
+    fs.writeFileSync(card3dFile, JSON.stringify({ok: true, why: '', look: 'tomb', lines: fs.readFileSync(path.join(ROOT, 'tomb/lines_from.txt'), 'utf8')}));
     usedVoice = 'am_michael'; tomb = true;
   } catch (e) { console.error('TOMB LOOK FAILED, old look instead:', e.message.split('\n')[0]); }
 }
@@ -128,7 +128,7 @@ if (game === 'One Piece' && (process.env.SEAMAP || (SEA_MAP ? '1' : '0')) === '1
     const loud = finalize(raw, out);
     console.log(`Sea Map look: loudness ${loud.lufs} LUFS, true peak ${loud.truePeak} dBTP`);
     fs.mkdirSync(path.dirname(card3dFile), {recursive: true});
-    fs.writeFileSync(card3dFile, JSON.stringify({ok: true, why: '', look: 'seamap'}));
+    fs.writeFileSync(card3dFile, JSON.stringify({ok: true, why: '', look: 'seamap', lines: fs.readFileSync(path.join(ROOT, 'seamap/lines_from.txt'), 'utf8')}));
     usedVoice = 'am_puck'; seamap = true;
   } catch (e) { console.error('SEA MAP LOOK FAILED, old look instead:', e.message.split('\n')[0]); }
 }

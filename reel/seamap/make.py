@@ -6,6 +6,7 @@ HERE=os.path.dirname(os.path.abspath(__file__));src,out=map(os.path.abspath,sys.
 T0=time.time();log=lambda *a:print('[sea map %3d s]'%(time.time()-T0),*a,flush=True)
 run=lambda *a,**k:subprocess.run(list(a),check=True,**k)
 LINUX=sys.platform=='linux'
+SPOKEN_MAX=36   # seconds of speech, all lines together
 try:import PIL  # noqa
 except ImportError:run(sys.executable,'-m','pip','install','--quiet','pillow')
 from PIL import Image
@@ -31,13 +32,23 @@ for way,rows in(('up',up),('down',dn)):
         nm,_,ed=c['name'].partition(' · ');tags=[x for x in re.findall(r'\(([^)]*)\)',nm) if not x.isdigit()]     # "(027)" is only the card number; a cut-off "(..." is dropped
         nm=re.sub(r'\s+-\s+[A-Z]+\d*-\d+\s*$','',re.sub(r'\s*\([^)]*\)?','',nm)).strip()
         cards.append(dict(dir=way,name=nm,rar=' · '.join(tags),ed=ed,number=c.get('number') or '',before=c['before'],now=c['now'],pct=c['percent'],pid=c['pid'],img=f))
+sys.path.insert(0,os.path.join(HERE,'..','..','weekly'));import reel_plan
+cards=reel_plan.moves(cards,reel_plan.ny_today(),'op',('stand','spin','swing','drop','unroll'))   # order, way in and reveal: new every day
 json.dump(dict(cards=cards,then=d['then'],now=d['now']),open('src/data.json','w'),indent=1,ensure_ascii=False)
 log(len(cards),'card pictures')
-sys.path.insert(0,os.path.join(HERE,'..','..','weekly'));import card3d
+import card3d
 done,failed=card3d.upscale_files(os.path.join(HERE,'public'),[c['img'] for c in cards],timeout=300);log('upscaled',done,failed)
 small=[c['name'] for c in cards if Image.open('public/'+c['img']).width<600]
 if small:log('small pictures:',small)
-run(sys.executable,'lines.py');run(sys.executable,'say.py');log('voice made')
+run(sys.executable,'lines.py');run(sys.executable,'say.py')
+spoken=lambda:sum(x['dur'] for x in json.load(open('src/vo.json'))['map'])
+if open('lines_from.txt').read()=='plan' and spoken()>SPOKEN_MAX:                 # longer = drawn longer, and GitHub stops the job at 60 min
+    log('planned lines long:',round(spoken(),1),'s, said a little tighter');run(sys.executable,'say.py',env=dict(os.environ,TIGHT='1'))
+    if spoken()>SPOKEN_MAX:
+        log('still too long:',round(spoken(),1),'s, own wording instead')
+        for f in('lines.py','say.py'):run(sys.executable,f,env=dict(os.environ,REEL_PLAN='0'))
+log('voice made,',open('lines_from.txt').read(),'lines,',round(spoken(),1),'s')
+if os.environ.get('VOICE_ONLY')=='1':sys.exit(0)
 if npm and npm.wait():sys.exit('video tools did not install')
 cpu=os.cpu_count() or 2
 run('npx','remotion','render','src/index.ts','map',out,'--gl='+('swangle' if LINUX or os.environ.get('SOFT') else 'angle'),'--crf=14','--audio-bitrate=320k','--concurrency=%d'%(cpu if LINUX else 8),'--log=error','--timeout=120000')

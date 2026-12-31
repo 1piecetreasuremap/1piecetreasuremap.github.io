@@ -6,7 +6,7 @@
    list (first = the real name, the rest = accepted whisper spellings of the same sound) must be heard. If a name is
    missing from the full transcript, that line alone is cut from the video and transcribed again. The whole
    transcript is compared word by word with the script ("show" text) and every difference is printed.
-3. Texts: no questions or calls to action in the voice lines, on-screen text or the .txt caption; caption <= 2200,
+3. Texts: no calls to action (questions are fine since 2026-12-31) in the voice lines, on-screen text or the .txt caption; caption <= 2200,
    YouTube title <= 100 (aim 60).
 4. Master: 1080x1920, 30 fps, H.264, AAC 48 kHz, 30-45 s, about -14 LUFS, true peak <= -1 dBTP.
 Also writes out/<stem>-sheet.jpg (contact sheet, 1 frame every 2 s) to look at before handing over.
@@ -124,7 +124,7 @@ else:
     print("voice: none (text-only reel)")
 
 # 3. texts
-BANNED = r"\?|\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b|\bclick\b"
+BANNED = r"\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b|\bclick\b"
 screen = json.dumps({k: v for k, v in ep.items() if k not in ("voice", "export", "data", "sfx")}, ensure_ascii=False)
 voice_txt = "" if TEXT_ONLY else " ".join(v["say"] + " " + v.get("show", "") for v in ep["voice"])
 txt_path = os.path.join(ROOT, "out", ep["export"]["stem"] + ".txt")
@@ -134,7 +134,7 @@ caption = txt.split("\n", 2)[2].strip() if txt.count("\n") >= 2 else ""
 for where, t in (("voice", voice_txt), ("screen", screen), ("caption", txt)):
     m = re.search(BANNED, t, re.I)
     if m:
-        bad.append(f"question or call to action in {where}: {m.group(0)!r}")
+        bad.append(f"call to action in {where}: {m.group(0)!r}")
 if not txt.startswith("YouTube title: "):
     bad.append(".txt must start with 'YouTube title: '")
 if len(caption) > 2200: bad.append("caption over 2200")

@@ -50,6 +50,10 @@ def problems(now):
     y = reel.get("ygo", {})
     if landed_today and after >= 150 and y.get("made") == today and y.get("posted") != today:
         found.append(("ygo-reel", "the Yu-Gi-Oh! Market Watch reel hasn't posted today"))
+    for name, part in (("One Piece", reel), ("Yu-Gi-Oh!", y)):  # the plan reaches the reel machine since 2027-01-01 (weekly/reel_plan.py)
+        if today >= "2027-01-01" and (part.get("card3d") or {}).get("day") == today and part["card3d"].get("lines", "own") == "own":
+            found.append(("reel-plan-%s-%s" % ("op" if name == "One Piece" else "ygo", today),
+                          "today's %s Market Watch reel was made without the Daily Planner's lines (spare wording used)" % name))
     if (y.get("card3d") or {}).get("day") == today and y["card3d"].get("look") == "old":  # Tomb look since 2026-12-24
         found.append(("ygo-tomb", "the Yu-Gi-Oh! Market Watch reel went out in the old look, the Tomb look failed"))
     if (reel.get("card3d") or {}).get("day") == today and reel["card3d"].get("look") == "old":  # Sea Map look since 2026-12-24

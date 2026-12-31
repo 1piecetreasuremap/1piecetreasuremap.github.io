@@ -63,6 +63,7 @@ for page in range(30):
     if not batch:
         break
     for d in batch:
+        d["deckNum"] = d.get("deckNum") or d.get("pretty_url")  # the site stopped sending deckNum (seen 2026-12-31): the page address is just as unique
         if d["deckNum"] not in seen:
             seen.add(d["deckNum"]); decks.append(d)
     if sum(1 for d in batch if age(d.get("submit_date")) > 27) >= len(batch) - 2:
@@ -183,6 +184,10 @@ for _k in ("say", "screen", "caption"):   # the YGO window is 2 weeks, not "this
     # compared with the 2 weeks before, never "last week" (owner: "Fix both", 2026-12-22)
     hook[_k] = hook[_k].replace("last week's", "the old").replace("Last week's", "The old").replace("LAST WEEK'S", "THE OLD").replace("in one week", "in two weeks")
     assert not re.search(r"(?i)last week|one week|this week", hook[_k]), "the YGO reel covers 2 weeks: " + hook[_k]
+import reel_plan  # the Daily Planner's opening for today (2026-12-31); none = the hook above
+_p = reel_plan.reel("top10-ygo", END.isoformat())
+if _p:
+    hook = dict(hook, id="plan", say=_p["say"], screen=_p["screen"].upper())
 rng = random.Random(f"{END}-ygo")
 
 # ---------- 5. voice lines (varied wording every week) ----------
@@ -288,8 +293,8 @@ tiktok = (f"{cap_hook}\n\nTop {N} Yu-Gi-Oh! decks, {span}, by top 8 finishes:\n"
           + f"\n\nData: {E} tournaments, YGOPRODeck. {credit}\n#yugioh #ygo #yugiohtcg #tcg")
 # Only title + caption: queue_reel.py posts everything after the title line as the caption (X/TikTok are made by the bot).
 txt = f"YouTube title: {title}\n\n{ig}\n"
-# owner rules: no questions, no calls to action; lengths
-BANNED = r"\?|\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b"
+# owner rules: no calls to action; lengths (questions are fine since 2026-12-31)
+BANNED = r"\bcomment|\bfollow\b|\bsubscribe|\bsave this|link in bio|\bshare\b|\btag a\b|let me know|\bdrop a\b"
 xlen = xsize(x)
 problems = [p for p, bad in [("X over 280", xlen > 280), ("IG over 2200", len(ig) > 2200), ("TikTok over 2200", len(tiktok) > 2200),
                              ("YouTube title over 100", len(title) > 100),

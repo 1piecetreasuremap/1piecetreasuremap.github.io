@@ -1,5 +1,5 @@
 # lines.py: the spoken lines for any day's cards (src/data.json) -> lines.json. Wording turns with the date, so no two days in a row sound the same.
-# Real facts only: names, prices, percent. No questions, no calls to action. Hard names: say_extra.json, then ../../weekly/names.json.
+# Real facts only: names, prices, percent. No calls to action. Hard names: say_extra.json, then ../../weekly/names.json.
 import json,os,re
 from datetime import datetime
 HERE=os.path.dirname(os.path.abspath(__file__));os.chdir(HERE)
@@ -46,5 +46,20 @@ DN=[lambda c:pick(0,f"{say(c)}. {cap(b(c))}, down to {u(c)}.",f"{say(c)} falls f
     lambda c:f"{say(c)}, {pick(2,'buried at','down to','now only')} {u(c)}.",
     lambda c:pick(0,f"And {say(c)} goes back to sleep, at {u(c)}.",f"And {say(c)} turns to stone, at {u(c)}.",f"And {say(c)} stays buried, at {u(c)}.")]
 rows=[UP[i](c) for i,c in enumerate(up)]+[pick(0,"But not everything down here survives.","But some of them do not survive.","And then the walls turn red.","But the tomb takes some of them back.")]+[DN[i](c) for i,c in enumerate(dn)]
-json.dump({'tomb':[dict(v='am_michael',s=1.05,say=r,show=r) for r in rows]},open('lines.json','w'),indent=1,ensure_ascii=False)
+# the Daily Planner's lines for today, blanks filled with the real cards and prices (weekly/reel_plan.py, 2026-12-31); none = the rows above
+import sys;sys.path.insert(0,os.path.join(HERE,'..','..','weekly'));import reel_plan
+nums=lambda c:(usd(c['now']),usd(c['before']),usd(abs(c['now']-c['before'])),reel_plan.move(c['pct'],w))
+PLAN=reel_plan.reel('market-ygo')
+if PLAN:
+    a,turn,z=reel_plan.market_lines(PLAN,len(up),len(dn));f=lambda t,c:reel_plan.fill(t,say(c),*nums(c))
+    rows=[f(t,c) for t,c in zip(a,up)]+[turn]+[f(t,c) for t,c in zip(z,dn)]
+else:                                                   # mark where the name and the new price are said, so the card turns over right there
+    def mark(r,c):
+        for m,t in(('{p}',usd(c['now'])),('{p}',full(c['now'])),('{w}',say(c))):
+            k=r.lower().rfind(t.lower())
+            if k>=0 and m not in r:r=r[:k]+m+r[k:]
+        return r
+    rows=[mark(r,c) for r,c in zip(rows,up)]+[rows[len(up)]]+[mark(r,c) for r,c in zip(rows[len(up)+1:],dn)]
+open('lines_from.txt','w').write('plan' if PLAN else 'own')
+json.dump({'tomb':[dict(v='am_michael',s=1.05,say=r,show=re.sub(r'\{[wp]\}','',reel_plan.bare(r))) for r in rows]},open('lines.json','w'),indent=1,ensure_ascii=False)
 print('\n'.join(rows))

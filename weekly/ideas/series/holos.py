@@ -158,6 +158,12 @@ scenes, voice = [], []
 cards = [op(c["number"], c["pid"]) if G == "op" else ygo(c["name"]) for c in pick]
 hooks = json.load(open(os.path.join(ROOT, "data", "holos_hooks.json"), encoding="utf-8"))
 hk = hooks[a.hook % len(hooks)]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+import reel_plan  # the Daily Planner's opening for today (2026-12-31); none = the hook above
+_p = reel_plan.reel("holos-" + G, a.slot)
+if _p:
+    hk = dict(hk, say=_p["say"], big=_p["big"], outro=_p["outro"])
+WAYS = reel_plan.ways(a.slot, G, 5)  # how each card comes in, new every time
 fmt = lambda t: t.format(date=date_s.upper(), game=GAME_CAP, game_say=GAME_SAY)
 show_fmt = lambda t: t.format(date=date_s.upper(), game=GAME_CAP, game_say=GAME_CAP.replace(" TCG", ""))
 scenes.append({"id": "hook", "type": "hook", "bg": cards[-1]["img"], "color": "#ffd23f", "small": fmt(hk["small"]),
@@ -171,7 +177,7 @@ voice.append({"scene": "hook", "say": phon(fmt(hk["say"])), "show": show_fmt(hk[
 for i, (c, card) in enumerate(zip(pick, cards)):
     sid = f"c{i + 1}"
     col = COLORS.get((op_row(c["number"])[3] or ["Yellow"])[0], "#ffd23f") if G == "op" else ["#ffd23f", "#2a8cff", "#a04dff", "#ff3b3b", "#19d36b"][i]
-    scenes.append({"id": sid, "type": "card", "bg": card["img"], "color": col, "card": card,
+    scenes.append({"id": sid, "type": "card", "enter": WAYS[i % 5], "bg": card["img"], "color": col, "card": card,
                    "label": f"{short(c['name'])} · {c['number']}",
                    "chips": [{"t": (c["rarity"] + " · FULL HOLO") if G == "op" else CHIP.get(c["rarity"], c["rarity"].upper()), "c": "#ffd23f"},
                              {"t": c["set"], "c": "#fff"}],
@@ -180,6 +186,8 @@ for i, (c, card) in enumerate(zip(pick, cards)):
         line = (f"{say(c['name'])}, the {set_say(c['set'])} {RW[c['rarity']]}.", f"{short(c['name'])}, the {c['set']} {RW[c['rarity']]}.")
     else:
         line = (f"{c['name']}, the {RW[c['rarity']]}.", f"{c['name']}, the {RW[c['rarity']]}.")
+    if _p and _p.get("cards"):
+        line = tuple(_p["cards"][i].format(card=n, rarity=RW[c["rarity"]]) for n in ((say(c["name"]), short(c["name"])) if G == "op" else (c["name"], c["name"])))
     voice.append({"scene": sid, "say": line[0], "show": line[1], "cue": "name", "need": heard(c["name"])})
     voice.append({"scene": sid, "say": f"{say_price(c['price']).capitalize()}.", "show": f"${c['price']:.2f}.", "cue": "price"})
 scenes.append({"id": "recap", "type": "recap", "bg": cards[0]["img"], "color": "#ffd23f", "title": "5 HOLOS UNDER $5",
