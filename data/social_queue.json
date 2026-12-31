@@ -1883,14 +1883,26 @@
   "images": [
    "posts/20261231-085213-spoiler.jpg"
   ],
-  "caption": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nNerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "caption": "Brand new for Yu-Gi-Oh!: Nerikiri-kun ~The Taste of Winter \"Camellia\"~.\n\nNerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #yugiohcards #yugiohcommunity",
   "made": "20261231-085213",
   "ig": false,
   "fb": false,
   "th": false,
-  "kit": false,
+  "kit": true,
   "tries": 0,
-  "checked": true
+  "checked": true,
+  "as_made": "\ud83d\udc40 New Yu-Gi-Oh! OCG card revealed!\nNerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #ygo #tcg",
+  "trend_tags": [
+   "yugioh",
+   "yugiohtcg",
+   "yugiohocg",
+   "yugiohcards",
+   "yugiohcommunity"
+  ],
+  "th_text": "Hot off the reveal stream, Nerikiri-kun ~The Taste of Winter \"Camellia\"~ \ud83d\udd25\n\nNerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh",
+  "x_text": "Peek inside Pride and Soul: Nerikiri-kun ~The Taste of Winter \"Camellia\"~.\n\nNerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohocg",
+  "tt_text": "Spotted for Pride and Soul, Nerikiri-kun ~The Taste of Winter \"Camellia\"~ \ud83d\udc40\n\nNerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg #yugiohcards #yugiohcommunity",
+  "yp_text": "Mark the calendar, January 23, 2027 brings Nerikiri-kun ~The Taste of Winter \"Camellia\"~.\n\nNerikiri-kun ~The Taste of Winter \"Camellia\"~ (PASO-JP025)\n\n\ud83d\udce6 Pride and Soul\n\ud83d\udcc5 Release: January 23, 2027\n\n#yugioh #yugiohtcg #yugiohocg"
  },
  {
   "id": "20261231-085308-tracker",
