@@ -42,6 +42,8 @@ def _stamp(**new):
 
 LATE = 25  # minutes without a new run = the clock (every 10 min) missed it at least twice
 EVERY_10 = ("bot.yml", "poster_helper.yml")
+# These follow every Poster run by themselves, but GitHub doesn't let them follow one that the Investigator started (tested 2026-12-31)
+FOLLOW = {"card-watch.yml": {}, "weekly-build.yml": {"dry_run": "false", "follow": "true"}}
 
 
 def _github(path, body=None):
@@ -86,6 +88,13 @@ def start_missed(late=LATE):
         except Exception as error:
             failed.append(workflow)
             print("Investigator: couldn't check or start %s: %s" % (workflow, type(error).__name__))
+    for workflow, inputs in FOLLOW.items() if "bot.yml" in started else ():
+        try:
+            _github(workflow + "/dispatches", {"ref": "main", "inputs": inputs})
+            started.append(workflow)
+        except Exception as error:
+            failed.append(workflow)
+            print("Investigator: couldn't start %s: %s" % (workflow, type(error).__name__))
     print("Investigator: started %s." % (", ".join(started) or "nothing, no job was missed"))
     was = _stamp().get("start_failed", {})
     _stamp(start_failed={w: was.get(w, 0) + 1 for w in failed})

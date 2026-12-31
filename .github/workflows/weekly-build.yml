@@ -20,6 +20,10 @@ on:
       only:
         description: "Only these slots (e.g. ygo-starter,top10); empty = all missing"
         required: false
+      follow:
+        description: "Used by the Investigator: only look if a build is due, like after a normal bot run"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -49,7 +53,7 @@ jobs:
         id: due
         env:
           GH_TOKEN: ${{ github.token }}
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && !inputs.follow && '1' || '0' }}
         run: echo "go=$(python3 weekly/run.py due)" >> "$GITHUB_OUTPUT"
       - name: Which slots are empty
         id: plan
