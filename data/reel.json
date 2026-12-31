@@ -141,7 +141,8 @@
   "market-watch-ygo-2026-12-29.mp4",
   "market-watch-2026-12-30.mp4",
   "market-watch-ygo-2026-12-30.mp4",
-  "market-watch-2026-12-31.mp4"
+  "market-watch-2026-12-31.mp4",
+  "market-watch-ygo-2026-12-31.mp4"
  ],
  "posted": "2026-12-31",
  "ygo": {
@@ -229,23 +230,23 @@
    ]
   },
   "done": {
-   "ig": "2026-12-30",
+   "ig": "2026-12-31",
    "th": "2026-12-30",
    "kit": "2026-12-30"
   },
   "posted": "2026-12-30",
   "youtube": {
-   "day": "2026-12-30",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-30.mp4",
-   "title": "Yu-Gi-Oh! Price Jump of $1.67 Overnight 🚀 #yugioh #shorts",
-   "caption": "💹 Yu-Gi-Oh! Market Watch · Dec 30\n\nWallets with Number 83: Galaxy Queen inside grew $1.67 heavier.\n\nWinners:\n🟢 Number 83: Galaxy Queen · 1st Edition (SP13-EN028): $1.67 → $3.34 (+100%)\n🟢 Gate Guardian (DLG1-EN024): $1.27 → $2.47 (+94%)\n🟢 Dark Nephthys · 1st Edition (PTDN-EN018): $20.07 → $29.98 (+49%)\n🟢 Suijin (MRD-EN027): $7.74 → $11.00 (+42%)\n\nLosers:\n🔴 Change of Heart · 1st Edition (MRD-060): $174.63 → $87.04 (-50%)\n🔴 Fusion Sword Murasame Blade · 1st Edition (BP03-EN143): $3.01 → $1.75 (-42%)\n🔴 Nitro Warrior · 1st Edition (TDGS-EN039): $75.47 → $45.67 (-39%)\n🔴 Bystial Magnamhut · 1st Edition (MP23-EN157): $2.23 → $1.46 (-35%)\n\nNumbers: TCGplayer market price. Not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
+   "day": "2026-12-31",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-31.mp4",
+   "title": "Wake Up, Yu-Gi-Oh! Fans: $2.59 Jump Overnight 😮 #yugioh #shorts",
+   "caption": "🧾 Yu-Gi-Oh! Market Watch · Dec 31\n\nBoth sides of the duel moved: Ancient Rules gained $2.59, Earthbound Linewalker lost $1.78.\n\nDown since yesterday:\n🔴 Earthbound Linewalker · 1st Edition (ABPF-EN088): $4.88 → $3.10 (-36%)\n🔴 Time Machine · 1st Edition (CSOC-EN091): $16.99 → $11.00 (-35%)\n🔴 Fires of Doomsday (DL15-EN014): $4.00 → $2.68 (-33%)\n🔴 Gordian Slicer · 1st Edition (MAMS-EN108): $4.50 → $3.07 (-32%)\n\nUp since yesterday:\n🟢 Ancient Rules (DL13-EN016): $1.12 → $3.71 (+231%)\n🟢 Howling Insect (DL13-EN007): $2.18 → $4.90 (+125%)\n🟢 Heat Wave · 1st Edition (SS03-ENA23): $1.42 → $2.94 (+107%)\n🟢 Maiden of the Aqua (DB2-EN211): $1.11 → $2.10 (+89%)\n\nPrices from TCGplayer. Just a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
    "ok": true,
    "why": "",
    "look": "tomb",
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "check": "ok"
   },
   "voices": {
@@ -257,7 +258,8 @@
    "2026-12-27": "am_michael",
    "2026-12-28": "am_michael",
    "2026-12-29": "am_michael",
-   "2026-12-30": "am_michael"
+   "2026-12-30": "am_michael",
+   "2026-12-31": "am_michael"
   },
   "held": {
    "day": "2026-12-24",
