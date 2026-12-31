@@ -450,6 +450,8 @@ def _more(now, today, hm, reels, tt_start):
         woke, checked = None, None
     if woke and (now - woke).total_seconds() >= 60 * 60 and (checked is None or checked < woke):
         found.append(("cloud-watchman", "the Investigator woke the Watchman for a problem over an hour ago and it hasn't checked yet"))
+    if boss.get("name") == "team-boss" and boss.get("research_error"):
+        found.append(("research-channel", "#research can't read the owner's taps: %s" % str(boss["research_error"])[:120]))
     if boss.get("name") == "team-boss" and boss.get("watchman_error"):
         found.append(("cloud-watchman-notes", "the Publish boss can't pass the Watchman's notes to Discord: %s" % str(boss["watchman_error"])[:120]))
     # 3c6. Same post live twice (2026-12-22: the Raise Moon card went out at 9:09 and 9:12 AM and nobody was told).
