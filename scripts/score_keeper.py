@@ -97,7 +97,8 @@ def _instagram(since):
         v = _metrics(m.get("insights", {}))
         if v:
             out.append({"on": "Instagram", "id": m["id"], "reel": m.get("media_product_type") == "REELS", "at": _when(m["timestamp"]),
-                        "text": m.get("caption") or "", "views": v.get("views", 0), "reach": v.get("reach", 0)})
+                        "text": m.get("caption") or "", "views": v.get("views", 0), "reach": v.get("reach", 0),
+                        "saved": v.get("saved", 0), "shares": v.get("shares", 0)})
 
     def skip(p):
         try:
@@ -262,11 +263,33 @@ def boss_note(s, now):
     return " ".join(out)[:1100]
 
 
+def numbers(posts, s, now):
+    """Every post of the last DAYS days for the Results Analyst's nightly study (private helper, never this repo or print())."""
+    rows = [{k: v for k, v in {"on": p["on"], "kind": p["kind"], "reel": p["reel"], "at": p["at"].astimezone(NY).strftime("%Y-%m-%d %H:%M"),
+             "title": re.sub(r"\s+", " ", p["text"].strip().split("\n")[0])[:110], "views": p["views"], "reach": p.get("reach"), "skip": round(p["skip"], 1) if p.get("skip") else None,
+             "saved": p.get("saved"), "shares": p.get("shares"), "made": p.get("made")}.items() if v is not None} for p in sorted(posts, key=lambda p: p["at"], reverse=True)]
+    by = defaultdict(list)
+    for p in s["old"]:
+        by["%s %s%s" % (p["on"], p["kind"], "" if p["reel"] else " (picture/text)")].append(p)
+    typical = {k: {"posts": len(v), "views": int(statistics.median(p["views"] for p in v)),
+                   **({"skip": round(statistics.median(x), 1)} if (x := [p["skip"] for p in v if p.get("skip")]) else {})} for k, v in by.items() if len(v) >= LEAST}
+    return {"posts": rows, "typical": typical, "tests": [list(t) for t in s["tests"]]}
+
+
+def tell_analyst(tonight, body, ok):
+    import bug_list
+    return _signed(bug_list, 40, op="study-numbers", night=tonight, ok=ok, **body)
+
+
 def tell_bosses(text):
-    import bug_list  # same signed way in: the Discord key itself is never sent
+    import bug_list
+    _signed(bug_list, 10, op="score-note", text=text)
+
+
+def _signed(bug_list, wait, **body):  # same signed way in: the Discord key itself is never sent
     token, now = _env("DISCORD_TOKEN"), str(int(time.time()))
     sign = hmac.new(token.encode(), ("bugs:" + now).encode(), hashlib.sha256).hexdigest()
-    bug_list._call("bot.%s.%s" % (now, sign), op="score-note", text=text)
+    return bug_list._call("bot.%s.%s" % (now, sign), wait, **body)
 
 
 def night(now_ny):
@@ -300,7 +323,15 @@ def run():
     except Exception as error:
         new["bosses"] = state.get("bosses", "")
         print("Results Analyst: the bosses were not told (%s)" % type(error).__name__)
+    try:  # the Results Analyst (cloud, 9:30 PM) studies these and writes the one report in #research (owner, 2026-12-31)
+        tell_analyst(tonight, numbers(posts, s, now), ok)
+        new["study"] = tonight
+    except Exception as error:
+        new["study"] = state.get("study", "")
+        print("Results Analyst: the numbers did not reach the lesson book (%s)" % type(error).__name__)
     _save(new)  # saved before the message: a lost save can never send the report twice
+    if new["study"] == tonight:
+        return print("Results Analyst: numbers handed over.")
     bot.call("POST", "/channels/%s/messages" % bot.TALK, {"content": report(s, now, ok)[:1900], "allowed_mentions": {"parse": []}})
     print("Results Analyst: report sent.")
 

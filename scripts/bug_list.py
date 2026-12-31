@@ -60,6 +60,11 @@ def _git(*a):
 
 
 def start():
+    return claim("bug list claim", "data/bug_claim.json", lambda word: "ready, %d bugs in the list" % len(_call(word, op="bugs")["bugs"]))
+
+
+def claim(note, file, hello):
+    """Prove we are ours: a fingerprint of a random word, saved in this repo (scripts/study_book.py uses it too)."""
     word = secrets.token_hex(32)
     with open(os.open(WORD, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as h:
         h.write(word)
@@ -69,8 +74,8 @@ def start():
         _git("checkout", "-q", "-B", "main", "origin/main")
         with open(CLAIM, "w") as h:
             json.dump({"claim": hashlib.sha256(word.encode()).hexdigest()}, h)
-        _git("add", "data/bug_claim.json")
-        _git(*who, "commit", "-q", "-m", "bug list claim")
+        _git("add", file)
+        _git(*who, "commit", "-q", "-m", note)
         if _git("push", "-q", "origin", "HEAD:main").returncode == 0:
             break
         time.sleep(3)
@@ -78,11 +83,11 @@ def start():
         raise SystemExit("could not save the claim on GitHub")
     for n in range(6):
         try:
-            print("ready, %d bugs in the list" % len(_call(word, op="bugs")["bugs"]))
+            print(hello(word))
             return
         except (urllib.error.URLError, RuntimeError):
             time.sleep(10)
-    raise SystemExit("the bug list did not let us in")
+    raise SystemExit("the private helper did not let us in")
 
 
 def main(a):
