@@ -332,7 +332,7 @@ def run():
     _save(new)  # saved before the message: a lost save can never send the report twice
     if new["study"] == tonight:
         return print("Results Analyst: numbers handed over.")
-    bot.call("POST", "/channels/%s/messages" % bot.TALK, {"content": report(s, now, ok)[:1900], "allowed_mentions": {"parse": []}})
+    bot.call("POST", "/channels/%s/messages" % bot.RESEARCH, {"content": report(s, now, ok)[:1900], "allowed_mentions": {"parse": []}})
     print("Results Analyst: report sent.")
 
 

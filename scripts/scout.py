@@ -306,7 +306,7 @@ IDEAS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "weekly",
 
 
 def weekly_note(now_ny):
-    """Thursdays from 9 AM New York: the cloud scout's "## Top 3 ideas" go to #post-kit once (owner decides)."""
+    """Thursdays from 9 AM New York: the cloud scout's "## Top 3 ideas" go to #research once (owner decides)."""
     if now_ny.weekday() != 3 or now_ny.hour < 9:
         return
     feed = _read(FEED, {})

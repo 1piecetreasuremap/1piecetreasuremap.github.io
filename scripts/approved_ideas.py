@@ -227,7 +227,7 @@ def post():
         return
     import bot
     import social
-    kit = bot.TALK  # answers and samples = talk, not post-kit
+    kit = bot.PREP  # answers and samples come from the Prep Boss (owner, 2027-01-01)
     for x in todo:
         iid = x["id"]
         if x.get("answer"):
@@ -255,4 +255,4 @@ def post():
                                               {"type": 2, "style": 2, "label": "Not this one", "custom_id": "ideano:" + iid}]}]
         if _save(seen, "Idea sample shown"):
             bot.send_files(kit, [path], text[:1900], buttons)
-            print("Idea sample shown in #social-agent.")
+            print("Idea sample shown in #prep.")

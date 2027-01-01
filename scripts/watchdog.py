@@ -489,9 +489,9 @@ def _more(now, today, hm, reels, tt_start):
             found.append(("gear-captain", "Gear Captain's weekly Workshop report in #gear-captain is late (Cloudflare team-boss)"))
         elif boss.get("gear_error"):
             found.append(("gear-captain-error", "Gear Captain hit a problem: %s" % str(boss["gear_error"])[:120]))
-    # 3c5d. The owner's answer to the 8:30 PM daily question, typed in #social-agent, must be saved (owner, 2026-12-25: "Yes, build it")
+    # 3c5d. The owner's answer to the 8:30 PM daily question, typed in #publish, must be saved (owner, 2026-12-25: "Yes, build it")
     if boss.get("name") == "team-boss" and boss.get("daily_answer_missed"):
-        found.append(("daily-answer", "your answer to the daily question in #social-agent wasn't saved (Cloudflare team-boss)"))
+        found.append(("daily-answer", "your answer to the daily question in #publish wasn't saved (Cloudflare team-boss)"))
     # 3c5c. The cloud Watchman (Mac off). Since 2026-12-30 (stage 5) it has no timer: the Investigator wakes it only when it
     # finds a problem (data/wake_watchman.json, a push wakes the cloud task). Woken but no check within an hour = say so.
     wm_last, wake = str(_read("watchman.json").get("last_run", "")), str(_read("wake_watchman.json").get("wake", ""))
