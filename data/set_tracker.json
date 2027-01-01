@@ -569,6 +569,12 @@
    "stats": "ATK 2800  /  DEF 0",
    "text": "FLIP: You can destroy all Defense Position monsters your opponent controls.\nAll monsters your opponent controls must attack, if able. The first time each Flip monster you control would be destroyed by battle each turn, it is not destroyed. If this card is sent to the GY: You can Tribute 1 Flip monster from your hand or field, and if you do, Special Summon this card in face-up Attack Position or face-down Defense Position. You can only use this effect of \"Nerikiri-kun ~The Taste of Winter \"Camellia\"~\" once per turn.",
    "img": "https://img.yugipedia.com/a/a8/NerikirikunTheTasteofWinterCamellia-PASO-JP-OP.png"
+  },
+  "PASO|Hifumi Norito": {
+   "line": "Field Spell Card",
+   "stats": "",
+   "text": "(1) Once per turn, this card on the field cannot be destroyed by card effects.\n(2) Each player can, once per turn, at the start of their Main Phase 1 or 2, declare 1 card name and activate this effect; roll a six-sided die 3 times, and apply the following effect based on the combination of results.\n● 1, 2, and 3: That player's LP are halved.\n● 4, 5, and 6: That player's LP are doubled.\n● All the same: That player draws 3 cards. If all are 1, they draw 5 cards instead.\n● Two the same: That player adds 1 of the declared card from their Deck to their hand.\n● Anything else: It becomes the End Phase of this turn.",
+   "img": "https://cdn.ygorganization.com/2026/12/PASO_JP070.png"
   }
  },
  "sets": {
@@ -729,7 +735,7 @@
     "PASO-JP067": "",
     "PASO-JP068": "Chaos Ultima Slash",
     "PASO-JP069": "Burn Stream of Destruction",
-    "PASO-JP070": "",
+    "PASO-JP070": "Hifumi Norito",
     "PASO-JP071": "Pandemic Infection",
     "PASO-JP072": "",
     "PASO-JP073": "",
@@ -743,9 +749,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP070"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -823,6 +827,7 @@
     "PASO-JP066",
     "PASO-JP068",
     "PASO-JP069",
+    "PASO-JP070",
     "PASO-JP071",
     "PASO-JP074",
     "PASO-JP075",
@@ -830,7 +835,7 @@
     "PASO-JP077",
     "PASO-JP080"
    ],
-   "posted": "2026-12-31T08:56:13+00:00"
+   "posted": "2027-01-01T04:45:44+00:00"
   }
  },
  "texts": {
@@ -945,14 +950,7 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {
-  "PASO": {
-   "at": "2027-01-01T04:13:02+00:00",
-   "numbers": [
-    "PASO-JP070"
-   ]
-  }
- },
+ "follow": {},
  "codes": {
   "Arcana Force VIII - The Strength": {
    "asked": "2026-12-31"
@@ -982,5 +980,134 @@
    "set": "Yu-Gi-Oh! Tag Force GX promotional cards"
   }
  },
- "waiting_since": "2027-01-01T03:56:15+00:00"
+ "own": {
+  "PASO-JP070": {
+   "line": "Field Spell Card",
+   "stats": "",
+   "text": "(1) Once per turn, this card on the field cannot be destroyed by card effects.\n(2) Each player can, once per turn, at the start of their Main Phase 1 or 2, declare 1 card name and activate this effect; roll a six-sided die 3 times, and apply the following effect based on the combination of results.\n● 1, 2, and 3: That player's LP are halved.\n● 4, 5, and 6: That player's LP are doubled.\n● All the same: That player draws 3 cards. If all are 1, they draw 5 cards instead.\n● Two the same: That player adds 1 of the declared card from their Deck to their hand.\n● Anything else: It becomes the End Phase of this turn.",
+   "name": "Hifumi Norito",
+   "day": "2026-12-31",
+   "img": "https://cdn.ygorganization.com/2026/12/PASO_JP070.png"
+  },
+  "PASO-JP025": {
+   "line": "Level 7 · Wind · Plant/Flip/Effect",
+   "stats": "ATK 2800  /  DEF 0",
+   "text": "You can only use the (3) effect of \"Nerikiri-kun The Taste of Winter \"Camellia\"\" once per turn.\n(1) If this card is flipped face-up: You can destroy all Defense Position monsters your opponent controls.\n(2) While this card is in the Monster Zone, monsters your opponent controls that can attack must attack, also each Flip monster you control can only be destroyed by battle once per turn.\n(3) If this card is sent to the GY: You can Tribute 1 Flip monster from your hand or field, and if you do, Special Summon this card in face-up Attack Position or face-down Defense Position.",
+   "name": "Nerikiri-kun The Taste of Winter \"Camellia\"",
+   "day": "2026-12-31",
+   "img": "https://cdn.ygorganization.com/2026/12/PASO_JP025.png"
+  },
+  "PASO-JP080": {
+   "line": "Counter Trap Card",
+   "stats": "",
+   "text": "During your opponent's Main or Battle Phase, when your opponent activates a Spell/Trap Card, or monster effect, that includes an effect that Special Summons a monster(s): Negate the activation, then if you control a Normal Summoned/Set monster or your opponent did not Normal Summon/Set a monster this turn, you can apply this effect.\n● Banish all Special Summoned monsters your opponent controls, also your opponent can conduct 2 Normal Summons/Sets this turn, not just 1.\nYou can only activate 1 \"Evil-Vanquishing Spiritualism\" per turn.",
+   "name": "Evil-Vanquishing Spiritualism",
+   "day": "2026-12-31",
+   "img": "https://cdn.ygorganization.com/2026/12/PASO_JP080.png"
+  },
+  "PASO-JP048": {
+   "line": "Link-2 · DARK · Insect / Link / Effect",
+   "stats": "ATK 1600",
+   "text": "2 monsters, including an Insect monster\nIf this card is Link Summoned: You can send the top 3 cards of your Deck to the GY, then if any monsters were sent to the GY by this effect, you can Special Summon 1 Insect Link Monster from your Extra Deck with Link Rating less than or equal to the number of different original Attributes among the sent monsters, also you cannot Special Summon for the rest of this turn, except Insect monsters. You can only use this effect of \"Coccinellouis Bugatelle\" once per turn. This Link Summoned card gains 300 ATK for each different Attribute among the Insect monsters in your GY.",
+   "name": "Coccinellouis Bugatelle",
+   "day": "2026-12-31",
+   "img": "https://cdn.ygorganization.com/2026/12/PASO_JP048.png"
+  },
+  "PASO-JP023": {
+   "line": "Level 6 · DARK · Zombie / Effect",
+   "stats": "ATK 2000  /  DEF 0",
+   "text": "You cannot Special Summon, except Zombie monsters. You can only use each of the following effects of \"Feichang the Spiridao\" once per turn. During your Main Phase: You can banish 1 Zombie monster from your hand or Deck. If this card is banished, except from the Deck: You can target 1 Zombie monster in your GY, except \"Feichang the Spiridao\"; Special Summon both it and this card.",
+   "name": "Feichang the Spiridao",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/5/50/FeichangtheSpiridao-PASO-JP-OP.png"
+  },
+  "PASO-JP026": {
+   "line": "Level 5 · WIND · Dragon / Effect",
+   "stats": "ATK 1500  /  DEF 1200",
+   "text": "If this card is in your hand: You can Special Summon this card to your Main Monster Zone whose adjacent ones are both occupied, but its ATK/DEF become 0. If this card is in your GY: You can Special Summon this card to your Main Monster Zone whose adjacent ones are both occupied, and if you do, its ATK/DEF become 3000. You can only use each effect of \"Hydra-Headed Behemoth\" once per Duel.",
+   "name": "Hydra-Headed Behemoth",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/a/a3/HydraHeadedBehemoth-PASO-JP-OP.png"
+  },
+  "PASO-JP028": {
+   "line": "Level 12 · EARTH · Insect / Ritual / Effect",
+   "stats": "ATK 4200  /  DEF 2200",
+   "text": "You can Ritual Summon this card with \"Reindsurm Conquest\". If this card is Ritual Summoned: You can shuffle up to 2 cards from your opponent's field and/or GY into the Deck, also if either of them was a Dragon monster, your opponent cannot activate Dragon monsters' effects for the rest of this turn. If this Ritual Summoned card is sent to the GY: You can shuffle this card into the Deck, and if you do, Special Summon 1 Level 8 or lower \"Reindsurm\" Ritual Monster from your hand or Deck (this is treated as a Ritual Summon). You can only use each effect of \"Reindsurm Garolzakia\" once per turn.",
+   "name": "Reindsurm Garolzakia",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/e/ef/ReindsurmGarolzakia-PASO-JP-OP.png"
+  },
+  "PASO-JP033": {
+   "line": "Level 8 · FIRE · Illusion / Fusion / Effect",
+   "stats": "ATK 2500  /  DEF 2100",
+   "text": "1 \"Winter Raven\" monster + 1 Spellcaster or Illusion monster\nMust be either Fusion Summoned, or Special Summoned (from your Extra Deck) by banishing the above cards from your field and/or GY. You can only Special Summon \"Diabellstar Saule of the Winter Raven's Forest\" once per turn this way, no matter which method you use. If this card is Special Summoned: You can target 1 \"Winter Raven\" monster or 1 Level 7 or 8 monster in your GY; place it face-up in your Spell & Trap Zone as a Continuous Spell, then if you control a \"Sinful Spoils\" card, you can Special Summon the placed card.",
+   "name": "Diabellstar Saule of the Winter Raven's Forest",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/6/68/DiabellstarSauleoftheWinterRavensForest-PASO-JP-OP.png"
+  },
+  "PASO-JP034": {
+   "line": "Level 8 · DARK · Fusion / Fusion / Effect",
+   "stats": "ATK 2500  /  DEF 3200",
+   "text": "1 \"Zenet\" monster + 1 Normal Monster Card\nMust first be Special Summoned (from your Extra Deck) by sending the above cards you control to the GY. You can target 1 of your banished \"Zenet\" cards; add it to your hand. When your opponent activates a monster effect on the field (Quick Effect): You can Special Summon 1 non-Effect Fusion Monster from your Extra Deck with the same Attribute as that monster (it is treated as a Normal Monster Card), and if you do, return that opponent's monster to the hand. You can only use each effect of \"Tau-Zenet Adjat the Unleashed Divine Light Gear\" once per turn.",
+   "name": "Tau-Zenet Adjat the Unleashed Divine Light Gear",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/7/7d/TauZenetAdjattheUnleashedDivineLightGear-PASO-JP-OP.png"
+  },
+  "PASO-JP041": {
+   "line": "Rank 7 · LIGHT · Spellcaster / Xyz / Effect",
+   "stats": "ATK 2100  /  DEF 2100",
+   "text": "2+ Level 7 monsters\nAt the start of the Battle Phase: Attach 2 cards from your hand and/or the top of your Deck to this card, then you can detach these materials from it, then apply the appropriate effects, in sequence.\n● 2 Level 7 monsters: Double this card's ATK until the end of this turn.\n● 3 cards with the same name: Your opponent loses 3000 LP.\n● 5 \"Raise Moon\" cards with different names: Until the end of this turn, this card's ATK becomes 5000, also it can make up to 5 attacks during each Battle Phase.",
+   "name": "Cielo, the Night Sky of Raise Moon - Showdown!",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/c/cf/CielotheNightSkyofRaiseMoonShowdown-PASO-JP-OP.png"
+  },
+  "PASO-JP047": {
+   "line": "Link-3 · DARK · Psychic / Link / Effect",
+   "stats": "ATK 0",
+   "text": "2+ monsters, including a \"Trirealm Rift\" monster\nCannot be used as Link Material the turn it is Link Summoned. While you control another \"Trirealm Rift\" card, your opponent's monsters cannot target this card for attacks. During your Main Phase: You can Special Summon 1 of your face-down banished \"Trirealm Rift\" monsters. You can only use this effect of \"Gate of the Unraveled Trirealm Rift\" once per turn. While there are 40 or more face-down banished cards, \"Trirealm Rift\" monsters you control gain 3000 ATK.",
+   "name": "Gate of the Unraveled Trirealm Rift",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/f/f4/GateoftheUnraveledTrirealmRift-PASO-JP-OP.png"
+  },
+  "PASO-JP062": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "Special Summon 1 \"Winter Raven\" monster from your Deck or GY, also you cannot Special Summon from the Extra Deck for the rest of this turn after this card resolves, except Illusion monsters. You can banish this card from your GY, then target 1 \"Winter Raven\" monster you control; apply these effects until the end of your opponent's turn.\n● The first time it would be destroyed by battle each turn, it is not destroyed.\n● Your opponent cannot target it with card effects.\nYou can only use each effect of \"Poplar of the Winter Raven's Forest\" once per turn.",
+   "name": "Poplar of the Winter Raven's Forest",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/a/a3/PoplaroftheWinterRavensForest-PASO-JP-OP.png"
+  },
+  "PASO-JP063": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "Show 1 Normal Monster Card in your hand, Deck, face-up field, or GY, then return 1 \"Zenet\" card you control or 1 card your opponent controls to the hand/Extra Deck, then if you showed a card in your hand by this effect, you can return 1 card your opponent controls to the hand. You can banish this card from your GY; Special Summon 1 \"Zenet\" monster from your hand or GY. You can only use each effect of \"Zenet Swt Sth\" once per turn.",
+   "name": "Zenet Swt Sth",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/6/6b/ZenetSwtSth-PASO-JP-OP.png"
+  },
+  "PASO-JP064": {
+   "line": "Normal Spell Card",
+   "stats": "",
+   "text": "During the turn your opponent activated a monster effect: Activate 1 of these effects (but you can only use each of these effects of \"The Twinkling Lights of Raise Moon\" once per turn);\n● Draw 2 cards.\n● Target 1 card your opponent controls; place it on the bottom of the Deck, and if you do, draw 1 card. Your opponent cannot activate that card or its effects in response to this card's activation.\nYou cannot add cards from the Deck to the hand the Duel you activate this card, except by drawing them.",
+   "name": "The Twinkling Lights of Raise Moon",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/5/57/TheTwinklingLightsofRaiseMoon-PASO-JP-OP.png"
+  },
+  "PASO-JP065": {
+   "line": "Continuous Spell Card",
+   "stats": "",
+   "text": "When this card is activated: Banish (face-down) 8 cards from the top of your Deck. During your Main Phase: You can activate this effect; your opponent declares 1 Attribute (LIGHT, DARK, EARTH, WATER, FIRE, or WIND), and if they do, you can shuffle any number of your face-down banished \"Trirealm Rift\" monsters with that Attribute into the Deck, then draw that many cards. If you do not shuffle any card, all monsters you currently control gain 500 ATK/DEF, except those with the declared Attribute. You can only use this effect of \"Trirealm Rift Crusade\" once per turn.",
+   "name": "Trirealm Rift Crusade",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/e/e4/TrirealmRiftCrusade-PASO-JP-OP.png"
+  },
+  "PASO-JP077": {
+   "line": "Continuous Trap Card",
+   "stats": "",
+   "text": "You can send to the GY, 1 \"Reindsurm\" monster from your hand or face-up field, or 1 Dragon monster from your hand, then activate 1 of these effects;\n● Target 1 card your opponent controls; return it to the hand.\n● Add 1 \"Reindsurm\" monster from your Deck to your hand.\nIf this card is sent from the hand or Deck to the GY: You can place this card face-up on your field. You can only use each effect of \"Reindsurm Tribute\" once per turn.",
+   "name": "Reindsurm Tribute",
+   "day": "2026-12-31",
+   "img": "https://img.yugipedia.com/c/c2/ReindsurmTribute-PASO-JP-OP.png"
+  }
+ }
 }
