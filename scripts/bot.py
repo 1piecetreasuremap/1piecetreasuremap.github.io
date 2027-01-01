@@ -73,9 +73,8 @@ SIGNS = {"ig": ("INSTAGRAM", "Caption"), "th": ("THREADS", "Caption"), "x": ("X"
 
 
 def sign(where):
-    name, texts = SIGNS[where]
-    count = texts.count("→") + 1
-    return "# ⬇️ %s\n%d text%s: %s" % (name, count, "" if count == 1 else "s", texts)
+    """Only the sign, no line under it (owner, 2027-01-01: "I don't need this extra explanation. I just need the sign. That's it")."""
+    return "# ⬇️ %s" % SIGNS[where][0]
 
 
 def _first(where, part):
