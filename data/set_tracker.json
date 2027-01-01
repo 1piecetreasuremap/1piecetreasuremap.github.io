@@ -945,7 +945,14 @@
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
- "follow": {},
+ "follow": {
+  "PASO": {
+   "at": "2027-01-01T04:13:02+00:00",
+   "numbers": [
+    "PASO-JP070"
+   ]
+  }
+ },
  "codes": {
   "Arcana Force VIII - The Strength": {
    "asked": "2026-12-31"

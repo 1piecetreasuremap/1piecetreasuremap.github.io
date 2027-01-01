@@ -255,45 +255,24 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [
-  {
-   "number": "PASO-JP070",
-   "name": "Hifumi Norito",
-   "img": "https://cdn.ygorganization.com/2026/12/PASO_JP070.png",
-   "reprint": false,
-   "key": "ygorg|PASO-JP070",
-   "game": "ygo",
-   "rarity": "",
-   "region": "OCG",
-   "set": "Pride and Soul",
-   "date": "January 23, 2027",
-   "quiet": false,
-   "text_from": "translated",
-   "sheet": {
-    "line": "Field Spell Card",
-    "stats": "",
-    "text": "(1) Once per turn, this card on the field cannot be destroyed by card effects.\n(2) Each player can, once per turn, at the start of their Main Phase 1 or 2, declare 1 card name and activate this effect; roll a six-sided die 3 times, and apply the following effect based on the combination of results.\n● 1, 2, and 3: That player's LP are halved.\n● 4, 5, and 6: That player's LP are doubled.\n● All the same: That player draws 3 cards. If all are 1, they draw 5 cards instead.\n● Two the same: That player adds 1 of the declared card from their Deck to their hand.\n● Anything else: It becomes the End Phase of this turn."
-   },
-   "code": "PASO-JP070",
-   "since": "2027-01-01T03:56:15+00:00"
-  }
- ],
+ "pending": [],
  "posted": [
   "2026-12-28",
   "2026-12-29",
   "2026-12-30",
+  "2026-12-31",
   "2026-12-31"
  ],
  "live": false,
- "checked": "2027-01-01T04:02:10+00:00",
+ "checked": "2027-01-01T04:13:03+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2027-01-01T04:02:10+00:00",
-  "yugioh": "2027-01-01T04:02:10+00:00",
-  "spoilers": "2027-01-01T04:02:10+00:00",
-  "konami": "2027-01-01T04:02:09+00:00",
-  "sets": "2027-01-01T04:02:09+00:00",
-  "ygorg": "2027-01-01T04:02:09+00:00"
+  "products": "2027-01-01T04:13:03+00:00",
+  "yugioh": "2027-01-01T04:13:03+00:00",
+  "spoilers": "2027-01-01T04:13:03+00:00",
+  "konami": "2027-01-01T04:12:08+00:00",
+  "sets": "2027-01-01T04:12:08+00:00",
+  "ygorg": "2027-01-01T04:12:08+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
@@ -335,6 +314,7 @@
   "happiña! papaparty!!",
   "happiña! pupupunicore!!",
   "helpoemer, chanter of the sun god",
+  "hifumi norito",
   "hope for the future",
   "hundred eyes dragon the eyes of the underworld",
   "infernity archfiend zero",
@@ -408,6 +388,7 @@
   "PASO-JP063",
   "PASO-JP064",
   "PASO-JP065",
+  "PASO-JP070",
   "PASO-JP077",
   "PASO-JP080",
   "RC05-JP002"
