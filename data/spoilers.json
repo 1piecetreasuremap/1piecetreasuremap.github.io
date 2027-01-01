@@ -140,6 +140,7 @@
   "ygorg|PASO-JP065",
   "ygorg|PASO-JP068",
   "ygorg|PASO-JP069",
+  "ygorg|PASO-JP070",
   "ygorg|PASO-JP077",
   "ygorg|PASO-JP080",
   "ygorg|PASO-SC041",
@@ -254,7 +255,23 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "number": "PASO-JP070",
+   "name": "Hifumi Norito",
+   "img": "https://cdn.ygorganization.com/2026/12/PASO_JP070.png",
+   "reprint": false,
+   "key": "ygorg|PASO-JP070",
+   "game": "ygo",
+   "rarity": "",
+   "region": "OCG",
+   "set": "Pride and Soul",
+   "date": "January 23, 2027",
+   "quiet": false,
+   "code": "PASO-JP070",
+   "since": "2027-01-01T03:56:15+00:00"
+  }
+ ],
  "posted": [
   "2026-12-28",
   "2026-12-29",
@@ -262,15 +279,15 @@
   "2026-12-31"
  ],
  "live": false,
- "checked": "2027-01-01T03:52:21+00:00",
+ "checked": "2027-01-01T03:56:15+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2027-01-01T03:52:21+00:00",
-  "yugioh": "2027-01-01T03:52:21+00:00",
-  "spoilers": "2027-01-01T03:52:21+00:00",
-  "konami": "2027-01-01T03:52:21+00:00",
-  "sets": "2027-01-01T03:52:21+00:00",
-  "ygorg": "2027-01-01T03:52:21+00:00"
+  "products": "2027-01-01T03:56:15+00:00",
+  "yugioh": "2027-01-01T03:56:15+00:00",
+  "spoilers": "2027-01-01T03:56:15+00:00",
+  "konami": "2027-01-01T03:56:15+00:00",
+  "sets": "2027-01-01T03:56:15+00:00",
+  "ygorg": "2027-01-01T03:56:15+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",

@@ -743,7 +743,9 @@
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|PASO-JP070"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -865,6 +867,9 @@
   },
   "Nerikiri-kun The Taste of Winter \"Camellia\"": {
    "asked": "2026-12-31"
+  },
+  "Hifumi Norito": {
+   "asked": "2026-12-31"
   }
  },
  "ygorg": {
@@ -928,6 +933,14 @@
     "img": "https://cdn.ygorganization.com/2026/12/PASO_JP025.png",
     "reprint": false
    }
+  ],
+  "https://ygorganization.com/winnerwinnerduelistdinner": [
+   {
+    "number": "PASO-JP070",
+    "name": "Hifumi Norito",
+    "img": "https://cdn.ygorganization.com/2026/12/PASO_JP070.png",
+    "reprint": false
+   }
   ]
  },
  "ygorg_base": true,
@@ -961,5 +974,6 @@
    "code": "TFGX-JP002",
    "set": "Yu-Gi-Oh! Tag Force GX promotional cards"
   }
- }
+ },
+ "waiting_since": "2027-01-01T03:56:15+00:00"
 }
