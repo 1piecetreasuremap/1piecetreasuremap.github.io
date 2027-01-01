@@ -46,6 +46,39 @@ class BotError(Exception):
     pass
 
 
+# Every text in #post-kit has a button under it that opens its app (owner, 2026-12-31: "include a link to each app ... I press it,
+# first of all I copy, and then I press, and then I go there and I just paste it ... make this as a base role for everything").
+# The button also says which app the text is for. These addresses open the phone app itself when it is installed.
+APPS = {"ig": ("Instagram", "https://www.instagram.com/"), "th": ("Threads", "https://www.threads.com/"),
+        "x": ("X", "https://x.com/compose/post"), "tt": ("TikTok", "https://www.tiktok.com/"),
+        "rd": ("Reddit", "https://www.reddit.com/submit"), "yp": ("YouTube", "https://www.youtube.com/"),
+        "yt": ("YouTube", "https://www.youtube.com/")}
+STUDIO = "https://studio.youtube.com/"  # tags can only be typed there
+
+
+def app_buttons(where, part="", group=""):
+    """Done + "Open <app> (<part>)". group = the subreddit (r/yugioh), so Reddit opens in the right place."""
+    name, url = APPS[where]
+    if where == "rd" and group:
+        url = "https://www.reddit.com/%s/submit" % group
+    links = [{"type": 2, "style": 5, "label": "Open %s%s" % (name, " (%s)" % part if part else ""), "url": url}]
+    if where == "yt":
+        links.append({"type": 2, "style": 5, "label": "Open YouTube Studio", "url": STUDIO})
+    return [{"type": 1, "components": DONE_BUTTON[0]["components"] + links}]
+
+
+def kit_text(channel, text, where, part="", group=""):
+    """One text to copy, with its app button under it. A button problem never keeps the text from the owner."""
+    path, body = "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}, "flags": 4}
+    try:
+        return call("POST", path, dict(body, components=app_buttons(where, part, group)))
+    except BotError as error:
+        if "400" not in str(error):
+            raise
+        print("Post kit: sent without its app button (%s)" % error)
+        return call("POST", path, body)
+
+
 def call(method, path, body=None):
     token = os.environ.get("DISCORD_TOKEN", "").strip()
     if not token:
