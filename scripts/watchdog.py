@@ -54,12 +54,23 @@ def problems(now):
     # yesterday's 3 PM prices counted as today's and the watchdog cried wolf about the One Piece carousel.
     landed_today = after >= 0 and datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z").astimezone(NY).strftime("%Y-%m-%d") == today
     if hm >= 1730 and not landed_today:
-        found.append(("prices", "today's prices haven't come out yet, so no Market Watch posts so far"))
-    if landed_today and after >= 40 and ygo.get("pending") and ygo.get("day") != today:
-        found.append(("ygo-carousel", "the Yu-Gi-Oh! Market Watch carousel hasn't posted today"))
+        found.append(("prices", "today's prices haven't come out yet, so tonight's Market Watch pictures can't be made"))
+    # Market Watch pictures: one game by 8 AM, the other by 8 PM, swapped every week (owner, 2027-01-01; market_watch.part_of_day)
+    try:
+        import market_watch
+        for game, name, state in (("ygo", "Yu-Gi-Oh!", ygo), ("op", "One Piece", market)):
+            part = market_watch.part_of_day(game, now.date())
+            if now.date() >= market_watch.TEST_START and hm >= {"morning": 800, "evening": 2000}[part] and state.get("day") != today:
+                found.append((game + "-carousel", "the %s Market Watch pictures (%s) haven't been made today" % (name, {"morning": "8 AM", "evening": "8 PM"}[part])))
+            made = [i["id"] for i in _read("social_queue.json") or [] if i["id"].split("-", 2)[-1].rstrip("abcdefghij") == ("market-ygo" if game == "ygo" else "market")
+                    and datetime.strptime(i["id"][:15], "%Y%m%d-%H%M%S").replace(tzinfo=ZoneInfo("UTC")).astimezone(NY).strftime("%Y-%m-%d") == today]
+            if len(made) > 1:
+                found.append(("market-double-%s-%s" % (game, today), "two %s Market Watch picture posts were made today: post only one" % name))
+    except Exception as error:
+        print("Watchdog: Market Watch times not checked (%s)." % type(error).__name__)
     if ygo.get("day") == today and ygo.get("look") == "old":  # Manga look since 2026-12-24
         found.append(("ygo-manga", "the Yu-Gi-Oh! Market Watch pictures went out in the old look, the Manga look failed"))
-    if landed_today and str(market.get("updated", "")).startswith(today) and market.get("look") == "old":  # Bounty Wall since 2026-12-24
+    if market.get("day") == today and market.get("look") == "old":  # Bounty Wall since 2026-12-24
         found.append(("op-bounty", "the One Piece Market Watch pictures went out in the old look, the Bounty Wall look failed"))
     y = reel.get("ygo", {})
     if landed_today and after >= 150 and y.get("made") == today and y.get("posted") != today:
@@ -72,8 +83,6 @@ def problems(now):
         found.append(("ygo-tomb", "the Yu-Gi-Oh! Market Watch reel went out in the old look, the Tomb look failed"))
     if (reel.get("card3d") or {}).get("day") == today and reel["card3d"].get("look") == "old":  # Sea Map look since 2026-12-24
         found.append(("op-seamap", "the One Piece Market Watch reel went out in the old look, the Sea Map look failed"))
-    if landed_today and after >= 65 and not str(market.get("updated", "")).startswith(today):
-        found.append(("op-carousel", "the One Piece Market Watch carousel hasn't posted today"))
     if landed_today and after >= 100 and reel.get("made") == today and reel.get("posted") != today:
         found.append(("op-reel", "the One Piece Market Watch reel hasn't posted today"))
     try:  # the Cloudflare helper behind Card Watch AND the #post-kit Done button must answer (owner, 2026-12-21: "Add the button")

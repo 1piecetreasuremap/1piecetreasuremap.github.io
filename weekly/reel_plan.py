@@ -8,7 +8,7 @@ wording is used (never a missing reel) and the watchdog says so ("reel-plan-..."
     python3 weekly/reel_plan.py remember   -> then this: keeps the opening lines in data/reel_lines_used.json, so none ever comes back
 
 "reels": {
-  "market-ygo" / "market-op": {"up": [4 lines], "turn": "one line", "down": [4 lines]}      every day
+  "market-ygo" / "market-op": {"up": [4 lines], "turn": "one line", "down": [4 lines]}      not needed since 2027-01-02 (daily reels stopped)
       line 1 of "up" = the opening + the biggest riser; the last line of "down" = the biggest drop, the payoff. Any day can have fewer cards:
       then lines are left out from the middle, so every line must work alone.
       blanks: {card} {now} (both exactly once in every line except "turn"), {before} {diff} {move}   ({move} = "up forty percent", "doubled", "down a third" ...)
@@ -232,7 +232,7 @@ if __name__ == "__main__":
     reels = plan.get("reels") if isinstance(plan.get("reels"), dict) else {}
     if sys.argv[1:] == ["check"]:
         bad = [] if plan.get("day") == day else ["the plan is not for today (%s)" % day]
-        bad += ["%s is missing (needed every day)" % k for k in MARKET if k not in reels]
+        # the daily Market Watch reels stopped on 2027-01-02 (owner), so their lines are not needed any more
         for k, r in reels.items():
             p = problems(k, r)
             again = None if p else repeated(k, r, day, reels)

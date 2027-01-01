@@ -208,6 +208,25 @@ def study(posts, now):
     return {"old": old, "kinds": kinds, "learned": {b: v for b, v in learned.items() if v}, "tests": tests}
 
 
+TIMES_FROM = "2027-01-02"  # Market Watch pictures: one game in the morning, one in the evening, swapped every week (owner, 2027-01-01)
+
+
+def times(s):
+    """[(where, game, morning views, posts, evening views, posts)]: by the hour the owner really posted it. Private report only."""
+    by = defaultdict(lambda: {True: [], False: []})
+    for p in s["old"]:
+        at = p["at"].astimezone(NY)
+        if not p["reel"] and p["on"] in ("Instagram", "Threads") and p["kind"].startswith("Market Watch ") and at.strftime("%Y-%m-%d") >= TIMES_FROM and (at.hour < 12 or at.hour >= 18):
+            by[p["on"], p["kind"][13:]][at.hour < 12].append(p["views"])
+    return [(on, game, int(statistics.median(v[True])), len(v[True]), int(statistics.median(v[False])), len(v[False]))
+            for (on, game), v in sorted(by.items()) if min(len(v[True]), len(v[False])) >= LEAST]
+
+
+def times_words(s):
+    return ["Market Watch pictures on %s, %s: morning %s views (%d posts), evening %s (%d)." % (on, game, format(a, ","), n, format(b, ","), m)
+            for on, game, a, n, b, m in times(s)]
+
+
 def findings(s):
     """Plain words for every job that makes something by itself (rulings, scout, approved ideas). Public file: no numbers."""
     out = ["The first 3 seconds decide: reels people don't skip right away are the ones that travel. Open on the surprising answer, the strongest fact or the big moment, never on a warm-up or a title.",
@@ -244,6 +263,7 @@ def report(s, now, ok):
         out.append("Test so far, %s: %d%% skip it now, %d%% before (%d reels)." % (what, round(new), round(was), n))
     elif s["kinds"]:
         out.append("People stay longest on: %s. They skip fastest: %s." % (s["kinds"][0][1], s["kinds"][-1][1]))
+    out += [x for x in times_words(s) if "Instagram" in x]
     if len(ok) < 4:
         out.append("Could not read tonight: %s." % ", ".join(n for n in ("Instagram", "Threads", "YouTube", "Facebook") if n not in ok))
     return "📊 **Results Analyst**\n" + "\n".join(out or ["Nothing with a full day of views yet."])
@@ -256,6 +276,7 @@ def boss_note(s, now):
         out.append("Instagram reels, typical, last %d days: " % DAYS + "; ".join(say(k) for k in s["kinds"]) + ".")
     for what, new, was, n in s["tests"]:
         out.append("Test, %s: %d%% skip now, %d%% before (%d reels)." % (what, round(new), round(was), n))
+    out += times_words(s)
     for beat, rows in s["learned"].items():
         d, n, x = rows[0]
         if d < 0:

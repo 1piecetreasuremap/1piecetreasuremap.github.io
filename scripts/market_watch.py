@@ -8,7 +8,7 @@ import json
 import os
 import re
 import time
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo
 import urllib.request
 
@@ -65,7 +65,7 @@ def today_prices():
     return prices, names
 
 
-def movers(old, new, n=SHOW):
+def movers(old, new, n=SHOW, least=MIN_PERCENT):
     out = []
     for key, now in new.items():
         before = old.get(key)
@@ -76,31 +76,70 @@ def movers(old, new, n=SHOW):
             continue
         change = now - before
         percent = 100 * change / before
-        if abs(change) >= MIN_CHANGE and abs(percent) >= MIN_PERCENT:
+        if abs(change) >= MIN_CHANGE and abs(percent) >= least:
             out.append((percent, change, before, now, key))
     up = sorted([m for m in out if m[0] > 0], reverse=True)[:n]
     down = sorted([m for m in out if m[0] < 0])[:n]
     return up, down
 
 
-def card(m, names):
-    percent, change, before, now, key = m
-    pid = int(key.rstrip("f"))
-    name, number = names.get(pid, ("Unknown product", ""))
-    e = {"title": "%s %s%s" % ("🟢" if change > 0 else "🔴", name, " · Foil" if key.endswith("f") and "Foil" not in name else ""),
-         "url": "https://www.tcgplayer.com/product/%d" % pid,
-         "description": "%s**$%.2f** → **$%.2f** (%+.0f%%)" % (("%s · " % number) if number else "", before, now, percent),
-         "color": 0x2D8A4B if change > 0 else 0xB3201C,
-         "thumbnail": {"url": "https://tcgplayer-cdn.tcgplayer.com/product/%d_200w.jpg" % pid}}
-    return e
+OP_WAIT = 25  # minutes after the prices land (~3:05 PM) before the One Piece price list is read, so one bot run never reads both lists
+
+# ---------- when the pictures go out (owner, 2027-01-01: "One in the morning, one at night, and then the week after we flip") ----------
+# One picture post per game per day. The moves are worked out when the prices land and wait ("pool") for the game's own time.
+# Morning prices count as that day's prices (owner, 2027-01-01), so a morning post carries that day's date.
+# The daily Market Watch reels stopped the same day (weekly videos replace them): nothing here hands moves to reel_post any more.
+NY = ZoneInfo("America/New_York")
+TEST_START = date(2027, 1, 2)  # a Saturday: Yu-Gi-Oh! starts in the morning, the games swap every 7 days until the owner picks a winner
+OPENS = {"morning": 730, "evening": 1930}  # made from then, in the post kit before 8 AM / 8 PM
+POOL, FILL_PERCENT = 20, 5  # moves kept per side; under 10% only fills up a swap day, when the biggest moves were already used
 
 
-OP_WAIT = 25  # minutes after the prices land (~3:05 PM): the next bot run (every 10 min) makes the photos, out ~3:35 PM
+def part_of_day(game, day):
+    """"morning" or "evening" for this game on this New York date."""
+    first = ((day - TEST_START).days // 7) % 2 == 0
+    return "morning" if (game == "ygo") == first else "evening"
+
+
+def stamp_day(stamp):
+    return datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z").astimezone(NY).date()
+
+
+def make_pool(old, new, then, stamp, row):
+    """All the moves of one price update, biggest first. row(m) = the card's name, number and prices."""
+    up, down = movers(old, new, POOL, FILL_PERCENT)
+    return {"then": str(stamp_day(then)), "stamp": stamp, "up": [row(m) for m in up], "down": [row(m) for m in down]}
+
+
+def turn(state, game, now=None):
+    """(ups, downs, then, now day) when this game's post is due, else None. Never the cards of a post made from the same prices."""
+    now = now or datetime.now(NY)
+    today, pool = now.date(), state.get("pool")
+    if today < TEST_START or not pool or state.get("day") == str(today):
+        return None
+    part, landed = part_of_day(game, today), stamp_day(pool["stamp"])
+    if now.hour * 100 + now.minute < OPENS[part]:
+        return None
+    if (today - landed).days > (1 if part == "morning" else 0):
+        print("Market watch %s: no new prices yet for this post." % game)
+        return None
+    used = state.get("posted") or {}
+    used = set(used.get("pids", [])) if used.get("stamp") == pool["stamp"] else set()
+    least = FILL_PERCENT if used else MIN_PERCENT
+    ups, downs = ([r for r in pool[side] if r["pid"] not in used and abs(r["percent"]) >= least] for side in ("up", "down"))
+    nice = lambda d: d.strftime("%b %-d")
+    return ups, downs, nice(date.fromisoformat(pool["then"]) + (today - landed)), nice(today)
+
+
+def went(state, rows, now=None):
+    """This game's post of today is made: never a second one, and its cards are not used again from the same prices."""
+    stamp, old = state["pool"]["stamp"], state.get("posted") or {}
+    before = old.get("pids", []) if old.get("stamp") == stamp else []
+    state["posted"] = {"stamp": stamp, "pids": before + [r["pid"] for r in rows]}
+    state["day"] = str((now or datetime.now(NY)).date())
 
 
 def op_waits(stamp):
-    """Owner, 2026-12-24: One Piece photos 15 min after the Yu-Gi-Oh! ones (3:20 and 3:35 PM; was 45 min after the prices).
-    Only the clock decides, One Piece never waits for the Yu-Gi-Oh! post itself."""
     try:
         landed = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z")
     except ValueError:
@@ -108,74 +147,49 @@ def op_waits(stamp):
     return (datetime.now(timezone.utc) - landed).total_seconds() / 60 < OP_WAIT
 
 
-def reel_early(state, stamp):
-    """The One Piece reel is made as soon as the prices land, before its photos (owner, 2026-12-24). Same moves as the photos.
-    Any trouble here = the reel simply starts with the photos, as before."""
-    try:
-        import reel_post
-        nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
-        now = reel_post._load()
-        if now.get("made") == datetime.now(NY).strftime("%Y-%m-%d") and (now.get("input") or {}).get("now") == nice(stamp[:10]):
-            return
-        prices, names = today_prices()
-        if len(prices) < 500 or not state["prices"]:
-            return
-        up, down = movers(state["prices"], prices)
-        if up or down:
-            reel_post.remember(*rows(up, down, names), nice(state["updated"][:10]), nice(stamp[:10]))
-            print("Market watch: One Piece reel moves saved, the reel can start.")
-    except Exception as error:
-        print("Market watch: early One Piece reel skipped (%s)." % type(error).__name__)
-
-
-def rows(up, down, names):
-    row = lambda m: dict(zip(("name", "number"), names.get(int(m[4].rstrip("f")), ("Unknown product", ""))),
-                         percent=m[0], before=m[2], now=m[3], pid=int(m[4].rstrip("f")))
-    return social.with_images([row(m) for m in up]), social.with_images([row(m) for m in down])
-
-
 def maybe_post():
     state = load()
+    if not state["channel"]:
+        return
     stamp = get("https://tcgcsv.com/last-updated.txt").strip()
-    if not state["channel"] or stamp == state["updated"]:
+    if stamp != state["updated"] and not op_waits(stamp):
+        prices, names = today_prices()
+        if len(prices) < 500:
+            print("Market watch: the price list looked too short, so it waits.")
+        else:
+            def row(m):
+                pid = int(m[4].rstrip("f"))
+                name, number = names.get(pid, ("Unknown product", ""))
+                return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid)
+            if state["prices"]:
+                state["pool"] = make_pool(state["prices"], prices, state["updated"], stamp, row)
+                print("Market watch: new moves saved for the next One Piece post.")
+            weekly(state, prices, names, stamp)
+            state.update(updated=stamp, prices=prices)
+            save(state)
+    due = turn(state, "op")
+    if not due:
         return
-    if op_waits(stamp):
-        reel_early(state, stamp)
-        print("Market watch: the One Piece photos start %d min after the prices land." % OP_WAIT)
-        return
-    prices, names = today_prices()
-    if len(prices) < 500:
-        print("Market watch: the price list looked too short, so it waits.")
-        return
-    up, down = movers(state["prices"], prices) if state["prices"] else ([], [])
-    if up or down:
-        # #market-watch gets the same carousel pictures as Instagram (user, 2026-12-06: "Yes, One Piece only").
-        # No post-kit wording here: sharing instructions stay in #post-kit only.
-        pictures = to_socials(up, down, names, state["updated"][:10], stamp[:10])
-        nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
-        sent = False
+    ups, downs, then, day = due
+    ups, downs = social.with_images(ups), social.with_images(downs)
+    if ups or downs:
+        pictures = queue("op", ups, downs, then, day)
+        if pictures is None:
+            return  # could not be made: tried again in the next run
         if pictures:
+            # #market-watch gets the same carousel pictures as Instagram (user, 2026-12-06: "Yes, One Piece only").
+            # No post-kit wording here: sharing instructions stay in #post-kit only.
             try:
                 bot.send_files(state["channel"], pictures,
                                "📈 **One Piece Market Watch** · %s\nThe biggest price moves since %s. TCGplayer market prices: a guide, not buying advice."
-                               % (nice(stamp[:10]), nice(state["updated"][:10])))
-                sent = True
+                               % (day, then))
             except Exception as error:
-                print("Market watch: pictures not sent (%s), sending the text version." % error)
-        if not sent:  # the old text cards, only if the pictures could not be made or sent
-            head = {"title": "📈 Market Watch", "color": 0xF2BB45,
-                    "description": "Biggest One Piece price moves since the last update. Cards and sealed products over $2.\nTap a card to see it on TCGplayer.",
-                    "footer": {"text": "TCGplayer market prices. Prices change daily, so this is a guide, not buying advice."}}
-            bot.call("POST", "/channels/%s/messages" % state["channel"], {"embeds": [head], "allowed_mentions": {"parse": []}})
-            for title, rows in (("Going up", up), ("Going down", down)):
-                if rows:
-                    bot.call("POST", "/channels/%s/messages" % state["channel"],
-                             {"content": "**%s**" % title, "embeds": [card(m, names) for m in rows], "allowed_mentions": {"parse": []}})
-        print("Market watch posted: %d up, %d down." % (len(up), len(down)))
+                print("Market watch: pictures not sent to #market-watch (%s)." % type(error).__name__)
+        print("Market watch posted: %d up, %d down." % (len(ups), len(downs)))
     else:
-        print("Market watch: no big moves today." if state["prices"] else "Market watch: saved the first prices to compare tomorrow.")
-    weekly(state, prices, names, stamp)
-    state.update(updated=stamp, prices=prices, look=social.LOOK.get("op", ""))  # "old" = the Bounty Wall look failed, the watchdog tells
+        print("Market watch: no big moves today.")
+    went(state, ups + downs)
+    state["look"] = social.LOOK.get("op", "")  # "old" = the Bounty Wall look failed, the watchdog tells
     save(state)
 
 
@@ -187,36 +201,20 @@ def weekly(state, prices, names, stamp):
         del history[old]
 
 
-def to_socials(up, down, names, then, day):
-    """The same moves as the Discord post, as a carousel for Instagram, Facebook and Threads."""
-    nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
-    ups, downs = rows(up, down, names)
-    pictures = None
+def queue(game, ups, downs, then, day):
+    """The carousel into the picture queue. [] = already there, None = it could not be made (said out loud by the watchdog at 8)."""
     try:
-        pictures = social.queue_market(ups, downs, nice(then), nice(day))
-    except Exception as error:  # Discord then gets the text version
-        print("Social: could not queue: %s: %s" % (type(error).__name__, error))
-        try:  # never fail silently (the One Piece carousel was missed on 2026-12-08)
-            bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
-                "content": "⚠️ The One Piece Market Watch carousel could not be made today (%s). Tell the Social Agent in Claude." % str(error)[:300],
-                "allowed_mentions": {"parse": []}})
-        except Exception:
-            pass
-    try:  # tonight's 8 PM reel uses the same moves
-        import reel_post
-        reel_post.remember(ups, downs, nice(then), nice(day))
+        return social.queue_market(ups, downs, then, day, game=game)
     except Exception as error:
-        print("Reel: could not save tonight's moves: %s" % type(error).__name__)
-    return pictures
+        print("Market watch %s: the pictures could not be made: %s: %s" % (game, type(error).__name__, error))
+        return None
 
 
-# ---------- Yu-Gi-Oh! (approved 2026-12-04: a daily carousel "just like one piece", at noon New York time) ----------
+# ---------- Yu-Gi-Oh! (approved 2026-12-04: a daily carousel "just like one piece") ----------
 # Socials only (Instagram, Threads, #post-kit): the Discord server is about One Piece.
 
 YGO_FILE = os.path.join(bot.DATA, "ygo_market.json")
 YGO_BASE = "https://tcgcsv.com/tcgplayer/2"
-YGO_HOUR = 0  # owner 2026-12-11: the Yu-Gi-Oh! carousel goes out as soon as the prices land (~3:15 PM NY)
-NY = ZoneInfo("America/New_York")
 EDITION = {"Unlimited": "", "Normal": "", "1st Edition": "e", "Limited": "l"}  # one price per printing
 
 
@@ -236,67 +234,62 @@ def ygo_prices():
     return prices, group_of
 
 
-def ygo_maybe_post(force=False):
-    """TCGCSV updates once a day (about 3-4 PM New York). When new prices land, the moves are worked
-    out and kept as "pending"; they post at the next noon slot (or at once, if today's slot passed
-    with nothing to post). Fixed 2026-12-05: it used to wait for new prices AT noon, so it never posted."""
+def ygo_maybe_post():
+    """New prices (about 3 PM New York) are turned into moves at once; they post at this game's time (see turn())."""
     try:
         with open(YGO_FILE, encoding="utf-8") as handle:
             state = json.load(handle)
     except FileNotFoundError:
         state = {}
-    now = datetime.now(NY)
-    today = now.strftime("%Y-%m-%d")
-    changed = False
+
+    def keep():
+        with open(YGO_FILE, "w", encoding="utf-8") as handle:
+            json.dump(state, handle, separators=(",", ":"))
     stamp = get("https://tcgcsv.com/last-updated.txt").strip()
     if stamp != state.get("updated"):
         prices, group_of = ygo_prices()
         if len(prices) < 5000:
             print("Yu-Gi-Oh market watch: the price list looked too short, so it waits.")
-            return
-        up, down = movers(state["prices"], prices, 10) if state.get("prices") else ([], [])
-        if up or down:
-            pid = lambda key: int(re.match(r"\d+", key).group())
-            names = {}
-            for gid in sorted({group_of[pid(m[4])] for m in up + down}):
-                time.sleep(0.1)
-                for p in json.loads(get("%s/%d/products" % (YGO_BASE, gid)))["results"]:
-                    number = next((x["value"] for x in p["extendedData"] if x["name"] == "Number"), "")
-                    names[p["productId"]] = (re.sub(r"[\\*_`~|<>@#\[\]]", "", html.unescape(p["name"]))[:70], number)
-
-            def row(m):
-                name, number = names.get(pid(m[4]), ("Unknown product", ""))
-                if m[4].endswith("e"):
-                    name += " · 1st Edition"
-                elif m[4].endswith("l"):
-                    name += " · Limited"
-                elif re.fullmatch(r"\d+", m[4]) and m[4] + "e" in prices:  # say which printing (Dec 16 Trial of Hell: no label read as 1st Edition)
-                    name += " · Unlimited"
-                return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid(m[4]))
-            nice = lambda d: datetime.strptime(d, "%Y-%m-%d").strftime("%b %-d")
-            state["pending"] = {"for": today if state.get("day") != today else "next",
-                                "up": social.with_images([row(m) for m in up], game="ygo"), "down": social.with_images([row(m) for m in down], game="ygo"),
-                                "then": nice(state["updated"][:10]), "now": nice(stamp[:10])}
-            print("Yu-Gi-Oh market watch: new moves saved for the next noon post.")
         else:
-            print("Yu-Gi-Oh market watch: no big moves." if state.get("prices") else "Yu-Gi-Oh market watch: saved the first prices.")
-        state.update(updated=stamp, prices=prices)
-        changed = True
-    pending = state.get("pending")
-    if pending and pending["for"] == "next" and state.get("day") != today:
-        pending["for"] = today
-    if pending and pending["for"] <= today and state.get("day") != today and (now.hour >= YGO_HOUR or force):
-        social.queue_market(pending["up"], pending["down"], pending["then"], pending["now"], game="ygo")
-        try:  # the 1 PM Yu-Gi-Oh! reel uses the same moves
-            import reel_post
-            reel_post.remember(pending["up"], pending["down"], pending["then"], pending["now"], game="ygo")
-        except Exception as error:
-            print("Reel: could not save the Yu-Gi-Oh! moves: %s" % type(error).__name__)
-        print("Yu-Gi-Oh market watch queued: %d up, %d down." % (len(pending["up"]), len(pending["down"])))
-        state["day"] = today
-        state["look"] = social.LOOK.get("ygo", "")  # "old" = the Manga look failed, the watchdog tells (2026-12-24)
-        state.pop("pending")
-        changed = True
-    if changed:
-        with open(YGO_FILE, "w", encoding="utf-8") as handle:
-            json.dump(state, handle, separators=(",", ":"))
+            if state.get("prices"):
+                state["pool"] = ygo_pool(state["prices"], prices, group_of, state["updated"], stamp)
+                print("Yu-Gi-Oh market watch: new moves saved for the next post.")
+            state.update(updated=stamp, prices=prices)
+            state.pop("pending", None)  # the waiting list of before 2027-01-02
+            keep()
+    due = turn(state, "ygo")
+    if not due:
+        return
+    ups, downs, then, day = due
+    ups, downs = social.with_images(ups, game="ygo"), social.with_images(downs, game="ygo")
+    if ups or downs:
+        if queue("ygo", ups, downs, then, day) is None:
+            return  # could not be made: tried again in the next run
+        print("Yu-Gi-Oh market watch queued: %d up, %d down." % (len(ups), len(downs)))
+    else:
+        print("Yu-Gi-Oh market watch: no big moves today.")
+    went(state, ups + downs)
+    state["look"] = social.LOOK.get("ygo", "")  # "old" = the Manga look failed, the watchdog tells (2026-12-24)
+    keep()
+
+
+def ygo_pool(old, prices, group_of, then, stamp):
+    pid = lambda key: int(re.match(r"\d+", key).group())
+    up, down = movers(old, prices, POOL, FILL_PERCENT)
+    names = {}
+    for gid in sorted({group_of[pid(m[4])] for m in up + down}):
+        time.sleep(0.1)
+        for p in json.loads(get("%s/%d/products" % (YGO_BASE, gid)))["results"]:
+            number = next((x["value"] for x in p["extendedData"] if x["name"] == "Number"), "")
+            names[p["productId"]] = (re.sub(r"[\\*_`~|<>@#\[\]]", "", html.unescape(p["name"]))[:70], number)
+
+    def row(m):
+        name, number = names.get(pid(m[4]), ("Unknown product", ""))
+        if m[4].endswith("e"):
+            name += " · 1st Edition"
+        elif m[4].endswith("l"):
+            name += " · Limited"
+        elif re.fullmatch(r"\d+", m[4]) and m[4] + "e" in prices:  # say which printing (Dec 16 Trial of Hell: no label read as 1st Edition)
+            name += " · Unlimited"
+        return dict(name=name, number=number, percent=m[0], before=m[2], now=m[3], pid=pid(m[4]))
+    return make_pool(old, prices, then, stamp, row)
