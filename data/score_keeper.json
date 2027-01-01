@@ -17,5 +17,6 @@
  "prefer": {},
  "avoid": {},
  "bosses": "2026-12-31",
- "study": "2026-12-31"
+ "study": "2026-12-31",
+ "trial": true
 }

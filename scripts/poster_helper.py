@@ -22,8 +22,14 @@ def trends():
     scout.weekly_note(datetime.now(ZoneInfo("America/New_York")))
 
 
-# name: (job, most seconds it may take)
-JOBS = {"trends": (trends, 240)}
+def results():
+    """Nightly results (scripts/score_keeper.py, moved here 2027-01-01): how our own posts did, once a night from 9 PM New York."""
+    import score_keeper
+    score_keeper.run()
+
+
+# name: (job, most seconds it may take); together they must fit in the workflow's 10 minutes
+JOBS = {"results": (results, 240), "trends": (trends, 240)}
 
 
 class TooLong(BaseException):  # not an Exception, so a job's own "try again later" can't swallow it

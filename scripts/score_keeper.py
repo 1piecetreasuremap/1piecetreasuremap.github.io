@@ -337,7 +337,7 @@ def run():
            "prefer": {b: [x for d, n, x in v if d < 0] for b, v in s["learned"].items() if b != "voice"},
            "avoid": {b: [x for d, n, x in v if d > 0] for b, v in s["learned"].items() if b != "voice"}}
     if state.get("trial"):  # a trial reads everything and tells nobody
-        return _save(new)
+        return _save(dict(new, **{k: state[k] for k in ("bosses", "study") if k in state}))  # or the alarms think last night failed
     try:
         tell_bosses(boss_note(s, now))
         new["bosses"] = tonight
