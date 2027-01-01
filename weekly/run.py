@@ -26,6 +26,7 @@ a voiced reel whose names are not heard right is retried with other spellings/sp
 optional). Voices rotate F/M (owner 2026-12-13), logged in weekly/voice_log.md (the source copy; the Mac copy
 accounts/treasure-map/voice_log.md is kept in step by accounts/treasure-map/voice_log_sync.py).
 """
+import contextlib
 import datetime as dt, time
 import glob
 import json
@@ -680,14 +681,18 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "plan"
     week = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--week=")), None) or os.environ.get("WEEK") or None
     if cmd == "due":
-        try:      # Friday 4 AM: tournament results + winning lists for the helper that writes the combo scripts at 5 (2026-12-25)
-            sys.path.insert(0, os.path.join(HERE, "combos"))
-            import facts
-            if not DRY:
-                facts.refresh()
-        except Exception as e:
-            print("combo facts not saved:", type(e).__name__, file=sys.stderr)
-        print("yes" if due() else "no")
+        # GitHub reads this command's printed answer, so it may print ONLY yes or no; every other line goes to the log
+        # (Jan 1, 2027: "Saved to GitHub: Combo facts" got mixed in and the Friday 4 AM run failed).
+        with contextlib.redirect_stdout(sys.stderr):
+            try:      # Friday 4 AM: tournament results + winning lists for the helper that writes the combo scripts at 5 (2026-12-25)
+                sys.path.insert(0, os.path.join(HERE, "combos"))
+                import facts
+                if not DRY:
+                    facts.refresh()
+            except Exception as e:
+                print("combo facts not saved:", type(e).__name__, file=sys.stderr)
+            answer = "yes" if due() else "no"
+        print(answer)
     elif cmd == "plan":
         only = os.environ.get("ONLY", "").strip()
         if re.fullmatch(r"idea-\d{1,6}", only):
