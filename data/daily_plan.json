@@ -1,29 +1,61 @@
 {
-  "day": "2026-12-31",
-  "made": "2026-12-31T12:50:00Z",
+  "day": "2027-01-01",
+  "made": "2027-01-01T09:05:00Z",
   "posts": [
     {
-      "at": "2026-12-31 12:30",
-      "what": "Picture post, Yu-Gi-Oh! (Max Metalmorph, Super Rare, Japanese print)",
-      "angle": "Lead with the shiny armored fist and rainbow light as the first thing seen; the caption opens on the look and a nod to the old-school days, set code last.",
-      "why": "One beautiful card at midday is our steadiest picture post, and lines that call back to the old show did best; 'old school' and 'nostalgia' are trend words."
+      "at": "2027-01-01 12:30",
+      "what": "Picture post, Yu-Gi-Oh! (Final Journey of the Soul, Secret Rare, Japanese print)",
+      "angle": "Lead with the shine: the red dragon, the gold flames and the sparkle are the first thing seen; the caption stays on the looks, set code last.",
+      "why": "One beautiful card at midday is our steadiest picture post, and plain words about a card's looks do as well as old-show callbacks."
     },
     {
-      "at": "2026-12-31 18:00",
-      "what": "Holos Under $5 reel, Yu-Gi-Oh! (Terraforming, Super Polymerization, Infinite Impermanence and more)",
-      "angle": "Open on the payoff: a famous card in full foil with its price on screen, e.g. Infinite Impermanence Ultra Rare for $2.84, then show the rest. Never open on the list.",
-      "why": "The first 3 seconds decide, and famous cards lift a post; Research says price-first openings are working on Yu-Gi-Oh! right now."
+      "at": "2027-01-01 18:00",
+      "what": "Meta Decks - Combos reel (long), Yu-Gi-Oh!",
+      "angle": "Open on the finished board and the stakes it sets, then rewind to the start; never open on the card list or step one.",
+      "why": "The first 3 seconds decide a reel, and combo reels that open on the payoff hold people; the Yu-Gi-Oh! version of an idea wins on YouTube."
     },
     {
-      "at": "2026-12-31 18:30",
-      "what": "After Launch reel, One Piece (ST-29 Egghead starter, launch price vs today)",
-      "angle": "Open on the biggest drop: Tony Tony.Chopper went from $1.46 at launch to $0.23 today (-84%). Then the other cards. Hook idea: what launch hype cost.",
-      "why": "Open on the strongest fact, never a warm-up; lists open slowly, so lead with the one shocking number. Chopper is a known face."
+      "at": "2027-01-01 18:30",
+      "what": "Meta Decks - Combos reel (long), One Piece",
+      "angle": "Show the final board in the very first second, with the leader front and center, then rewind fast through the turn.",
+      "why": "One Piece Shorts need an extra strong first second; famous faces lift a post more than unknown ones."
     }
   ],
   "watch": [
-    "Trend words now: One Piece ST37, god deck, ASMR, scalpers, OP19; Yu-Gi-Oh! old school, Thunder Force, Exodia, nostalgia.",
-    "Research says our Shorts lag because lists open slowly: open on the payoff and use a short, personal or plain title.",
-    "Yu-Gi-Oh! price reels do better for us than One Piece ones, so the One Piece reel needs its big number in the first second."
-  ]
+    "Trend words today: One Piece ST37, scalpers, misprints, Pirate Crew Luffy; Yu-Gi-Oh! Exodia, nostalgia, Slifer, Master Duel.",
+    "Pack openings are tired in the niche: only ones that tell the result or a story up front still win, so lead with the best pull.",
+    "Combo decks already shown: Ars Magna Elfnote and Fiendsmith for Yu-Gi-Oh!, Blue Buggy, Spandam and Franky for One Piece; don't repeat them."
+  ],
+  "reels": {
+    "market-ygo": {
+      "up": [
+        "New year, new prices. |0.3| Who woke up rich? {card}, <0.95> {now}.",
+        "{card} climbed to {now}.",
+        "{card}, {move}, |0.2| at {now}.",
+        "<1.06> {card} jumps to {now}."
+      ],
+      "turn": "But someone had a rough night.",
+      "down": [
+        "{card} slid to {now}.",
+        "{card} sank to {now}.",
+        "{card} dipped to {now}.",
+        "And the biggest hangover? |0.4| <0.95> {card}. {now}."
+      ]
+    },
+    "market-op": {
+      "up": [
+        "The clock struck midnight. |0.3| So what went off like a firework? |0.3| {card}, <0.95> {now}.",
+        "{card} rose to {now}, |0.2| {move}.",
+        "<1.06> {card} sails up to {now}.",
+        "{card} lands at {now}, and fans noticed."
+      ],
+      "turn": "Not every card got a party.",
+      "down": [
+        "{card} fell to {now}.",
+        "{card} cooled off, |0.2| down to {now}.",
+        "{card} lost ground, {move}, at {now}.",
+        "And the firework that fizzled? |0.4| <0.92> {card}. |0.3| {now}."
+      ]
+    }
+  }
 }
