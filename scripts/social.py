@@ -614,28 +614,10 @@ def _x_size(text):
                for o in map(ord, text))
 
 
-KIT_NAME = "post-kit"
-_kit_channel = []
-
-
 def _kit_id():
-    """The private post-kit channel. Only the owner (and the bot) can see it."""
-    if _kit_channel:
-        return _kit_channel[0]
+    """Where the bot's talk and stray kit messages go (bot.py sends alerts on to #social-agent). A kit itself goes to its folder: kit_folders.py."""
     import bot
-    for c in bot.channels():
-        if c["type"] == 0 and c["name"] == KIT_NAME:
-            _kit_channel.append(c["id"])
-            return c["id"]
-    me = bot.call("GET", "/%s/@me" % "users")["id"]  # the bot itself
-    made = bot.call("POST", "/guilds/%s/channels" % bot.GUILD_ID, {
-        "name": KIT_NAME, "type": 0,
-        "topic": "Only you can see this. Pictures and text ready to post on X and YouTube.",
-        "permission_overwrites": [{"id": bot.GUILD_ID, "type": 0, "deny": str(1024)},
-                                  {"id": me, "type": 1, "allow": str(1024 | 2048 | 32768 | 65536)}]})
-    print("Post kit: made the private #%s channel." % KIT_NAME)
-    _kit_channel.append(made["id"])
-    return made["id"]
+    return bot.KIT
 
 
 TT_IN_KIT = True  # owner 2026-12-20: "turn it on but send me to discord as well": drafts AND the TikTok text in every kit
@@ -650,7 +632,8 @@ def send_kit(item):
     import bot
     import captions
     import slot_times
-    channel, hand = _kit_id(), slot_times.PICTURES == "owner"
+    import kit_folders
+    hand = slot_times.PICTURES == "owner"
     files = lambda rels: [os.path.join(SITE, r) for r in rels]
     mine, other = item.get("images") or [item.get("image", "")], item.get("images_other")
     cap = item["caption"]
@@ -670,13 +653,17 @@ def send_kit(item):
     sets = [(mine, note + ("\nThese first ones are cut for Instagram, the full ones follow" if hand and other else ""))] if hand or not other else []
     if other:
         sets.append((other, "The full pictures, for the other platforms" if hand else note))
+    kind = kit_folders.picture_kind(item.get("id"))
+    icon, name = kit_folders.picture_name(kind, cap, item.get("made") or item.get("id", ""))
+    channel, have = kit_folders.envelope(kit_folders.folder_for(kind=kind), icon, name, "pictures", os.path.basename(sets[0][0][0]))
     for rels, words in sets:
         paths = files(rels)
         for i in range(0, len(paths), 10):
-            bot.send_files(channel, paths[i:i + 10], "" if i else words)
+            if words not in have:
+                bot.send_files(channel, paths[i:i + 10], "" if i else words, bot.DONE_BUTTON)
     for name, text, where in texts:  # the button under each text opens its app (owner, 2026-12-31)
         part = ("title" if "title" in name else "text") if where == "rd" else "post" if where == "yp" else ""
-        bot.kit_text(channel, captions.limit_tags(text, where)[:1990], where, part, group)
+        bot.kit_text(channel, captions.limit_tags(text, where)[:1990], where, part, group, have)
 
 
 def share_nudge(media_id, token):

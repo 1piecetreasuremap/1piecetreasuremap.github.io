@@ -25,13 +25,13 @@ def _ticked(channel, m):
 
 
 def run():
-    channel = social._kit_id()
+    import kit_folders
     try:  # 👍 on a reel that is on hold = post it (hold.py)
         import reel_post
         reel_post.hold_check()
     except Exception as error:  # never stops the bot; tried again next run
         print("Hold check will be tried again: %s" % type(error).__name__)
-    msgs = sorted(bot.call("GET", "/channels/%s/messages?limit=100" % channel) or [], key=lambda m: int(m["id"]))
+    found = kit_folders.everything()  # every post in the six folders, and anything loose
     q = social._load()
     # A post whose TikTok draft is still pending keeps its pictures (TikTok pulls them from the site): 2026-12-18,
     # a ✅ removed 20261218-031143-product's picture before its draft went out.
@@ -41,7 +41,7 @@ def run():
         return social.TT_DRAFTS and i.get("tt", False if i.get("made", "") >= social.TT_START else True) is False
     live = [i for i in q if i.get("ig") and i.get("th") and not social._tt_pending(i) and not _tt_unsent(i)]
     gone_msgs, gone_files = 0, 0
-    for m in msgs:
+    for channel, m in [x for _, _, inside in found for x in inside or []]:
         if not _ticked(channel, m):
             continue
         for a in m.get("attachments", []):
@@ -59,6 +59,10 @@ def run():
             print("✅ cleanup: could not delete a message: %s" % error)
     if gone_msgs:
         print("✅ cleanup: %d message(s) and %d picture(s) removed." % (gone_msgs, gone_files))
+    try:  # "3 apps left" on each line; a post with everything done leaves its folder (owner, 2027-01-01)
+        kit_folders.sweep(found if not gone_msgs else None)
+    except Exception as error:  # never stops the bot; tried again next run
+        print("Post kit lines will be tried again: %s" % type(error).__name__)
     # Done button taps: remove that post's own files once it is live everywhere (strict rules in kit_done.py)
     try:
         import kit_done

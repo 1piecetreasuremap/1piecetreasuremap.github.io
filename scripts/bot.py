@@ -12,7 +12,9 @@ T0 = time.time()  # when this run started (reel_watch.py keeps inside the run's 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
 # Every bot message in #post-kit gets a "Done" button: one tap deletes only that message, at once
 # (the Cloudflare helper card-watch-worker/worker.js does it). Owner, 2026-12-21: "Add the button".
-KIT = "1577917492481753122"
+# The post kit = six folders (owner, 2027-01-01), each a private channel; which post goes where: kit_folders.py. They replaced #post-kit.
+FOLDERS = {"market": "1588666729700261922", "new": "1588666731440767108", "reels": "1588666733135401011", "anime": "1588666734234042440", "long": "1588666735106724050", "photos": "1588666736516014093"}
+KIT = FOLDERS["reels"]  # where a stray kit message lands; alerts sent here go on to #social-agent and the boss channels (_room)
 # One place to talk (owner, 2026-12-22: "I could have just made one channel and talked to you from it"): alerts, answers, samples and
 # reminders go to #social-agent in the owner's private server; #post-kit only holds what they copy or share.
 TALK = "1584829185933971536"
@@ -45,7 +47,7 @@ ALERT_BUTTONS = [{"type": 1, "components": DONE_BUTTON[0]["components"] + [
 
 
 def _with_done(path, body):
-    if path in ["/channels/%s/messages" % c for c in (KIT,) + ROOMS] and isinstance(body, dict) and "components" not in body:
+    if path in ["/channels/%s/messages" % c for c in tuple(FOLDERS.values()) + ROOMS] and isinstance(body, dict) and "components" not in body:
         alert = "Tell the Social Agent" in str(body.get("content", ""))
         body = dict(body, components=ALERT_BUTTONS if alert else DONE_BUTTON)
     return body
@@ -93,8 +95,11 @@ def app_buttons(where, part="", group=""):
     return [{"type": 1, "components": DONE_BUTTON[0]["components"] + links}]
 
 
-def kit_text(channel, text, where, part="", group=""):
-    """One text to copy, with its app button under it. A button problem never keeps the text from the owner."""
+def kit_text(channel, text, where, part="", group="", have=()):
+    """One text to copy, with its app button under it. A button problem never keeps the text from the owner.
+    have = the texts already in that post's thread: a kit that was cut off is finished, never doubled."""
+    if text.strip() in have:
+        return None
     path, body = "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}, "flags": 4}
     if where != "yt" and _first(where, part):  # the YouTube video's sign is the top of its own first message (youtube.py)
         try:
@@ -120,7 +125,7 @@ def call(method, path, body=None):
             try:
                 return call(method, "/channels/%s/messages" % _room(body), body)
             except BotError as error:  # an alert is never lost: the post kit gets it instead
-                print("Its own channel was not reached (%s), sent to #post-kit." % error)
+                print("Its own channel was not reached (%s), sent to the post kit." % error)
     data = None if body is None else json.dumps(body).encode()
     for attempt in range(3):
         request = urllib.request.Request(API + path, data=data, method=method, headers={

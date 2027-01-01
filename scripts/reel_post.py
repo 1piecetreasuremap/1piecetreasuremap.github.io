@@ -333,12 +333,9 @@ def threads_by_hand():
 
 
 def kit(url, title, caption, label="", hand=False, th_hand=False, texts=None):
-    import bot
-    channel = social._kit_id()
-    say = lambda text: bot.call("POST", "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}})
     import scheduled_reels
     texts = texts or {"ig": caption, "th": social._threads_text(caption), "x": social.x_text(caption, title, video=True), "tt": social.tiktok_text(caption)}
-    scheduled_reels.send_texts(say, "🎬 **%sMarket Watch reel**" % (label or "One Piece "), url, texts, hand, th_hand)
+    scheduled_reels.send_texts("%sMarket Watch reel" % (label or "One Piece "), url, texts, hand, th_hand)
 
 
 def _commit(change, note):

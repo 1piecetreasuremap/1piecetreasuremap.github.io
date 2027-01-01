@@ -23,7 +23,7 @@ OVER_TODAY = ("prices", "ygo-carousel", "ygo-reel", "op-carousel", "op-reel", "c
 OVER = ("kit-done-button", "cloudflare-timer", "card-sheet", "no-set", "translate", "op-tracker", "set-tracker", "scan-", "scout-late",
         "scout-youtube", "scout-cloud", "helper-late", "helper-job-", "starter-", "job-missing-", "score-late", "score-part",
         "kit-done-stuck", "kit-done-mac", "check-it-waiting", "team-boss", "gear-captain", "cloud-watchman", "owner-links", "op-list-",
-        "kit-timed-", "kit-picture-", "run-")
+        "kit-timed-", "kit-picture-", "run-")  # not "kit-folders": unseen can also mean Discord did not answer
 NOT_OVER = ("team-boss-stuck", "gear-captain-error", "cloud-watchman-notes")  # these also leave the list when team-boss itself is down
 BACK = {}  # failed GitHub runs whose same job worked later: {"run-<id>": text}, filled by _failed_runs()
 JOB_NAMES = {"Weekly reel build": "Daily reel builder", "Treasure Map bot": "Poster"}
@@ -87,6 +87,11 @@ def problems(now):
         helper_ok = True  # can't see it from here; the GitHub/Mac runs still check it
     if not helper_ok:
         found.append(("kit-done-button", "the Cloudflare helper isn't answering: #post-kit Done buttons and Card Watch taps won't work"))
+    try:  # the post kit's six folders (owner, 2027-01-01): all there, all private
+        import kit_folders
+        found += [("kit-folders", t) for t in kit_folders.problems()[:1]]
+    except Exception as error:  # Discord not answering is not a missing folder
+        print("Watchdog: post kit folders not checked (%s)." % type(error).__name__)
     # the owner's daily message (Cloudflare timer, 8:30 PM NY; 2026-12-23): still not sent at 9:15 PM = say so
     if hm >= 2115 and today >= "2026-12-24":
         try:

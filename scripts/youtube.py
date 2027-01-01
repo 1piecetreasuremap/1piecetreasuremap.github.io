@@ -265,10 +265,17 @@ def _send_texts(item, state, title, description, tags):
         rest = rest[cut:].strip()
     if tags:
         parts.append((", ".join(tags), "tags"))
-    channel = social._kit_id()
-    bot.call("POST", "/channels/%s/messages" % channel, {"content": steps, "allowed_mentions": {"parse": []}})
+    # next to the same video's other texts; a video whose kit is gone already gets a line of its own, with its link
+    import kit_folders
+    label = item.get("label", title)
+    label = "One Piece " + label if label.startswith("Market Watch") else label
+    channel, have = kit_folders.envelope(kit_folders.folder_for(label), "▶️", kit_folders.reel_name(label) + " (YouTube)", "video", item["url"].rsplit("/", 1)[-1])
+    if not any(item["url"] in t for t in have):
+        steps += "\nVideo: " + item["url"]
+    if not any(t.startswith(bot.sign("yt")) for t in have):
+        bot.call("POST", "/channels/%s/messages" % channel, {"content": steps, "allowed_mentions": {"parse": []}, "components": []})
     for text, part in parts:  # one Open YouTube button, under the title (owner, 2027-01-01)
-        bot.kit_text(channel, text, "yt", part)
+        bot.kit_text(channel, text, "yt", part, have=have)
     state.setdefault("uploaded", {})[item["key"]] = "by hand"
     return "by hand", title, name, PRIVACY
 
