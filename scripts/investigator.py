@@ -103,7 +103,7 @@ def start_missed(late=LATE):
 
 def main():
     try:
-        new = watchdog.run() or []
+        new = [p for p in watchdog.run() or [] if not p[0].startswith("run-")]  # a failed run is only told, it never wakes Claude (credit)
         if new:  # stage 5 step 2: the Watchman sleeps on a good day and is woken only when something is broken
             with open(WAKE, "w", encoding="utf-8") as h:
                 json.dump({"wake": datetime.now(timezone.utc).isoformat(timespec="seconds"),

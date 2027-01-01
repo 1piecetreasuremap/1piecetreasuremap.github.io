@@ -15,6 +15,20 @@ CONFIRM = 8  # alerts are instant otherwise (owner, 2026-12-27: "no need to wait
 # minutes between the first and the second look at a problem
 PIC_CHECK_FROM = "20261223-185845"  # picture posts made after this must have been checked (UTC)
 
+# A warning turns into a ✅ when its problem is really over (owner, 2027-01-01: "I was only notified that something went wrong, and I wasn't
+# notified about the fix"). Only problems whose absence PROVES it: "went out in the old look" never un-happens, it just leaves the list
+# at midnight, so those stay warnings. Never add a key here without checking why its problem can leave the list.
+OVER_TODAY = ("prices", "ygo-carousel", "ygo-reel", "op-carousel", "op-reel", "card-watch", "daily-message", "captions-day-", "trend-day-",
+              "planner-day-", "slot-", "rulings-bank-", "quiz-bank-")  # about today only: a ✅ the same day or never
+OVER = ("kit-done-button", "cloudflare-timer", "card-sheet", "no-set", "translate", "op-tracker", "set-tracker", "scan-", "scout-late",
+        "scout-youtube", "scout-cloud", "helper-late", "helper-job-", "starter-", "job-missing-", "score-late", "score-part",
+        "kit-done-stuck", "kit-done-mac", "check-it-waiting", "team-boss", "gear-captain", "cloud-watchman", "owner-links", "op-list-",
+        "kit-timed-", "kit-picture-", "run-")
+NOT_OVER = ("team-boss-stuck", "gear-captain-error", "cloud-watchman-notes")  # these also leave the list when team-boss itself is down
+BACK = {}  # failed GitHub runs whose same job worked later: {"run-<id>": text}, filled by _failed_runs()
+JOB_NAMES = {"Weekly reel build": "Daily reel builder", "Treasure Map bot": "Poster"}
+
+
 def _read(name):
     try:
         with open(os.path.join(DATA, name), encoding="utf-8") as h:
@@ -146,6 +160,7 @@ def problems(now):
     found += _more(now, today, hm, reels, TT_START)
     found += _weekly_build(now, reels)
     found += _combo_scripts(now, reels)
+    found += _failed_runs(now)
     for ahead in range(2):  # reels are made on their own day (owner, 2026-12-24), so only a slot that posts within 5 hours counts
         day = now + timedelta(days=ahead)
         date = day.strftime("%Y-%m-%d")
@@ -257,6 +272,45 @@ def _ago(stamp, now):
         return (now - (t if t.tzinfo else t.replace(tzinfo=ZoneInfo("UTC")))).total_seconds() / 60
     except ValueError:
         return 10 ** 6
+
+
+def _github(path):
+    import urllib.request
+    head = {"User-Agent": "watchdog", "Accept": "application/vnd.github+json"}
+    if os.environ.get("GH_TOKEN"):
+        head["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+    url = "https://api.github.com/repos/1piecetreasuremap/1piecetreasuremap.github.io/actions/" + path
+    with urllib.request.urlopen(urllib.request.Request(url, headers=head), timeout=20) as r:
+        return json.load(r)
+
+
+def _failed_runs(now, get=_github):
+    """GitHub runs that failed in the last 6 hours (moved here from the Mac's 2-hour check, 2027-01-01). Fixed = the SAME job worked in a
+    newer run; a newer run that had nothing to do is no proof. Website updates are left to the Mac check."""
+    BACK.clear()
+    found, since = [], (now - timedelta(hours=6)).astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        bad = [r for r in get("runs?status=failure&per_page=30")["workflow_runs"] if r["created_at"] >= since and not r["name"].startswith("pages build")]
+        for run in bad[:5]:
+            left = {j["name"] for j in get("runs/%s/jobs?per_page=100" % run["id"])["jobs"] if j["conclusion"] == "failure"}
+            newer = get("workflows/%s/runs?status=completed&per_page=50&created=%%3E%s" % (run["workflow_id"], run["created_at"]))["workflow_runs"] if left else []
+            for later in sorted(newer, key=lambda r: r["created_at"]):
+                if later["conclusion"] in ("success", "failure") and left:
+                    left -= {j["name"] for j in get("runs/%s/jobs?per_page=100" % later["id"])["jobs"] if j["conclusion"] == "success"}
+                if not left:
+                    at = datetime.fromisoformat(later["created_at"].replace("Z", "+00:00")).astimezone(NY).strftime("%-I:%M %p")
+                    BACK["run-%s" % run["id"]] = at
+                    break
+            at = datetime.fromisoformat(run["created_at"].replace("Z", "+00:00")).astimezone(NY).strftime("%-I:%M %p")
+            name = JOB_NAMES.get(run["name"], run["name"])
+            key = "run-%s" % run["id"]
+            if key in BACK:
+                BACK[key] = "the %s tripped at %s and worked again at %s" % (name, at, BACK[key])
+            else:
+                found.append((key, "the %s failed on GitHub at %s and hasn't worked since (%s)" % (name, at, run["html_url"])))
+    except Exception as error:  # GitHub didn't answer: nothing is called broken or fixed, the next run looks again
+        print("Watchdog: could not read the GitHub runs (%s)" % type(error).__name__)
+    return found
 
 
 def missing_jobs(folder=os.path.dirname(os.path.abspath(__file__))):
@@ -553,36 +607,98 @@ def _woken_by_spare(now):
     return os.environ.get("GITHUB_EVENT_NAME") == "schedule" and _ago((_read("investigator.json") or {}).get("last_run"), now) >= 25
 
 
+def _is_over(key, there, day, today):
+    """True when a told problem is really over. there = the keys still on the list."""
+    if key.startswith("run-"):
+        return key in BACK
+    if key in there or key in NOT_OVER:
+        return False
+    if key.startswith("kit-timed-"):  # also leaves the list when the reel is held or taken down
+        return any("kit-timed-" + i.get("at", "") == key and i.get("done", {}).get("kit") for i in _read("scheduled_reels.json") or [])
+    if key.startswith("kit-picture-"):
+        return any("kit-picture-" + i.get("id", "") == key and i.get("kit") for i in _read("social_queue.json") or [])
+    return key.startswith(OVER) or (day == today and key.startswith(OVER_TODAY))
+
+
+def _close(alerts, there, today, now, call):
+    """Edits told warnings whose problem is over. Returns (alerts still open, keys that are over). Two looks in a row, like a warning."""
+    keep, over = [], set()
+    for a in alerts:
+        if _ago(a.get("at"), now) > 3 * 24 * 60:
+            continue
+        gone = {k: a.get("gone", {}).get(k) or now.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ")
+                for k in a["open"] if _is_over(k, there, a["day"], today)}
+        done = [k for k in gone if k.startswith("run-") or _ago(gone[k], now) >= CONFIRM]
+        new = dict(a, gone={k: t for k, t in gone.items() if k not in done})
+        if done:
+            new["open"] = {k: t for k, t in a["open"].items() if k not in done}
+            new["fixed"] = a.get("fixed", []) + [a["open"][k] for k in done]
+            ok = "✅ **Fixed, working again.** Nothing for you to do.\nIt was: " + "; ".join(new["fixed"])
+            text = ok if not new["open"] else "⚠️ **Investigator** · " + "; ".join(new["open"].values()) + ". Tell the Social Agent in Claude to fix it.\n" + ok
+            body = {"content": text[:1900], "allowed_mentions": {"parse": []}, "flags": 4}
+            if not new["open"]:
+                import bot
+                body["components"] = bot.DONE_BUTTON
+            try:
+                call("PATCH", "/channels/%s/messages/%s" % (a["channel"], a["id"]), body)
+            except Exception as error:
+                if "404" not in str(error):  # Discord didn't answer: tried again next run
+                    print("Watchdog: the warning was not changed yet (%s)" % type(error).__name__)
+                    keep.append(a)
+                    continue
+                new["open"] = {}  # the owner already tapped Done on it
+            over |= set(done)
+        if new["open"]:
+            keep.append(new)
+    return keep, over
+
+
 def run():
     now = datetime.now(NY)
     today = now.strftime("%Y-%m-%d")
     state = _read("watchdog.json")
-    said = set(state.get(today, []))
+    found = problems(now)
+    import bot
+    alerts, over = _close(state.get("alerts", []), {k for k, _ in found}, today, now, bot.call)
+    said = set(state.get(today, [])) - over  # breaks again later today = told again
+    runs = state.get("runs", [])  # failed runs already told, also over midnight
+    for key, text in BACK.items():  # tripped and already working again: one calm line, never a warning
+        if key not in runs and key not in over:
+            bot.call("POST", "/channels/%s/messages" % bot.TALK, {"content": "✅ **Working again.** Nothing for you to do.\n%s" % (text[0].upper() + text[1:]),
+                                                                  "allowed_mentions": {"parse": []}})
+            runs = runs + [key]
     # Owner, 2026-12-25: "make sure that when they're sent, they are the real deal". A problem is only sent when a second
     # look, CONFIRM minutes or more later, still finds it. Gone by then (a site hiccup, a slow run) = never sent.
-    seen, was = [(k, text) for k, text in problems(now) if k not in said], state.get("wait", {})
+    seen, was = [(k, text) for k, text in found if k not in said and k not in runs], state.get("wait", {})
     wait = {k: was.get(k) or now.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ") for k, _ in seen}
     new = [(k, text) for k, text in seen if (k in was and _ago(was[k], now) >= CONFIRM) or (k == "cloudflare-timer" and _woken_by_spare(now))]
-    if not new:
-        if wait != was:
+
+    def save(said, wait):
+        fresh = {**({today: sorted(said)} if said else {}), "wait": wait, **({"alerts": alerts} if alerts else {}), **({"runs": runs[-40:]} if runs else {})}
+        if fresh != state:
             with open(STATE, "w", encoding="utf-8") as h:
-                json.dump({**({today: sorted(said)} if said else {}), "wait": wait}, h)
+                json.dump(fresh, h, ensure_ascii=False)
+    if not new:
+        if wait != was and wait:
             print("Watchdog: %d problem(s) waiting for a second look." % len(wait))
+        save(said, wait)
         return []
-    import bot
-    import social
+    save(said, wait)  # a ✅ already sent is never lost if the next message fails
     try:  # "we had this before" + the old fix (bug tracker, works Mac off)
         import bug_list
         before = bug_list.had_before([k for k, _ in new])
     except Exception:
         before = ""
-    bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
+    import social
+    sent_msg = bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
         "content": "⚠️ **Investigator** · " + "; ".join(t for _, t in new) + ". Tell the Social Agent in Claude to fix it." + (before if sum(len(t) for _, t in new) + len(before) < 1700 else ""),
-        "allowed_mentions": {"parse": []}})
+        "allowed_mentions": {"parse": []}}) or {}
     sent = {k for k, _ in new}
-    state = {today: sorted(said | sent), "wait": {k: t for k, t in wait.items() if k not in sent}}  # keeps only today
-    with open(STATE, "w", encoding="utf-8") as h:
-        json.dump(state, h)
+    if sent_msg.get("id"):
+        alerts = alerts + [{"id": sent_msg["id"], "channel": sent_msg.get("channel_id", bot.TALK), "day": today,
+                            "at": now.astimezone(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"), "open": {k: t[:300] for k, t in new}}]
+    runs = runs + [k for k in sent if k.startswith("run-")]
+    save(said | sent, {k: t for k, t in wait.items() if k not in sent})  # keeps only today
     print("Watchdog: reported %d problem(s)." % len(new))
     return new
 
