@@ -122,6 +122,8 @@ def call(method, path, body=None):
     if method == "POST":
         body = _with_done(path, body)
         if _is_talk(path, body):
+            # short alerts (owner, 2027-01-01: "make them short"): the Check it button is enough, no "Tell the Social Agent" line
+            body = dict(body, content=re.sub(r"\.? *Tell the Social Agent(?: in Claude)?\.?$", ".", str(body.get("content", ""))))
             try:
                 return call(method, "/channels/%s/messages" % _room(body), body)
             except BotError as error:  # an alert is never lost: the post kit gets it instead

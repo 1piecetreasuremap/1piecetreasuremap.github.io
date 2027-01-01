@@ -3,6 +3,7 @@ every ~20 minutes. If a daily post is late, it says so ONCE in #post-kit, so not
 Nothing here needs the Mac."""
 import json
 import os
+import re
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -27,6 +28,79 @@ OVER = ("kit-done-button", "cloudflare-timer", "card-sheet", "no-set", "translat
 NOT_OVER = ("team-boss-stuck", "gear-captain-error", "cloud-watchman-notes")  # these also leave the list when team-boss itself is down
 BACK = {}  # failed GitHub runs whose same job worked later: {"run-<id>": text}, filled by _failed_runs()
 JOB_NAMES = {"Weekly reel build": "Daily reel builder", "Treasure Map bot": "Poster"}
+
+
+# What the owner reads (owner, 2027-01-01: "I don't understand ... I'm feeling overwhelmed" ... "Yes, make them short"): one short plain line.
+# The long text with every detail stays in data/watchdog.json, and "Check it" passes it on to Claude (kit_done.record_check).
+# Start of the key: (the problem, what is true once it is over). %s = the name in quotes in the long text. Every key in OVER / OVER_TODAY needs its
+# pair here, and the second line may only say what the problem's absence proves.
+PLAIN = {
+    "prices": ("today's card prices are late", "today's card prices are in"),
+    "ygo-carousel": ("the Yu-Gi-Oh! price pictures are late", "the Yu-Gi-Oh! price pictures are made"),
+    "op-carousel": ("the One Piece price pictures are late", "the One Piece price pictures are made"),
+    "ygo-reel": ("the Yu-Gi-Oh! price video is late", "the Yu-Gi-Oh! price video is out"),
+    "op-reel": ("the One Piece price video is late", "the One Piece price video is out"),
+    "card-watch": ("the Card Watch price alerts are late", "the Card Watch price alerts went out"),
+    "daily-message": ("the 8:30 PM daily message is late", "the daily message was sent"),
+    "captions-day-": ("today's new captions are late, posts use older ones", "today's new captions are written"),
+    "trend-day-": ("today's trend report is late", "today's trend report is in"),
+    "planner-day-": ("today's plan is late", "today's plan is written"),
+    "slot-": ("today's reel is not made yet", "today's reel is made"),
+    "rulings-bank-": ("the ruling videos are running out of episodes", "the ruling videos have enough episodes again"),
+    "quiz-bank-": ("the Saturday quiz is running out of cards", "the Saturday quiz has enough cards again"),
+    "kit-done-button": ("the Done buttons are not working", "the Done buttons work again"),
+    "kit-done-stuck": ("the clean up after a Done tap is stuck", "the clean up after Done works again"),
+    "kit-done-mac": ("the Mac has not cleaned up finished posts for 3 days", "the Mac cleaned up the finished posts"),
+    "kit-timed-": ("the reel \"%s\" is not in your post kit yet", "the reel \"%s\" is in your post kit"),
+    "kit-picture-": ("a picture post is not in your post kit yet", "the picture post is in your post kit"),
+    "cloudflare-timer": ("the clock that starts the posts stopped", "the clock that starts the posts works again"),
+    "card-sheet": ("new cards are waiting for their English text", "the new cards have their English text"),
+    "no-set": ("a new card is waiting, its set was not found", "no new card is waiting for its set anymore"),
+    "translate": ("new cards are waiting for a translation", "the new cards are translated"),
+    "op-tracker": ("the One Piece set picture is late", "the One Piece set picture is not waiting anymore"),
+    "set-tracker": ("the new set picture is late", "the new set picture is not waiting anymore"),
+    "scan-": ("the search for new cards is not working", "the search for new cards works again"),
+    "scout-late": ("the search for trends is late", "the search for trends works again"),
+    "scout-youtube": ("the search for trends can't read YouTube", "the search for trends reads YouTube again"),
+    "scout-cloud": ("there are no new ideas for 2 days", "new ideas are coming in again"),
+    "helper-late": ("the Poster Helper is late, your posts are fine", "the Poster Helper works again"),
+    "helper-job-": ("a side job failed twice, your posts are fine", "the side job works again"),
+    "starter-": ("the Investigator can't restart missed jobs", "the Investigator can restart missed jobs again"),
+    "job-missing-": ("one of the bot's jobs is missing", "the bot's missing job is back"),
+    "score-late": ("our numbers were not collected for a day", "our numbers are collected again"),
+    "score-part": ("one app's numbers can't be read", "every app's numbers can be read again"),
+    "score-bosses": ("the results are not reaching the teams", "the results reach the teams again"),
+    "check-it-waiting": ("a Check it tap is still waiting for its answer", "the Check it tap is answered"),
+    "team-boss": ("the Research boss on Discord is not working", "the Research boss on Discord works again"),
+    "gear-captain": ("the Tools report is late", "the Tools report is not late anymore"),
+    "cloud-watchman": ("the Watchman has not checked a problem yet", "the Watchman checked"),
+    "owner-links": ("the links you saved are not studied yet", "the links you saved are studied"),
+    "op-list-": ("a One Piece starter deck has no card list", "the One Piece starter deck has its card list"),
+}
+RUN = re.compile(r"the (.+?) (?:failed on GitHub|tripped) at ")
+
+
+def plain(key, text, over=False):
+    """One short line for the owner. No pair for this key = the long text without brackets, links and instructions."""
+    if key.startswith("run-"):
+        m = RUN.match(text)
+        name = m.group(1) if m else "a job"
+        name = {"Market Watch reels": "price video job"}.get(name, name)
+        return "the %s works again" % name if over else "the %s stopped with an error" % name
+    hit = max((k for k in PLAIN if key == k or (key.startswith(k) and (k.endswith("-") or k in ("scan-",)))), key=len, default="")
+    if hit:
+        line, name = PLAIN[hit][1 if over else 0], re.search(r'"(.+)"', text)
+        return line.replace('"%s" ', "").replace("%s", name.group(1)[:70] if name else "") if not name else line.replace("%s", name.group(1)[:70])
+    line = re.sub(r"\s*\([^()]*\)", "", re.sub(r"https?://\S+", "", text))
+    line = re.split(r"(?:: tell the Social Agent|, e\.g\.|\. (?=[A-Z]))(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)", line)[0].strip(" .:;,")
+    return line if len(line) <= 140 else line[:137].rsplit(" ", 1)[0] + "..."
+
+
+def message(wrong=(), fixed=()):
+    """The whole Discord message: one line per thing, the same line never twice. wrong / fixed = [(key, long text)]."""
+    bad = list(dict.fromkeys(plain(k, t) for k, t in wrong))
+    good = list(dict.fromkeys(plain(k, t, True) for k, t in fixed))
+    return "\n".join(["⚠️ **Problem:** %s." % t for t in bad] + ["✅ **Fixed:** %s." % t for t in good])[:1900]
 
 
 def _read(name):
@@ -646,10 +720,8 @@ def _close(alerts, there, today, now, call):
         new = dict(a, gone={k: t for k, t in gone.items() if k not in done})
         if done:
             new["open"] = {k: t for k, t in a["open"].items() if k not in done}
-            new["fixed"] = a.get("fixed", []) + [a["open"][k] for k in done]
-            ok = "✅ **Fixed, working again.** Nothing for you to do.\nIt was: " + "; ".join(new["fixed"])
-            text = ok if not new["open"] else "⚠️ **Investigator** · " + "; ".join(new["open"].values()) + ". Tell the Social Agent in Claude to fix it.\n" + ok
-            body = {"content": text[:1900], "allowed_mentions": {"parse": []}, "flags": 4}
+            new["fixed"] = [f for f in a.get("fixed", []) if isinstance(f, list)] + [[k, a["open"][k]] for k in done]
+            body = {"content": message(new["open"].items(), new["fixed"]), "allowed_mentions": {"parse": []}, "flags": 4}
             if not new["open"]:
                 import bot
                 body["components"] = bot.DONE_BUTTON
@@ -678,7 +750,7 @@ def run():
     runs = state.get("runs", [])  # failed runs already told, also over midnight
     for key, text in BACK.items():  # tripped and already working again: one calm line, never a warning
         if key not in runs and key not in over:
-            bot.call("POST", "/channels/%s/messages" % bot.TALK, {"content": "✅ **Working again.** Nothing for you to do.\n%s" % (text[0].upper() + text[1:]),
+            bot.call("POST", "/channels/%s/messages" % bot.TALK, {"content": message(fixed=[(key, text)]),
                                                                   "allowed_mentions": {"parse": []}})
             runs = runs + [key]
     # Owner, 2026-12-25: "make sure that when they're sent, they are the real deal". A problem is only sent when a second
@@ -698,15 +770,9 @@ def run():
         save(said, wait)
         return []
     save(said, wait)  # a ✅ already sent is never lost if the next message fails
-    try:  # "we had this before" + the old fix (bug tracker, works Mac off)
-        import bug_list
-        before = bug_list.had_before([k for k, _ in new])
-    except Exception:
-        before = ""
-    import social
+    import social  # "we had this before" is not in the message anymore: the Check it task looks it up itself (bug_list.py find)
     sent_msg = bot.call("POST", "/channels/%s/messages" % social._kit_id(), {
-        "content": "⚠️ **Investigator** · " + "; ".join(t for _, t in new) + ". Tell the Social Agent in Claude to fix it." + (before if sum(len(t) for _, t in new) + len(before) < 1700 else ""),
-        "allowed_mentions": {"parse": []}}) or {}
+        "content": message(new), "components": bot.ALERT_BUTTONS, "allowed_mentions": {"parse": []}}) or {}
     sent = {k for k, _ in new}
     if sent_msg.get("id"):
         alerts = alerts + [{"id": sent_msg["id"], "channel": sent_msg.get("channel_id", bot.TALK), "day": today,

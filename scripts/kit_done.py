@@ -201,6 +201,13 @@ def record_check(text, message=""):
     """A "Check it" tap on an alert: saved for the Watchman (Mac, every 2 h), which looks into it, fixes it and replies."""
     import saveflag
     text = str(text or "").split("\n🪲")[0][:900]  # the old-bug line stays private: this file is public
+    try:  # the owner's message is one short line; Claude gets every detail of it (watchdog.plain)
+        with open(os.path.join(SITE, "data", "watchdog.json"), encoding="utf-8") as h:
+            full = [t for a in json.load(h).get("alerts", []) if message and str(a.get("id")) == str(message) for t in a["open"].values()]
+        if full:
+            text = (text + "\nDetails: " + "; ".join(full))[:1500]
+    except (OSError, ValueError, KeyError, AttributeError):
+        pass
     req = {"id": time.strftime("%Y%m%d%H%M%S", time.gmtime()), "at": _stamp(), "text": text, "message": str(message or "")[:30]}
 
     def change(d):
