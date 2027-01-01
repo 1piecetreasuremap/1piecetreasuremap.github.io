@@ -538,6 +538,22 @@
     "holos-hook": 1
    },
    "first": "Full foil, great art, and every one of these Yu-Gi-Oh! cards is under $5 right now."
+  },
+  {
+   "at": "2027-01-01 18:30",
+   "label": "Meta Decks - Combos: Buggy (long)",
+   "asset": "combo-buggy-long-2027-01-01.mp4",
+   "voice": "am_michael",
+   "made": {},
+   "first": "Alvida costs nine. Buggy gets her on turn three. 🤡"
+  },
+  {
+   "at": "2027-01-01 18:00",
+   "label": "Meta Decks - Combos: Angelechy (long)",
+   "asset": "combo-angelechy-long-2027-01-01.mp4",
+   "voice": "am_michael",
+   "made": {},
+   "first": "Giving your opponent a monster is step two of this combo. ♟️"
   }
  ],
  "ideas": {
@@ -626,6 +642,40 @@
    ],
    "holos": [
     1
+   ]
+  },
+  "combo_used": {
+   "op": [
+    {
+     "deck": "Buggy",
+     "date": "2027-01-01",
+     "lines": [
+      "Alvida costs nine. Buggy gets her on turn three. 🤡",
+      "Cabaji going from cost 4 to cost 5 is the detail that keeps the 12,000 power Buggy on the field. The full Buggy plan going first, from 1 DON!! to 9.",
+      "Blue Buggy, turn by turn 🤡",
+      "Every turn of blue Buggy going first, with Alvida on 5 DON!! and the 12,000 power Buggy on 9 🤡 #onepiecetcg #optcg #onepiececardgame #buggy #crossguild",
+      "17 cost worth of characters for 5 DON!! cards. 🤡",
+      "Turn three with the Buggy leader: 5 DON!!, Alvida, Crocodile & Mihawk, four cards drawn. That puts two 7,000 power characters on the field.",
+      "9-cost + 8-cost = 5 DON!! 🤡",
+      "Buggy cheats out Alvida on turn three, and she brings Crocodile & Mihawk with her 🤡 #onepiecetcg #optcg #onepiececardgame #buggy #alvida"
+     ]
+    }
+   ],
+   "ygo": [
+    {
+     "deck": "Angelechy",
+     "date": "2027-01-01",
+     "lines": [
+      "Giving your opponent a monster is step two of this combo. ♟️",
+      "Angelechy puts Synchro Monsters in the Spell & Trap Zone, and they still count as monsters for Verdict. Here is the whole two-card line, seven steps, with what to do when Droll & Lock Bird shows up.",
+      "Angelechy, 7 steps ♟️",
+      "The Angelechy two-card combo in seven steps, from Strategy Score to a set Verdict that clears the whole field ♟️ #yugioh #yugiohtcg #angelechy #yugiohcombo #tcg",
+      "Six chess pieces on the field, one Trap, zero cards left for your opponent. ♟️",
+      "The best part of Angelechy: you hand your opponent a 3000 ATK monster, it counts toward your own Trap, and that Trap banishes their whole field.",
+      "Lend your opponent a monster. Banish their whole field. Get the monster back. ♟️",
+      "Two cards make six Angelechy monsters, and Verdict banishes every card your opponent controls ♟️ #yugioh #yugiohtcg #angelechy #yugiohcombo #ygo"
+     ]
+    }
    ]
   }
  }
