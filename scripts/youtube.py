@@ -256,16 +256,19 @@ def _send_texts(item, state, title, description, tags):
         steps += "\nPlaylist: **%s**" % name
     if item.get("thumb"):
         steps += "\nThumbnail: " + item["thumb"]
-    parts, rest = [steps, title], description[:4900].strip()
+    if not tags:  # never a kit without tags (owner, 2026-12-31: "YouTube tags are not there ... do not ever make that mistake again")
+        tags = describe(title, item.get("caption") or description)[1]
+    parts, rest = [(title, "title")], description[:4900].strip()
     while rest:  # a Discord message holds 2000 characters
         cut = len(rest) if len(rest) <= 1900 else max(rest.rfind("\n", 0, 1900), 0) or 1900
-        parts.append(rest[:cut].strip())
+        parts.append((rest[:cut].strip(), "description"))
         rest = rest[cut:].strip()
     if tags:
-        parts.append(", ".join(tags))
+        parts.append((", ".join(tags), "tags"))
     channel = social._kit_id()
-    for text in parts:
-        bot.call("POST", "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}})
+    bot.call("POST", "/channels/%s/messages" % channel, {"content": steps, "allowed_mentions": {"parse": []}})
+    for text, part in parts:  # the buttons under each text open YouTube / YouTube Studio (owner, 2026-12-31)
+        bot.kit_text(channel, text, "yt", part)
     state.setdefault("uploaded", {})[item["key"]] = "by hand"
     return "by hand", title, name, PRIVACY
 
