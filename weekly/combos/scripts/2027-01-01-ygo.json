@@ -1,0 +1,1498 @@
+{
+ "game": "ygo",
+ "date": "2027-01-01",
+ "deck": "Angelechy",
+ "cards": {
+  "VER": {
+   "name": "Angelechy Verdict"
+  },
+  "SCO": {
+   "name": "Angelechy Strategy Score"
+  },
+  "OPP": {
+   "name": "Angelechy Opposition"
+  },
+  "SEN": {
+   "name": "Angelechy Seneschal"
+  },
+  "DES": {
+   "name": "Angelechy Destrier"
+  },
+  "BAS": {
+   "name": "Angelechy Bastion"
+  },
+  "BA2": {
+   "copy_of": "BAS"
+  },
+  "PRO": {
+   "name": "Angelechy Problem"
+  },
+  "ENL": {
+   "name": "Angelechy Enlisted"
+  },
+  "SHA": {
+   "name": "Angelechy Shatranga"
+  },
+  "CAS": {
+   "name": "Angelechy Castellan"
+  },
+  "OPE": {
+   "name": "Angelechy Opening to e4"
+  },
+  "ASH": {
+   "name": "Ash Blossom & Joyous Spring"
+  },
+  "DRL": {
+   "name": "Droll & Lock Bird"
+  },
+  "OGR": {
+   "name": "Ghost Ogre & Snow Rabbit"
+  },
+  "NIB": {
+   "name": "Nibiru, the Primal Being"
+  }
+ },
+ "names": [
+  {
+   "word": "Angelechy",
+   "say": [
+    "[Angelechy](/ændʒˈɛləki/)",
+    "An jelleky"
+   ],
+   "heard": [
+    "angel",
+    "jel",
+    "gellec",
+    "lecky",
+    "leki",
+    "lechy"
+   ]
+  },
+  {
+   "word": "Seneschal",
+   "say": [
+    "[Seneschal](/sˈɛnəʃəl/)",
+    "Senna shull"
+   ],
+   "heard": [
+    "senesch",
+    "sennes",
+    "senna",
+    "senesh",
+    "shall"
+   ]
+  },
+  {
+   "word": "Destrier",
+   "say": [
+    "[Destrier](/dˈɛstɹiəɹ/)",
+    "Dess tree er"
+   ],
+   "heard": [
+    "destri",
+    "destr",
+    "dest",
+    "estrier"
+   ]
+  },
+  {
+   "word": "Shatranga",
+   "say": [
+    "[Shatranga](/ʃətɹˈɑŋɡə/)",
+    "Shah trahn guh"
+   ],
+   "heard": [
+    "shatr",
+    "shatt",
+    "tranga",
+    "tronga",
+    "trang"
+   ]
+  },
+  {
+   "word": "Castellan",
+   "say": [
+    "[Castellan](/kˈæstələn/)",
+    "Castle un"
+   ],
+   "heard": [
+    "castel",
+    "castle",
+    "castal"
+   ]
+  },
+  {
+   "word": "Nibiru",
+   "say": [
+    "[Nibiru](/nɪbˈɪɹu/)",
+    "Nih beeroo"
+   ],
+   "heard": [
+    "nibiru",
+    "nibir",
+    "nibeer",
+    "biru",
+    "beeru"
+   ]
+  }
+ ],
+ "results": {
+  "title": [
+   "ANGELECHY"
+  ],
+  "cards": [
+   "VER",
+   "SHA"
+  ],
+  "rows": [
+   [
+    "Los",
+    "LOS ANGELES REGIONAL",
+    "WINNER",
+    "362 PLAYERS"
+   ],
+   [
+    "second",
+    "REMOTE DUEL YCS",
+    "2ND PLACE",
+    "341 PLAYERS"
+   ]
+  ]
+ },
+ "thumb": {
+  "big": "2 CARDS",
+  "small": [
+   "BANISH",
+   "IT ALL"
+  ],
+  "cards": [
+   "SEN",
+   "SHA",
+   "VER"
+  ]
+ },
+ "long": {
+  "sections": {
+   "pay": [
+    "",
+    "THE FINISHED BOARD"
+   ],
+   "why": [
+    "",
+    "ANGELECHY"
+   ],
+   "opn": [
+    "1-2",
+    "GIVE ONE AWAY"
+   ],
+   "sen": [
+    "3",
+    "THE FREE SUMMON"
+   ],
+   "pro": [
+    "4",
+    "THE FIELD SPELL"
+   ],
+   "bas": [
+    "5-7",
+    "COUNT TO SIX"
+   ],
+   "opp": [
+    "",
+    "YOUR OPPONENT'S TURN"
+   ],
+   "nxt": [
+    "",
+    "YOUR NEXT TURN"
+   ],
+   "stop": [
+    "",
+    "WHAT CAN STOP IT"
+   ]
+  },
+  "end": [
+   "VER",
+   "SHA",
+   "BAS",
+   "DES",
+   "BA2",
+   "ENL"
+  ],
+  "bg": {
+   "why": "SHA",
+   "opp": "VER",
+   "stop": "SEN",
+   "main": "SHA"
+  },
+  "recap": {
+   "OPP": [
+    "GIVE SENESCHAL AWAY",
+    "Opposition"
+   ],
+   "PRO": [
+    "GET ENLISTED",
+    "Problem"
+   ],
+   "BAS": [
+    "FIND SHATRANGA",
+    "Bastion"
+   ],
+   "VER": [
+    "CLEAR THE BOARD",
+    "Verdict"
+   ]
+  },
+  "lines": [
+   {
+    "s": "pay",
+    "text": "One Trap Card, and every card your opponent controls is banished.",
+    "spot": "VER",
+    "label": "BANISH THEIR WHOLE FIELD",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "Angelechy Verdict does that when there are five Angelechy monsters on the field.",
+    "spot": "VER",
+    "label": "NEEDS 5 ANGELECHY MONSTERS",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "This board has six, and three of them are sitting in your Spell and Trap Zone.",
+    "spot": "SHA",
+    "label": "3 MONSTERS IN THE BACK ROW",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "pay",
+    "text": "You get there with two cards. Angelechy Strategy Score, and any other Spell or Trap.",
+    "spot": "SCO",
+    "label": "THIS + ANY SPELL OR TRAP",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "This is Angelechy, a chess deck that plays its monsters straight out of the Extra Deck.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "In December it won the Los Angeles Regional, with more than three hundred and fifty players, and it finished second at the Remote Duel YCS.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "It kept going after that. On December nineteenth it won two more Regionals on the same day.",
+    "spot": "",
+    "label": "",
+    "view": "results",
+    "moves": []
+   },
+   {
+    "s": "why",
+    "text": "Every big monster here has two jobs.",
+    "spot": "",
+    "label": "",
+    "view": "fan:SHA,BA2,ENL|DES,BAS,CAS",
+    "moves": [],
+    "heads": [
+     "ON THE FIELD",
+     "IN THE BACK ROW"
+    ]
+   },
+   {
+    "s": "why",
+    "text": "On the field they're Synchro Monsters that banish things.",
+    "spot": "",
+    "label": "",
+    "view": "fan:SHA,BA2,ENL|DES,BAS,CAS",
+    "moves": [],
+    "heads": [
+     "ON THE FIELD",
+     "IN THE BACK ROW"
+    ],
+    "hl": 0
+   },
+   {
+    "s": "why",
+    "text": "In your Spell and Trap Zone they turn into Continuous Spells, and most of them find you another card the moment they're placed.",
+    "spot": "",
+    "label": "",
+    "view": "fan:SHA,BA2,ENL|DES,BAS,CAS",
+    "moves": [],
+    "heads": [
+     "ON THE FIELD",
+     "IN THE BACK ROW"
+    ],
+    "hl": 1
+   },
+   {
+    "s": "why",
+    "text": "And back there, they still count as Angelechy Monster Cards. That's the whole trick.",
+    "spot": "VER",
+    "label": "IT COUNTS BOTH ROWS",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "opn",
+    "text": "Step one. Activate Strategy Score, and add Angelechy Opposition from your deck.",
+    "spot": "SCO",
+    "label": "ADD 1 ANGELECHY SPELL OR TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset"
+     ],
+     [
+      0.1,
+      "SCO",
+      "hand",
+      "search"
+     ],
+     [
+      "Activate",
+      "SCO",
+      "s3",
+      "place"
+     ],
+     [
+      "Opposition",
+      "OPP",
+      "hand",
+      "search"
+     ],
+     [
+      "deck",
+      "SCO",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "SCO",
+      "quote": "Add 1 \"Angelechy\" Spell/Trap from your Deck to your hand, except \"Angelechy Strategy Score\""
+     }
+    ]
+   },
+   {
+    "s": "opn",
+    "text": "If you opened Opposition already, skip this step and start from there.",
+    "spot": "OPP",
+    "label": "CAN START THE LINE TOO",
+    "view": "duel",
+    "moves": [
+     [
+      "Opposition",
+      "glow",
+      "OPP"
+     ]
+    ]
+   },
+   {
+    "s": "opn",
+    "text": "One rule to know now. For the rest of this turn, your Extra Deck only gives you Light and Dark Synchro Monsters.",
+    "spot": "SCO",
+    "label": "LIGHT OR DARK SYNCHROS ONLY",
+    "view": "duel",
+    "moves": [
+     [
+      "rule",
+      "warn",
+      1
+     ]
+    ],
+    "warn": true,
+    "proof": [
+     {
+      "card": "SCO",
+      "quote": "you cannot Special Summon from the Extra Deck, except LIGHT or DARK Synchro Monsters"
+     }
+    ]
+   },
+   {
+    "s": "opn",
+    "text": "Everything in this line fits that, so it costs you nothing.",
+    "spot": "SCO",
+    "label": "THE WHOLE LINE FITS",
+    "view": "duel",
+    "moves": []
+   },
+   {
+    "s": "opn",
+    "text": "Step two. Activate Opposition. It takes two Angelechy monsters out of your Extra Deck at once.",
+    "spot": "OPP",
+    "label": "2 MONSTERS FROM THE EXTRA DECK",
+    "view": "duel",
+    "moves": [
+     [
+      "Activate",
+      "OPP",
+      "s3",
+      "place"
+     ],
+     [
+      "two",
+      "glow",
+      "OPP"
+     ]
+    ],
+    "rule": "Activating a Spell Card from the hand in your own Main Phase"
+   },
+   {
+    "s": "opn",
+    "text": "Angelechy Seneschal goes to your opponent's side of the field. Yes, really.",
+    "spot": "SEN",
+    "label": "ON THEIR FIELD, NOT YOURS",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "OPP",
+      "quote": "Special Summon 1 of them in your opponent's Main Monster Zone, and place the other in your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ]
+   },
+   {
+    "s": "opn",
+    "text": "Angelechy Destrier goes into your own Spell and Trap Zone.",
+    "spot": "DES",
+    "label": "PLACED AS A CONTINUOUS SPELL",
+    "view": "duel",
+    "moves": [
+     [
+      "Destrier",
+      "DES",
+      "s1",
+      "place"
+     ],
+     [
+      "Zone",
+      "OPP",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "OPP",
+      "quote": "Special Summon 1 of them in your opponent's Main Monster Zone, and place the other in your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ]
+   },
+   {
+    "s": "sen",
+    "text": "Step three. Seneschal has to use its effect when it's Special Summoned, and that's a gift for both players.",
+    "spot": "SEN",
+    "label": "IT HAS TO ACTIVATE",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "SEN",
+      "quote": "If this card is Special Summoned: Activate this effect"
+     }
+    ]
+   },
+   {
+    "s": "sen",
+    "text": "Each player can Special Summon one Fairy Synchro Monster from the Extra Deck, with its effects negated.",
+    "spot": "SEN",
+    "label": "1 FAIRY SYNCHRO EACH",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "SEN",
+      "quote": "each player can Special Summon 1 Fairy Synchro Monster from their Extra Deck (but negate its effects)"
+     }
+    ]
+   },
+   {
+    "s": "sen",
+    "text": "Your Extra Deck is full of them. Your opponent only gets something if they play Fairy Synchros too.",
+    "spot": "",
+    "label": "",
+    "view": "fan:SHA,BAS,CAS,DES,ENL",
+    "moves": []
+   },
+   {
+    "s": "sen",
+    "text": "So bring out Angelechy Bastion, in Defense Position.",
+    "spot": "BA2",
+    "label": "2,500 DEFENSE",
+    "view": "duel",
+    "moves": [
+     [
+      "Bastion",
+      "BA2",
+      "m2",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "SEN",
+      "quote": "each player can Special Summon 1 Fairy Synchro Monster from their Extra Deck (but negate its effects)"
+     }
+    ],
+    "rule": "Seneschal's own effect Special Summons it from the Extra Deck, so no materials are needed"
+   },
+   {
+    "s": "sen",
+    "text": "The effects are gone, but the name is still Angelechy, and the name is what you need.",
+    "spot": "BA2",
+    "label": "THE NAME STILL COUNTS",
+    "view": "duel",
+    "moves": [
+     [
+      "name",
+      "glow",
+      "BA2"
+     ]
+    ]
+   },
+   {
+    "s": "sen",
+    "text": "Destrier was just placed, so it adds an Angelechy Spell. Take the Field Spell, Angelechy Problem.",
+    "spot": "DES",
+    "label": "ADD 1 ANGELECHY SPELL",
+    "view": "duel",
+    "moves": [
+     [
+      "Destrier",
+      "glow",
+      "DES"
+     ],
+     [
+      "Problem",
+      "PRO",
+      "hand",
+      "search"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "DES",
+      "quote": "You can add 1 \"Angelechy\" Spell from your Deck to your hand"
+     }
+    ]
+   },
+   {
+    "s": "pro",
+    "text": "Step four. Activate Problem, and discard your spare Spell or Trap for its effect.",
+    "spot": "PRO",
+    "label": "DISCARD 1 SPELL OR TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      "Activate",
+      "PRO",
+      "field",
+      "place"
+     ],
+     [
+      "discard",
+      "B0",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "PRO",
+      "quote": "You can discard 1 Spell/Trap"
+     }
+    ],
+    "rule": "Activating a Field Spell from the hand; the discard is Problem's cost"
+   },
+   {
+    "s": "pro",
+    "text": "Angelechy Opening to e4 is a great one to throw away, because it's at its best when you go second.",
+    "spot": "OPE",
+    "label": "BEST WHEN YOU GO SECOND",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "OPE",
+      "quote": "If your opponent goes first, you can also activate this card from your hand during the Standby Phase of their first turn"
+     }
+    ]
+   },
+   {
+    "s": "pro",
+    "text": "Problem brings out Angelechy Enlisted, a small level two Tuner.",
+    "spot": "ENL",
+    "label": "LEVEL 2 TUNER",
+    "view": "duel",
+    "moves": [
+     [
+      "Enlisted",
+      "ENL",
+      "m4",
+      "summon"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "PRO",
+      "quote": "Special Summon 1 Level 2 \"Angelechy\" monster from your Extra Deck, and if you do, place 1 \"Angelechy\" monster from your Extra Deck to your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ],
+    "rule": "Problem's own effect Special Summons it from the Extra Deck, so no materials are needed"
+   },
+   {
+    "s": "pro",
+    "text": "And it places your second Bastion in the Spell and Trap Zone.",
+    "spot": "BAS",
+    "label": "THE SECOND COPY",
+    "view": "duel",
+    "moves": [
+     [
+      "Bastion",
+      "BAS",
+      "s2",
+      "place"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "PRO",
+      "quote": "Special Summon 1 Level 2 \"Angelechy\" monster from your Extra Deck, and if you do, place 1 \"Angelechy\" monster from your Extra Deck to your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ]
+   },
+   {
+    "s": "pro",
+    "text": "Make sure it's Bastion. This is the step that gives you two for one.",
+    "spot": "BAS",
+    "label": "PICK THIS ONE",
+    "view": "duel",
+    "moves": [
+     [
+      "sure",
+      "warn",
+      1
+     ],
+     [
+      "Bastion",
+      "glow",
+      "BAS"
+     ]
+    ],
+    "warn": true
+   },
+   {
+    "s": "bas",
+    "text": "Step five. Bastion was placed, so it places a friend. Angelechy Shatranga comes straight from your Extra Deck.",
+    "spot": "SHA",
+    "label": "PLACED BY BASTION",
+    "view": "duel",
+    "moves": [
+     [
+      "Bastion",
+      "glow",
+      "BAS"
+     ],
+     [
+      "Shatranga",
+      "SHA",
+      "s3",
+      "place"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "BAS",
+      "quote": "You can place 1 \"Angelechy Shatranga\" from your Extra Deck in your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ]
+   },
+   {
+    "s": "bas",
+    "text": "Step six. Shatranga was placed too, so it adds an Angelechy Trap. Take Verdict.",
+    "spot": "SHA",
+    "label": "ADD 1 ANGELECHY TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      "Shatranga",
+      "glow",
+      "SHA"
+     ],
+     [
+      "Verdict",
+      "VER",
+      "hand",
+      "search"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "SHA",
+      "quote": "You can add 1 \"Angelechy\" Trap from your Deck or GY to your hand"
+     }
+    ]
+   },
+   {
+    "s": "bas",
+    "text": "Here's a nice detail. Shatranga can take that Trap from your deck or your Graveyard.",
+    "spot": "SHA",
+    "label": "DECK OR GRAVEYARD",
+    "view": "duel",
+    "moves": [
+     [
+      "Graveyard",
+      "glow",
+      "SHA"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "SHA",
+      "quote": "You can add 1 \"Angelechy\" Trap from your Deck or GY to your hand"
+     }
+    ]
+   },
+   {
+    "s": "bas",
+    "text": "So if Verdict was in your opening hand, that's the card you discard for Problem, and Shatranga hands it right back.",
+    "spot": "VER",
+    "label": "DISCARD IT, GET IT BACK",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "bas",
+    "text": "Step seven. Set Verdict, and count.",
+    "spot": "VER",
+    "label": "SET IT",
+    "view": "duel",
+    "moves": [
+     [
+      "Set",
+      "VER",
+      "s4",
+      "place"
+     ]
+    ],
+    "rule": "Setting a Trap Card from the hand in your own Main Phase"
+   },
+   {
+    "s": "bas",
+    "text": "Destrier, Bastion and Shatranga in the back. That's three.",
+    "spot": "",
+    "label": "",
+    "view": "duel",
+    "moves": [
+     [
+      "Destrier",
+      "glow",
+      "DES"
+     ],
+     [
+      "Bastion",
+      "glow",
+      "BAS"
+     ],
+     [
+      "Shatranga",
+      "glow",
+      "SHA"
+     ]
+    ]
+   },
+   {
+    "s": "bas",
+    "text": "Enlisted and the other Bastion in front. That's five.",
+    "spot": "",
+    "label": "",
+    "view": "duel",
+    "moves": [
+     [
+      "Enlisted",
+      "glow",
+      "ENL"
+     ],
+     [
+      "Bastion",
+      "glow",
+      "BA2"
+     ]
+    ]
+   },
+   {
+    "s": "bas",
+    "text": "And Seneschal, over on their side, makes six. Verdict only says on the field, so that one counts as well.",
+    "spot": "SEN",
+    "label": "6 ANGELECHY MONSTERS",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "VER",
+      "quote": "Apply this effect based on the number of \"Angelechy\" Monster Cards on the field"
+     }
+    ]
+   },
+   {
+    "s": "bas",
+    "text": "You need five, so they can get rid of one and you're still fine.",
+    "spot": "VER",
+    "label": "ONE TO SPARE",
+    "view": "duel",
+    "moves": [
+     [
+      "five",
+      "glow",
+      "VER"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "So now it's their turn, and the back row starts working.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "opp",
+    "text": "With Shatranga back there, your opponent can only try to activate five monster effects in the whole turn.",
+    "spot": "SHA",
+    "label": "5 MONSTER EFFECTS, NO MORE",
+    "view": "board",
+    "moves": [],
+    "proof": [
+     {
+      "card": "SHA",
+      "quote": "your opponent can only attempt to activate up to 5 monster effects per turn"
+     }
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Destrier burns them for five hundred each time they activate a card or effect and it resolves.",
+    "spot": "DES",
+    "label": "500 DAMAGE EVERY TIME",
+    "view": "board",
+    "moves": [],
+    "proof": [
+     {
+      "card": "DES",
+      "quote": "each time your opponent activates a card or effect, inflict 500 damage to your opponent when it resolves"
+     }
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "And Bastion keeps your other Angelechy cards from being destroyed by their card effects.",
+    "spot": "BAS",
+    "label": "PROTECTS THE OTHERS",
+    "view": "board",
+    "moves": [],
+    "proof": [
+     {
+      "card": "BAS",
+      "quote": "other \"Angelechy\" cards on the field cannot be destroyed by your opponent's card effects"
+     }
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "If one of your Angelechy monsters does get destroyed, Problem can return one from the back row to the Extra Deck, and Special Summon it.",
+    "spot": "PRO",
+    "label": "REPLACES A LOST MONSTER",
+    "view": "board",
+    "moves": [],
+    "proof": [
+     {
+      "card": "PRO",
+      "quote": "You can return 1 \"Angelechy\" Monster Card you own from your Spell & Trap Zone to the Extra Deck, then you can Special Summon it"
+     }
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Then comes Verdict. Don't flip it on their first card. Let them build something first.",
+    "spot": "VER",
+    "label": "WAIT FOR IT",
+    "view": "duel",
+    "moves": [
+     [
+      "Verdict",
+      "glow",
+      "VER"
+     ]
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Five or more Angelechy monsters, so it banishes all the cards they control.",
+    "spot": "VER",
+    "label": "BANISH THEIR WHOLE FIELD",
+    "view": "duel",
+    "moves": [
+     [
+      "banishes",
+      "boom",
+      1
+     ],
+     [
+      "control",
+      "VER",
+      "gy",
+      null
+     ]
+    ],
+    "proof": [
+     {
+      "card": "VER",
+      "quote": "5+: Banish all cards your opponent controls"
+     }
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "Seneschal leaves with everything else, but it goes back to your Extra Deck, ready to be used again.",
+    "spot": "SEN",
+    "label": "BACK TO YOUR EXTRA DECK",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "SEN",
+      "quote": "return them to the Extra Deck when they leave the field"
+     }
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "And Verdict isn't done. Banish it from your Graveyard, send Enlisted away, and place Angelechy Castellan in the back row.",
+    "spot": "CAS",
+    "label": "SWAP ENLISTED FOR CASTELLAN",
+    "view": "duel",
+    "moves": [
+     [
+      "Banish",
+      "VER",
+      "ban",
+      "banish"
+     ],
+     [
+      "Enlisted",
+      "ENL",
+      "gy",
+      null
+     ],
+     [
+      "Castellan",
+      "CAS",
+      "s4",
+      "place"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "VER",
+      "quote": "You can banish this card from your GY"
+     },
+     {
+      "card": "VER",
+      "quote": "send 1 \"Angelechy\" card from your hand or face-up field to the GY, then you can place 1 \"Angelechy\" monster with a different name than the cards in your Spell & Trap Zone, from your Extra Deck in your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ]
+   },
+   {
+    "s": "opp",
+    "text": "With Castellan there, each player can only activate one card or effect per chain. Long chains are over.",
+    "spot": "CAS",
+    "label": "1 CARD OR EFFECT PER CHAIN",
+    "view": "duel",
+    "moves": [
+     [
+      "Castellan",
+      "glow",
+      "CAS"
+     ]
+    ],
+    "proof": [
+     {
+      "card": "CAS",
+      "quote": "each player can only activate 1 card or effect per Chain"
+     }
+    ]
+   },
+   {
+    "s": "nxt",
+    "text": "If the game goes on, your Graveyard has two more plays for your next turn.",
+    "spot": "",
+    "label": "",
+    "view": "fan:SCO,OPP",
+    "moves": []
+   },
+   {
+    "s": "nxt",
+    "text": "Banish Strategy Score to return Shatranga from the back row to the Extra Deck, and Special Summon it with three thousand attack.",
+    "spot": "SCO",
+    "label": "SHATRANGA JOINS THE FIGHT",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "SCO",
+      "quote": "You can banish it; return 1 \"Angelechy\" Monster Card you own from your Spell & Trap Zone to the Extra Deck, then you can Special Summon it"
+     }
+    ]
+   },
+   {
+    "s": "nxt",
+    "text": "From there, Shatranga can banish one of their monsters once each turn.",
+    "spot": "SHA",
+    "label": "BANISH 1 MONSTER",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "SHA",
+      "quote": "You can target 1 monster your opponent controls; banish it"
+     }
+    ]
+   },
+   {
+    "s": "nxt",
+    "text": "And Opposition can shuffle up to five used Angelechy cards back, so Verdict can be found again.",
+    "spot": "OPP",
+    "label": "RECYCLE UP TO 5 CARDS",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "OPP",
+      "quote": "You can banish this card from your GY; shuffle up to 5 \"Angelechy\" cards into the Deck from your GY and/or banishment"
+     }
+    ]
+   },
+   {
+    "s": "stop",
+    "text": "Here's what can go wrong.",
+    "spot": "",
+    "label": "",
+    "view": "fan:DRL,ASH,OGR",
+    "moves": []
+   },
+   {
+    "s": "stop",
+    "text": "Droll and Lock Bird after Strategy Score hurts the most, because Destrier can't find Problem anymore.",
+    "spot": "DRL",
+    "label": "NO MORE SEARCHES THIS TURN",
+    "view": "solo",
+    "moves": [],
+    "warn": true,
+    "proof": [
+     {
+      "card": "DRL",
+      "quote": "for the rest of this turn, cards cannot be added from either player's Main Deck to the hand"
+     }
+    ]
+   },
+   {
+    "s": "stop",
+    "text": "If that happens, place Bastion with Opposition instead. You still get Shatranga next to it.",
+    "spot": "BAS",
+    "label": "PLAN B",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "BAS",
+      "quote": "You can place 1 \"Angelechy Shatranga\" from your Extra Deck in your Spell & Trap Zone as a face-up Continuous Spell"
+     }
+    ]
+   },
+   {
+    "s": "stop",
+    "text": "Ash Blossom stops one search, and Strategy Score and Destrier are the ones that hurt.",
+    "spot": "ASH",
+    "label": "STOPS 1 SEARCH",
+    "view": "solo",
+    "moves": [],
+    "warn": true,
+    "proof": [
+     {
+      "card": "ASH",
+      "quote": "Add a card from the Deck to the hand"
+     }
+    ]
+   },
+   {
+    "s": "stop",
+    "text": "Ghost Ogre can destroy Problem when you use it, before Enlisted ever shows up.",
+    "spot": "OGR",
+    "label": "DESTROYS THE FIELD SPELL",
+    "view": "solo",
+    "moves": [],
+    "warn": true,
+    "proof": [
+     {
+      "card": "OGR",
+      "quote": "when a Spell/Trap that is already face-up on the field activates its effect"
+     }
+    ]
+   },
+   {
+    "s": "stop",
+    "text": "And in the mirror match, remember that Seneschal gives them a Fairy Synchro too.",
+    "spot": "SEN",
+    "label": "CAREFUL IN THE MIRROR",
+    "view": "solo",
+    "moves": [],
+    "warn": true
+   },
+   {
+    "s": "stop",
+    "text": "The good news is Nibiru. It needs five summons, and this line only makes three.",
+    "spot": "NIB",
+    "label": "ONLY 3 SUMMONS",
+    "view": "solo",
+    "moves": [],
+    "proof": [
+     {
+      "card": "NIB",
+      "quote": "if your opponent Normal or Special Summoned 5 or more monsters this turn"
+     }
+    ]
+   },
+   {
+    "s": "stop",
+    "text": "You didn't even use your Normal Summon.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "stop",
+    "text": "So that's the whole line. Opposition gives Seneschal away, Problem gets Enlisted, Bastion finds Shatranga, and Verdict clears the board.",
+    "spot": "",
+    "label": "",
+    "view": "recap:OPP,PRO,BAS,VER",
+    "moves": []
+   }
+  ]
+ },
+ "short": {
+  "sections": {
+   "a": [
+    "",
+    "1 TRAP. WHOLE FIELD."
+   ],
+   "b": [
+    "",
+    "ANGELECHY"
+   ],
+   "c": [
+    "",
+    "COUNT THEM"
+   ]
+  },
+  "end": [
+   "VER",
+   "SHA",
+   "BAS",
+   "DES",
+   "BA2",
+   "ENL"
+  ],
+  "bg": {
+   "a": "VER",
+   "b": "SHA",
+   "c": "SEN",
+   "main": "SHA"
+  },
+  "lines": [
+   {
+    "s": "a",
+    "text": "This one Trap banishes everything your opponent controls.",
+    "spot": "VER",
+    "label": "BANISH THEIR WHOLE FIELD",
+    "view": "solo",
+    "moves": []
+   },
+   {
+    "s": "a",
+    "text": "All it asks for is five Angelechy monsters, and two cards get you six.",
+    "spot": "",
+    "label": "",
+    "view": "board",
+    "moves": []
+   },
+   {
+    "s": "b",
+    "text": "Strategy Score finds Opposition.",
+    "spot": "SCO",
+    "label": "ADD 1 ANGELECHY SPELL OR TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "reset"
+     ],
+     [
+      0.0,
+      "SCO",
+      "s3",
+      "place"
+     ],
+     [
+      "finds",
+      "OPP",
+      "hand",
+      "search"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Opposition gives your opponent a monster, Seneschal, and puts Destrier in your back row.",
+    "spot": "SEN",
+    "label": "ON THEIR FIELD, NOT YOURS",
+    "view": "duel",
+    "moves": [
+     [
+      0.0,
+      "SCO",
+      "gy",
+      null
+     ],
+     [
+      "Opposition",
+      "OPP",
+      "s3",
+      "place"
+     ],
+     [
+      "Destrier",
+      "DES",
+      "s1",
+      "place"
+     ],
+     [
+      "row",
+      "OPP",
+      "gy",
+      null
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Seneschal lets you Special Summon Bastion for free.",
+    "spot": "BA2",
+    "label": "1 FAIRY SYNCHRO EACH",
+    "view": "duel",
+    "moves": [
+     [
+      "Bastion",
+      "BA2",
+      "m2",
+      "summon"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Destrier finds the Field Spell, Problem. Discard any Spell or Trap, and it brings Enlisted, plus another Bastion in the back.",
+    "spot": "PRO",
+    "label": "DISCARD 1 SPELL OR TRAP",
+    "view": "duel",
+    "moves": [
+     [
+      "Problem",
+      "PRO",
+      "field",
+      "place"
+     ],
+     [
+      "Enlisted",
+      "ENL",
+      "m4",
+      "summon"
+     ],
+     [
+      "another",
+      "BAS",
+      "s2",
+      "place"
+     ]
+    ]
+   },
+   {
+    "s": "b",
+    "text": "Bastion places Shatranga, and Shatranga finds the Trap.",
+    "spot": "SHA",
+    "label": "PLACED BY BASTION",
+    "view": "duel",
+    "moves": [
+     [
+      "places",
+      "SHA",
+      "s3",
+      "place"
+     ],
+     [
+      "Trap",
+      "VER",
+      "s4",
+      "place"
+     ]
+    ]
+   },
+   {
+    "s": "c",
+    "text": "Now count. Two in front, three in the back, and the one you gave away.",
+    "spot": "",
+    "label": "6 ANGELECHY MONSTERS",
+    "view": "duel",
+    "moves": [
+     [
+      "Two",
+      "glow",
+      "BA2"
+     ],
+     [
+      "Two",
+      "glow",
+      "ENL"
+     ],
+     [
+      "three",
+      "glow",
+      "DES"
+     ],
+     [
+      "three",
+      "glow",
+      "BAS"
+     ],
+     [
+      "three",
+      "glow",
+      "SHA"
+     ]
+    ]
+   },
+   {
+    "s": "c",
+    "text": "Six Angelechy monsters, and Verdict only needs five.",
+    "spot": "VER",
+    "label": "ONE TO SPARE",
+    "view": "duel",
+    "moves": [
+     [
+      "Verdict",
+      "glow",
+      "VER"
+     ]
+    ]
+   },
+   {
+    "s": "c",
+    "text": "They build a board, you flip one card, and it's all gone.",
+    "spot": "VER",
+    "label": "BANISH THEIR WHOLE FIELD",
+    "view": "duel",
+    "moves": [
+     [
+      "gone",
+      "boom",
+      1
+     ]
+    ]
+   },
+   {
+    "s": "c",
+    "text": "And the monster you lent them goes back to your Extra Deck.",
+    "spot": "SEN",
+    "label": "BACK TO YOUR EXTRA DECK",
+    "view": "solo",
+    "moves": []
+   }
+  ]
+ },
+ "say": {
+  "e4": "E four"
+ },
+ "texts": {
+  "long": {
+   "title": "Angelechy Combo: 2 Cards Into a Full-Field Banish, Step by Step",
+   "ig": "Giving your opponent a monster is step two of this combo. ♟️\n\nThe full Angelechy line going first, from Strategy Score plus any Spell or Trap: Seneschal goes to their side, Destrier finds Problem, Bastion finds Shatranga, and Shatranga finds Verdict.\n\nThat makes six Angelechy monsters on the field, and Verdict needs five to banish every card they control. Droll & Lock Bird, Ash Blossom and Ghost Ogre are covered too, with a plan B.\n\n#yugioh #yugiohtcg #angelechy #yugiohcombo #synchro",
+   "th": "Angelechy puts Synchro Monsters in the Spell & Trap Zone, and they still count as monsters for Verdict. Here is the whole two-card line, seven steps, with what to do when Droll & Lock Bird shows up.\n\n#yugioh",
+   "x": "Angelechy, 7 steps ♟️\n\nStrategy Score + any Spell/Trap ends on:\n• 3 Synchros in the back row\n• 2 on the field, 1 on theirs\n• Verdict set, ready to banish all their cards\n\n#YuGiOh #YuGiOhTCG",
+   "tt": "The Angelechy two-card combo in seven steps, from Strategy Score to a set Verdict that clears the whole field ♟️ #yugioh #yugiohtcg #angelechy #yugiohcombo #tcg",
+   "yt_title": "Angelechy Combo: 2 Cards Into a Full-Field Banish, Step by Step #yugioh",
+   "yt_tags": [
+    "angelechy",
+    "angelechy combo",
+    "angelechy deck",
+    "angelechy verdict",
+    "angelechy opposition",
+    "angelechy strategy score",
+    "angelechy problem",
+    "yugioh combo",
+    "yugioh tcg",
+    "yugioh meta",
+    "yugioh deck guide",
+    "two card combo",
+    "synchro deck"
+   ],
+   "yt_desc": "Angelechy Strategy Score plus any other Spell or Trap puts six Angelechy monsters on the field, and Angelechy Verdict needs only five to banish every card your opponent controls. This is the full Angelechy combo for the Yu-Gi-Oh! TCG going first, one step at a time: why Seneschal goes to your opponent, why Bastion is the card to place, what the back row does on their turn, and what to do against Droll & Lock Bird, Ash Blossom and Ghost Ogre.\n\n{chapters}\n\nEnd board: Angelechy Enlisted and Angelechy Bastion on the field, Destrier, Bastion and Shatranga in the Spell & Trap Zone, Angelechy Problem and a set Angelechy Verdict.\n\n#yugioh #yugiohtcg #angelechy",
+   "chapters": {
+    "pay": "The finished board",
+    "why": "Why Angelechy is winning",
+    "opn": "Steps 1-2: Strategy Score and Opposition",
+    "sen": "Step 3: Seneschal's free summon",
+    "pro": "Step 4: Problem and Enlisted",
+    "bas": "Steps 5-7: Shatranga, Verdict and the count",
+    "opp": "What happens on your opponent's turn",
+    "nxt": "Your next turn",
+    "stop": "What can stop the combo"
+   }
+  },
+  "short": {
+   "title": "2 Cards, Then Their Whole Field Is Gone: Angelechy Verdict",
+   "ig": "Six chess pieces on the field, one Trap, zero cards left for your opponent. ♟️\n\n1️⃣ Strategy Score finds Opposition\n2️⃣ Seneschal goes to their field, Destrier to your back row\n3️⃣ Seneschal lets you summon Bastion for free\n4️⃣ Problem brings Enlisted and a second Bastion\n5️⃣ Bastion places Shatranga, Shatranga finds Verdict\n\nVerdict counts Angelechy monsters everywhere on the field, even the one you gave away.\n\n#yugioh #yugiohtcg #ygo #angelechy #yugiohcards",
+   "th": "The best part of Angelechy: you hand your opponent a 3000 ATK monster, it counts toward your own Trap, and that Trap banishes their whole field.\n\n#yugioh",
+   "x": "Lend your opponent a monster. Banish their whole field. Get the monster back. ♟️\n\nAngelechy Verdict needs 5 Angelechy monsters, and 2 cards make 6.\n\n#YuGiOh #YuGiOhTCG",
+   "tt": "Two cards make six Angelechy monsters, and Verdict banishes every card your opponent controls ♟️ #yugioh #yugiohtcg #angelechy #yugiohcombo #ygo"
+  }
+ },
+ "sources": [
+  "facts.json of 2027-01-01 had no Yu-Gi-Oh! data (KeyError). Results and lists are from the facts.json made 2026-12-25 (git commit fc5ed40) and were checked against YGOPRODeck pages through web search.",
+  "Every card of the line and its number of copies is in the winning list of The Side Deck Remote Duel WCQ Regional (1st, 100 players) and in the Los Angeles WCQ Regional list (1st): 3 Strategy Score, 3 Opposition, 2 Problem, 3 Opening to e4, Verdict, Seneschal, Castellan, 2 Bastion, 2 Destrier, 2 Shatranga, 2 Enlisted.",
+  "Los Angeles WCQ Regional, Dec 5 2026: 1st, 362 players (old facts.json; winner also on YGOPRODeck deck page).",
+  "North and Latin America Remote Duel YCS, Dec 5 2026: 2nd, 341 players (old facts.json, YGOPRODeck, yugiohmeta.com).",
+  "Dec 19 2026: won Gyor WCQ Regional and CoreTCG Remote Duel WCQ Regional (old facts.json; YGOPRODeck deck pages).",
+  "Line: YGOPRODeck 'Pure Angelechy' sample combo (Opposition: Seneschal + Destrier, Problem, Enlisted + Bastion, Shatranga); a player guide counts Seneschal on the opponent's field for Verdict. Guides were read as search results only, the sites themselves could not be opened.",
+  "Nibiru count: Seneschal, Bastion and Enlisted are the only 3 Special Summons; placing in the Spell & Trap Zone is not a summon."
+ ],
+ "judge": {
+  "ok": false,
+  "notes": ""
+ }
+}
