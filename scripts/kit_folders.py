@@ -31,7 +31,7 @@ def folder_for(label="", kind=""):
         return PICTURES.get(kind, "photos")
     if ANIME.search(label):
         return "anime"
-    if LONG.search(label):
+    if LONG.search(label) and not re.search(r"\bshorts?\b", label, re.I):  # a short cut from a long or weekly video is a short
         return "long"
     return "market" if "market watch" in label.lower() else "reels"
 
