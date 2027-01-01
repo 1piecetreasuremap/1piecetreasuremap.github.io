@@ -143,7 +143,8 @@
   "market-watch-ygo-2026-12-30.mp4",
   "market-watch-2026-12-31.mp4",
   "market-watch-ygo-2026-12-31.mp4",
-  "market-watch-2027-01-01.mp4"
+  "market-watch-2027-01-01.mp4",
+  "market-watch-ygo-2027-01-01.mp4"
  ],
  "posted": "2027-01-01",
  "ygo": {
@@ -231,23 +232,24 @@
    ]
   },
   "done": {
-   "ig": "2026-12-31",
+   "ig": "2027-01-01",
    "th": "2026-12-31",
    "kit": "2026-12-31"
   },
   "posted": "2026-12-31",
   "youtube": {
-   "day": "2026-12-31",
-   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2026-12-31.mp4",
-   "title": "Wake Up, Yu-Gi-Oh! Fans: $2.59 Jump Overnight 😮 #yugioh #shorts",
-   "caption": "🧾 Yu-Gi-Oh! Market Watch · Dec 31\n\nBoth sides of the duel moved: Ancient Rules gained $2.59, Earthbound Linewalker lost $1.78.\n\nDown since yesterday:\n🔴 Earthbound Linewalker · 1st Edition (ABPF-EN088): $4.88 → $3.10 (-36%)\n🔴 Time Machine · 1st Edition (CSOC-EN091): $16.99 → $11.00 (-35%)\n🔴 Fires of Doomsday (DL15-EN014): $4.00 → $2.68 (-33%)\n🔴 Gordian Slicer · 1st Edition (MAMS-EN108): $4.50 → $3.07 (-32%)\n\nUp since yesterday:\n🟢 Ancient Rules (DL13-EN016): $1.12 → $3.71 (+231%)\n🟢 Howling Insect (DL13-EN007): $2.18 → $4.90 (+125%)\n🟢 Heat Wave · 1st Edition (SS03-ENA23): $1.42 → $2.94 (+107%)\n🟢 Maiden of the Aqua (DB2-EN211): $1.11 → $2.10 (+89%)\n\nPrices from TCGplayer. Just a guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcommunity #yugiohcards",
+   "day": "2027-01-01",
+   "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-ygo-2027-01-01.mp4",
+   "title": "Yu-Gi-Oh! Duelists, This Card Gained $1.65 👀 #yugioh #shorts",
+   "caption": "📈 Yu-Gi-Oh! Market Watch · Jan 1\n\nLife points check: Hanewata gained $1.65, Upstart Goblin took $1.62 damage.\n\nClimbing:\n🟢 Hanewata (DL11-EN011): $1.65 → $3.30 (+100%)\n🟢 Blue-Eyes White Dragon (DDS-001): $1425.61 → $2800.81 (+96%)\n🟢 Lucky Iron Axe · 1st Edition (FOTB-EN037): $2.75 → $4.59 (+67%)\n🟢 Regenesis · 1st Edition (ALIN-EN059): $4.63 → $6.10 (+32%)\n\nDropping:\n🔴 Upstart Goblin (DB1-EN018): $4.16 → $2.54 (-39%)\n🔴 Summoned Skull (MRD-EN003): $37.66 → $23.98 (-36%)\n🔴 Dark Magician Girl (LED6-EN000): $2.50 → $1.73 (-31%)\n🔴 Tour Guide From the Underworld (BP01-EN023): $4.17 → $3.05 (-27%)\n\nTCGplayer market prices. A guide, not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcards #yugiohcommunity",
    "label": "Yu-Gi-Oh! Market Watch reel"
   },
   "card3d": {
    "ok": true,
    "why": "",
    "look": "tomb",
-   "day": "2026-12-31",
+   "lines": "plan",
+   "day": "2027-01-01",
    "check": "ok"
   },
   "voices": {
@@ -260,7 +262,8 @@
    "2026-12-28": "am_michael",
    "2026-12-29": "am_michael",
    "2026-12-30": "am_michael",
-   "2026-12-31": "am_michael"
+   "2026-12-31": "am_michael",
+   "2027-01-01": "am_michael"
   },
   "held": {
    "day": "2026-12-24",
