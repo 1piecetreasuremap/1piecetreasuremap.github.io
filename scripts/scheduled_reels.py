@@ -146,11 +146,11 @@ def reel_post_kit(item):
     caption, title = item["caption"], item.get("title") or social.youtube_title(item["caption"])
     texts = {"ig": caption, "th": item.get("th_text") or social._threads_text(caption),
              "x": item.get("x_text") or social.x_text(caption, title, video=True), "tt": item.get("tt_text") or social.tiktok_text(caption)}
-    send_texts(item["label"], item["url"], texts, item.get("ig_by_hand"), item.get("th_by_hand"))
+    send_texts(item["label"], item["url"], texts, item.get("ig_by_hand"), item.get("th_by_hand"), item.get("game", ""))
 
 
-def send_texts(label, url, texts, ig_hand, th_hand):
-    """One message per platform, in the order the first message says, so a long press copies just that text. In its own folder (kit_folders.py)."""
+def send_texts(label, url, texts, ig_hand, th_hand, game=""):
+    """One message per platform, so a long press copies just that text. Goes into its game's permanent thread (kit_folders.py)."""
     import bot
     import kit_folders
     group, todo = "", [(n, texts[k], k, "") for n, k, on in (("Instagram", "ig", ig_hand), ("Threads", "th", th_hand), ("X", "x", True), ("TikTok", "tt", True)) if on]
@@ -159,15 +159,9 @@ def send_texts(label, url, texts, ig_hand, th_hand):
         todo += [("Reddit title (%s)" % group, r_title, "rd", "title"), ("Reddit text", r_text, "rd", "text")]
     except Exception as error:
         print("Post kit: no Reddit text (%s)" % type(error).__name__)
-    live = [n for n, on in (("Instagram", not ig_hand), ("Threads", not th_hand)) if on]
-    import youtube
-    yt = "YouTube texts follow last, in their own messages" if youtube.BY_HAND_ALL or datetime.now(youtube.NY).strftime("%Y-%m-%d") in youtube.BY_HAND else "YouTube uploads itself, unlisted"
-    channel, have = kit_folders.envelope(kit_folders.folder_for(label), "🎬", kit_folders.reel_name(label), url.rsplit("/", 1)[-1])
-    first = ("%s%s · download the video: %s\nThen copy each text below: %s (%s)" % (
-        "🎬 **%s**" % label, " · live on " + " and ".join(live) if live else " · ready for you to post", url,
-        "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(todo)), yt))
-    if not any(url in t for t in have):
-        bot.call("POST", "/channels/%s/messages" % channel, {"content": first, "allowed_mentions": {"parse": []}, "components": bot.DONE_BUTTON})
+    folder = kit_folders.folder_for(label)
+    channel, have = kit_folders.place(folder, kit_folders.room_for(folder, label, texts["ig"], game), kit_folders.reel_title(label), url.rsplit("/", 1)[-1])
+    kit_folders.video(channel, url, have)
     for _, text, where, part in todo:  # the button under each text opens its app (owner, 2026-12-31)
         bot.kit_text(channel, text if len(text) <= 1990 else social._fit_text(text, 1990, 5), where, part, group, have)
 

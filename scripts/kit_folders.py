@@ -1,10 +1,10 @@
-"""The post kit's six folders (owner, 2027-01-01: "PostKit would have folders, and each folder would have some type of posts ...
-going to be there permanently, except for the material inside. I can just click done and they'll be deleted").
-
-Folder = a private channel under "POST KIT". Post = one line in it with an Open button; the button opens a private thread that holds that
-post's pictures or video link and its texts. Every kit goes through `envelope`, which picks the folder (`folder_for`).
-`sweep` (every bot run, from kit_cleanup.run) keeps the lines right: "3 apps left", and takes the line and its thread away when the
-owner has tapped Done on everything inside. Nothing else ever removes a post that still has something to do.
+"""The post kit (owner, 2027-01-01): six folders, each a private channel under "POST KIT". Inside each folder one PERMANENT thread per game
+("we just need two channels ... permanent ones ... anything inside of them that I clicked on should be gone ... they stay, and then you
+keep refill them"). Anime = one thread per episode or duel with all its parts inside, gone when the last part is done.
+One post in a thread = a title ("# 🎬 VIDEO"), its pictures or video link, then a sign + text(s) per app. Done removes a text; the last one
+of an app takes the sign, the last one of a post takes the title. The Done button does that at once (card-watch-worker/worker.js tidyKit);
+`sweep` (every bot run, from kit_cleanup.run) is the safety net and keeps the permanent threads awake.
+Every kit goes through `place`; the folder comes from `folder_for`, the thread from `room_for`, the title from `reel_title` / `picture_title`.
 """
 import re
 import time
@@ -17,7 +17,8 @@ ANIME = re.compile(r"^(duel\b|(yu-gi-oh!? )?season (0|zero)\b)", re.I)
 PICTURES = {"market": "market", "market-ygo": "market", "spoiler": "new", "tracker": "new", "product": "new", "photo": "photos"}
 OPEN = re.compile(r"/channels/%s/(\d+)$" % bot.GUILD_ID)
 SIGN = "# ⬇️ "
-YOUNG = 20 * 60  # a kit may still be on its way in: never taken away in its first 20 minutes
+YOUNG = 3 * 60  # a post may still be on its way in: nothing is tidied in its first 3 minutes
+ICONS = {"Yu-Gi-Oh!": "🃏", "One Piece": "🏴‍☠️"}
 
 
 def picture_kind(item_id):
@@ -36,41 +37,65 @@ def folder_for(label="", kind=""):
     return "market" if "market watch" in label.lower() else "reels"
 
 
-def _day(stamp):
-    """"20270101-201612" (UTC) -> "Jan 1" in New York; today when there is no stamp."""
-    from datetime import datetime
-    from zoneinfo import ZoneInfo
-    try:
-        at = datetime.strptime(str(stamp)[:15], "%Y%m%d-%H%M%S").replace(tzinfo=ZoneInfo("UTC"))
-    except ValueError:
-        at = datetime.now(ZoneInfo("UTC"))
-    return at.astimezone(ZoneInfo("America/New_York")).strftime("%b %-d")
+def room_for(folder, label="", text="", game=""):
+    """The thread's name: the game, or the episode / duel for anime."""
+    if folder == "anime":
+        hit = re.search(r"season (?:0|zero) episode (\d+)", label, re.I)
+        if hit:
+            return "Season 0 Episode %s" % hit.group(1)
+        return re.sub(r"\s*(\([^)]*\)|-?\s*part \d+)", "", re.sub(r"^duel:?\s*", "", label, flags=re.I), flags=re.I).strip() or "Duel"
+    if game in ("ygo", "op"):
+        return "Yu-Gi-Oh!" if game == "ygo" else "One Piece"
+    for words in (label, text):
+        ygo, op = re.search(r"yu-?gi-?oh|#ygo", words, re.I), re.search(r"one ?piece|optcg", words, re.I)
+        if ygo or op:
+            return "Yu-Gi-Oh!" if ygo and (not op or ygo.start() < op.start()) else "One Piece"
+    return "One Piece"
 
 
-def picture_name(kind, caption, stamp=""):
-    """(icon, short name) for the line of a picture post."""
-    game = "Yu-Gi-Oh!" if re.search(r"yu-?gi-?oh", caption, re.I) else "One Piece"
+def _short(text, most=70):
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if len(text) <= most else text[:most - 3].rstrip() + "..."
+
+
+def picture_title(kind, caption):
     lines = [l.strip(" •") for l in caption.split("\n") if l.strip()] or ["Post"]
     if kind in ("market", "market-ygo"):
-        return "🖼️", "%s Market Watch PICTURES - %s" % ("Yu-Gi-Oh!" if kind == "market-ygo" else "One Piece", _day(stamp))
+        return "🖼️ PICTURES"
     if kind == "tracker":
         hit = re.search(r"🗺️ (.+?) set tracker", caption)
-        return "🗺️", "%s set tracker: %s - %s" % (game, hit.group(1) if hit else "new cards", _day(stamp))
+        return "🗺️ Set tracker: %s" % (hit.group(1) if hit else "new cards")
     if kind == "product":
-        return "🔔", "%s product: %s" % (game, lines[1] if len(lines) > 1 else lines[0])
+        return "🔔 " + _short(lines[1] if len(lines) > 1 else lines[0])
     if kind == "spoiler":
         hit = re.search(r"^[•\s]*(.+?) \([A-Z0-9]+-[A-Z]*\d+\)", caption, re.M)
-        return "🆕", "%s new card: %s - %s" % (game, hit.group(1) if hit else lines[0], _day(stamp))
-    return "📸", lines[0]
+        return "🆕 " + _short(hit.group(1) if hit else lines[0])
+    return "📸 " + _short(lines[0])
 
 
-def reel_name(label):
-    """The line of a video: its label; a daily Market Watch reel gets its day."""
-    return "%s VIDEO - %s" % (re.sub(r" reel$", "", label), _day("")) if label.endswith("Market Watch reel") else label
+def reel_title(label):
+    """No dates, no game names: the channel already says them (owner, 2027-01-01)."""
+    part = re.search(r"\bpart (\d+)", label, re.I)
+    if ANIME.search(label):
+        return "🎬 PART %s" % part.group(1) if part else "🎬 VIDEO"
+    if "market watch" in label.lower():
+        short = re.search(r"\bshort\b\s*(\d*)", label, re.I)
+        every = re.search(r"\b(yearly|weekly)\b", label, re.I)
+        return "🎬 " + (("SHORT " + short.group(1)).strip() if short else every.group(1).upper() + " VIDEO" if every else "VIDEO")
+    plain = re.sub(r"\s*\((yu-gi-oh!|one piece|long|short|[a-z]{3} \d+)[^)]*\)|\s*\b\d{4}-\d\d-\d\d\b", "", label, flags=re.I)
+    plain = re.sub(r"(?<=:)\s*(yu-gi-oh!|one piece)(?=\s|$)", "", plain, flags=re.I).strip(" :-")
+    return "🎬 " + _short(plain or label)
 
 
 def _messages(channel):
-    return sorted(bot.call("GET", "/channels/%s/messages?limit=100" % channel) or [], key=lambda m: int(m["id"]))
+    """Every message, oldest first (a permanent thread can hold more than Discord's 100 a page)."""
+    out, before = [], ""
+    while True:
+        page = bot.call("GET", "/channels/%s/messages?limit=100%s" % (channel, before)) or []
+        out += page
+        if len(page) < 100:
+            return sorted(out, key=lambda m: int(m["id"]))
+        before = "&before=" + page[-1]["id"]
 
 
 def _age(snowflake):
@@ -91,59 +116,120 @@ def _has_done(m):
     return any(b.get("custom_id") == "kitdone" for row in m.get("components") or [] for b in row.get("components") or [])
 
 
-def find(folder, file):
-    """The thread that already holds this picture or video, or None."""
-    for line in reversed(_messages(FOLDERS[folder])):
-        thread = _thread(line)
-        if not thread:
+def _title(m):
+    text = str(m.get("content", ""))
+    return text.startswith("# ") and not text.startswith(SIGN)
+
+
+def sections(messages):
+    """The posts in a thread, each a list of messages starting with its title. Discord's own notes are left out."""
+    out = []
+    for m in messages:
+        if m.get("type", 0) != 0:
             continue
-        try:
-            first = bot.call("GET", "/channels/%s/messages?limit=10&after=0" % thread) or []
-        except bot.BotError as error:
-            if "404" in str(error):
-                continue
-            raise
-        for m in first:
-            if "/" + file in str(m.get("content", "")) or any(a.get("filename") == file for a in m.get("attachments") or []):
-                return thread
-    return None
+        if _title(m) or not out:
+            out.append([])
+        out[-1].append(m)
+    return out
 
 
-def envelope(folder, icon, name, file):
-    """(channel to send the kit to, texts already in it). A kit that was cut off half way is finished in the same place, never doubled.
-    When Discord refuses a thread the kit goes loose into the folder, so nothing is lost, and the owner's Claude is told."""
+def _holds(section, file):
+    return any("/" + file in str(m.get("content", "")) or any(a.get("filename") == file for a in m.get("attachments") or []) for m in section)
+
+
+def dead(messages):
+    """What a tap on Done leaves behind: signs without texts, titles of finished posts."""
+    out = []
+    for section in sections(messages):
+        if not any(_has_done(m) for m in section):
+            out += section
+            continue
+        sign, here = None, False
+        for m in section + [{"content": SIGN}]:
+            if str(m.get("content", "")).startswith(SIGN):
+                if sign and not here:
+                    out.append(sign)
+                sign, here = m, False
+            here = here or _has_done(m)
+    return out
+
+
+def posts_left(messages):
+    return sum(any(_has_done(m) for m in section) for section in sections(messages))
+
+
+def line_text(content, left):
+    return content.split(" · ")[0] + (" · %d to post" % left if left else " · nothing to post")
+
+
+def _buttons(m):
+    """A message's buttons, ready to send again."""
+    return [{"type": 1, "components": [{k: b[k] for k in ("type", "style", "label", "url", "custom_id", "emoji") if k in b} for b in row["components"]]}
+            for row in m.get("components") or []]
+
+
+def room(folder, name):
+    """(thread, its line) for a game or an episode; made the first time it is needed."""
     home = FOLDERS[folder]
-    there = find(folder, file)
-    if there:
-        return there, {m.get("content", "") for m in _messages(there)}
-    name = re.sub(r"\s+", " ", name.replace(" · ", " - ")).strip()
-    name = name if len(name) <= 80 else name[:77].rstrip() + "..."
-    thread = None
+    for line in _messages(home):
+        if _thread(line) and "**%s**" % name in str(line.get("content", "")):
+            return _thread(line), line
+    icon = ICONS.get(name, "🎬")
+    thread = bot.call("POST", "/channels/%s/threads" % home, {"name": ("%s %s" % (icon, name))[:100], "type": 12, "invitable": False,
+                                                              "auto_archive_duration": 10080})["id"]
     try:
-        thread = bot.call("POST", "/channels/%s/threads" % home, {"name": ("%s %s" % (icon, name))[:100], "type": 12, "invitable": False,
-                                                                  "auto_archive_duration": 10080})["id"]
-        bot.call("POST", "/channels/%s/messages" % home, {
-            "content": "%s **%s**" % (icon, name.replace("*", "")), "allowed_mentions": {"parse": []},
+        line = bot.call("POST", "/channels/%s/messages" % home, {
+            "content": "%s **%s** · nothing to post" % (icon, name), "allowed_mentions": {"parse": []},
             "components": [{"type": 1, "components": [{"type": 2, "style": 5, "label": "Open",
                                                        "url": "https://discord.com/channels/%s/%s" % (bot.GUILD_ID, thread)}]}]})
-    except bot.BotError as error:
-        print("Post kit: no thread (%s), sent loose into the folder." % error)
-        if thread:
-            try:
-                bot.call("DELETE", "/channels/%s" % thread)
-            except bot.BotError:
-                pass
-        try:
-            bot.call("POST", "/channels/%s/messages" % bot.TALK, {"allowed_mentions": {"parse": []}, "content":
-                "⚠️ **Post kit** · \"%s\" could not get its own line (%s), its texts are loose in the folder. Tell the Social Agent." % (name, error)})
-        except bot.BotError:
-            pass
-        return home, set()
-    try:  # shows the post in the owner's own list too; the line works without it
+    except bot.BotError:
+        bot.call("DELETE", "/channels/%s" % thread)
+        raise
+    try:  # shows the thread in the owner's own list too; the line works without it
         bot.call("PUT", "/channels/%s/thread-members/%s" % (thread, bot.call("GET", "/guilds/%s" % bot.GUILD_ID)["owner_id"]))
     except bot.BotError as error:
         print("Post kit: owner not added to the thread (%s)" % error)
+    return thread, line
+
+
+def place(folder, name, title, file):
+    """(channel to send the post to, what is already there: texts and file names). Puts the title first when the post is new.
+    A post that was cut off is finished, never doubled; when something newer came after it, it moves down whole so its texts stay together.
+    Discord refuses = the post goes loose into the folder and the owner's Claude is told: nothing is lost."""
+    try:
+        thread, line = room(folder, name)
+        messages = _messages(thread)
+    except bot.BotError as error:
+        print("Post kit: no thread (%s), sent loose into the folder." % error)
+        try:
+            bot.call("POST", "/channels/%s/messages" % bot.TALK, {"allowed_mentions": {"parse": []}, "content":
+                "⚠️ **Post kit** · the %s channel could not be opened (%s), a post is loose in its folder. Tell the Social Agent." % (name, error)})
+        except bot.BotError:
+            pass
+        return FOLDERS[folder], set()
+    found = sections(messages)
+    mine = next((s for s in reversed(found) if _holds(s, file)), None)
+    if mine:
+        if mine is not found[-1] and not any(m.get("attachments") for m in mine):
+            for m in mine:
+                bot.call("POST", "/channels/%s/messages" % thread, {"content": m["content"], "flags": 4, "allowed_mentions": {"parse": []}, "components": _buttons(m)})
+            for m in mine:
+                bot.call("DELETE", "/channels/%s/messages/%s" % (thread, m["id"]))
+        return thread, {m.get("content", "") for m in mine} | {a.get("filename") for m in mine for a in m.get("attachments") or []}
+    bot.call("POST", "/channels/%s/messages" % thread, {"content": "# " + title, "allowed_mentions": {"parse": []}, "components": []})
+    try:
+        bot.call("PATCH", "/channels/%s/messages/%s" % (FOLDERS[folder], line["id"]),
+                 {"content": line_text(line["content"], posts_left(messages) + 1), "allowed_mentions": {"parse": []}})
+    except bot.BotError as error:
+        print("Post kit: the count is put right on the next run (%s)" % error)
     return thread, set()
+
+
+def video(channel, url, have):
+    """The download link, with the Done that removes the video everywhere (GitHub + the Mac)."""
+    if not any(url in str(t) for t in have):
+        bot.call("POST", "/channels/%s/messages" % channel, {"content": "⬇️ Download the video: %s" % url, "flags": 4, "allowed_mentions": {"parse": []},
+                                                             "components": bot.DONE_BUTTON})
 
 
 def everything():
@@ -164,65 +250,43 @@ def everything():
     return out
 
 
-def apps_left(messages):
-    """How many apps still have a text with a Done button."""
-    left, here, started = 0, False, False
-    for m in messages:
-        if str(m.get("content", "")).startswith(SIGN):
-            left += started and here
-            started, here = True, False
-        here = here or _has_done(m)
-    return left + (started and here)
-
-
-def done_signs(messages):
-    """Signs of apps whose texts are all done. The Done button (card-watch-worker) removes them at once; this is the safety net."""
-    out, sign, here = [], None, False
-    for m in messages + [{"content": SIGN}]:
-        if str(m.get("content", "")).startswith(SIGN):
-            if sign and not here:
-                out.append(sign)
-            sign, here = m, False
-        here = here or _has_done(m)
-    return out
-
-
-def line_text(content, left):
-    """The line with what is left to do at its end."""
-    base = content.split(" · ")[0]
-    return base + (" · %d app%s left" % (left, "" if left == 1 else "s") if left else " · texts done, tap Done on the top message inside")
-
-
 def sweep(found=None):
-    """Lines kept right, finished posts taken away."""
+    """Leftovers of done posts taken away, counts right, permanent threads awake, finished episodes gone."""
     found = everything() if found is None else found
     awake = {t["id"] for t in (bot.call("GET", "/guilds/%s/threads/active" % bot.GUILD_ID) or {}).get("threads", [])}
-    gone = 0
     for home, line, inside in found:
         if line is None:
             continue
         thread = _thread(line)
         try:
-            if inside is not None:
-                messages = [m for _, m in inside]
-                if any(_has_done(m) for m in messages):
-                    for m in done_signs(messages) if _age(thread) > YOUNG else []:
-                        bot.call("DELETE", "/channels/%s/messages/%s" % (thread, m["id"]))
-                    if thread not in awake:  # Discord puts a quiet thread to sleep after 7 days: Done would stop working
-                        bot.call("PATCH", "/channels/%s" % thread, {"archived": False})
-                    text = line_text(line["content"], apps_left(messages))
-                    if text != line["content"] and _age(thread) > 120:
-                        bot.call("PATCH", "/channels/%s/messages/%s" % (home, line["id"]), {"content": text, "allowed_mentions": {"parse": []}})
-                    continue
-                if _age(thread) < YOUNG:
-                    continue
+            if inside is None:
+                bot.call("DELETE", "/channels/%s/messages/%s" % (home, line["id"]))
+                continue
+            messages = [m for _, m in inside]
+            left = posts_left(messages)
+            if home == FOLDERS["anime"] and not left and all(_age(m["id"]) > YOUNG for m in messages) and _age(thread) > YOUNG:
                 bot.call("DELETE", "/channels/%s" % thread)
-            bot.call("DELETE", "/channels/%s/messages/%s" % (home, line["id"]))
-            gone += 1
+                bot.call("DELETE", "/channels/%s/messages/%s" % (home, line["id"]))
+                continue
+            if thread not in awake:  # Discord puts a quiet thread to sleep after 7 days: it would leave the owner's list
+                bot.call("PATCH", "/channels/%s" % thread, {"archived": False})
+            if messages and _age(messages[-1]["id"]) > YOUNG:
+                for m in dead(messages):
+                    bot.call("DELETE", "/channels/%s/messages/%s" % (thread, m["id"]))
+            text = line_text(line["content"], left)
+            if text != line["content"]:
+                bot.call("PATCH", "/channels/%s/messages/%s" % (home, line["id"]), {"content": text, "allowed_mentions": {"parse": []}})
         except bot.BotError as error:
-            print("Post kit: a line will be tried again (%s)" % error)
-    if gone:
-        print("Post kit: %d finished post(s) taken away." % gone)
+            print("Post kit: a channel will be tried again (%s)" % error)
+
+
+def empty(found):
+    """Only when the owner said everything in the post kit is posted: every post out, the permanent threads stay."""
+    for home, line, inside in found:
+        for channel, m in inside or []:
+            if m.get("type", 0) == 0:
+                bot.call("DELETE", "/channels/%s/messages/%s" % (channel, m["id"]))
+    sweep()
 
 
 def problems():

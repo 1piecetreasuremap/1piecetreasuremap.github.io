@@ -256,7 +256,7 @@ def _send_texts(item, state, title, description, tags):
     import bot
     label = item.get("label", title)
     label = "One Piece " + label if label.startswith("Market Watch") else label
-    steps = bot.sign("yt") + "\n**%s**\nUpload it yourself, then copy the title, description and tags below (tags are under **Show more**). Not made for kids." % label
+    steps = bot.sign("yt") + "\nUpload it yourself, then copy the title, description and tags below (tags are under **Show more**). Not made for kids."
     name = playlist_for(item)
     if name:
         steps += "\nPlaylist: **%s**" % name
@@ -271,12 +271,12 @@ def _send_texts(item, state, title, description, tags):
         rest = rest[cut:].strip()
     if tags:
         parts.append((", ".join(tags), "tags"))
-    # next to the same video's other texts; a video whose kit is gone already gets a line of its own, with its link
-    import kit_folders
-    channel, have = kit_folders.envelope(kit_folders.folder_for(label), "🎬", kit_folders.reel_name(label), item["url"].rsplit("/", 1)[-1])
-    if not any(item["url"] in t for t in have):
-        steps += "\nVideo: " + item["url"]
-    if not any(t.startswith(bot.sign("yt")) for t in have):
+    import kit_folders  # right under the same video's other texts
+    folder = kit_folders.folder_for(label)
+    channel, have = kit_folders.place(folder, kit_folders.room_for(folder, label, item.get("caption", ""), item.get("game", "")),
+                                      kit_folders.reel_title(label), item["url"].rsplit("/", 1)[-1])
+    kit_folders.video(channel, item["url"], have)
+    if not any(t.startswith(bot.sign("yt")) for t in have if t):
         bot.call("POST", "/channels/%s/messages" % channel, {"content": steps, "allowed_mentions": {"parse": []}, "components": []})
     for text, part in parts:  # one Open YouTube button, under the title (owner, 2027-01-01)
         bot.kit_text(channel, text, "yt", part, have=have)

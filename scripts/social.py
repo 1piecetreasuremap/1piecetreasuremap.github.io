@@ -647,19 +647,17 @@ def send_kit(item):
     except Exception as error:
         print("Post kit: no Reddit text (%s)" % type(error).__name__)
     texts += [("YouTube", item.get("yp_text") or youtube_post_text(cap), "yp")]
-    note = "📦 **Post kit** · ready for you to post · save the pictures · then copy each text below: %s%s" % (
-        "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(texts)),
-        " (also in your TikTok drafts)" if TT_DRAFTS and item.get("made", "") >= TT_START else "")
-    sets = [(mine, note + ("\nThese first ones are cut for Instagram, the full ones follow" if hand and other else ""))] if hand or not other else []
+    sets = [(mine, "Cut for Instagram, the full ones follow" if hand and other else "")] if hand or not other else []
     if other:
-        sets.append((other, "The full pictures, for the other platforms" if hand else note))
+        sets.append((other, "Full pictures, for the other apps"))
     kind = kit_folders.picture_kind(item.get("id"))
-    icon, name = kit_folders.picture_name(kind, cap, item.get("made") or item.get("id", ""))
-    channel, have = kit_folders.envelope(kit_folders.folder_for(kind=kind), icon, name, os.path.basename(sets[0][0][0]))
+    folder = kit_folders.folder_for(kind=kind)
+    name = kit_folders.room_for(folder, text=cap, game={"market": "op", "market-ygo": "ygo"}.get(kind, ""))
+    channel, have = kit_folders.place(folder, name, kit_folders.picture_title(kind, cap), os.path.basename(sets[0][0][0]))
     for rels, words in sets:
         paths = files(rels)
         for i in range(0, len(paths), 10):
-            if words not in have:
+            if os.path.basename(paths[i]) not in have:
                 bot.send_files(channel, paths[i:i + 10], "" if i else words, bot.DONE_BUTTON)
     for name, text, where in texts:  # the button under each text opens its app (owner, 2026-12-31)
         part = ("title" if "title" in name else "text") if where == "rd" else "post" if where == "yp" else ""
