@@ -62,23 +62,37 @@ APPS = {"ig": ("Instagram", "https://www.instagram.com/"), "th": ("Threads", "ht
         "x": ("X", "https://x.com/compose/post"), "tt": ("TikTok", "https://www.tiktok.com/"),
         "rd": ("Reddit", "https://www.reddit.com/submit"), "yp": ("YouTube", "https://www.youtube.com/"),
         "yt": ("YouTube", "https://www.youtube.com/")}
-STUDIO = "https://studio.youtube.com/"  # tags can only be typed there
+
+
+# An app with several texts gets ONE big sign before them and ONE open button, under the title, the first text to copy (owner, 2027-01-01,
+# picked sample 1: "It's really clear" ... "just one open YouTube button on one of them"). The other texts only have Done.
+SIGNS = {"rd": ("REDDIT", "Title → Text"), "yt": ("YOUTUBE", "Title → Description → Tags")}
+
+
+def sign(where):
+    name, texts = SIGNS[where]
+    return "# ⬇️ %s\n%d texts: %s" % (name, texts.count("→") + 1, texts)
 
 
 def app_buttons(where, part="", group=""):
-    """Done + "Open <app> (<part>)". group = the subreddit (r/yugioh), so Reddit opens in the right place."""
+    """Done + "Open <app>". group = the subreddit (r/yugioh), so Reddit opens in the right place."""
+    if where in SIGNS and part != "title":
+        return DONE_BUTTON
     name, url = APPS[where]
     if where == "rd" and group:
         url = "https://www.reddit.com/%s/submit" % group
-    links = [{"type": 2, "style": 5, "label": "Open %s%s" % (name, " (%s)" % part if part else ""), "url": url}]
-    if where == "yt":
-        links.append({"type": 2, "style": 5, "label": "Open YouTube Studio", "url": STUDIO})
+    links = [{"type": 2, "style": 5, "label": "Open %s" % name, "url": url}]
     return [{"type": 1, "components": DONE_BUTTON[0]["components"] + links}]
 
 
 def kit_text(channel, text, where, part="", group=""):
     """One text to copy, with its app button under it. A button problem never keeps the text from the owner."""
     path, body = "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}, "flags": 4}
+    if where == "rd" and part == "title":  # YouTube's sign is the top of its own first message (youtube.py)
+        try:
+            call("POST", path, {"content": sign(where), "allowed_mentions": {"parse": []}})
+        except BotError as error:
+            print("Post kit: sent without its sign (%s)" % error)
     try:
         return call("POST", path, dict(body, components=app_buttons(where, part, group)))
     except BotError as error:

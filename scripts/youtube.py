@@ -250,7 +250,7 @@ BY_HAND_ALL = True
 def _send_texts(item, state, title, description, tags):
     """A by-hand day: the title, description and tags go to the post kit to copy, nothing is uploaded."""
     import bot
-    steps = "▶️ **YouTube: %s**\nUpload it yourself, then copy the title, description and tags below (tags are under **Show more**). Not made for kids." % item.get("label", title)
+    steps = bot.sign("yt") + "\n**%s**\nUpload it yourself, then copy the title, description and tags below (tags are under **Show more**). Not made for kids." % item.get("label", title)
     name = playlist_for(item)
     if name:
         steps += "\nPlaylist: **%s**" % name
@@ -267,7 +267,7 @@ def _send_texts(item, state, title, description, tags):
         parts.append((", ".join(tags), "tags"))
     channel = social._kit_id()
     bot.call("POST", "/channels/%s/messages" % channel, {"content": steps, "allowed_mentions": {"parse": []}})
-    for text, part in parts:  # the buttons under each text open YouTube / YouTube Studio (owner, 2026-12-31)
+    for text, part in parts:  # one Open YouTube button, under the title (owner, 2027-01-01)
         bot.kit_text(channel, text, "yt", part)
     state.setdefault("uploaded", {})[item["key"]] = "by hand"
     return "by hand", title, name, PRIVACY
