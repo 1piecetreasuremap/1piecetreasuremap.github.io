@@ -154,10 +154,11 @@ def reel_post_kit(item):
 
 def send_texts(say, what, url, texts, ig_hand, th_hand):
     """One message per platform, in the order the first message says, so a long press copies just that text."""
-    todo = [(n, texts[k]) for n, k, on in (("Instagram", "ig", ig_hand), ("Threads", "th", th_hand), ("X", "x", True), ("TikTok", "tt", True)) if on]
+    import bot
+    group, todo = "", [(n, texts[k], k, "") for n, k, on in (("Instagram", "ig", ig_hand), ("Threads", "th", th_hand), ("X", "x", True), ("TikTok", "tt", True)) if on]
     try:  # owner, 2026-12-30: Reddit in every kit; a glitch never blocks the rest
         group, r_title, r_text = social.reddit_text(texts["ig"], video=True)
-        todo += [("Reddit title (%s)" % group, r_title), ("Reddit text", r_text)]
+        todo += [("Reddit title (%s)" % group, r_title, "rd", "title"), ("Reddit text", r_text, "rd", "text")]
     except Exception as error:
         print("Post kit: no Reddit text (%s)" % type(error).__name__)
     live = [n for n, on in (("Instagram", not ig_hand), ("Threads", not th_hand)) if on]
@@ -166,8 +167,8 @@ def send_texts(say, what, url, texts, ig_hand, th_hand):
     say("%s%s · download the video: %s\nThen copy each text below: %s (%s)" % (
         what, " · live on " + " and ".join(live) if live else " · ready for you to post", url,
         "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(todo)), yt))
-    for _, text in todo:
-        say(text if len(text) <= 1990 else social._fit_text(text, 1990, 5))
+    for _, text, where, part in todo:  # the button under each text opens its app (owner, 2026-12-31)
+        bot.kit_text(social._kit_id(), text if len(text) <= 1990 else social._fit_text(text, 1990, 5), where, part, group)
 
 
 # ---------- one-off picture posts (e.g. the Pulls tab), added 2026-12-05 ----------
