@@ -52,7 +52,7 @@ def picture_name(kind, caption, stamp=""):
     game = "Yu-Gi-Oh!" if re.search(r"yu-?gi-?oh", caption, re.I) else "One Piece"
     lines = [l.strip(" •") for l in caption.split("\n") if l.strip()] or ["Post"]
     if kind in ("market", "market-ygo"):
-        return ("🃏", "Yu-Gi-Oh! Market Watch - " + _day(stamp)) if kind == "market-ygo" else ("🏴‍☠️", "One Piece Market Watch - " + _day(stamp))
+        return "🖼️", "%s Market Watch PICTURES - %s" % ("Yu-Gi-Oh!" if kind == "market-ygo" else "One Piece", _day(stamp))
     if kind == "tracker":
         hit = re.search(r"🗺️ (.+?) set tracker", caption)
         return "🗺️", "%s set tracker: %s - %s" % (game, hit.group(1) if hit else "new cards", _day(stamp))
@@ -66,7 +66,7 @@ def picture_name(kind, caption, stamp=""):
 
 def reel_name(label):
     """The line of a video: its label; a daily Market Watch reel gets its day."""
-    return "%s - %s" % (re.sub(r" reel$", "", label), _day("")) if label.endswith("Market Watch reel") else label
+    return "%s VIDEO - %s" % (re.sub(r" reel$", "", label), _day("")) if label.endswith("Market Watch reel") else label
 
 
 def _messages(channel):
@@ -109,21 +109,21 @@ def find(folder, file):
     return None
 
 
-def envelope(folder, icon, name, what, file):
+def envelope(folder, icon, name, file):
     """(channel to send the kit to, texts already in it). A kit that was cut off half way is finished in the same place, never doubled.
     When Discord refuses a thread the kit goes loose into the folder, so nothing is lost, and the owner's Claude is told."""
     home = FOLDERS[folder]
     there = find(folder, file)
     if there:
         return there, {m.get("content", "") for m in _messages(there)}
-    name = re.sub(r"\s+", " ", name).strip()
+    name = re.sub(r"\s+", " ", name.replace(" · ", " - ")).strip()
     name = name if len(name) <= 80 else name[:77].rstrip() + "..."
     thread = None
     try:
         thread = bot.call("POST", "/channels/%s/threads" % home, {"name": ("%s %s" % (icon, name))[:100], "type": 12, "invitable": False,
                                                                   "auto_archive_duration": 10080})["id"]
         bot.call("POST", "/channels/%s/messages" % home, {
-            "content": "%s **%s** · %s" % (icon, name.replace("*", ""), what), "allowed_mentions": {"parse": []},
+            "content": "%s **%s**" % (icon, name.replace("*", "")), "allowed_mentions": {"parse": []},
             "components": [{"type": 1, "components": [{"type": 2, "style": 5, "label": "Open",
                                                        "url": "https://discord.com/channels/%s/%s" % (bot.GUILD_ID, thread)}]}]})
     except bot.BotError as error:
@@ -177,7 +177,7 @@ def apps_left(messages):
 
 def line_text(content, left):
     """The line with what is left to do at its end."""
-    base = " · ".join(content.split(" · ")[:2])
+    base = content.split(" · ")[0]
     return base + (" · %d app%s left" % (left, "" if left == 1 else "s") if left else " · texts done, tap Done on the top message inside")
 
 

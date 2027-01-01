@@ -655,7 +655,7 @@ def send_kit(item):
         sets.append((other, "The full pictures, for the other platforms" if hand else note))
     kind = kit_folders.picture_kind(item.get("id"))
     icon, name = kit_folders.picture_name(kind, cap, item.get("made") or item.get("id", ""))
-    channel, have = kit_folders.envelope(kit_folders.folder_for(kind=kind), icon, name, "pictures", os.path.basename(sets[0][0][0]))
+    channel, have = kit_folders.envelope(kit_folders.folder_for(kind=kind), icon, name, os.path.basename(sets[0][0][0]))
     for rels, words in sets:
         paths = files(rels)
         for i in range(0, len(paths), 10):

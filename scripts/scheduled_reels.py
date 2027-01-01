@@ -162,7 +162,7 @@ def send_texts(label, url, texts, ig_hand, th_hand):
     live = [n for n, on in (("Instagram", not ig_hand), ("Threads", not th_hand)) if on]
     import youtube
     yt = "YouTube texts follow last, in their own messages" if youtube.BY_HAND_ALL or datetime.now(youtube.NY).strftime("%Y-%m-%d") in youtube.BY_HAND else "YouTube uploads itself, unlisted"
-    channel, have = kit_folders.envelope(kit_folders.folder_for(label), "🎬", kit_folders.reel_name(label), "video", url.rsplit("/", 1)[-1])
+    channel, have = kit_folders.envelope(kit_folders.folder_for(label), "🎬", kit_folders.reel_name(label), url.rsplit("/", 1)[-1])
     first = ("%s%s · download the video: %s\nThen copy each text below: %s (%s)" % (
         "🎬 **%s**" % label, " · live on " + " and ".join(live) if live else " · ready for you to post", url,
         "  ".join("%d) %s" % (n + 1, t[0]) for n, t in enumerate(todo)), yt))

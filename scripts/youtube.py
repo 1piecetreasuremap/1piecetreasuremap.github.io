@@ -170,6 +170,8 @@ def pending():
         y = part.get("youtube")
         if any((part.get("pulled") or {}).get(k) for k in ("open", "dead")):  # taken down (reel_watch.py)
             continue
+        if BY_HAND_ALL and y and part.get("done", {}).get("kit") != y["day"]:
+            continue  # its post in the kit comes first, YouTube's texts join it (2027-01-01: they came 27 min early and got a line of their own)
         if y and y["day"] >= START and part.get("done", {}).get("ig") == y["day"]:
             out.append(dict(y, key=y["url"].rsplit("/", 1)[-1]))
     for item in _read("scheduled_reels.json", []):
@@ -180,6 +182,8 @@ def pending():
             continue
         if item.get("yt_after") and datetime.now(NY).strftime("%Y-%m-%d %H:%M") < item["yt_after"]:
             continue  # waits for a day with room in YouTube's daily limit (100 uploads a day since June 2026)
+        if BY_HAND_ALL and not item.get("done", {}).get("kit"):
+            continue  # the same: first its post in the kit, then YouTube
         if item["at"][:10] >= START and item.get("done", {}).get("ig"):
             out.append(dict(item, key=item["url"].rsplit("/", 1)[-1]))
     return [i for i in out if i["key"] not in done]
@@ -250,7 +254,9 @@ BY_HAND_ALL = True
 def _send_texts(item, state, title, description, tags):
     """A by-hand day: the title, description and tags go to the post kit to copy, nothing is uploaded."""
     import bot
-    steps = bot.sign("yt") + "\n**%s**\nUpload it yourself, then copy the title, description and tags below (tags are under **Show more**). Not made for kids." % item.get("label", title)
+    label = item.get("label", title)
+    label = "One Piece " + label if label.startswith("Market Watch") else label
+    steps = bot.sign("yt") + "\n**%s**\nUpload it yourself, then copy the title, description and tags below (tags are under **Show more**). Not made for kids." % label
     name = playlist_for(item)
     if name:
         steps += "\nPlaylist: **%s**" % name
@@ -267,9 +273,7 @@ def _send_texts(item, state, title, description, tags):
         parts.append((", ".join(tags), "tags"))
     # next to the same video's other texts; a video whose kit is gone already gets a line of its own, with its link
     import kit_folders
-    label = item.get("label", title)
-    label = "One Piece " + label if label.startswith("Market Watch") else label
-    channel, have = kit_folders.envelope(kit_folders.folder_for(label), "▶️", kit_folders.reel_name(label) + " (YouTube)", "video", item["url"].rsplit("/", 1)[-1])
+    channel, have = kit_folders.envelope(kit_folders.folder_for(label), "🎬", kit_folders.reel_name(label), item["url"].rsplit("/", 1)[-1])
     if not any(item["url"] in t for t in have):
         steps += "\nVideo: " + item["url"]
     if not any(t.startswith(bot.sign("yt")) for t in have):
