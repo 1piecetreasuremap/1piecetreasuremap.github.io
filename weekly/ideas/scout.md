@@ -1,54 +1,54 @@
 # Scout report
-Updated: 2026-12-31 (New York date)
+Updated: 2027-01-01 (New York date)
 
 Beats = views ÷ the creator's followers. 3+ means the video beat its own channel.
 
 ## What works now
 
 ### One Piece
-- **Calm ASMR of shiny cards (new).** "One Piece Gold ASMR": 234K views, beats 9. https://youtube.com/shorts/1SeCRZ1RR2M
 - **Scalper stories still win.** "Bandai surprised scalpers with this promo card": 184K views, beats 103. https://youtube.com/shorts/Qa1LDG53AGw
-- **Big pull, said in capitals.** "WE ACTUALLY PULLED THE ST37 GOD DECK?!": 93K views, beats 83. https://youtube.com/shorts/j5SQnV00FhQ
+- **A pull told as a story, not an opening.** "The Worst Way to Pull a $1,000 One Piece Card...": 59K views, beats 59. https://youtube.com/shorts/Nho0kUS7gW0
 - **Bad luck told straight.** "A WHOLE CASE AND ZERO SPs": 120K views, beats 38. https://youtube.com/shorts/Zgl0zoPzCmY
-- **New player's feelings (new).** "It was like learning a new language": 31K views in 2 days, beats 5.8. https://youtube.com/shorts/XVHxkBo8XuI
+- **Calm ASMR of shiny cards.** "One Piece Gold ASMR": 234K views, beats 9. https://youtube.com/shorts/1SeCRZ1RR2M
+- **"Accurate gameplay" jokes about one card (new).** "Accurate Spandam gameplay": 74K views, beats 74. https://youtube.com/shorts/UQqxavD9SXI
 
 ### Yu-Gi-Oh!
-- **Deck-judging memes.** "I let bro look through my deck": 303K views, beats 303. https://youtube.com/shorts/cwX8_DkqIa8
+- **Deck-judging memes.** "I let bro look through my deck": 345K views, beats 345. https://youtube.com/shorts/cwX8_DkqIa8
+- **Nostalgia for grown-up fans.** "Yes I Am 30": 536K views, beats 536. https://youtube.com/shorts/ORjqO2g-yVI
 - **"Do you remember?" old anime cards.** Joey's "strongest card" clip (Japanese): 442K views, beats 37. https://youtube.com/shorts/lBLT4B0klF4
-- **Old-school duels (new).** "Old School Yu-Gi-Oh! Duel!": 494K views, beats 6.5. https://youtube.com/shorts/wns2pf0r__M
-- **Price spike news (new).** A Japanese clip about Thunder Force's price jump: 60K views in 3 days, beats 3.8. https://youtube.com/shorts/gtKJYx7DhhQ
-- **Exodia is still hot.** A cartoon character summoning Exodia: 399K views, beats 95. https://youtube.com/shorts/vWshoUwXRfM
+- **Exodia is still hot.** A cartoon character summoning Exodia: 428K views, beats 101. https://youtube.com/shorts/vWshoUwXRfM
+- **Card-name or "what is this card" asks.** A Korean clip asking for a card's name: 1.8M views, beats 18. https://youtube.com/shorts/U9acryFW5-Y
 
 ## Hashtags and tags
 
 ### One Piece
 - Hashtags: #onepiecetcg #onepiece #onepiececardgame #optcg #st37
-- YouTube tags: one piece tcg
-- Trend words: **ST37**, **god deck** (new), **ASMR** (new), **scalpers**, **OP19** (new on TikTok)
+- YouTube tags: none shared by 3+ winners this time
+- Trend words: **ST37**, **scalpers**, **errors** (misprints), **Pirate Crew Luffy** (new), **vendor POV** (new)
 
 ### Yu-Gi-Oh!
-- Hashtags: #yugioh #yugiohtcg #遊戯王 #yugiohcommunity #yugiohcards
+- Hashtags: #yugioh #遊戯王 #yugiohtcg
 - YouTube tags: yugioh, anime
-- Trend words: **old school** (new), **Thunder Force** (new), **Exodia**, **Kaiba**, **nostalgia**
+- Trend words: **Exodia**, **nostalgia**, **Master Duel**, **Slifer** (new, fan wishes for Exodia + Slifer support)
 
 ## Titles
 
 ### One Piece
-- Short and calm: "One Piece Gold ASMR"
-- Big pull in capitals with a question mark: "WE ACTUALLY PULLED...?!"
+- A story with a twist: "The Worst Way to Pull...", "He said he'd pull another one… and did"
 - A company doing something: "Bandai surprised scalpers..."
+- Money spent, said plainly: "I've spent $1,500 chasing the Pirate Crew Luffy!"
 - Winning words: onepiececardgame, luffy
 
 ### Yu-Gi-Oh!
 - Short and personal: "I let bro...", "Yes I Am 30"
+- A wish in capitals: "WHERE IS THE EXODIA + SLIFER FUSION?!"
 - "Do you remember...?" about one old anime card
-- Plain label: "Old School Yu-Gi-Oh! Duel!"
 - Winning words: anime, ocg, part, yugiohcommunity
 
 ## Answer for the Results Analyst
-Is the niche down on Shorts after the holidays? Not in our feed. Card Shorts posted since Dec 25 get about 420 views a day (middle value), versus about 200 for Shorts from earlier in December. New clips always look stronger per day, so this is not a perfect comparison, but it shows no holiday drop. So it is more likely us. The December winners are short memes, stories and one-card moments with personal or plain titles. Our Shorts are mostly lists (deck lists, top 10s), and lists open slowly. Try opening on the payoff and using a shorter, personal title.
+Are pack openings tired? Partly yes, in our feed. Of 131 card Shorts with pack, pull, box or case in the title, only about 1 in 14 beat its own channel (middle beats 0.4). For all other card Shorts it is about 1 in 4 (middle beats 1.0). The pack videos that still win are not plain openings: the title tells a story or a result ("ZERO SPs", "The Worst Way to Pull a $1,000 card", "He said he'd pull another one… and did"). So: open on the best pull or the final result, say the story in the title, and cut the packs that had nothing.
 
 ## Top 3 ideas
-1. **Gold card ASMR (OP):** 15 quiet seconds that open on the shiniest card catching the light, no voice, then rewind to the pack it came out of. Fits: **Pack Opening** (new angle). Proof: https://youtube.com/shorts/1SeCRZ1RR2M
-2. **Starter vs starter duel (YGO):** open on the last attack with both life points on screen, then rewind to how the duel got there, using two starter decks we already listed. Fits: **new** (pairs with our starter deck lists). Proof: https://youtube.com/shorts/wns2pf0r__M
-3. **Price jump first (YGO Market Watch):** open on the big new price next to the old one, then rewind to why the card jumped. Fits: **Market Watch** (Yu-Gi-Oh! Market Watch is our stronger one). Proof: https://youtube.com/shorts/gtKJYx7DhhQ
+1. **Result first pack opening (OP):** open on the final count (the one hit next to the pile of packs it took), then rewind fast through the packs; title says the result, not "opening". Fits: **Pack Opening** (new angle). Proof: https://youtube.com/shorts/Nho0kUS7gW0
+2. **Judging a deck by its cards (YGO):** open on the single funniest card in a deck (a pet card, a 30-year-old classic) with a one-word verdict, then flip through the rest. Fits: **new**. Proof: https://youtube.com/shorts/cwX8_DkqIa8
+3. **One Piece for Yu-Gi-Oh! players (OP):** open on one One Piece card side by side with the Yu-Gi-Oh! card it plays like, then explain the one word that is different (like DON or Blocker). Fits: **new** (bridges our two audiences). Proof: https://youtube.com/shorts/XVHxkBo8XuI
