@@ -609,6 +609,44 @@ def setlist_cards():
     return cards
 
 
+def remember_own(cards):
+    """Keeps the name, text and picture of every card we posted, so its set tracker never waits for the public set list to
+    fill in its name (2026-12-31: Hifumi Norito was posted, its tracker sat waiting because the list still had an empty line)."""
+    data = load_sets()
+    own = data.setdefault("own", {})
+    before = json.dumps(own)
+    for c in cards:
+        n = c.get("number") or ""
+        if c.get("game") != "ygo" or "-JP" not in n or n in own or c.get("art") or not c.get("sheet") or not c.get("img") or looks_like_back(c):
+            continue
+        c = in_english(c)
+        own[n] = dict({k: c["sheet"].get(k, "") for k in ("line", "stats", "text")}, name=c["name"], day=ny_today().isoformat(),
+                      **({"file": c["file"]} if c.get("file") else {"img": c["img"]}))
+    old = (ny_today() - timedelta(days=180)).isoformat()
+    for n in [n for n, c in own.items() if c["day"] < old]:
+        own.pop(n)
+    if json.dumps(own) != before:
+        save_sets(data)
+
+
+def fill_own(data):
+    """Puts our own posted cards where a set list has no name or no picture yet. The list's own name always wins."""
+    for s in data.get("sets", {}).values():
+        rows = s["numbers"]
+        for n, c in data.get("own", {}).items():
+            if n not in rows:
+                continue
+            if not rows[n]:
+                if c["name"].lower() in {v.lower() for m, v in rows.items() if v and m != n}:
+                    continue  # another printing of a card already on the list
+                rows[n] = c["name"]
+            info = data.setdefault("cards", {}).setdefault("%s|%s" % (n.split("-")[0], rows[n]), {k: c[k] for k in ("line", "stats", "text")})
+            if not info.get("img"):
+                img = "file://" + os.path.abspath(os.path.join(CUTS, c["file"])) if c.get("file") else c["img"]
+                if not c.get("file") or os.path.exists(os.path.join(CUTS, c["file"])):
+                    info["img"] = img
+
+
 def _now():
     return datetime.now(timezone.utc)
 
@@ -706,6 +744,7 @@ def post_trackers(new_keys, room=1, hold=(), posted=()):
     import render
     import social
     data = load_sets()
+    fill_own(data)
     follow = {k: v for k, v in data.get("follow", {}).items() if _age(v["at"]) < 24 * 60}
     listed = {next(iter(s["numbers"])).split("-")[0] for s in data.get("sets", {}).values()}
     for n in (n for n in posted if n.split("-")[0] in listed):  # a set without a tracker has nothing to follow
@@ -829,7 +868,8 @@ def ygorg_cards():
                               quiet=first))
     for link in [l for l in cache if l not in feed]:  # forget articles that left the feed
         cache.pop(link)
-    keep = {c["file"] for v in cache.values() for c in v if c.get("file")} | {c["file"] for c in load().get("pending", []) if c.get("file")}
+    keep = {c["file"] for v in cache.values() for c in v if c.get("file")} | {c["file"] for c in load().get("pending", []) if c.get("file")} \
+        | {c["file"] for c in data.get("own", {}).values() if c.get("file")}
     for name in os.listdir(CUTS) if os.path.isdir(CUTS) else []:
         if name not in keep:
             os.remove(os.path.join(CUTS, name))
@@ -1419,7 +1459,7 @@ def check(yes):
         print("Spoilers: %s waits one more look, so its cards go out together." % name)
     ready = [c for c in ready if _set_of(c) not in wait]
     tracked = {next(iter(s["numbers"])).split("-")[0] for s in load_sets().get("sets", {}).values()}
-    out = []  # numbers posted this run
+    out, sent = [], []  # numbers and cards posted this run
     for cards in group(ready):
         if out and any(n.split("-")[0] in tracked for n in out):
             break  # that set's tracker comes next; other sets have their turn next run
@@ -1452,8 +1492,14 @@ def check(yes):
         save(state)  # saved after each post so a failure never repeats one
         made += 1
         out += [c["number"] for c in cards if c["game"] == "ygo" and "-" in (c.get("number") or "")]
+        sent += cards
         print("Spoilers: queued %d card(s) from %s." % (len(cards), cards[0].get("set", "")))
     print("Spoilers: %d post(s) queued, %d card(s) still waiting." % (made, len(state["pending"])))
+    try:
+        posted_numbers = set(state.get("numbers", []))
+        remember_own(sent + [c for c in found if c.get("number") in posted_numbers])
+    except Exception as error:
+        print("Tracker: posted cards not remembered (%s)." % error)
     try:  # the set tracker: one updated picture post per set whenever its revealed cards change (owner, 2026-12-20)
         # reveals from any source count for the tracker (2026-12-21: Konami-only reveals got no tracker)
         reveal = {"set|" + c["number"] for c in new if c["game"] == "ygo" and c.get("number") and not _pack_name(c["number"])}
