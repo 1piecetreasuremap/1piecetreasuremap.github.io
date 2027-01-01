@@ -283,9 +283,21 @@ def missing_jobs(folder=os.path.dirname(os.path.abspath(__file__))):
     return sorted(gone)
 
 
+def _yearly(today, hm, state=None):
+    """Yearly market videos (owner, 2026-12-31): the one clock starts them Dec 28, 9 AM; both are in the post kit by Dec 31, noon."""
+    year, day = int(today[:4]), today[5:]
+    state = state if state is not None else (_read("yearly.json") or {})
+    if "12-28" <= day <= "12-31" and (day > "12-28" or hm >= 910) and state.get("started") != year and state.get("ready") != year:
+        return [("yearly-start-%d" % year, "the one clock didn't start the yearly market videos (Dec 28, 9 AM)")]
+    if day == "12-31" and hm >= 1200 and state.get("ready") != year:
+        return [("yearly-ready-%d" % year, "the yearly market videos (both games) aren't in the post kit yet, and today is December 31")]
+    return []
+
+
 def _more(now, today, hm, reels, tt_start):
     found = []
     threads_on = bool(os.environ.get("THREADS_ID", "").strip())
+    found += _yearly(today, hm)
     # 1. Threads: every picture post and reel that is live on Instagram must be on Threads too
     if threads_on:
         for item in _read("social_queue.json") if isinstance(_read("social_queue.json"), list) else []:
