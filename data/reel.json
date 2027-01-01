@@ -83,7 +83,7 @@
   ]
  },
  "done": {
-  "ig": "2026-12-31",
+  "ig": "2027-01-01",
   "th": "2026-12-31",
   "kit": "2026-12-31"
  },
@@ -142,7 +142,8 @@
   "market-watch-2026-12-30.mp4",
   "market-watch-ygo-2026-12-30.mp4",
   "market-watch-2026-12-31.mp4",
-  "market-watch-ygo-2026-12-31.mp4"
+  "market-watch-ygo-2026-12-31.mp4",
+  "market-watch-2027-01-01.mp4"
  ],
  "posted": "2026-12-31",
  "ygo": {
@@ -282,14 +283,15 @@
   "ok": true,
   "why": "",
   "look": "seamap",
-  "day": "2026-12-31",
+  "lines": "plan",
+  "day": "2027-01-01",
   "check": "ok"
  },
  "youtube": {
-  "day": "2026-12-31",
-  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2026-12-31.mp4",
-  "title": "Overnight, a One Piece Card Went $4.91 to $5.81 #onepiecetcg #shorts",
-  "caption": "🛎️ One Piece Market Watch · Dec 31\n\nPoster reprinted for Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game: $4.91 became $5.81.\n\nGaining:\n🟢 Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game (OP12-037): $4.91 → $5.81 (+18%)\n🟢 Get Out of Here! (OP09-018): $4.49 → $5.23 (+16%)\n🟢 Monkey.D.Luffy (OP11-058): $20.81 → $24.15 (+16%)\n🟢 Lilith (P-118): $5.66 → $6.39 (+13%)\n\nLosing:\n🔴 Gol.D.Roger (P-107): $7.95 → $5.64 (-29%)\n🔴 Trafalgar Law (OP01-047): $38.37 → $31.53 (-18%)\n🔴 Nico Robin (P-111): $5.91 → $5.01 (-15%)\n🔴 Nami (OP18-030): $6.72 → $5.88 (-12%)\n\nNumbers: TCGplayer market price. Not buying advice.\n\n#onepiecetcg #optcg #tcgprices #st37 #onepiece",
+  "day": "2027-01-01",
+  "url": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/market-watch-2027-01-01.mp4",
+  "title": "Steep One Piece Price Drop: $34 to $22 📉 #onepiecetcg #shorts",
+  "caption": "📊 One Piece Market Watch · Jan 1\n\nBounty raised on Monkey.D.Luffy: $3.38 to $4.59.\n\nCold today:\n🔴 Mamaragan (OP15-078): $33.68 → $22.29 (-34%)\n🔴 Kaido (OP17-062): $4.68 → $3.34 (-29%)\n🔴 Yasopp (OP17-031): $4.16 → $2.97 (-29%)\n🔴 Kaku (OP18-099): $3.62 → $2.66 (-27%)\n\nHot today:\n🟢 Monkey.D.Luffy (ST21-014): $3.38 → $4.59 (+36%)\n🟢 S-Snake (OP13-114): $2.96 → $3.78 (+28%)\n🟢 Nico Robin (EB03-055): $4.56 → $5.20 (+14%)\n🟢 Starter Deck 32: GREEN Roronoa Zoro: $14.76 → $16.80 (+14%)\n\nPrices from TCGplayer. Just a guide, not buying advice.\n\n#onepiecetcg #optcg #tcgprices #onepiece #onepiececardgame",
   "label": "Market Watch reel"
  },
  "voices": {
@@ -302,7 +304,8 @@
   "2026-12-28": "am_puck",
   "2026-12-29": "am_puck",
   "2026-12-30": "am_puck",
-  "2026-12-31": "am_puck"
+  "2026-12-31": "am_puck",
+  "2027-01-01": "am_puck"
  },
  "ig_by_hand": true,
  "made_at": "2027-01-01T20:15:08+00:00"
