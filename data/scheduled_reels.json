@@ -1078,6 +1078,8 @@
   ],
   "thumb": "https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/releases/download/reels/combo-angelechy-long-2027-01-01-thumb.jpg",
   "hold": "names not heard right: Nibiru",
-  "hold_msg": "1588540343517708449"
+  "hold_msg": "1588540343517708449",
+  "hold_ok": false,
+  "hold_no": false
  }
 ]
