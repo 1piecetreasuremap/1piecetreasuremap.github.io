@@ -293,7 +293,7 @@
    },
    {
     "s": "why",
-    "text": "It kept going after that. On December nineteenth it won two more Regionals on the same day.",
+    "text": "It kept going after that. On December nineteenth alone it won at least two more Regionals.",
     "spot": "",
     "label": "",
     "view": "results",
@@ -567,7 +567,7 @@
    },
    {
     "s": "sen",
-    "text": "Destrier was just placed, so it adds an Angelechy Spell. Take the Field Spell, Angelechy Problem.",
+    "text": "Destrier was placed at the same moment, so it adds an Angelechy Spell, and that search resolves first. Take the Field Spell, Angelechy Problem.",
     "spot": "DES",
     "label": "ADD 1 ANGELECHY SPELL",
     "view": "duel",
@@ -1492,7 +1492,7 @@
   "Nibiru count: Seneschal, Bastion and Enlisted are the only 3 Special Summons; placing in the Spell & Trap Zone is not a summon."
  ],
  "judge": {
-  "ok": false,
-  "notes": ""
+  "ok": true,
+  "notes": "Read all 16 card texts and played the line move by move: costs, once-per-turn limits, Light/Dark Synchro lock (all Angelechy Synchros are Light or Dark Fairies), copies in the Los Angeles and Side Deck winning lists, zones, the count of 6 for Verdict, 3 summons for Nibiru, and each weak spot. Results confirmed by the Dec 25 facts file and YGOPRODeck pages found through web search (Los Angeles, Remote Duel YCS, Győr, CoreTCG; the first two lists also play Toon cards). Fixed two lines: Destrier's search resolves before Seneschal's summon, and 'at least two' Regionals on Dec 19."
  }
 }
