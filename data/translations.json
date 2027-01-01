@@ -41,5 +41,11 @@
   "line": "Level 7 · Wind · Plant/Flip/Effect",
   "stats": "ATK 2800  /  DEF 0",
   "text": "You can only use the (3) effect of \"Nerikiri-kun The Taste of Winter \"Camellia\"\" once per turn.\n(1) If this card is flipped face-up: You can destroy all Defense Position monsters your opponent controls.\n(2) While this card is in the Monster Zone, monsters your opponent controls that can attack must attack, also each Flip monster you control can only be destroyed by battle once per turn.\n(3) If this card is sent to the GY: You can Tribute 1 Flip monster from your hand or field, and if you do, Special Summon this card in face-up Attack Position or face-down Defense Position."
+ },
+ "ygo:PASO-JP070": {
+  "name": "Hifumi Norito",
+  "line": "Field Spell Card",
+  "stats": "",
+  "text": "(1) Once per turn, this card on the field cannot be destroyed by card effects.\n(2) Each player can, once per turn, at the start of their Main Phase 1 or 2, declare 1 card name and activate this effect; roll a six-sided die 3 times, and apply the following effect based on the combination of results.\n● 1, 2, and 3: That player's LP are halved.\n● 4, 5, and 6: That player's LP are doubled.\n● All the same: That player draws 3 cards. If all are 1, they draw 5 cards instead.\n● Two the same: That player adds 1 of the declared card from their Deck to their hand.\n● Anything else: It becomes the End Phase of this turn."
  }
 }
