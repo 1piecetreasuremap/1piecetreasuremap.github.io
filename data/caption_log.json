@@ -563,6 +563,16 @@
 "binder slot reserved for {name}",
 "binder slot reserved for hifumi norito",
 "top decked from the reveals {name}",
-"top decked from the reveals hifumi norito"
+"top decked from the reveals hifumi norito",
+"loading {set} {shown} of {total} filled",
+"loading pride and soul 62 of 80 filled",
+"mystery cards left in {set} {left}",
+"mystery cards left in pride and soul 18",
+"tick tick {set} has {shown} down and {left} to go",
+"tick tick pride and soul has 62 down and 18 to go",
+"cards shown in {set} so far {shown} of {total}",
+"cards shown in pride and soul so far 62 of 80",
+"puzzle pieces for {set} {shown} placed out of {total}",
+"puzzle pieces for pride and soul 62 placed out of 80"
 ]
 }
