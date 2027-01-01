@@ -175,6 +175,18 @@ def apps_left(messages):
     return left + (started and here)
 
 
+def done_signs(messages):
+    """Signs of apps whose texts are all done. The Done button (card-watch-worker) removes them at once; this is the safety net."""
+    out, sign, here = [], None, False
+    for m in messages + [{"content": SIGN}]:
+        if str(m.get("content", "")).startswith(SIGN):
+            if sign and not here:
+                out.append(sign)
+            sign, here = m, False
+        here = here or _has_done(m)
+    return out
+
+
 def line_text(content, left):
     """The line with what is left to do at its end."""
     base = content.split(" · ")[0]
@@ -194,6 +206,8 @@ def sweep(found=None):
             if inside is not None:
                 messages = [m for _, m in inside]
                 if any(_has_done(m) for m in messages):
+                    for m in done_signs(messages) if _age(thread) > YOUNG else []:
+                        bot.call("DELETE", "/channels/%s/messages/%s" % (thread, m["id"]))
                     if thread not in awake:  # Discord puts a quiet thread to sleep after 7 days: Done would stop working
                         bot.call("PATCH", "/channels/%s" % thread, {"archived": False})
                     text = line_text(line["content"], apps_left(messages))
