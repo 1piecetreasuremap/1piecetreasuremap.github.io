@@ -1100,7 +1100,7 @@
    },
    {
     "s": "tips",
-    "text": "If they have a wide field on turn four, Mr. 4 and Miss Merry Christmas cost two, and for five more they put up to two characters on the bottom of the deck.",
+    "text": "If they have a wide field on turn four, Mr. 4 and Miss Merry Christmas cost two, and for five more they put two characters on the bottom of the deck, one up to cost six and one up to cost five.",
     "spot": "MR4",
     "label": "2 + 5 = 7 DON!!",
     "view": "solo",
@@ -1368,7 +1368,7 @@
   },
   "short": {
    "title": "5 DON!! for a 9-Cost and an 8-Cost: Buggy's Turn Three",
-   "ig": "17 cost worth of characters for 5 DON!! cards. 🤡\n\n1️⃣ Rest 5 DON!! and trash 1 card for the Buggy leader\n2️⃣ Play Alvida, cost 9, and draw 2\n3️⃣ Alvida plays Crocodile & Mihawk, cost 8\n4️⃣ Draw 2 more, trash 1\n\nAfter Alvida you can't play more characters that turn, so anything small goes down before her.\n\n#onepiecetcg #onepiececardgame #optcg #buggy #alvida",
+   "ig": "17 cost worth of characters for 5 DON!! cards. 🤡\n\n1️⃣ Rest 5 DON!! and trash 1 card for the Buggy leader\n2️⃣ Play Alvida, cost 9, and draw 2\n3️⃣ Alvida plays Crocodile & Mihawk, cost 8\n4️⃣ Draw 2 more, trash 1\n\nAfter Alvida's effect you can't play more characters that turn.\n\n#onepiecetcg #onepiececardgame #optcg #buggy #alvida",
    "th": "Turn three with the Buggy leader: 5 DON!!, Alvida, Crocodile & Mihawk, four cards drawn. That puts two 7,000 power characters on the field.\n\n#onepiecetcg",
    "x": "9-cost + 8-cost = 5 DON!! 🤡\n\nBuggy's leader effect plays Alvida, and Alvida plays Crocodile & Mihawk. You draw 4 along the way.\n\n#OnePieceTCG #OPTCG",
    "tt": "Buggy cheats out Alvida on turn three, and she brings Crocodile & Mihawk with her 🤡 #onepiecetcg #optcg #onepiececardgame #buggy #alvida"
@@ -1381,7 +1381,7 @@
   "Full field: a 6th Character is played by trashing 1 of the 5 (game rules)."
  ],
  "judge": {
-  "ok": false,
-  "notes": ""
+  "ok": true,
+  "notes": "Read all 12 card texts on Bandai's card list and played turns 1 to 5: DON!! per turn, hand size, costs, types (Cross Guild / Baroque Works), Alvida's lock, 5 Character limit, Cabaji at cost 5 and the count of 5 for Buggy. Results and every copy match facts.json of today (1st on Dec 30, 72 players; 9 top 8s, tied for the most). Fixed the cost limits of Mr.4 & Miss.MerryChristmas and one short caption line."
  }
 }
