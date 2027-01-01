@@ -1,11 +1,3 @@
 {
- "open": [
-  {
-   "id": "20270101215453",
-   "at": "2027-01-01T21:54:53Z",
-   "text": "⚠️ **Investigator** · the Market Watch reels failed on GitHub at 3:56 PM and hasn't worked since (https://github.com/1piecetreasuremap/1piecetreasuremap.github.io/actions/runs/53198456226). Tell the Social Agent in Claude to fix it.",
-   "message": "1588674734499962954",
-   "answer": "Already OK now: during the Post kit change one part of the reel code was updated before the other, so the two parts didn't match and the reel's post step crashed. Both parts match again now, and the next reel run is already going with the fixed code."
-  }
- ]
+ "open": []
 }
