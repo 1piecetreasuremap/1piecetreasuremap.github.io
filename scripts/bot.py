@@ -66,17 +66,26 @@ APPS = {"ig": ("Instagram", "https://www.instagram.com/"), "th": ("Threads", "ht
 
 # An app with several texts gets ONE big sign before them and ONE open button, under the title, the first text to copy (owner, 2027-01-01,
 # picked sample 1: "It's really clear" ... "just one open YouTube button on one of them"). The other texts only have Done.
-SIGNS = {"rd": ("REDDIT", "Title → Text"), "yt": ("YOUTUBE", "Title → Description → Tags")}
+# Every app has the same big sign, the one-text apps too (owner, 2027-01-01: "All other platforms should have the same thing ... the same size,
+# the same format").
+SIGNS = {"ig": ("INSTAGRAM", "Caption"), "th": ("THREADS", "Caption"), "x": ("X", "Caption"), "tt": ("TIKTOK", "Caption"),
+         "rd": ("REDDIT", "Title → Text"), "yt": ("YOUTUBE", "Title → Description → Tags"), "yp": ("YOUTUBE", "Post")}
 
 
 def sign(where):
     name, texts = SIGNS[where]
-    return "# ⬇️ %s\n%d texts: %s" % (name, texts.count("→") + 1, texts)
+    count = texts.count("→") + 1
+    return "# ⬇️ %s\n%d text%s: %s" % (name, count, "" if count == 1 else "s", texts)
+
+
+def _first(where, part):
+    """True for the first text of an app: the sign goes above it and the open button under it."""
+    return part == "title" or "→" not in SIGNS[where][1]
 
 
 def app_buttons(where, part="", group=""):
     """Done + "Open <app>". group = the subreddit (r/yugioh), so Reddit opens in the right place."""
-    if where in SIGNS and part != "title":
+    if not _first(where, part):
         return DONE_BUTTON
     name, url = APPS[where]
     if where == "rd" and group:
@@ -88,7 +97,7 @@ def app_buttons(where, part="", group=""):
 def kit_text(channel, text, where, part="", group=""):
     """One text to copy, with its app button under it. A button problem never keeps the text from the owner."""
     path, body = "/channels/%s/messages" % channel, {"content": text, "allowed_mentions": {"parse": []}, "flags": 4}
-    if where == "rd" and part == "title":  # YouTube's sign is the top of its own first message (youtube.py)
+    if where != "yt" and _first(where, part):  # the YouTube video's sign is the top of its own first message (youtube.py)
         try:
             call("POST", path, {"content": sign(where), "allowed_mentions": {"parse": []}})
         except BotError as error:
