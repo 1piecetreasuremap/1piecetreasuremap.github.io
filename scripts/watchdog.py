@@ -483,10 +483,10 @@ def _more(now, today, hm, reels, tt_start):
         found.append(("team-boss", "the Research boss on Discord isn't working (Cloudflare team-boss)"))
     elif boss.get("stuck"):
         found.append(("team-boss-stuck", "a job you started with the Research boss hasn't been finished for hours"))
-    # 3c5b. Gear Captain, the Workshop's weekly tools report in #gear-captain (owner, 2026-12-25: step 2 "Go ahead")
+    # 3c5b. Gear Captain, the Workshop's weekly tools report in #tools (owner, 2026-12-25: step 2 "Go ahead")
     if boss.get("name") == "team-boss":
         if not 0 <= boss.get("gear_days", -1) <= 8:
-            found.append(("gear-captain", "Gear Captain's weekly Workshop report in #gear-captain is late (Cloudflare team-boss)"))
+            found.append(("gear-captain", "Gear Captain's weekly tools report in #tools is late (Cloudflare team-boss)"))
         elif boss.get("gear_error"):
             found.append(("gear-captain-error", "Gear Captain hit a problem: %s" % str(boss["gear_error"])[:120]))
     # 3c5d. The owner's answer to the 8:30 PM daily question, typed in #publish, must be saved (owner, 2026-12-25: "Yes, build it")
