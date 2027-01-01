@@ -654,6 +654,7 @@ def send_kit(item):
     files = lambda rels: [os.path.join(SITE, r) for r in rels]
     mine, other = item.get("images") or [item.get("image", "")], item.get("images_other")
     cap = item["caption"]
+    group = ""
     texts = [("Instagram", cap, "ig"), ("Threads", item.get("th_text") or _threads_text(cap), "th")] if hand else []
     # order (owner, 2026-12-30): Instagram, Threads, X, TikTok, Reddit, YouTube; each text its own message (one long press = one text)
     texts += [("X", item.get("x_text") or x_text(cap), "x"), ("TikTok", item.get("tt_text") or tiktok_text(cap), "tt")]
@@ -673,8 +674,9 @@ def send_kit(item):
         paths = files(rels)
         for i in range(0, len(paths), 10):
             bot.send_files(channel, paths[i:i + 10], "" if i else words)
-    for _, text, where in texts:
-        bot.call("POST", "/channels/%s/messages" % channel, {"content": captions.limit_tags(text, where)[:1990], "allowed_mentions": {"parse": []}})
+    for name, text, where in texts:  # the button under each text opens its app (owner, 2026-12-31)
+        part = ("title" if "title" in name else "text") if where == "rd" else "post" if where == "yp" else ""
+        bot.kit_text(channel, captions.limit_tags(text, where)[:1990], where, part, group)
 
 
 def share_nudge(media_id, token):
