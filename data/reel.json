@@ -1,84 +1,84 @@
 {
- "made": "2026-12-31",
+ "made": "2027-01-01",
  "input": {
-  "then": "Dec 30",
-  "now": "Dec 31",
+  "then": "Dec 31",
+  "now": "Jan 1",
   "game": "One Piece",
   "market": "OP TCG MARKET",
   "up": [
    {
-    "name": "Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game",
-    "number": "OP12-037",
-    "percent": 18.329938900203654,
-    "before": 4.91,
-    "now": 5.81,
-    "pid": 643768,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/643768_in_1000x1000.jpg"
+    "name": "Monkey.D.Luffy - ST21-014 (Luffy Deck)",
+    "number": "ST21-014",
+    "percent": 35.798816568047336,
+    "before": 3.38,
+    "now": 4.59,
+    "pid": 656673,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/656673_in_1000x1000.jpg"
    },
    {
-    "name": "Get Out of Here!",
-    "number": "OP09-018",
-    "percent": 16.481069042316264,
-    "before": 4.49,
-    "now": 5.23,
-    "pid": 600763,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/600763_in_1000x1000.jpg"
+    "name": "S-Snake (Alternate Art)",
+    "number": "OP13-114",
+    "percent": 27.702702702702698,
+    "before": 2.96,
+    "now": 3.78,
+    "pid": 657396,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/657396_in_1000x1000.jpg"
    },
    {
-    "name": "Monkey.D.Luffy (058)",
-    "number": "OP11-058",
-    "percent": 16.04997597308986,
-    "before": 20.81,
-    "now": 24.15,
-    "pid": 634482,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/634482_in_1000x1000.jpg"
+    "name": "Nico Robin (055)",
+    "number": "EB03-055",
+    "percent": 14.035087719298259,
+    "before": 4.56,
+    "now": 5.2,
+    "pid": 672807,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/672807_in_1000x1000.jpg"
    },
    {
-    "name": "Lilith (Event Pack Vol. 9)",
-    "number": "P-118",
-    "percent": 12.897526501766777,
-    "before": 5.66,
-    "now": 6.39,
-    "pid": 709632,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/709632_in_1000x1000.jpg"
+    "name": "Starter Deck 32: GREEN Roronoa Zoro",
+    "number": "",
+    "percent": 13.82113821138212,
+    "before": 14.76,
+    "now": 16.8,
+    "pid": 704889,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/704889_in_1000x1000.jpg"
    }
   ],
   "down": [
    {
-    "name": "Gol.D.Roger (Store Tournament 2025 Vol. 4)",
-    "number": "P-107",
-    "percent": -29.05660377358491,
-    "before": 7.95,
-    "now": 5.64,
-    "pid": 668182,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/668182_in_1000x1000.jpg"
+    "name": "Mamaragan",
+    "number": "OP15-078",
+    "percent": -33.818289786223275,
+    "before": 33.68,
+    "now": 22.29,
+    "pid": 685429,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/685429_in_1000x1000.jpg"
    },
    {
-    "name": "Trafalgar Law (047) (Parallel)",
-    "number": "OP01-047",
-    "percent": -17.826426896012503,
-    "before": 38.37,
-    "now": 31.53,
-    "pid": 453515,
-    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP01/OP01-047_EN.webp"
+    "name": "Kaido (062) (Alternate Art)",
+    "number": "OP17-062",
+    "percent": -28.632478632478634,
+    "before": 4.68,
+    "now": 3.34,
+    "pid": 707135,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/707135_in_1000x1000.jpg"
    },
    {
-    "name": "Nico Robin (Gift Collection -ONE PIECE Heroines- Set)",
-    "number": "P-111",
-    "percent": -15.22842639593909,
-    "before": 5.91,
-    "now": 5.01,
-    "pid": 735317,
-    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735317_in_1000x1000.jpg"
+    "name": "Yasopp (Alternate Art)",
+    "number": "OP17-031",
+    "percent": -28.60576923076923,
+    "before": 4.16,
+    "now": 2.97,
+    "pid": 711423,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/711423_in_1000x1000.jpg"
    },
    {
-    "name": "Nami",
-    "number": "OP18-030",
-    "percent": -12.499999999999998,
-    "before": 6.72,
-    "now": 5.88,
-    "pid": 733359,
-    "image": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-030_EN.webp"
+    "name": "Kaku (Alternate Art)",
+    "number": "OP18-099",
+    "percent": -26.519337016574585,
+    "before": 3.62,
+    "now": 2.66,
+    "pid": 735248,
+    "image": "https://tcgplayer-cdn.tcgplayer.com/product/735248_in_1000x1000.jpg"
    }
   ]
  },
@@ -146,86 +146,86 @@
  ],
  "posted": "2026-12-31",
  "ygo": {
-  "made": "2026-12-31",
+  "made": "2027-01-01",
   "input": {
-   "then": "Dec 30",
-   "now": "Dec 31",
+   "then": "Dec 31",
+   "now": "Jan 1",
    "game": "Yu-Gi-Oh!",
    "market": "YGO TCG MARKET",
    "up": [
     {
-     "name": "Ancient Rules (Purple)",
-     "number": "DL13-EN016",
-     "percent": 231.24999999999997,
-     "before": 1.12,
-     "now": 3.71,
-     "pid": 80462,
-     "image": "https://images.ygoprodeck.com/images/cards/10667321.jpg"
+     "name": "Hanewata (Purple)",
+     "number": "DL11-EN011",
+     "percent": 100.0,
+     "before": 1.65,
+     "now": 3.3,
+     "pid": 77388,
+     "image": "https://images.ygoprodeck.com/images/cards/20450925.jpg"
     },
     {
-     "name": "Howling Insect (Purple)",
-     "number": "DL13-EN007",
-     "percent": 124.77064220183485,
-     "before": 2.18,
-     "now": 4.9,
-     "pid": 80435,
-     "image": "https://images.ygoprodeck.com/images/cards/93107608.jpg"
+     "name": "Blue-Eyes White Dragon (Dark Duel Stories)",
+     "number": "DDS-001",
+     "percent": 96.46396980941492,
+     "before": 1425.61,
+     "now": 2800.81,
+     "pid": 22940,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/22940_in_1000x1000.jpg"
     },
     {
-     "name": "Heat Wave · 1st Edition",
-     "number": "SS03-ENA23",
-     "percent": 107.04225352112677,
-     "before": 1.42,
-     "now": 2.94,
-     "pid": 196261,
-     "image": "https://images.ygoprodeck.com/images/cards/45141013.jpg"
+     "name": "Lucky Iron Axe (UTR) · 1st Edition",
+     "number": "FOTB-EN037",
+     "percent": 66.9090909090909,
+     "before": 2.75,
+     "now": 4.59,
+     "pid": 58612,
+     "image": "https://images.ygoprodeck.com/images/cards/34664411.jpg"
     },
     {
-     "name": "Maiden of the Aqua",
-     "number": "DB2-EN211",
-     "percent": 89.18918918918918,
-     "before": 1.11,
-     "now": 2.1,
-     "pid": 24206,
-     "image": "https://images.ygoprodeck.com/images/cards/17214465.jpg"
+     "name": "Regenesis · 1st Edition",
+     "number": "ALIN-EN059",
+     "percent": 31.74946004319654,
+     "before": 4.63,
+     "now": 6.1,
+     "pid": 629448,
+     "image": "https://images.ygoprodeck.com/images/cards/31786838.jpg"
     }
    ],
    "down": [
     {
-     "name": "Earthbound Linewalker · 1st Edition",
-     "number": "ABPF-EN088",
-     "percent": -36.475409836065566,
-     "before": 4.88,
-     "now": 3.1,
-     "pid": 34591,
-     "image": "https://images.ygoprodeck.com/images/cards/67987302.jpg"
+     "name": "Upstart Goblin",
+     "number": "DB1-EN018",
+     "percent": -38.94230769230769,
+     "before": 4.16,
+     "now": 2.54,
+     "pid": 23554,
+     "image": "https://images.ygoprodeck.com/images/cards/70368879.jpg"
     },
     {
-     "name": "Time Machine · 1st Edition",
-     "number": "CSOC-EN091",
-     "percent": -35.25603296056504,
-     "before": 16.99,
-     "now": 11.0,
-     "pid": 28484,
-     "image": "https://images.ygoprodeck.com/images/cards/80987696.jpg"
+     "name": "Summoned Skull",
+     "number": "MRD-EN003",
+     "percent": -36.32501327668613,
+     "before": 37.66,
+     "now": 23.98,
+     "pid": 476241,
+     "image": "https://tcgplayer-cdn.tcgplayer.com/product/476241_in_1000x1000.jpg"
     },
     {
-     "name": "Fires of Doomsday (Red)",
-     "number": "DL15-EN014",
-     "percent": -32.99999999999999,
-     "before": 4.0,
-     "now": 2.68,
-     "pid": 156216,
-     "image": "https://images.ygoprodeck.com/images/cards/46173679.jpg"
+     "name": "Dark Magician Girl",
+     "number": "LED6-EN000",
+     "percent": -30.8,
+     "before": 2.5,
+     "now": 1.73,
+     "pid": 206967,
+     "image": "https://images.ygoprodeck.com/images/cards/38033122.jpg"
     },
     {
-     "name": "Gordian Slicer · 1st Edition",
-     "number": "MAMS-EN108",
-     "percent": -31.777777777777786,
-     "before": 4.5,
-     "now": 3.07,
-     "pid": 731712,
-     "image": "https://images.ygoprodeck.com/images/cards/66236707.jpg"
+     "name": "Tour Guide From the Underworld",
+     "number": "BP01-EN023",
+     "percent": -26.858513189448445,
+     "before": 4.17,
+     "now": 3.05,
+     "pid": 59147,
+     "image": "https://images.ygoprodeck.com/images/cards/10802915.jpg"
     }
    ]
   },
@@ -276,7 +276,7 @@
    }
   },
   "ig_by_hand": true,
-  "made_at": "2026-12-31T20:19:41+00:00"
+  "made_at": "2027-01-01T20:19:08+00:00"
  },
  "card3d": {
   "ok": true,
@@ -305,5 +305,5 @@
   "2026-12-31": "am_puck"
  },
  "ig_by_hand": true,
- "made_at": "2026-12-31T20:15:07+00:00"
+ "made_at": "2027-01-01T20:15:08+00:00"
 }
