@@ -1,112 +1,126 @@
 {
- "day": "2027-01-01",
+ "day": "2027-01-02",
  "items": {
-  "20261225-151544-photo": {
-   "ig": "Gold flames, sharp teeth and a sky on fire. Yes, this is a Trap card 🔥\n\nFinal Journey of the Soul in Secret Rare turns one red dragon into a whole firestorm, with sparkle running into every corner.\n\nYAC1-JP025, Japanese print.\n\n#yugioh #yugiohocg #secretrare #finaljourneyofthesoul #yugiohcards",
-   "th": "A whole firestorm, printed on a Trap.\n\nFinal Journey of the Soul, Secret Rare: red dragon, sharp teeth, gold flames and a burning sky, with sparkle in every corner. YAC1-JP025, Japanese print.\n\n#yugiohocg",
-   "x": "Red dragon, gold fire, sparkle everywhere. On a Trap card 🐉\n\nFinal Journey of the Soul, Secret Rare\nYAC1-JP025, Japanese print\n\n#yugioh #yugiohocg",
-   "tt": "Sharp teeth and gold fire on a Secret Rare Trap 🔥 Final Journey of the Soul, YAC1-JP025 Japanese print\n#yugioh #yugiohocg #secretrare #yugiohcards #finaljourneyofthesoul",
-   "yp": "One dragon, one burning sky, zero dull corners ✨\n\nFinal Journey of the Soul, Secret Rare, YAC1-JP025. Japanese print.\n\n#yugioh #yugiohocg #secretrare"
+  "20261225-151618-photo": {
+   "ig": "One golden eye, staring out of a wall of light 👁️\n\nPenalty Game \"GREED, the Illusion of Avarice\" in Secret Rare lets the shine do all the talking. The light bursts out of the art like it wants off the card.\n\nYAC1-JP011, Japanese print.\n\n#yugioh #yugiohocg #secretrare #penaltygame #yugiohcards",
+   "th": "Greed never looked this bright.\n\nPenalty Game \"GREED, the Illusion of Avarice\", Secret Rare: a gold eye in the middle and pure light bursting out of the art. YAC1-JP011, Japanese print.\n\n#yugiohocg",
+   "x": "Avarice, but make it glow ✨\n\nPenalty Game \"GREED, the Illusion of Avarice\", Secret Rare\nYAC1-JP011, Japanese print\n\n#yugioh #penaltygame",
+   "tt": "Staring contest with a Secret Rare, and the card wins 👁️ GREED, the Illusion of Avarice, YAC1-JP011 Japanese print\n#yugioh #yugiohocg #secretrare #penaltygame #yugiohcards",
+   "yp": "Light pouring off every edge, one eye glowing in the center ✨\n\nPenalty Game \"GREED, the Illusion of Avarice\", Secret Rare, YAC1-JP011. Japanese print.\n\n#yugioh #yugiohocg #secretrare"
+  },
+  "2027-01-02 19:00|Quiz: Yu-Gi-Oh! (Jan 2)": {
+   "ig": "Four old-school classics, an $11 surprise, and a staff guarding the final answer.\n\nRound 1: the card from another set\nRound 2: the most expensive classic of four\nRound 3: the card behind the staff\n\nAnyone who grew up on these will see through the staff fast.\n\n#yugioh #yugiohtcg #cardquiz #yugiohcards #yugiohcommunity",
+   "th": "Childhood binder energy: Buster Blader, Curse of Dragon, The Legendary Fisherman and Catapult Turtle walk into a price round. #yugioh",
+   "x": "One staff, three rounds and an $11 surprise hiding among old favorites 🪄\n\nBuster Blader, Curse of Dragon, The Legendary Fisherman, Catapult Turtle\n\n#YuGiOh #cardquiz",
+   "tt": "Round 3 is a staff and nothing else. Good luck 🪄\n#yugioh #yugiohtcg #cardquiz #yugiohcards #tcg",
+   "yt": "Name This Yu-Gi-Oh! Card From Its Staff Alone #yugioh #cardquiz #shorts"
+  },
+  "2027-01-02 19:30|Quiz: One Piece (Jan 2)": {
+   "ig": "One scar. That's all you get before the name.\n\nRound 1: the one who was never one of the Akazaya Nine\nRound 2: the most expensive Romance Dawn alternate art of four\nRound 3: the card behind the scar\n\nSanji, Boa Hancock, Donquixote Doflamingo and Kaido share the price round, and a $64 surprise waits along the way.\n\n#onepiecetcg #optcg #onepiececardgame #cardquiz #onepiece",
+   "th": "Sanji, Boa Hancock, Donquixote Doflamingo and Kaido in one Romance Dawn price round, with a $64 surprise in this quiz. #onepiecetcg",
+   "x": "A scar, an Akazaya Nine trick round and a $64 surprise. Three rounds for real One Piece fans 🏴‍☠️\n\n#OnePieceTCG #cardquiz",
+   "tt": "Three rounds, and the last clue is just a scar 🏴‍☠️\n#onepiecetcg #optcg #onepiececardgame #onepiece #cardquiz",
+   "yt": "One Scar, One Name: A One Piece TCG Quiz for Real Fans #onepiecetcg #cardquiz #shorts"
   }
  },
  "lines": {
   "market": {
    "ygo": [
-    "Pot of Greed energy for {up}, which drew {gain} more overnight.",
-    "Mirror Force hit {down} hard: {db} became {dn}.",
-    "Heart of the cards said {up}, and the price agreed at {un}.",
-    "Chain Link 1 of the day: {up} jumps from {ub} to {un}.",
-    "Banished to the cheap bin, {down} is {dn} after {db}.",
-    "Life points check: {up} gained {gain}, {down} took {loss} damage.",
-    "Crown of the list goes to {rich}, {rn} a copy.",
-    "Dark Hole on the price sheet for {down}, down to {dn}.",
-    "Extra Deck money on the board: {rich} at {rn}.",
-    "Lucky coin toss for {up}, landing at {un}."
+    "Someone drew {up} at the perfect time: {ub} then, {un} now.",
+    "Level up for {up}: {gain} added, {un} total.",
+    "Counter trap on the price of {down}, now {dn} from {db}.",
+    "Graveyard trip for {down}, which shed {loss}.",
+    "Flip effect triggered on {up}: {ub} turned into {un}.",
+    "Premium slot in the binder belongs to {rich}, still {rn}.",
+    "Attack position all day for {up}, up {gain}.",
+    "Set a trap for cheap copies and {down} walked in at {dn}.",
+    "Duel log of the day: {up} won {gain}, {down} dropped {loss}.",
+    "Sitting on the throne of this list, {rich} at {rn}."
    ],
    "op": [
-    "Bounty raised on {up}: {ub} to {un}.",
-    "Chest opened for {up}, {gain} richer.",
-    "Man overboard: {down} went from {db} to {dn}.",
-    "Gear shift for {up}, now {un} after {ub}.",
-    "Low tide for {down}, which sits at {dn}.",
-    "Haki pushed {up} up by {gain}.",
-    "Marine ambush on {down}, {loss} gone.",
-    "Grand Line cargo of the day: {rich}, priced {rn}.",
-    "Going Merry mood for {up}, smooth sailing to {un}.",
-    "Sunk by the waves, {down} now sits at {dn} instead of {db}."
+    "Treasure found in the hold: {up} at {un}, up from {ub}.",
+    "Wind in the sails of {up}, {gain} farther today.",
+    "Storm season for {down}, {db} washed down to {dn}.",
+    "Overboard without a life vest, {down} lost {loss}.",
+    "Bounty office updated {up} to {un} from {ub}.",
+    "Richest card on the crew list today is {rich}, worth {rn}.",
+    "Seastone cuffs on {down}, stuck at {dn}.",
+    "Full speed ahead for {up}: {ub} behind, {un} ahead.",
+    "Cannonball hit {down} for {loss}.",
+    "Stormy seas and calm seas today: {up} up {gain}, {down} down {loss}."
    ]
   },
   "title": {
    "ygo": [
-    "{game} Duelists, This Card Gained {gain} 👀",
-    "Cheap Yesterday, {un} Today | {game} Prices",
-    "{ub} to {un}: A {game} Price Jump 🚀"
+    "Overnight, One {game} Card Added {gain} 💰",
+    "Up to {un} Today: A {game} Card on the Rise 👀",
+    "{dn} Now: A {game} Card Took a Hit 📉"
    ],
    "op": [
-    "Steep {game} Price Drop: {db} to {dn} 📉",
-    "Pirates Paid {gain} More for This {game} Card",
-    "One Day, {gain} Richer | {game} Card Prices 💰"
+    "Clear Skies and {un} for One {game} Card ⛵",
+    "Rough Seas: A {game} Card Lost {loss}",
+    "A {gain} Jump on the {game} Price List 🏴‍☠️"
    ]
   },
   "reveal": {
    "ygo": [
-    "Just drawn from the reveal deck: {name}.",
-    "Flip summon time, {name} is face up ✨",
-    "Whole new {game} card on the table: {name}.",
-    "Duel Disk ready for {name} from {set}.",
-    "Sighting report from {set}: {name} 🔎",
-    "Officially shown: {name}.",
-    "Shiny new addition to {set}: {name}.",
-    "On {date}, {name} hits the table.",
-    "Lights on {name}, the latest from {set}.",
-    "Eyes on {name} 👀",
-    "Wishlist material, right here: {name}.",
-    "Debuting in {set}, {name}.",
-    "Ready to duel on {date}: {name}.",
-    "Big news from {set}: {name}.",
-    "Card of the moment in {game}: {name}."
+    "Just printed in the {set} spoilers: {name}.",
+    "Adding {name} to the watch list right now.",
+    "Coming to {set} on {date}: {name} 📅",
+    "Signed up for {set}: {name}.",
+    "Alert for {game} fans, {name} is here 🔔",
+    "Hello, {name} 👋",
+    "Revealed and ready, {name} lands in {set}.",
+    "First look at {name} 👁️",
+    "Latest {game} reveal on the board: {name}.",
+    "Meet {name}, straight out of {set}.",
+    "Arriving {date}: {name}, part of {set}.",
+    "Here comes {name}, fresh for {set} ⚡",
+    "Soon in your opponent's hand: {name}.",
+    "Spotlight reveal of the day: {name} ✨",
+    "Another reason to watch {set}: {name}."
    ],
    "op": [
-    "Land ho, {name} joins {set} 🏝️",
-    "New wanted poster in {set}: {name}.",
-    "Setting sail {date}, {name}.",
-    "Welcome aboard, {name} from {set} ⚓",
-    "Log Pose points to {name} in {set}.",
-    "Shipyard news from {set}: {name} 🛠️"
+    "Washed ashore with {set}: {name} 🌊",
+    "Anchors up for {name}, heading into {set}.",
+    "Message in a bottle from {set}: {name} 🍾",
+    "Dropping anchor on {date}: {name} ⚓",
+    "Crew recruit for {set}: {name}.",
+    "Spyglass out, {name} sighted in {set} 🔭"
    ]
   },
   "tracker": {
    "ygo": [
-    "Revealed from {set} so far: {shown} out of {total}.",
-    "Still face down in {set}: {left} cards.",
-    "Known so far in {set}: {shown} cards, {left} to come.",
-    "Set list check for {set}: {shown}/{total} 🧩",
-    "Any of the last {left} could be next in {set}.",
-    "Count them up, {set} stands at {shown} of {total}."
+    "Progress on {set}: {shown} down, {total} in the full list.",
+    "Only {left} secrets left in {set}.",
+    "Slowly filling up, {set} now has {shown} of {total} shown.",
+    "In the dark for now: {left} cards of {set}.",
+    "Count for {set} lands at {shown} of {total} 📋",
+    "Between us and the full {set} list: {left} cards."
    ],
    "op": [
-    "Charted so far in {set}: {shown} of {total} 🧭",
-    "Uncharted waters in {set}: {left} cards.",
-    "Crewmates accounted for in {set}: {shown}, with {left} at sea.",
-    "Sails up on {set}, {shown} of {total} cards shown.",
-    "Fog still covers {left} cards of {set} 🌫️",
-    "Headcount aboard {set}: {shown} of {total}."
+    "Map of {set} so far: {shown} of {total} marked 🗺️",
+    "Islands left to find in {set}: {left}.",
+    "Crew roll call for {set}, {shown} out of {total}.",
+    "Below deck in {set}, {left} cards wait their turn.",
+    "Voyage log: {set} has {shown} of {total} revealed.",
+    "{shown} of {total} in {set} have come ashore 🏝️"
    ]
   },
   "product": {
    "ygo": [
-    "Save shelf space for {name} 📦",
-    "Product news for {game}: {name}.",
-    "Wallet alert: {name} 💸",
-    "Sealed and on its way, {name}.",
-    "Next up on the {game} release list: {name}."
+    "Shopping list update: {name} 🛒",
+    "Official now: {name}.",
+    "Make room for {name}.",
+    "Keep an eye on this one, {name} 👀",
+    "Just announced for duelists: {name}."
    ],
    "op": [
-    "Cargo incoming for the crew: {name} 📦",
-    "Loot ahead for {game} pirates: {name} 🏴‍☠️",
-    "New haul for {game} fans: {name}.",
-    "All hands, {name} is announced 🔔",
-    "Hidden in the hold no more: {name}."
+    "Pirate loot update: {name} 💰",
+    "New supplies for {game} captains: {name}.",
+    "Raising the flag for {name} 🏴‍☠️",
+    "Ship's manifest now includes {name}.",
+    "Big catch for the {game} crew: {name} 🎣"
    ]
   }
  }
