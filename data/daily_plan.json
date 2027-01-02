@@ -1,61 +1,30 @@
 {
-  "day": "2027-01-01",
-  "made": "2027-01-01T09:05:00Z",
+  "day": "2027-01-02",
+  "made": "2027-01-02T09:10:00Z",
   "posts": [
     {
-      "at": "2027-01-01 12:30",
-      "what": "Picture post, Yu-Gi-Oh! (Final Journey of the Soul, Secret Rare, Japanese print)",
-      "angle": "Lead with the shine: the red dragon, the gold flames and the sparkle are the first thing seen; the caption stays on the looks, set code last.",
-      "why": "One beautiful card at midday is our steadiest picture post, and plain words about a card's looks do as well as old-show callbacks."
+      "at": "2027-01-02 12:30",
+      "what": "Picture post, Yu-Gi-Oh! (GREED, the Illusion of Avarice, Secret Rare, Japanese print)",
+      "angle": "Lead with the shine: the golden eye and the light bursting out of the art come first; keep the caption on the looks and put the set code last.",
+      "why": "One beautiful card at midday is our steadiest picture post, but its lead is shrinking, so the shine has to open it."
     },
     {
-      "at": "2027-01-01 18:00",
-      "what": "Meta Decks - Combos reel (long), Yu-Gi-Oh!",
-      "angle": "Open on the finished board and the stakes it sets, then rewind to the start; never open on the card list or step one.",
-      "why": "The first 3 seconds decide a reel, and combo reels that open on the payoff hold people; the Yu-Gi-Oh! version of an idea wins on YouTube."
+      "at": "2027-01-02 19:00",
+      "what": "Saturday Quiz reel, Yu-Gi-Oh!",
+      "angle": "Put the first clue on screen in the very first second, no title or warm-up; lean on the old anime classics grown-up fans remember from childhood.",
+      "why": "The first 3 seconds decide a reel, famous cards lift a post, and childhood memories plus old anime aces are winning in the niche right now."
     },
     {
-      "at": "2027-01-01 18:30",
-      "what": "Meta Decks - Combos reel (long), One Piece",
-      "angle": "Show the final board in the very first second, with the leader front and center, then rewind fast through the turn.",
-      "why": "One Piece Shorts need an extra strong first second; famous faces lift a post more than unknown ones."
+      "at": "2027-01-02 19:30",
+      "what": "Saturday Quiz reel, One Piece",
+      "angle": "Open straight on the clue with a famous face hinted at, extra strong in the first second; a title framed like a challenge to the fan works best.",
+      "why": "One Piece Shorts need an extra strong first second, and famous faces lift a post more than unknown ones."
     }
   ],
   "watch": [
-    "Trend words today: One Piece ST37, scalpers, misprints, Pirate Crew Luffy; Yu-Gi-Oh! Exodia, nostalgia, Slifer, Master Duel.",
-    "Pack openings are tired in the niche: only ones that tell the result or a story up front still win, so lead with the best pull.",
-    "Combo decks already shown: Ars Magna Elfnote and Fiendsmith for Yu-Gi-Oh!, Blue Buggy, Spandam and Franky for One Piece; don't repeat them."
+    "Trend words today: Yu-Gi-Oh! Exodia, OG support, Kaiba's boss monster, Pokémon vs Yu-Gi-Oh; One Piece ST37, scalpers, SP upgrade, rarity.",
+    "Money stories: show the card first and let the title carry the price; never open on a sentence about old prices.",
+    "Last week's quiz clues were one claw (Yu-Gi-Oh!) and one eyebrow (One Piece); don't reuse those hooks in today's titles."
   ],
-  "reels": {
-    "market-ygo": {
-      "up": [
-        "New year, new prices. |0.3| Who woke up rich? {card}, <0.95> {now}.",
-        "{card} climbed to {now}.",
-        "{card}, {move}, |0.2| at {now}.",
-        "<1.06> {card} jumps to {now}."
-      ],
-      "turn": "But someone had a rough night.",
-      "down": [
-        "{card} slid to {now}.",
-        "{card} sank to {now}.",
-        "{card} dipped to {now}.",
-        "And the biggest hangover? |0.4| <0.95> {card}. {now}."
-      ]
-    },
-    "market-op": {
-      "up": [
-        "The clock struck midnight. |0.3| So what went off like a firework? |0.3| {card}, <0.95> {now}.",
-        "{card} rose to {now}, |0.2| {move}.",
-        "<1.06> {card} sails up to {now}.",
-        "{card} lands at {now}, and fans noticed."
-      ],
-      "turn": "Not every card got a party.",
-      "down": [
-        "{card} fell to {now}.",
-        "{card} cooled off, |0.2| down to {now}.",
-        "{card} lost ground, {move}, at {now}.",
-        "And the firework that fizzled? |0.4| <0.92> {card}. |0.3| {now}."
-      ]
-    }
-  }
+  "reels": {}
 }
