@@ -575,6 +575,12 @@
    "stats": "",
    "text": "(1) Once per turn, this card on the field cannot be destroyed by card effects.\n(2) Each player can, once per turn, at the start of their Main Phase 1 or 2, declare 1 card name and activate this effect; roll a six-sided die 3 times, and apply the following effect based on the combination of results.\n● 1, 2, and 3: That player's LP are halved.\n● 4, 5, and 6: That player's LP are doubled.\n● All the same: That player draws 3 cards. If all are 1, they draw 5 cards instead.\n● Two the same: That player adds 1 of the declared card from their Deck to their hand.\n● Anything else: It becomes the End Phase of this turn.",
    "img": "https://cdn.ygorganization.com/2026/12/PASO_JP070.png"
+  },
+  "PASO|Consentes Dii": {
+   "line": "Continuous Spell Card",
+   "stats": "",
+   "text": "The first time each \"Power Patron\" monster and \"Medius the Pure\" you control would be destroyed by card effect each turn while you have 12 or less cards in your Extra Deck, it is not destroyed. You can pay 1200 LP; banish 1 monster from your Extra Deck, then return 1 of your banished monsters to the GY, also for the rest of this turn, negate the activated effects of cards with the same original name as either monster. You can only use this effect of \"Consentes Dii\" once per turn.",
+   "img": "https://img.yugipedia.com/0/0f/ConsentesDii-PASO-JP-OP.png"
   }
  },
  "sets": {
@@ -723,7 +729,7 @@
     "PASO-JP055": "Zero Satisfaction",
     "PASO-JP056": "Pinya Planet",
     "PASO-JP057": "Pinya Circle",
-    "PASO-JP058": "",
+    "PASO-JP058": "Consentes Dii",
     "PASO-JP059": "Live☆Twin Premium",
     "PASO-JP060": "Sun God Synthesis",
     "PASO-JP061": "Amazoness Pride",
@@ -749,7 +755,9 @@
    }
   }
  },
- "waiting_new": [],
+ "waiting_new": [
+  "set|PASO-JP058"
+ ],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -1096,5 +1104,6 @@
    "day": "2026-12-31",
    "img": "https://img.yugipedia.com/c/c2/ReindsurmTribute-PASO-JP-OP.png"
   }
- }
+ },
+ "waiting_since": "2027-01-02T12:32:13+00:00"
 }

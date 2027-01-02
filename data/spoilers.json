@@ -90,6 +90,7 @@
   "set|PASO-JP055",
   "set|PASO-JP056",
   "set|PASO-JP057",
+  "set|PASO-JP058",
   "set|PASO-JP059",
   "set|PASO-JP060",
   "set|PASO-JP061",
@@ -256,22 +257,42 @@
   "ygo|71599345",
   "ygo|82951145"
  ],
- "pending": [],
+ "pending": [
+  {
+   "game": "ygo",
+   "key": "set|PASO-JP058",
+   "number": "PASO-JP058",
+   "name": "Consentes Dii",
+   "rarity": "",
+   "img": "https://img.yugipedia.com/0/0f/ConsentesDii-PASO-JP-OP.png",
+   "region": "OCG",
+   "set": "Pride and Soul",
+   "date": "January 23, 2027",
+   "tracker": "Pride and Soul",
+   "sheet": {
+    "line": "Continuous Spell Card",
+    "stats": "",
+    "text": "The first time each \"Power Patron\" monster and \"Medius the Pure\" you control would be destroyed by card effect each turn while you have 12 or less cards in your Extra Deck, it is not destroyed. You can pay 1200 LP; banish 1 monster from your Extra Deck, then return 1 of your banished monsters to the GY, also for the rest of this turn, negate the activated effects of cards with the same original name as either monster. You can only use this effect of \"Consentes Dii\" once per turn."
+   },
+   "code": "PASO-JP058",
+   "since": "2027-01-02T12:32:13+00:00"
+  }
+ ],
  "posted": [
   "2026-12-30",
   "2026-12-31",
   "2026-12-31"
  ],
  "live": false,
- "checked": "2027-01-02T12:22:27+00:00",
+ "checked": "2027-01-02T12:32:13+00:00",
  "discord_todo": [],
  "ok": {
-  "products": "2027-01-02T12:22:27+00:00",
-  "yugioh": "2027-01-02T12:22:27+00:00",
-  "spoilers": "2027-01-02T12:22:27+00:00",
-  "konami": "2027-01-02T12:22:27+00:00",
-  "sets": "2027-01-02T12:22:27+00:00",
-  "ygorg": "2027-01-02T12:22:27+00:00"
+  "products": "2027-01-02T12:32:13+00:00",
+  "yugioh": "2027-01-02T12:32:13+00:00",
+  "spoilers": "2027-01-02T12:32:13+00:00",
+  "konami": "2027-01-02T12:32:13+00:00",
+  "sets": "2027-01-02T12:32:13+00:00",
+  "ygorg": "2027-01-02T12:32:13+00:00"
  },
  "names": [
   "agnus dia the sheep sorcery",
