@@ -554,6 +554,22 @@
    "voice": "am_michael",
    "made": {},
    "first": "Giving your opponent a monster is step two of this combo. ♟️"
+  },
+  {
+   "at": "2027-01-02 19:30",
+   "label": "Quiz: One Piece (Jan 2)",
+   "asset": "quiz-op-2027-01-02.mp4",
+   "voice": "af_heart",
+   "made": {},
+   "first": "Scar first, name last. In between: a set of four and a $64 surprise."
+  },
+  {
+   "at": "2027-01-02 19:00",
+   "label": "Quiz: Yu-Gi-Oh! (Jan 2)",
+   "asset": "quiz-ygo-2027-01-02.mp4",
+   "voice": "am_puck",
+   "made": {},
+   "first": "Staff first, name last. In between: a set of four and an $11 surprise."
   }
  ],
  "ideas": {
@@ -608,6 +624,23 @@
      ],
      "r3": 454529,
      "crew": null
+    },
+    {
+     "at": "2027-01-02",
+     "r1": [
+      454570,
+      454560,
+      454577,
+      454567
+     ],
+     "r2": [
+      454530,
+      454609,
+      454603,
+      454627
+     ],
+     "r3": 454588,
+     "crew": "The Akazaya Nine"
     }
    ],
    "ygo": [
@@ -626,6 +659,23 @@
       486196
      ],
      "r3": 486310,
+     "crew": null
+    },
+    {
+     "at": "2027-01-02",
+     "r1": [
+      486115,
+      486543,
+      486542,
+      486501
+     ],
+     "r2": [
+      486703,
+      486139,
+      486754,
+      486314
+     ],
+     "r3": 486055,
      "crew": null
     }
    ]
