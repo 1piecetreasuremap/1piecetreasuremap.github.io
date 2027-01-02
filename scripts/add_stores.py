@@ -34,11 +34,6 @@ def fresh():
 
 def main():
     fresh()
-    try:  # backup for the daily price job, which GitHub sometimes skips
-        import update_prices
-        update_prices.main()
-    except (Exception, SystemExit) as error:  # never stop the map
-        print("Prices will be tried again: %s" % error)
     try:
         meta_report.maybe_post()
     except Exception as error:  # the report must never stop the map

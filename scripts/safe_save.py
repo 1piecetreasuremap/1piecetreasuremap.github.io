@@ -115,6 +115,9 @@ def save(note="Update map data (safe save)"):
                     ours = h.read()
                 theirs, base = _show(main, rel), _show(start, rel)
                 out = ours
+                if rel == "deck/cards.json" and theirs is not None and theirs != base:  # one whole fresh list, never two mixed (2027-01-02)
+                    merged[rel] = theirs
+                    continue
                 if rel.endswith(".json") and theirs is not None and theirs != base and theirs != ours:
                     try:
                         o = json.loads(ours)

@@ -34,8 +34,15 @@ def stores():
     store_map.run()
 
 
-# name: (job, most seconds it may take); together they must fit in the workflow's 12 minutes
-JOBS = {"stores": (stores, 100), "results": (results, 240), "trends": (trends, 240)}
+def prices():
+    """Card prices + deck rules (scripts/update_prices.py, moved here 2027-01-02): new prices are in within 10 minutes of landing
+    (about 3 PM New York); the daily 4:17 PM job finds them done. Takes 2-3 minutes once a day, else one quick look."""
+    import update_prices
+    update_prices.main()
+
+
+# name: (job, most seconds it may take); together they must fit in the workflow's 16 minutes
+JOBS = {"stores": (stores, 100), "results": (results, 240), "trends": (trends, 240), "prices": (prices, 300)}
 
 
 class TooLong(BaseException):  # not an Exception, so a job's own "try again later" can't swallow it

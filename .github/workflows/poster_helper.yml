@@ -10,7 +10,7 @@ concurrency: poster-helper
 jobs:
   helper:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 16
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,12 +34,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add stores.json data
+          git add stores.json data deck/cards.json
           if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
-          map=same; git diff --cached --quiet -- stores.json || map=new
+          map=same; git diff --cached --quiet -- stores.json deck/cards.json || map=new
           git config user.name "Treasure Map"
           git config user.email "1piecetreasuremap@users.noreply.github.com"
           git commit -m "Poster Helper"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
-          # the map page only changes when a store was added
+          # the map page only changes when a store was added or new prices came in
           if [ "$map" = new ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
