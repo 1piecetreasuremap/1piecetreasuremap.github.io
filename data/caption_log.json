@@ -638,6 +638,16 @@
 "graveyard trip for {down} which shed {loss}",
 "graveyard trip for time wizard which shed 2 94",
 "flip effect triggered on {up} {ub} turned into {un}",
-"flip effect triggered on brotherhood of the fire fist bear 1 98 turned into 2 56"
+"flip effect triggered on brotherhood of the fire fist bear 1 98 turned into 2 56",
+"treasure found in the hold {up} at {un} up from {ub}",
+"treasure found in the hold haccha at 4 60 up from 4 08",
+"wind in the sails of {up} {gain} farther today",
+"wind in the sails of haccha 0 52 farther today",
+"storm season for {down} {db} washed down to {dn}",
+"storm season for roronoa zoro 19 06 washed down to 14 50",
+"overboard without a life vest {down} lost {loss}",
+"overboard without a life vest roronoa zoro lost 4 56",
+"bounty office updated {up} to {un} from {ub}",
+"bounty office updated haccha to 4 60 from 4 08"
 ]
 }
