@@ -666,6 +666,16 @@
 "signed up for {set} {name}",
 "signed up for pride and soul consentes dii",
 "alert for {game} fans {name} is here",
-"alert for yu gi oh fans consentes dii is here"
+"alert for yu gi oh fans consentes dii is here",
+"progress on {set} {shown} down {total} in the full list",
+"progress on pride and soul 63 down 80 in the full list",
+"only {left} secrets left in {set}",
+"only 17 secrets left in pride and soul",
+"slowly filling up {set} now has {shown} of {total} shown",
+"slowly filling up pride and soul now has 63 of 80 shown",
+"in the dark for now {left} cards of {set}",
+"in the dark for now 17 cards of pride and soul",
+"count for {set} lands at {shown} of {total}",
+"count for pride and soul lands at 63 of 80"
 ]
 }
