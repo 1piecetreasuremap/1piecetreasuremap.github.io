@@ -5,11 +5,12 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency: poster-helper
 jobs:
   helper:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,10 +31,15 @@ jobs:
         run: python3 scripts/poster_helper.py
       - name: Save
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git add data
+          git add stores.json data
           if git diff --cached --quiet; then echo "Nothing to save."; exit 0; fi
+          map=same; git diff --cached --quiet -- stores.json || map=new
           git config user.name "Treasure Map"
           git config user.email "1piecetreasuremap@users.noreply.github.com"
           git commit -m "Poster Helper"
           for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          # the map page only changes when a store was added
+          if [ "$map" = new ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi

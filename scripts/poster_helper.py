@@ -28,8 +28,14 @@ def results():
     score_keeper.run()
 
 
-# name: (job, most seconds it may take); together they must fit in the workflow's 10 minutes
-JOBS = {"results": (results, 240), "trends": (trends, 240)}
+def stores():
+    """Store map + store channels (scripts/store_map.py, moved here 2027-01-02)."""
+    import store_map
+    store_map.run()
+
+
+# name: (job, most seconds it may take); together they must fit in the workflow's 12 minutes
+JOBS = {"stores": (stores, 100), "results": (results, 240), "trends": (trends, 240)}
 
 
 class TooLong(BaseException):  # not an Exception, so a job's own "try again later" can't swallow it
