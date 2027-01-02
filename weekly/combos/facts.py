@@ -30,11 +30,23 @@ def rank(rows):
     return sorted(out, key=lambda x: (-x["top8"], -x["wins"], x["deck"]))[:10]
 
 
+def deck_page(name):
+    """The cards of one deck from its page -> {"main": [ids], "extra": .., "side": ..}; {} when the page can't be read."""
+    time.sleep(1)
+    try:
+        page = get("https://ygoprodeck.com/deck/" + name, raw=True, headers=UA).decode("utf-8", "replace")
+        out = {k: [str(i) for i in json.loads(m[1])] for k in ("main", "extra", "side") for m in [re.search(r"var %sdeckjs = '(\[[^']*\])'" % k, page)] if m}
+        return out if out.get("main") else {}
+    except Exception as e:
+        print("deck page not read:", type(e).__name__, file=sys.stderr)
+        return {}
+
+
 def ygo():
     decks = {}
     for page in range(12):
         batch = get("https://ygoprodeck.com/api/decks/getDecks.php?format=Tournament%20Meta%20Decks&offset=" + str(20 * page), headers=UA)
-        decks.update({d["deckNum"]: d for d in batch or []})
+        decks.update({d["pretty_url"]: d for d in batch or []})
         if not batch or sum(age(d.get("submit_date")) > DAYS for d in batch) >= len(batch) - 2:
             break
         time.sleep(1)
@@ -43,10 +55,12 @@ def ygo():
     def kind(name):
         hit = [(m.start(), -len(a), a) for a in arch for m in [re.search(r"(?<![a-z])" + re.escape(a.lower()) + r"s?(?![a-z])", name.lower())] if m]
         return min(hit)[2] if hit else name.strip()
-    use = [d for d in decks.values() if d.get("tournamentPlacement") in PLACE and age(d.get("submit_date")) <= DAYS and int(d.get("tournamentPlayerCount") or 0) >= MIN and "(TCG)" in (d.get("deck_description") or "(TCG)")]
+    use = [d for d in decks.values() if d.get("tournamentPlacement") in PLACE and age(d.get("submit_date")) <= DAYS and int(d.get("tournamentPlayerCount") or 0) >= MIN]  # this list is TCG only (OCG has its own)
     rows = [dict(deck=kind(d["deck_name"]), name=d["deck_name"], place=PLACE[d["tournamentPlacement"]], players=int(d["tournamentPlayerCount"]), event=d["tournamentName"].strip(), when="put online " + d["submit_date"],
-                 list={k: json.loads(d.get(k + "_deck") or "[]") for k in ("main", "extra", "side")}) for d in use]
+                 list=d["pretty_url"]) for d in use]
     top = rank(rows)
+    for t in top:  # the site took the cards out of its list answer (Jan 1, 2027: every result came back empty); they are on each deck's own page
+        t["lists"] = [dict(x, list=cards) for x in t["lists"] for cards in [deck_page(x["list"])] if cards]
     ids = sorted({i for t in top for x in t["lists"] for part in x["list"].values() for i in part})
     names = {}
     for k in range(0, len(ids), 60):
@@ -99,13 +113,16 @@ def make():
 
 
 def refresh():
-    """Friday from 4 AM New York, once: fresh results for the helper that writes at 5."""
+    """Friday from midnight New York, once: fresh results for the Script Writer (1 AM). A game that came back empty is tried again every 20 min."""
     from common import push_files, read_main
     now = now_ny()
-    if now.weekday() != 4 or not 4 <= now.hour < 12:
+    if now.weekday() != 4 or now.hour >= 12:
         return
-    if (json.loads(read_main(REL) or "{}").get("made") or "")[:10] == now.date().isoformat():
-        return
+    old = json.loads(read_main(REL) or "{}")
+    if (old.get("made") or "")[:10] == now.date().isoformat():
+        full = all((old.get(g) or {}).get("decks") for g in ("ygo", "op"))
+        if full or (now - dt.datetime.fromisoformat(old["made"])).total_seconds() < 20 * 60:
+            return
     text = json.dumps(make(), indent=1, ensure_ascii=False)
     push_files({REL: lambda old: text}, "Combo facts " + now.date().isoformat())
     print("combo facts saved", file=sys.stderr)

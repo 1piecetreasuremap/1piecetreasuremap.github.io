@@ -20,7 +20,7 @@ PIC_CHECK_FROM = "20261223-185845"  # picture posts made after this must have be
 # notified about the fix"). Only problems whose absence PROVES it: "went out in the old look" never un-happens, it just leaves the list
 # at midnight, so those stay warnings. Never add a key here without checking why its problem can leave the list.
 OVER_TODAY = ("prices", "ygo-carousel", "ygo-reel", "op-carousel", "op-reel", "card-watch", "daily-message", "captions-day-", "trend-day-",
-              "planner-day-", "slot-", "rulings-bank-", "quiz-bank-")  # about today only: a ✅ the same day or never
+              "planner-day-", "combo-facts-", "slot-", "rulings-bank-", "quiz-bank-")  # about today only: a ✅ the same day or never
 OVER = ("kit-done-button", "cloudflare-timer", "card-sheet", "no-set", "translate", "op-tracker", "set-tracker", "scan-", "scout-late",
         "scout-youtube", "scout-cloud", "helper-late", "helper-job-", "starter-", "job-missing-", "score-late", "score-part",
         "kit-done-stuck", "kit-done-mac", "check-it-waiting", "team-boss", "gear-captain", "cloud-watchman", "owner-links", "op-list-",
@@ -45,6 +45,7 @@ PLAIN = {
     "captions-day-": ("today's new captions are late, posts use older ones", "today's new captions are written"),
     "trend-day-": ("today's trend report is late", "today's trend report is in"),
     "planner-day-": ("today's plan is late", "today's plan is written"),
+    "combo-facts-": ("the tournament results for Friday's combo videos are missing", "the tournament results are in"),
     "slot-": ("today's reel is not made yet", "today's reel is made"),
     "rulings-bank-": ("the ruling videos are running out of episodes", "the ruling videos have enough episodes again"),
     "quiz-bank-": ("the Saturday quiz is running out of cards", "the Saturday quiz has enough cards again"),
@@ -260,10 +261,19 @@ def problems(now):
 
 
 def _combo_scripts(now, reels, folder=None):
-    """Meta Decks - Combos (2026-12-25): on Friday the cloud helper writes both scripts (5 AM) and checks them again (7, 9 and 11 AM).
-    Missing at 9:45 or unchecked at 11:45 = said early, long before the 6 PM slot, so there is time to make them."""
+    """Meta Decks - Combos (2026-12-25): on Friday the Script Writer writes both scripts (1 AM) and checks them again (1:30, spare 5 AM),
+    all on the one clock (owner, 2027-01-02). Missing at 1:50 or unchecked at 5:20 = said at once, so there is time to make them."""
     found, folder = [], folder or os.path.join(DATA, "..", "weekly", "combos", "scripts")
-    if now.hour * 60 + now.minute < 9 * 60 + 45:
+    if now.weekday() == 4 and 45 <= now.hour * 60 + now.minute < 12 * 60:  # the real tournament results the Script Writer needs (Jan 1, 2027: empty, nobody knew)
+        try:
+            with open(os.path.join(folder, "..", "facts.json"), encoding="utf-8") as h:
+                facts = json.load(h)
+            for game in ("ygo", "op"):
+                if facts.get("made", "")[:10] != now.strftime("%Y-%m-%d") or not (facts.get(game) or {}).get("decks"):
+                    found.append(("combo-facts-" + game, "the %s tournament results for the Script Writer came back empty" % {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}[game]))
+        except (FileNotFoundError, ValueError):
+            pass  # not in the Mac's copy
+    if now.hour * 60 + now.minute < 1 * 60 + 50:
         return found
     for at, kind, game in slot_times.slots_on(now.date()):
         if kind != "combo-long" or at <= now.strftime("%Y-%m-%d %H:%M") or slot_times.filled(reels, at, kind):
@@ -276,7 +286,7 @@ def _combo_scripts(now, reels, folder=None):
             found.append(("combo-script-%s-%s" % (at[:10], game), "today's %s Meta Decks video (%s) has no script: the Friday cloud helper did not write it. "
                           "Tell the Social Agent \"write today's combo\"" % (name, at)))
             continue
-        if not ok and now.hour * 60 + now.minute >= 11 * 60 + 45:
+        if not ok and now.hour * 60 + now.minute >= 5 * 60 + 20:
             found.append(("combo-check-%s-%s" % (at[:10], game), "today's %s Meta Decks video (%s) did not pass its second check, so it will wait for your OK" % (name, at)))
     return found
 

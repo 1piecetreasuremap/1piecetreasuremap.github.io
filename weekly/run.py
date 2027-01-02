@@ -60,7 +60,7 @@ for _x in slot_times.idea_slots():
         IDEA_VOICE["idea-" + _x["id"]] = _x["voice"]
 GAME_NAME = {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}
 COMBO_VOICE = "am_michael"   # both games, as the owner approved it, 2026-12-24
-COMBO_WAIT = 12              # New York hour: until then a script waits for its second check, after it the video is made but held
+COMBO_WAIT = 6               # New York hour: until then a script waits for its second check, after it the video is made but held
 JOEY_VOICE = "am_michael"    # as in the sample the owner approved, 2026-12-25
 QUIZ_VOICE = {"ygo": "am_puck", "op": "af_heart"}  # as the owner approved it, 2026-12-24
 
@@ -684,7 +684,7 @@ if __name__ == "__main__":
         # GitHub reads this command's printed answer, so it may print ONLY yes or no; every other line goes to the log
         # (Jan 1, 2027: "Saved to GitHub: Combo facts" got mixed in and the Friday 4 AM run failed).
         with contextlib.redirect_stdout(sys.stderr):
-            try:      # Friday 4 AM: tournament results + winning lists for the helper that writes the combo scripts at 5 (2026-12-25)
+            try:      # Friday just after midnight: tournament results + winning lists for the Script Writer at 1 AM (was 4 and 5 AM until 2027-01-02)
                 sys.path.insert(0, os.path.join(HERE, "combos"))
                 import facts
                 if not DRY:
