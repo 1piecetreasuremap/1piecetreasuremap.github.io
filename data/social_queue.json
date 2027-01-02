@@ -1999,7 +1999,7 @@
   ],
   "caption": "\ud83d\udd25 Yu-Gi-Oh! Market Watch \u00b7 Jan 2\n\nSomeone drew Brotherhood of the Fire Fist - Bear at the perfect time: $1.98 then, $2.56 now.\n\nCheaper:\n\ud83d\udd34 Time Wizard (RP01-EN035): $13.45 \u2192 $10.51 (-22%)\n\ud83d\udd34 Barrel Dragon (RP01-EN044): $3.10 \u2192 $2.49 (-20%)\n\ud83d\udd34 Satellarknight Deneb \u00b7 1st Edition (DUEA-EN018): $3.45 \u2192 $2.78 (-19%)\n\ud83d\udd34 Garura, Wings of Resonant Life \u00b7 1st Edition (MP23-EN148): $2.71 \u2192 $2.20 (-19%)\n\nMore expensive:\n\ud83d\udfe2 Brotherhood of the Fire Fist - Bear \u00b7 1st Edition (CBLZ-EN024): $1.98 \u2192 $2.56 (+29%)\n\ud83d\udfe2 Droll & Lock Bird \u00b7 1st Edition (TAMA-EN047): $2.39 \u2192 $2.98 (+25%)\n\ud83d\udfe2 The Winged Dragon of Ra - Sphere Mode \u00b7 Limited (CIBR-ENSE2): $3.77 \u2192 $4.58 (+21%)\n\ud83d\udfe2 Gladiator Beast Gyzarus (LODT-EN044): $3.89 \u2192 $4.72 (+21%)\n\nMarket prices by TCGplayer, for reference only. Not buying advice.\n\n#yugioh #yugiohtcg #yugiohmarketwatch #yugiohcards #yugiohcommunity",
   "made": "20270102-122232",
-  "ig": false,
+  "ig": true,
   "fb": false,
   "th": false,
   "kit": true,
@@ -2016,6 +2016,7 @@
    "yugiohmarketwatch",
    "yugiohcards",
    "yugiohcommunity"
-  ]
+  ],
+  "ig_by_hand": true
  }
 ]
