@@ -1,13 +1,11 @@
 {
- "waiting": [
+ "waiting": [],
+ "mac": [
   {
-   "id": "20270102060741-2394",
    "at": "2027-01-02T06:07:41Z",
-   "files": [],
-   "videos": [
+   "names": [
     "combo-buggy-long-2027-01-01.mp4"
    ]
   }
- ],
- "mac": []
+ ]
 }
