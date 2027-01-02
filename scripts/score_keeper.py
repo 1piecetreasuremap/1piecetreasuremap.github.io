@@ -208,7 +208,7 @@ def study(posts, now):
     return {"old": old, "kinds": kinds, "learned": {b: v for b, v in learned.items() if v}, "tests": tests}
 
 
-TIMES_FROM = "2027-01-02"  # Market Watch pictures: one game in the morning, one in the evening, swapped every week (owner, 2027-01-01)
+TIMES_FROM = "2027-01-02"  # Market Watch pictures: both ready at 8 AM, the owner picks when to post each (owner, 2027-01-01)
 
 
 def times(s):

@@ -85,20 +85,14 @@ def movers(old, new, n=SHOW, least=MIN_PERCENT):
 
 OP_WAIT = 25  # minutes after the prices land (~3:05 PM) before the One Piece price list is read, so one bot run never reads both lists
 
-# ---------- when the pictures go out (owner, 2027-01-01: "One in the morning, one at night, and then the week after we flip") ----------
-# One picture post per game per day. The moves are worked out when the prices land and wait ("pool") for the game's own time.
+# ---------- when the pictures go out (owner, 2027-01-01: "You will put them at 8 a.m. and I will decide when to post them") ----------
+# One picture post per game per day, both in the post kit before 8 AM. The moves are worked out when the prices land (~3 PM) and wait ("pool").
 # Morning prices count as that day's prices (owner, 2027-01-01), so a morning post carries that day's date.
 # The daily Market Watch reels stopped the same day (weekly videos replace them): nothing here hands moves to reel_post any more.
 NY = ZoneInfo("America/New_York")
-TEST_START = date(2027, 1, 2)  # a Saturday: Yu-Gi-Oh! starts in the morning, the games swap every 7 days until the owner picks a winner
-OPENS = {"morning": 730, "evening": 1930}  # made from then, in the post kit before 8 AM / 8 PM
-POOL, FILL_PERCENT = 20, 5  # moves kept per side; under 10% only fills up a swap day, when the biggest moves were already used
-
-
-def part_of_day(game, day):
-    """"morning" or "evening" for this game on this New York date."""
-    first = ((day - TEST_START).days // 7) % 2 == 0
-    return "morning" if (game == "ygo") == first else "evening"
+TEST_START = date(2027, 1, 2)  # the first day of the 8 AM times
+OPENS = {"ygo": 715, "op": 730}  # made from then, both in the post kit before 8 AM; not in the same bot run
+POOL, FILL_PERCENT = 20, 5  # moves kept per side; under 10% only fills up when the biggest moves were already used from the same prices
 
 
 def stamp_day(stamp):
@@ -117,10 +111,10 @@ def turn(state, game, now=None):
     today, pool = now.date(), state.get("pool")
     if today < TEST_START or not pool or state.get("day") == str(today):
         return None
-    part, landed = part_of_day(game, today), stamp_day(pool["stamp"])
-    if now.hour * 100 + now.minute < OPENS[part]:
+    landed = stamp_day(pool["stamp"])
+    if now.hour * 100 + now.minute < OPENS[game]:
         return None
-    if (today - landed).days > (1 if part == "morning" else 0):
+    if (today - landed).days > 1:
         print("Market watch %s: no new prices yet for this post." % game)
         return None
     used = state.get("posted") or {}

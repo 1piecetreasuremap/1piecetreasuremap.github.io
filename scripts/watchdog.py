@@ -128,14 +128,13 @@ def problems(now):
     # yesterday's 3 PM prices counted as today's and the watchdog cried wolf about the One Piece carousel.
     landed_today = after >= 0 and datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%S%z").astimezone(NY).strftime("%Y-%m-%d") == today
     if hm >= 1730 and not landed_today:
-        found.append(("prices", "today's prices haven't come out yet, so tonight's Market Watch pictures can't be made"))
-    # Market Watch pictures: one game by 8 AM, the other by 8 PM, swapped every week (owner, 2027-01-01; market_watch.part_of_day)
+        found.append(("prices", "today's prices haven't come out yet, so tomorrow morning's Market Watch pictures can't be made"))
+    # Market Watch pictures: both games in the post kit by 8 AM, the owner picks when to post (owner, 2027-01-01)
     try:
         import market_watch
         for game, name, state in (("ygo", "Yu-Gi-Oh!", ygo), ("op", "One Piece", market)):
-            part = market_watch.part_of_day(game, now.date())
-            if now.date() >= market_watch.TEST_START and hm >= {"morning": 800, "evening": 2000}[part] and state.get("day") != today:
-                found.append((game + "-carousel", "the %s Market Watch pictures (%s) haven't been made today" % (name, {"morning": "8 AM", "evening": "8 PM"}[part])))
+            if now.date() >= market_watch.TEST_START and hm >= 800 and state.get("day") != today:
+                found.append((game + "-carousel", "the %s Market Watch pictures (8 AM) haven't been made today" % name))
             made = [i["id"] for i in _read("social_queue.json") or [] if i["id"].split("-", 2)[-1].rstrip("abcdefghij") == ("market-ygo" if game == "ygo" else "market")
                     and datetime.strptime(i["id"][:15], "%Y%m%d-%H%M%S").replace(tzinfo=ZoneInfo("UTC")).astimezone(NY).strftime("%Y-%m-%d") == today]
             if len(made) > 1:
