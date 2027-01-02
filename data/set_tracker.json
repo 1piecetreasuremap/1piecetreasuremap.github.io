@@ -755,9 +755,7 @@
    }
   }
  },
- "waiting_new": [
-  "set|PASO-JP058"
- ],
+ "waiting_new": [],
  "trackers": {
   "Rarity Collection: Climax Scene Edition": {
    "known": [
@@ -825,6 +823,7 @@
     "PASO-JP055",
     "PASO-JP056",
     "PASO-JP057",
+    "PASO-JP058",
     "PASO-JP059",
     "PASO-JP060",
     "PASO-JP061",
@@ -843,7 +842,7 @@
     "PASO-JP077",
     "PASO-JP080"
    ],
-   "posted": "2027-01-01T04:45:44+00:00"
+   "posted": "2027-01-02T12:45:45+00:00"
   }
  },
  "texts": {
@@ -941,7 +940,15 @@
     "reprint": false
    }
   ],
-  "https://ygorganization.com/earlyphoenixgetsthevalentine": []
+  "https://ygorganization.com/earlyphoenixgetsthevalentine": [],
+  "https://ygorganization.com/diiconsentes": [
+   {
+    "number": "PASO-JP058",
+    "name": "Consentes Dii",
+    "img": "https://cdn.ygorganization.com/2027/01/PASO_JP058.png",
+    "reprint": false
+   }
+  ]
  },
  "ygorg_base": true,
  "ygorg_reader": 3,
@@ -1103,7 +1110,14 @@
    "name": "Reindsurm Tribute",
    "day": "2026-12-31",
    "img": "https://img.yugipedia.com/c/c2/ReindsurmTribute-PASO-JP-OP.png"
+  },
+  "PASO-JP058": {
+   "line": "Continuous Spell Card",
+   "stats": "",
+   "text": "The first time each \"Power Patron\" monster and \"Medius the Pure\" you control would be destroyed by card effect each turn while you have 12 or less cards in your Extra Deck, it is not destroyed. You can pay 1200 LP; banish 1 monster from your Extra Deck, then return 1 of your banished monsters to the GY, also for the rest of this turn, negate the activated effects of cards with the same original name as either monster. You can only use this effect of \"Consentes Dii\" once per turn.",
+   "name": "Consentes Dii",
+   "day": "2027-01-02",
+   "img": "https://img.yugipedia.com/0/0f/ConsentesDii-PASO-JP-OP.png"
   }
- },
- "waiting_since": "2027-01-02T12:32:13+00:00"
+ }
 }
