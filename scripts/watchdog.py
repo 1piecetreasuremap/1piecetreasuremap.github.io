@@ -594,11 +594,13 @@ def _more(now, today, hm, reels, tt_start):
             found.append(("score-part", "the Results Analyst couldn't read %s two nights in a row" % ", ".join(old)))
         if not keeper.get("trial") and keeper.get("bosses", "9") < (now.astimezone(NY) - timedelta(hours=72)).strftime("%Y-%m-%d"):
             found.append(("score-bosses", "the Results Analyst's findings haven't reached the bosses for 2 nights"))
-    # 3c1b. The Results Analyst's nightly study (one clock, 9:30 PM; owner, 2026-12-31): its lessons file must carry last night's date by 10:15 PM
-    if today >= "2027-01-01" or hm >= 2215:
-        want = (now.astimezone(NY) - timedelta(hours=22, minutes=15)).strftime("%Y-%m-%d")
+    # 3c1b. The Results Analyst's weekly study (one clock, Sundays 9:30 PM; owner, 2027-01-02, was every night): its lessons file must carry
+    # last Sunday's date by 10:15 PM that Sunday
+    if today >= "2027-01-03":
+        last = now.astimezone(NY) - timedelta(hours=22, minutes=15)
+        want = (last - timedelta(days=(last.weekday() + 1) % 7)).strftime("%Y-%m-%d")
         if (_read("lessons.json") or {}).get("day", "") < want:
-            found.append(("analyst-day-" + want, "the Results Analyst (one clock, 9:30 PM) hasn't written that night's lessons"))
+            found.append(("analyst-day-" + want, "the Results Analyst (one clock, Sundays 9:30 PM) hasn't written that week's lessons"))
     if keeper.get("night", "") >= "2026-12-31" and keeper.get("study", "") < keeper["night"]:
         found.append(("analyst-numbers", "last night's numbers didn't reach the Results Analyst's lesson book"))
     # 3c2. Done taps (owner, 2026-12-21: "be strict with it"): a tapped post's files wait until it is live everywhere;

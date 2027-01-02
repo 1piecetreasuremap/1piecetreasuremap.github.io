@@ -1,5 +1,5 @@
 """The Results Analyst's lesson book (owner, 2026-12-31: "I want the analysis to be daily and i want to see improvement build up
-after taking lessons from our daily efforts and build expierence ... write me proposals"). The nightly cloud task uses it.
+after taking lessons from our daily efforts and build expierence ... write me proposals"). The cloud task uses it, every Sunday night since 2027-01-02 (the numbers still come in every night).
 
 The book, our view numbers and the owner's words are private: they live on our Cloudflare helper (team-boss), never in this public repo.
   python3 scripts/study_book.py start             once, first: proves it is ours by saving a fingerprint in this repo
@@ -35,9 +35,9 @@ def main(a):
         with open(full, "w", encoding="utf-8") as h:
             json.dump(d, h, ensure_ascii=False)
         n = d["numbers"] or {"posts": []}
-        n["posts"] = [p for p in n["posts"] if p["at"][:10] >= (datetime.now() - timedelta(days=4)).strftime("%Y-%m-%d")]
+        n["posts"] = [p for p in n["posts"] if p["at"][:10] >= (datetime.now() - timedelta(days=9)).strftime("%Y-%m-%d")]
         days = sorted(d["days"].items())
-        d["days"] = dict(days[:1] + days[-2:])  # the start, and the last two nights
+        d["days"] = dict(days[:1] + days[1:][-8:])  # the start, and the last eight nights
         print(json.dumps(d, ensure_ascii=False, separators=(",", ":")))
         print("\nAll posts and all days: " + full)
     elif a[0] == "note" and len(a) == 3:
