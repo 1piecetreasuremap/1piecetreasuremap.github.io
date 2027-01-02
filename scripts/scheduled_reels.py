@@ -15,12 +15,11 @@ NY = ZoneInfo("America/New_York")
 
 
 def _lead(now):
-    """The owner posts by hand, so the kit comes 20 min before the reel's time ("The kit must arrive BEFORE the time", 2026-12-24)."""
+    """The owner posts by hand, so all of the day's reels are in the kit before 8 AM (weekly/slots.py KIT_FROM, 2027-01-02)."""
     import slot_times
     if slot_times.REELS != "owner":
         return now
-    from datetime import timedelta
-    return (datetime.strptime(now, "%Y-%m-%d %H:%M") + timedelta(minutes=20)).strftime("%Y-%m-%d %H:%M")
+    return slot_times.kit_open(now)
 
 
 def real_footage(item):

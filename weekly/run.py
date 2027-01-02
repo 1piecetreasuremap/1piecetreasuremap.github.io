@@ -65,11 +65,12 @@ JOEY_VOICE = "am_michael"    # as in the sample the owner approved, 2026-12-25
 QUIZ_VOICE = {"ygo": "am_puck", "op": "af_heart"}  # as the owner approved it, 2026-12-24
 
 
-def prices_of_today():
-    """True once TCGplayer's prices of today (New York) are out: a quiz never shows older ones (owner, 2026-12-24)."""
+def prices_current():
+    """True while TCGplayer's newest prices are from today or yesterday (New York; they renew about 3 PM): reels with prices use the
+    current ones, like the Market pictures (owner, 2027-01-02: "Just use the current"). Older = the price site is stuck: no reel."""
     try:
         s = get("https://tcgcsv.com/last-updated.txt", raw=True).decode().strip()
-        return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z").astimezone(NY).date() == now_ny().date()
+        return dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z").astimezone(NY).date() >= now_ny().date() - dt.timedelta(days=1)
     except Exception as e:
         print("price stamp not readable:", type(e).__name__, file=sys.stderr)
         return False
@@ -171,8 +172,8 @@ def plan(week=None):
     for day, at, kind, game in [(d,) + s for d in days for s in slot_times.slots_on(d)]:
         if filled(queue, at, kind) or dt.datetime.fromisoformat(at).replace(tzinfo=NY) < now_ny() + dt.timedelta(minutes=45 if kind in slot_times.DAY_PRICES else 120):
             continue
-        if kind in slot_times.DAY_PRICES and not (DRY and os.environ.get("ONLY")) and (day != now_ny().date() or not prices_of_today()):
-            continue  # that day's prices only
+        if kind in slot_times.DAY_PRICES and not (DRY and os.environ.get("ONLY")) and (day != now_ny().date() or not prices_current()):
+            continue  # on its own day, with the current prices
         if not week and now_ny() < slot_times.build_from(dt.datetime.fromisoformat(at).replace(tzinfo=NY), kind):
             continue  # not its day yet
         job = {"id": f"{day.isoformat()}-{kind}" + ("" if kind in GAME else "-" + game), "at": at, "date": day.isoformat(),
@@ -544,6 +545,9 @@ def queue(results):
         for r in good:
             print("DRY RUN: would queue", r["label"], r["item"]["at"])
         return [r["label"] for r in good]
+
+    for r in good:
+        r["item"]["made_at"] = now_ny().strftime("%Y-%m-%d %H:%M")  # the alarms count from here (slots.kit_due)
 
     def q_change(old):
         items = json.loads(old) if old else []

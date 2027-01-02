@@ -3,7 +3,7 @@
   python3 quiz.py --plan 12        12 weeks of quizzes with today's prices, texts only (test, makes no video)
   python3 quiz.py --names          says every name in the bank with its voice and listens to it (test)
 Look + sound = the samples the owner approved on 2026-12-24 (src/Quiz.tsx, voices am_puck = Yu-Gi-Oh!, af_heart = One Piece): never change without asking.
-Prices are always the posting day's own (owner, 2026-12-24: old prices are "not acceptable"): no new prices yet = no reel, tried again later.
+Prices are the current ones when the quiz is made, early that morning (owner, 2027-01-02: "Just use the current"); older than yesterday = no reel, tried again later.
 Cards: bank.py. A quiz never comes back: the used ones are in weekly/state.json ideas.quiz_used."""
 import argparse, datetime as dt, json, os, random, re, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); WEEKLY = os.path.dirname(HERE)
@@ -326,8 +326,8 @@ def main():
     os.makedirs(out, exist_ok=True); os.makedirs(HERE + "/public/cards", exist_ok=True)
     used = json.load(open(a.used)) if a.used else []
     day = stamp()
-    if day != a.slot and os.environ.get("DRY_RUN") != "1":
-        raise SystemExit("today's prices are not out yet (last ones: %s)" % day)
+    if day < (dt.date.fromisoformat(a.slot) - dt.timedelta(days=1)).isoformat() and os.environ.get("DRY_RUN") != "1":
+        raise SystemExit("the prices are too old (last ones: %s)" % day)
     q, ids, cards, price, say, t = prepare(game, a.slot, used, day)
     bad = text_bad(t)
     if bad:

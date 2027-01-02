@@ -17,6 +17,13 @@ MARKET_WATCH_IG = "owner"      # "owner" = the owner posts it on Instagram, the 
 
 FIRST, LAST = "2026-12-25", "2027-01-07"
 
+# EVERY REEL IN THE POST KIT IN THE MORNING (owner, 2027-01-02: "the material for each and every one of them should be dropped in on PostKit in
+# the morning, and I'm gonna just post them throughout the day" ... "I would like everything to go into effect starting now").
+# The times in WEEK stay as each reel's name tag and as the last moment it may still be made; the kit itself comes at KIT_FROM.
+BUILD_FROM = "04:40"           # after the Daily Planner (4 AM), so the Caption Writer (7 AM) finds the reels ready
+BUILT_BY = "07:00"             # not made by then = the Investigator says so
+KIT_FROM = "07:30"             # the bot runs every 10 minutes: everything is there before 8 AM
+
 
 # THE WEEK (owner, 2026-12-24: "Build it, go live"; New York, Monday = 0). The builder (weekly/run.py) and the watchdog both read
 # this list, so they can never differ. Monday = Meta Decks, Wednesday = Rulings, Thursday = Cheap Finds, Sunday = Starter Decks,
@@ -25,14 +32,14 @@ WEEK_FROM = "2026-12-27"       # the first day of the new week plan (Sun Dec 27 
 WEEK = [(0, "18:00", "top10", "ygo"), (0, "18:30", "top10", "op"),
         (2, "18:00", "rulings", "ygo"), (2, "18:30", "rulings", "op"),
         (3, "18:00", "cheap", "ygo"), (3, "18:30", "cheap", "op"),
-        (5, "19:00", "quiz", "ygo"), (5, "19:30", "quiz", "op"),  # Saturday Quiz (owner, 2026-12-25), made after 3 PM with that day's prices
+        (5, "19:00", "quiz", "ygo"), (5, "19:30", "quiz", "op"),  # Saturday Quiz (owner, 2026-12-25), with the current prices
         (6, "14:00", "ygo-starter", "ygo"), (6, "14:30", "op-starter", "op"),
         (4, "18:00", "combo-long", "ygo"), (4, "18:30", "combo-long", "op"),     # Meta Decks - Combos: the long video on Friday,
         (6, "18:00", "combo-short", "ygo"), (6, "18:30", "combo-short", "op")]   # the short of the same deck on Sunday (2026-12-25)
 QUIZ_FROM = "2026-12-26"       # the quiz started one day before the rest of the week plan
 COMBO_FROM = "2026-12-28"      # the first two combo videos (Dec 25 + 27) were made by hand; from here the builder makes them
 ONE_OFF = {"2027-01-05": [("18:00", "joey-aces", "ygo")]}  # reels that run once: ideas the owner tapped Use it on (912242, 2026-12-25)
-DAY_PRICES = ("quiz", "joey-aces")  # made after 3 PM, only with that day's prices
+DAY_PRICES = ("quiz", "joey-aces")  # show prices: made on their own day with the current ones (owner, 2027-01-02: "Just use the current")
 WEEK_A = dt.date(2026, 12, 21)  # week A: One Piece gets Holos, Yu-Gi-Oh! gets After Launch; week B the other way round
 STARTS = {"top10": "top 10 decks", "rulings": "rulings", "holos": "holos under $5", "after-launch": "after launch",
           "ygo-starter": "deck list", "op-starter": "deck list", "quiz": "quiz",
@@ -102,6 +109,22 @@ def filled(queue, at, kind):
     return any(i.get("at") == at and i.get("label", "").lower().startswith(STARTS[kind]) for i in queue)
 
 
+def kit_open(now):
+    """now "YYYY-MM-DD HH:MM" -> reels with a time up to this go to the post kit now: from KIT_FROM on all of today's, before it only what
+    is due within 20 minutes."""
+    if now[11:] >= KIT_FROM:
+        return now[:10] + " 23:59"
+    return (dt.datetime.strptime(now, "%Y-%m-%d %H:%M") + dt.timedelta(minutes=20)).strftime("%Y-%m-%d %H:%M")
+
+
+def kit_due(item):
+    """When this reel should be in the kit, for the alarms: KIT_FROM of its day, or when it was made if that was later. Queued by hand
+    (no made_at) or still waiting for the owner's OK: its own time, as before."""
+    if REELS != "owner" or not item.get("made_at") or (item.get("hold") and not item.get("hold_ok")):
+        return item["at"]
+    return max(item["at"][:10] + " " + KIT_FROM, item["made_at"])
+
+
 def at(date, hm):
     """date "YYYY-MM-DD" + the slot's normal time -> the time it really goes out."""
     return "19:00" if hm == "07:00" and FIRST <= date <= LAST else hm
@@ -109,14 +132,12 @@ def at(date, hm):
 
 def build_from(when, kind=""):
     """When the reel for this slot is made (owner, 2026-12-24: "Monday morning, you will build Monday's reels, and then Tuesday you
-    will build Tuesday ... I don't want to have a lot to fix when something goes wrong"): from 6 AM New York on its own day, so a
-    failed try can run again before it posts. A morning slot (7 AM) can't be made that same morning: from 6 PM the evening before."""
-    if kind in DAY_PRICES:  # shows prices: only with that day's own (they land about 3:05 PM New York, 4:05 PM in summer)
-        return when.replace(hour=15, minute=5)
-    if REELS_MADE == "week":
+    will build Tuesday ... I don't want to have a lot to fix when something goes wrong"): from BUILD_FROM New York on its own day, so a
+    failed try can run again the same morning. A slot before 8 AM can't be made that same morning: from 6 PM the evening before."""
+    if REELS_MADE == "week" and kind not in DAY_PRICES:
         return (when - dt.timedelta(days=when.weekday() + 3)).replace(hour=8, minute=0)
-    if when.hour >= 12:
-        return when.replace(hour=6, minute=0)
+    if when.hour >= 8:
+        return when.replace(hour=int(BUILD_FROM[:2]), minute=int(BUILD_FROM[3:]))
     return (when - dt.timedelta(days=1)).replace(hour=18, minute=0)
 
 

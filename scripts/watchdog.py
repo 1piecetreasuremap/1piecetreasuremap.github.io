@@ -249,12 +249,10 @@ def problems(now):
     found += _weekly_build(now, reels)
     found += _combo_scripts(now, reels)
     found += _failed_runs(now)
-    for ahead in range(2):  # reels are made on their own day (owner, 2026-12-24), so only a slot that posts within 5 hours counts
-        day = now + timedelta(days=ahead)
-        date = day.strftime("%Y-%m-%d")
+    for day in (now,) if now.strftime("%H:%M") >= slot_times.BUILT_BY else ():  # made on their own day from 4:40 AM, in the kit before 8 (2027-01-02)
         for at, kind, game in slot_times.slots_on(day.date()):  # the week plan lives in weekly/slots.py (2026-12-24)
             left = (datetime.strptime(at, "%Y-%m-%d %H:%M").replace(tzinfo=now.tzinfo) - now).total_seconds() / 3600
-            if -12 < left <= (2.2 if kind in slot_times.DAY_PRICES else 5) and not slot_times.filled(reels, at, kind):
+            if left > -12 and not slot_times.filled(reels, at, kind):
                 found.append(("slot-%s-%s" % (at.replace(" ", "-"), game), "today's reel is not made yet: %s, %s (%s)%s" % (
                     slot_times.STARTS[kind].title(), {"op": "One Piece", "ygo": "Yu-Gi-Oh!"}[game], at, _build_why())))
     return found
@@ -467,10 +465,10 @@ def _more(now, today, hm, reels, tt_start):
         for item in reels:
             d = item.get("done", {})
             try:
-                late = (now - datetime.strptime(item["at"], "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
+                late = (now - datetime.strptime(slot_times.kit_due(item), "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
             except (KeyError, ValueError):
                 continue
-            if late >= 45 and not d.get("kit") and late < 3 * 1440 and not item.get("hold") and not (item.get("pulled") or {}):
+            if late >= 30 and not d.get("kit") and late < 3 * 1440 and not item.get("hold") and not (item.get("pulled") or {}):
                 found.append(("kit-timed-" + item["at"], "the reel \"%s\" hasn't reached the post kit" % item.get("label", "")))  # the owner posts it from there
             if d.get("ig") and not d.get("th") and late >= 60:
                 found.append(("threads-timed-" + item["at"], "the timed reel \"%s\" isn't on Threads" % item.get("label", "")))
@@ -487,7 +485,7 @@ def _more(now, today, hm, reels, tt_start):
                 continue  # YouTube's daily limit is used up: they go after midnight Pacific by themselves
             if "at" in item:
                 try:
-                    late = (now - datetime.strptime(max(item["at"], item.get("yt_after", "")), "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
+                    late = (now - datetime.strptime(max(slot_times.kit_due(item), item.get("yt_after", "")), "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
                 except ValueError:
                     continue
                 overdue = late >= 180
@@ -691,7 +689,7 @@ def _more(now, today, hm, reels, tt_start):
     # 4. Timed reels: anything past its time by 30+ minutes and still not on Instagram
     for item in reels:
         try:
-            late = (now - datetime.strptime(item["at"], "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
+            late = (now - datetime.strptime(slot_times.kit_due(item), "%Y-%m-%d %H:%M").replace(tzinfo=NY)).total_seconds() / 60
         except (KeyError, ValueError):
             continue
         if 30 <= late <= 3 * 24 * 60 and not item.get("done", {}).get("ig"):
